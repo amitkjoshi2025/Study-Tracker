@@ -13,6 +13,9 @@ KEEP_DAYS = 45
 UA = 'Mozilla/5.0 (compatible; StudyTrackerFeeds/1.0; +https://github.com/amitkjoshi2025/Study-Tracker)'
 
 def fetch(url, tries=2):
+    # the source list is edited automatically, so never open anything but web addresses
+    if not url.startswith(('https://', 'http://')):
+        raise ValueError('not a web address')
     for n in range(tries):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': '*/*', 'Cookie': 'CONSENT=YES+1', 'Accept-Language': 'en-US,en'})
@@ -83,6 +86,10 @@ def read_feed(f):
                 title = e.get('title', 'Untitled')
                 if f.get('title_prefix'):
                     title = f['title_prefix'] + title
+                if f.get('require_topic'):
+                    text = title + ' ' + clean(body)[:600]
+                    if not any(topics_for(clean(text), d) for d in ('ent', 'sec', 'cld')):
+                        continue
                 found.append(make(link, title, f['name'], f['kind'], f['domain'],
                                   entry_date(e), body, f.get('fallback', 'ent')))
             found.sort(key=lambda i: i['date'] or '', reverse=True)

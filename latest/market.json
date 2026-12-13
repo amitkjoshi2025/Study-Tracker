@@ -1,0 +1,167 @@
+{
+ "radar": [
+  {
+   "date": "2026-12-13",
+   "type": "market",
+   "domain": "ent",
+   "title": "SASE market up 23% in Q3 2026",
+   "note": "Dell'Oro reports SD-WAN is reshaping which vendors lead.",
+   "url": "https://www.delloro.com/"
+  },
+  {
+   "date": "2026-12-13",
+   "type": "market",
+   "domain": "ent",
+   "title": "Data center capex up 95% in Q3 2026",
+   "note": "Dell'Oro links the growth to broader AI infrastructure investment.",
+   "url": "https://www.delloro.com/"
+  },
+  {
+   "date": "2026-12-13",
+   "type": "market",
+   "domain": "sec",
+   "title": "Network security market up 19% to $8.4B in Q3 2026",
+   "note": "Dell'Oro sees distributed enforcement as the next area of competition.",
+   "url": "https://www.delloro.com/"
+  },
+  {
+   "date": "2026-12-13",
+   "type": "market",
+   "domain": "sec",
+   "title": "India cybersecurity services estimated at $21.29B in FY2026",
+   "note": "DSCI estimate, up from $17B in FY2025.",
+   "url": "https://www.communicationstoday.co.in/indias-cybersecurity-services-market-to-reach-21-29b-in-fy26/"
+  },
+  {
+   "date": "2026-12-13",
+   "type": "trend",
+   "domain": "sec",
+   "title": "AI agent identity is becoming a security priority",
+   "note": "Gartner forecasts that by 2028, 25% of enterprise security breaches will trace to AI agent abuse.",
+   "url": "https://www.gartner.com/en/articles/top-technology-trends-2027"
+  },
+  {
+   "date": "2026-12-13",
+   "type": "market",
+   "domain": "cld",
+   "title": "Cloud market reached $168B in one quarter",
+   "note": "Synergy Research says Q3 growth ran well over 50% a year.",
+   "url": "https://www.srgresearch.com/"
+  },
+  {
+   "date": "2026-12-13",
+   "type": "trend",
+   "domain": "cld",
+   "title": "AI cost control is joining FinOps",
+   "note": "Gartner predicts 60% of Fortune companies will embed AI FinOps in inference.",
+   "url": "https://www.techtarget.com/news/gartner-presents-its-top-strategic-predictions-for-2027-and-beyond/873253/"
+  }
+ ],
+ "reports": [
+  {
+   "name": "Dell'Oro Group news",
+   "url": "https://www.delloro.com/",
+   "domain": "ent",
+   "what": "Market size and vendor shifts: SASE, SD-WAN, data center, network security",
+   "how": "Quarterly"
+  },
+  {
+   "name": "Synergy Research Group",
+   "url": "https://www.srgresearch.com/",
+   "domain": "cld",
+   "what": "Cloud provider market share and growth",
+   "how": "Quarterly"
+  },
+  {
+   "name": "Ericsson Mobility Report",
+   "url": "https://www.ericsson.com/en/reports-and-papers/mobility-report",
+   "domain": "ent",
+   "what": "5G and mobile traffic statistics and forecasts",
+   "how": "Twice a year"
+  },
+  {
+   "name": "APNIC Labs measurements",
+   "url": "https://stats.labs.apnic.net/",
+   "domain": "ent",
+   "what": "IPv6, DNSSEC and RPKI adoption by country",
+   "how": "Daily"
+  },
+  {
+   "name": "Cloudflare Radar",
+   "url": "https://radar.cloudflare.com/",
+   "domain": "ent",
+   "what": "Live internet traffic and attack trends",
+   "how": "Live"
+  },
+  {
+   "name": "Gartner strategic technology trends",
+   "url": "https://www.gartner.com/en/articles/top-technology-trends-2027",
+   "domain": "ent",
+   "what": "Where emerging technology is heading",
+   "how": "Yearly"
+  },
+  {
+   "name": "Stanford AI Index",
+   "url": "https://aiindex.stanford.edu/report/",
+   "domain": "ent",
+   "what": "AI adoption, cost and capability data",
+   "how": "Yearly"
+  },
+  {
+   "name": "Verizon Data Breach Investigations Report",
+   "url": "https://www.verizon.com/business/resources/reports/dbir/",
+   "domain": "sec",
+   "what": "How breaches happen, with figures",
+   "how": "Yearly"
+  },
+  {
+   "name": "IBM Cost of a Data Breach",
+   "url": "https://www.ibm.com/reports/data-breach",
+   "domain": "sec",
+   "what": "Breach cost figures, useful in customer business cases",
+   "how": "Yearly"
+  },
+  {
+   "name": "WEF Global Cybersecurity Outlook",
+   "url": "https://www.weforum.org/",
+   "domain": "sec",
+   "what": "What leaders expect next",
+   "how": "Yearly"
+  },
+  {
+   "name": "DSCI (India)",
+   "url": "https://www.dsci.in/",
+   "domain": "sec",
+   "what": "Indian cybersecurity market size and skills",
+   "how": "Through the year"
+  },
+  {
+   "name": "Gartner strategic technology trends",
+   "url": "https://www.gartner.com/en/articles/top-technology-trends-2027",
+   "domain": "sec",
+   "what": "AI agent identity and automated exposure fixing",
+   "how": "Yearly"
+  },
+  {
+   "name": "Flexera State of the Cloud",
+   "url": "https://www.flexera.com/",
+   "domain": "cld",
+   "what": "Cloud adoption and cost statistics",
+   "how": "Yearly"
+  },
+  {
+   "name": "CNCF research reports",
+   "url": "https://www.cncf.io/reports/",
+   "domain": "cld",
+   "what": "Kubernetes and cloud native adoption",
+   "how": "Through the year"
+  },
+  {
+   "name": "Synergy Research Group",
+   "url": "https://www.srgresearch.com/",
+   "domain": "ent",
+   "what": "Enterprise data center market share",
+   "how": "Quarterly"
+  }
+ ]
+}

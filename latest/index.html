@@ -64,8 +64,8 @@ td,th{border:1px solid var(--line);padding:6px 9px;text-align:left}
 <script>
 const TABS={"ent": [["basic", "Basics & Management"], ["tcpip", "TCP/IP & System Design"], ["routing", "Routing"], ["switching", "Switching"], ["mpls", "MPLS"], ["wireless", "Wireless & 5G"], ["sdx", "SD-X, SD-WAN & SASE"], ["server", "Servers & OS"], ["virt", "Virtualization"], ["storage", "Storage"], ["database", "Database"], ["voice", "UC & Voice"], ["dc", "Data Center"], ["sp", "Service Provider"]], "sec": [["netsec", "Network Security"], ["cyber", "Cyber Security"], ["infosec", "Information Security"]], "cld": [["cloud", "Cloud (Vendor Neutral)"], ["awsb", "AWS Basic"], ["azb", "Azure Basic"], ["gcpb", "GCP Basic"], ["awsa", "AWS Advanced"], ["aza", "Azure Advanced"], ["gcpa", "GCP Advanced"], ["awss", "AWS Security"], ["cnapp", "CNAPP, CSPM, CWPP"], ["azs", "Azure Security"], ["ccsp", "Cloud Security (CCSP)"]]};
 const DOMAINS={ent:['Enterprise Infrastructure','aj-study-v1'],sec:['Security','aj-security-v1'],cld:['Cloud and Cloud Security','aj-cloud-v1']};
-const VIEWS={read:'Read',watch:'Watch',summary:'Summary',sources:'Sources'};
-const KINDS={'':'All types',news:'News',blog:'Blogs',rfc:'RFCs',research:'Research papers',advisory:'Advisories'};
+const VIEWS={read:'Read',watch:'Watch',summary:'Summary',market:'Market & trends',sources:'Sources'};
+const KINDS={'':'All types',news:'News',blog:'Blogs',rfc:'RFCs',research:'Research papers',advisory:'Advisories',market:'Market news'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
@@ -103,6 +103,7 @@ function results(){
   out.innerHTML=when+`<table><tr><th>Source</th><th>Last run</th></tr>${data.status.map(s=>`<tr><td>${esc(s.source)}</td><td>${s.ok?s.count+' items':'Could not be read'}</td></tr>`).join('')}</table>`;return;
  }
  if(st.view==='summary')return summary(when);
+ if(st.view==='market')return market(when);
  const all=list(),a=all.slice(0,st.n);
  out.innerHTML=when+(a.length?(st.view==='watch'?`<div class="grid">${a.map(vcard).join('')}</div>`:a.map(card).join('')):`<p>No ${st.view==='watch'?'videos':'articles'} match. Choose “All topics” or clear the search.</p>`)+
   (all.length>a.length?`<button id="more">Show more (${all.length-a.length} left)</button>`:'');
@@ -116,6 +117,18 @@ async function summary(when){
  out.innerHTML=when+(v?`<h2>Weekly briefing video, ${mm(v.seconds)}</h2><video controls preload="metadata" playsinline src="video/${d}.mp4?d=${encodeURIComponent(v.made)}"></video>
   <p class="note">Made on ${day(v.made)} with a computer voice. A new one is made every Sunday.</p><ul class="chapters">${v.chapters.map(c=>`<li><button data-seek="${+c.at}">${mm(c.at)}  ${esc(c.title)}</button></li>`).join('')}</ul>`:'<p class="note">The briefing video has not been made yet.</p>')+
   `<h2>This week in brief</h2><p class="note">These are the opening lines of each article, picked from the newest items that match your study topics.</p>${picks.length?picks.map(card).join(''):'<p>Nothing new this week.</p>'}`;
+}
+async function market(when){
+ const d=st.domain,out=$('#out');
+ let m={radar:[],reports:[]};try{const r=await fetch('market.json?t='+Date.now());if(r.ok)m=await r.json()}catch(e){}
+ if(st.view!=='market'||st.domain!==d)return;
+ const radar=(m.radar||[]).filter(x=>x.domain===d).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,25);
+ const news=data.items.filter(i=>i.domain===d&&(i.kind==='market'||i.topics.includes('Market & Presales'))&&i.kind!=='video').slice(0,15);
+ const NAMES={source:'New source',product:'Product to watch',market:'Market change',trend:'Trend'};
+ out.innerHTML=when+`<h2>Radar</h2><p class="note">Checked every 2 days for new products, market shifts, trends and sources.</p>`+
+  (radar.map(x=>`<article style="--c:var(--accent)"><h3><a href="${link(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></h3><div class="note">${esc(NAMES[x.type]||x.type)}, ${day(x.date)}</div><p>${esc(x.note)}</p></article>`).join('')||'<p>Nothing on the radar yet.</p>')+
+  `<h2>Market and presales news</h2>${news.map(card).join('')||'<p>No market news collected yet.</p>'}`+
+  `<h2>Reports and statistics</h2><table><tr><th>Source</th><th>What it tells you</th><th>Updated</th></tr>${(m.reports||[]).filter(x=>x.domain===d).map(x=>`<tr><td><a href="${link(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></td><td>${esc(x.what)}</td><td>${esc(x.how)}</td></tr>`).join('')}</table>`;
 }
 function render(){chrome();results();save()}
 document.addEventListener('click',e=>{
