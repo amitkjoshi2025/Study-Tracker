@@ -115,6 +115,7 @@ function moveItem(id,to){
  ids.splice(ids.indexOf(shown[j])+(j>from?1:0),0,id);
  put(orderKey(item.tab,item.type),{ids});
  renderList();
+ document.querySelector(`#list .item[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({block:'nearest'});
 }
 function renderTab(){
  $('main').innerHTML=`<div class="head"><h1>${esc(tabName[view])}</h1>${syncLine()}</div>
