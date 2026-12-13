@@ -1,0 +1,60 @@
+{
+ "feeds": [
+  {"name":"RFC Editor","url":"https://www.rfc-editor.org/rfcrss.xml","kind":"rfc","domain":"auto"},
+  {"name":"IETF blog","url":"https://www.ietf.org/blog/atom/","kind":"blog","domain":"auto"},
+  {"name":"arXiv Networking","url":"https://rss.arxiv.org/rss/cs.NI","kind":"research","domain":"ent","max":8},
+  {"name":"arXiv Security","url":"https://rss.arxiv.org/rss/cs.CR","kind":"research","domain":"sec","max":8},
+  {"name":"arXiv Distributed and Cloud","url":"https://rss.arxiv.org/rss/cs.DC","kind":"research","domain":"cld","max":8},
+  {"name":"IEEE Network and Service Management","url":"https://ieeexplore.ieee.org/rss/TOC4275028.XML","kind":"research","domain":"ent","max":6},
+  {"name":"IEEE Communications Surveys","url":"https://ieeexplore.ieee.org/rss/TOC9739.XML","kind":"research","domain":"ent","max":6},
+  {"name":"IEEE Dependable and Secure Computing","url":"https://ieeexplore.ieee.org/rss/TOC8858.XML","kind":"research","domain":"sec","max":6},
+  {"name":"IEEE Cloud Computing","url":"https://ieeexplore.ieee.org/rss/TOC6245519.XML","kind":"research","domain":"cld","max":6},
+
+  {"name":"ipSpace.net","url":"https://blog.ipspace.net/atom.xml","alt":["https://feed.ipspace.net/blog/?rss=1"],"kind":"blog","domain":"ent"},
+  {"name":"APNIC Blog","url":"https://blog.apnic.net/feed/","kind":"blog","domain":"ent"},
+  {"name":"Packet Pushers","url":"https://packetpushers.net/feed/","kind":"blog","domain":"ent"},
+  {"name":"Cloudflare Blog","url":"https://blog.cloudflare.com/rss/","kind":"blog","domain":"auto","fallback":"ent"},
+  {"name":"Cisco Networking","url":"https://blogs.cisco.com/networking/feed","kind":"blog","domain":"ent"},
+  {"name":"Arista","url":"https://blogs.arista.com/blog/rss.xml","kind":"blog","domain":"ent"},
+
+  {"name":"CISA Advisories","url":"https://www.cisa.gov/cybersecurity-advisories/all.xml","kind":"advisory","domain":"sec","max":10},
+  {"name":"The Hacker News","url":"https://feeds.feedburner.com/TheHackersNews","kind":"news","domain":"sec"},
+  {"name":"BleepingComputer","url":"https://www.bleepingcomputer.com/feed/","kind":"news","domain":"sec"},
+  {"name":"Krebs on Security","url":"https://krebsonsecurity.com/feed/","kind":"blog","domain":"sec"},
+  {"name":"SANS Internet Storm Center","url":"https://isc.sans.edu/rssfeed_full.xml","alt":["https://isc.sans.edu/rssfeed.xml"],"kind":"blog","domain":"sec"},
+  {"name":"Microsoft Security Blog","url":"https://www.microsoft.com/en-us/security/blog/feed/","kind":"blog","domain":"sec"},
+  {"name":"IACR ePrint","url":"https://eprint.iacr.org/rss/rss.xml","alt":["https://eprint.iacr.org/rss"],"kind":"research","domain":"sec","max":6},
+
+  {"name":"AWS What's New","url":"https://aws.amazon.com/about-aws/whats-new/recent/feed/","kind":"news","domain":"cld","max":12},
+  {"name":"AWS Security Blog","url":"https://aws.amazon.com/blogs/security/feed/","kind":"blog","domain":"cld"},
+  {"name":"Azure Updates","url":"https://www.microsoft.com/releasecommunications/api/v2/azure/rss","kind":"news","domain":"cld","max":12},
+  {"name":"Google Cloud release notes","url":"https://docs.cloud.google.com/feeds/gcp-release-notes.xml","kind":"news","domain":"cld","max":8},
+  {"name":"CNCF Blog","url":"https://www.cncf.io/blog/feed/","kind":"blog","domain":"cld"},
+  {"name":"Kubernetes Blog","url":"https://kubernetes.io/feed.xml","kind":"blog","domain":"cld"},
+  {"name":"Cloud Security Alliance","url":"https://cloudsecurityalliance.org/blog/feed","kind":"blog","domain":"cld"},
+  {"name":"Aqua Security","url":"https://www.aquasec.com/blog/feed/","kind":"blog","domain":"cld"}
+ ],
+ "kev": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+ "channels": [
+  {"name":"NANOG","handle":"@TeamNANOG","domain":"ent"},
+  {"name":"IETF","handle":"@ietf","domain":"ent"},
+  {"name":"APNIC","handle":"@apnic","domain":"ent"},
+  {"name":"Packet Pushers","handle":"@PacketPushers","domain":"ent"},
+  {"name":"David Bombal","handle":"@davidbombal","domain":"ent"},
+  {"name":"Cisco","handle":"@Cisco","domain":"ent"},
+  {"name":"SANS Institute","handle":"@SANSInstitute","domain":"sec"},
+  {"name":"Black Hat","handle":"@BlackHatOfficialYT","domain":"sec"},
+  {"name":"John Hammond","handle":"@_JohnHammond","domain":"sec"},
+  {"name":"IppSec","handle":"@ippsec","domain":"sec"},
+  {"name":"AWS Events","handle":"@AWSEventsChannel","domain":"cld"},
+  {"name":"Google Cloud Tech","handle":"@googlecloudtech","domain":"cld"},
+  {"name":"Microsoft Azure","handle":"@MicrosoftAzure","domain":"cld"},
+  {"name":"CNCF","handle":"@cncf","domain":"cld"},
+  {"name":"Cloud Security Alliance","handle":"@Cloudsecurityalliance","domain":"cld"}
+ ],
+ "topics": {
+  "ent": {"BGP":["bgp"],"OSPF / IS-IS":["ospf","is-is"],"Switching":["spanning tree","vlan","ethernet","vxlan","evpn"],"MPLS / Segment Routing":["mpls","segment routing","srv6"],"Wireless & 5G":["wi-fi","wifi","wireless","5g","6g"],"SD-WAN & SASE":["sd-wan","sase","sdn"],"TCP/IP & DNS":["tcp","quic","dns","ipv6","http/3"],"Data Center":["data center","datacenter","fabric"],"Automation":["automation","ansible","netconf","telemetry"],"Service Provider":["service provider","isp","rpki","peering"]},
+  "sec": {"Vulnerabilities":["vulnerability","vulnerabilities","cve-","zero-day","exploit","patch"],"Ransomware & Malware":["ransomware","malware","botnet","stealer","backdoor"],"Firewall & Network Security":["firewall","vpn","ips","ids","intrusion"],"Identity":["identity","authentication","mfa","oauth","passkey","active directory"],"SIEM, XDR & Hunting":["siem","xdr","edr","threat hunting","detection"],"Threat Intelligence":["apt","threat actor","campaign","phishing"],"Zero Trust":["zero trust","sase","ztna"],"GRC & Compliance":["compliance","governance","iso 27001","gdpr","regulation","risk"],"Cryptography":["cryptograph","encryption","tls","post-quantum"],"AI Security":["llm","prompt injection","ai agent","artificial intelligence"]},
+  "cld": {"AWS":["aws","amazon"],"Azure":["azure","microsoft"],"Google Cloud":["google cloud","gcp","bigquery","vertex"],"Kubernetes & Containers":["kubernetes","k8s","container","eks","aks","gke"],"Cloud Security":["security","cnapp","cspm","cwpp","iam"],"Architecture & Migration":["architecture","migration","multi-cloud","hybrid"],"FinOps":["finops","cost","pricing"],"Serverless & IaC":["serverless","lambda","terraform","infrastructure as code"]}
+ }
+}

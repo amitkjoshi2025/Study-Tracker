@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AJ's Latest Reading and Videos</title>
+<meta name="description" content="New articles, RFCs, research and videos for enterprise infrastructure, security and cloud, with a daily summary and weekly briefing videos.">
+<style>
+:root{--bg:#eceefb;--panel:#fff;--ink:#1c1748;--mute:#615d86;--line:#d9daf0;--field:#f6f6fd;--top:#2b1f73;--accent:#5b3fe0;--on:#fff;--read:#d12f74;--watch:#2a5bdd}
+@media (prefers-color-scheme:dark){:root{--bg:#120f2b;--panel:#1c1842;--ink:#efedff;--mute:#aaa5d4;--line:#332d66;--field:#231e50;--top:#1a1247;--accent:#9d86ff;--on:#140f33;--read:#ff6fa8;--watch:#7ea2ff}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'IBM Plex Sans',system-ui,sans-serif}
+a{color:var(--accent)}
+header{background:var(--top);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+header b{font-size:19px}
+header a{color:#d9d3ff;text-decoration:none;font-size:14px}
+header .links{margin-left:auto;display:flex;flex-wrap:wrap;gap:14px}
+main{max-width:920px;margin:0 auto;padding:18px 16px 60px}
+button,select,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:7px 12px;min-width:0}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.views button{font-weight:600;padding:9px 22px}
+.row input{flex:1 1 200px}
+.note{color:var(--mute);font-size:13.5px}
+article{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c,var(--read));border-radius:12px;padding:13px 15px;margin-bottom:10px}
+article h3{margin:0 0 4px;font-size:16.5px;line-height:1.35}
+article h3 a{color:var(--ink);text-decoration:none}
+article h3 a:hover{text-decoration:underline}
+article p{margin:6px 0;max-width:75ch}
+.foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.foot button{font-size:13px;padding:4px 11px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.grid article{--c:var(--watch);margin:0;border-left-width:1px;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.grid .body{padding:10px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.grid h3{font-size:14.5px}
+.grid .foot{margin-top:auto}
+.thumb{position:relative;aspect-ratio:16/9;background:#000;border:0;border-radius:0;padding:0;width:100%}
+.thumb img,.grid iframe{width:100%;height:100%;object-fit:cover;border:0;display:block;aspect-ratio:16/9}
+.thumb span{position:absolute;inset:0;margin:auto;width:58px;height:40px;border-radius:10px;background:#000b;color:#fff;display:grid;place-items:center}
+video{width:100%;border-radius:12px;background:#000;display:block}
+.chapters{columns:2 280px;padding:0;list-style:none;font-size:13.5px}
+.chapters button{border:0;background:none;padding:3px 0;text-align:left;color:var(--accent)}
+h2{font-size:19px;margin:22px 0 10px}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(420px,92vw);padding:18px}
+dialog label{display:block;margin:10px 0 4px;font-size:13.5px}
+dialog select{width:100%}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--panel)}
+td,th{border:1px solid var(--line);padding:6px 9px;text-align:left}
+</style>
+</head>
+<body>
+<header><b>Latest</b><span class="links"><a href="../">Infrastructure tracker</a><a href="../security/">Security tracker</a><a href="../cloud/">Cloud tracker</a></span></header>
+<main>
+<div class="row views" id="views" role="group" aria-label="View"></div>
+<div class="row" id="domains" role="group" aria-label="Domain"></div>
+<div class="row" id="filters"></div>
+<div id="out"><p class="note">Loading the latest items…</p></div>
+</main>
+<dialog id="dlg"><form method="dialog"><h3 id="dtitle" style="margin:0"></h3><label for="dtab">Add to which tracker tab?</label><select id="dtab"></select>
+<div class="row" style="justify-content:flex-end;margin:16px 0 0"><button value="no">Cancel</button><button value="yes">Add item</button></div></form></dialog>
+<script>
+const TABS={"ent": [["basic", "Basics & Management"], ["tcpip", "TCP/IP & System Design"], ["routing", "Routing"], ["switching", "Switching"], ["mpls", "MPLS"], ["wireless", "Wireless & 5G"], ["sdx", "SD-X, SD-WAN & SASE"], ["server", "Servers & OS"], ["virt", "Virtualization"], ["storage", "Storage"], ["database", "Database"], ["voice", "UC & Voice"], ["dc", "Data Center"], ["sp", "Service Provider"]], "sec": [["netsec", "Network Security"], ["cyber", "Cyber Security"], ["infosec", "Information Security"]], "cld": [["cloud", "Cloud (Vendor Neutral)"], ["awsb", "AWS Basic"], ["azb", "Azure Basic"], ["gcpb", "GCP Basic"], ["awsa", "AWS Advanced"], ["aza", "Azure Advanced"], ["gcpa", "GCP Advanced"], ["awss", "AWS Security"], ["cnapp", "CNAPP, CSPM, CWPP"], ["azs", "Azure Security"], ["ccsp", "Cloud Security (CCSP)"]]};
+const DOMAINS={ent:['Enterprise Infrastructure','aj-study-v1'],sec:['Security','aj-security-v1'],cld:['Cloud and Cloud Security','aj-cloud-v1']};
+const VIEWS={read:'Read',watch:'Watch',summary:'Summary',sources:'Sources'};
+const KINDS={'':'All types',news:'News',blog:'Blogs',rfc:'RFCs',research:'Research papers',advisory:'Advisories'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const link=u=>/^https?:\/\//i.test(u)?esc(u):'#';
+let st={view:'read',domain:'ent',kind:'',topic:'',q:'',n:30},data=null;
+try{Object.assign(st,JSON.parse(localStorage.getItem('aj-latest-view'))||{},{q:'',n:30})}catch(e){}
+const save=()=>{try{localStorage.setItem('aj-latest-view',JSON.stringify(st))}catch(e){}};
+const cacheOf=d=>{try{return JSON.parse(localStorage.getItem(DOMAINS[d][1]))||{}}catch(e){return{}}};
+const added=i=>{const d=cacheOf(i.domain)['item_'+i.id];return d&&!d.deleted};
+const addBtn=i=>added(i)?'<span class="note">In your tracker</span>':`<button data-add="${esc(i.id)}">Add to tracker</button>`;
+const card=i=>`<article><h3><a href="${link(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3>
+<div class="note">${esc(i.source)}, ${day(i.date)}${i.topics.length?', '+esc(i.topics.join(', ')):''}</div>
+${i.excerpt?`<p>${esc(i.excerpt)}</p>`:''}<div class="foot"><a href="${link(i.url)}" target="_blank" rel="noopener">Read the original</a>${addBtn(i)}</div></article>`;
+const vcard=i=>`<article><button class="thumb" data-play="${esc(i.video)}" aria-label="Play ${esc(i.title)}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(i.video)}/mqdefault.jpg"><span>▶</span></button>
+<div class="body"><h3><a href="${link(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3><div class="note">${esc(i.source)}, ${day(i.date)}</div><div class="foot">${addBtn(i)}</div></div></article>`;
+function list(){
+ const q=st.q.toLowerCase(),watch=st.view==='watch';
+ return data.items.filter(i=>i.domain===st.domain&&(i.kind==='video')===watch&&(watch||!st.kind||i.kind===st.kind)&&(!st.topic||i.topics.includes(st.topic))&&(!q||(i.title+' '+i.source+' '+i.excerpt).toLowerCase().includes(q)));
+}
+function chrome(){
+ $('#views').innerHTML=Object.entries(VIEWS).map(([k,n])=>`<button data-view="${k}" aria-pressed="${st.view===k}">${n}</button>`).join('');
+ $('#domains').hidden=st.view==='sources';
+ $('#domains').innerHTML=Object.entries(DOMAINS).map(([k,v])=>`<button data-domain="${k}" aria-pressed="${st.domain===k}">${v[0]}</button>`).join('');
+ const show=data&&(st.view==='read'||st.view==='watch'),f=$('#filters');f.hidden=!show;
+ if(!show)return;
+ const topics=[...new Set(data.items.filter(i=>i.domain===st.domain).flatMap(i=>i.topics))].sort();
+ f.innerHTML=(st.view==='read'?`<select id="kind" aria-label="Type">${Object.entries(KINDS).map(([k,n])=>`<option value="${k}" ${st.kind===k?'selected':''}>${n}</option>`).join('')}</select>`:'')+
+  `<select id="topic" aria-label="Topic"><option value="">All topics</option>${topics.map(t=>`<option ${st.topic===t?'selected':''}>${esc(t)}</option>`).join('')}</select><input id="q" type="search" placeholder="Search" aria-label="Search" value="${esc(st.q)}">`;
+}
+function results(){
+ const out=$('#out');
+ if(!data)return;
+ const when=`<p class="note">Last collected ${new Date(data.updated).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}. New items arrive every morning.</p>`;
+ if(st.view==='sources'){
+  out.innerHTML=when+`<table><tr><th>Source</th><th>Last run</th></tr>${data.status.map(s=>`<tr><td>${esc(s.source)}</td><td>${s.ok?s.count+' items':'Could not be read'}</td></tr>`).join('')}</table>`;return;
+ }
+ if(st.view==='summary')return summary(when);
+ const all=list(),a=all.slice(0,st.n);
+ out.innerHTML=when+(a.length?(st.view==='watch'?`<div class="grid">${a.map(vcard).join('')}</div>`:a.map(card).join('')):`<p>No ${st.view==='watch'?'videos':'articles'} match. Choose “All topics” or clear the search.</p>`)+
+  (all.length>a.length?`<button id="more">Show more (${all.length-a.length} left)</button>`:'');
+}
+async function summary(when){
+ const d=st.domain,out=$('#out'),byId=Object.fromEntries(data.items.map(i=>[i.id,i]));
+ const picks=(data.picks[d]||[]).map(x=>byId[x]).filter(Boolean);
+ let v=null;try{const r=await fetch(`video/${d}.json?t=${Date.now()}`);if(r.ok)v=await r.json()}catch(e){}
+ if(st.view!=='summary'||st.domain!==d)return;
+ const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ out.innerHTML=when+(v?`<h2>Weekly briefing video, ${mm(v.seconds)}</h2><video controls preload="metadata" playsinline src="video/${d}.mp4?d=${encodeURIComponent(v.made)}"></video>
+  <p class="note">Made on ${day(v.made)} with a computer voice. A new one is made every Sunday.</p><ul class="chapters">${v.chapters.map(c=>`<li><button data-seek="${+c.at}">${mm(c.at)}  ${esc(c.title)}</button></li>`).join('')}</ul>`:'<p class="note">The briefing video has not been made yet.</p>')+
+  `<h2>This week in brief</h2><p class="note">These are the opening lines of each article, picked from the newest items that match your study topics.</p>${picks.length?picks.map(card).join(''):'<p>Nothing new this week.</p>'}`;
+}
+function render(){chrome();results();save()}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ const d=t.dataset;
+ if(d.view){st.view=d.view;st.n=30;return render()}
+ if(d.domain){st.domain=d.domain;st.topic='';st.n=30;return render()}
+ if(t.id==='more'){st.n+=30;return results()}
+ if(d.play){const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(d.play)}?autoplay=1`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='YouTube video';return t.replaceWith(f)}
+ if(d.seek!==undefined){const v=$('video');v.currentTime=+d.seek;return v.play()}
+ if(d.add)add(data.items.find(i=>i.id===d.add));
+});
+let adding=null;
+function add(i){
+ adding=i;$('#dtitle').textContent=i.title;
+ $('#dtab').innerHTML=TABS[i.domain].map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');
+ $('#dlg').returnValue='';$('#dlg').showModal();
+}
+$('#dlg').addEventListener('close',()=>{
+ if($('#dlg').returnValue!=='yes'||!adding)return;
+ const i=adding,docs=cacheOf(i.domain);
+ const source=i.kind==='video'?'YouTube':i.kind==='rfc'?'RFC':i.kind==='blog'?'Blog':i.source.startsWith('IEEE')?'IEEE paper':'Article';
+ docs['item_'+i.id]={id:i.id,tab:$('#dtab').value,type:i.kind==='video'?'watching':'reading',title:i.title,source,group:'',url:i.url,updatedAt:Date.now()};
+ try{localStorage.setItem(DOMAINS[i.domain][1],JSON.stringify(docs));results()}catch(e){alert('This browser is not allowing saved data, so the item was not added.')}
+});
+document.addEventListener('change',e=>{if(e.target.id==='kind'||e.target.id==='topic'){st[e.target.id]=e.target.value;st.n=30;results();save()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;results()}});
+chrome();
+fetch('data/news.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{data=d;render()}).catch(()=>{$('#out').innerHTML='<p>The first collection has not finished yet. Reload this page in a few minutes.</p>'});
+</script>
+</body>
+</html>

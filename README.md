@@ -7,3 +7,5 @@ Progress is saved in the browser. To sync devices, connect a private data reposi
 Security tracker: https://amitkjoshi2025.github.io/Study-Tracker/security/
 
 Cloud tracker: https://amitkjoshi2025.github.io/Study-Tracker/cloud/
+
+Latest reading, videos and summaries: https://amitkjoshi2025.github.io/Study-Tracker/latest/
