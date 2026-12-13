@@ -1,6 +1,78 @@
 {
  "radar": [
   {
+   "date": "2026-12-11",
+   "type": "trend",
+   "domain": "ent",
+   "title": "IEEE approves 1.6 Terabit Ethernet",
+   "note": "The P802.3dj standard runs 200 Gbps per lane over eight lanes; Gartner expects large-scale adoption within one to three years.",
+   "url": "https://dataconomy.com/2026/12/11/ieee-approves-16-tb-ethernet-standard-for-ai-data-centers/"
+  },
+  {
+   "date": "2026-12-11",
+   "type": "product",
+   "domain": "sec",
+   "title": "Cisco buys AI security startup CrimsonRay",
+   "note": "Its workspace pulls company data together for security teams and turns investigations into reusable agents; terms were not disclosed.",
+   "url": "https://digitaltoday.co.kr/en/view/138390/cisco-acquires-ai-security-startup-crimsonray"
+  },
+  {
+   "date": "2026-12-08",
+   "type": "trend",
+   "domain": "sec",
+   "title": "Post-quantum migration deadlines move closer",
+   "note": "Cloudflare now targets full migration by the end of 2027 instead of 2029, and Microsoft aims to move critical products by 2029.",
+   "url": "https://virtualizationreview.com/articles/2026/12/08/ai-cryptography-discoveries-prompt-cloud-giants-to-accelerate-quantum-safe-security-plans.aspx"
+  },
+  {
+   "date": "2026-12-08",
+   "type": "product",
+   "domain": "sec",
+   "title": "Formal raises $35M to limit AI agent permissions",
+   "note": "Andreessen Horowitz led the Series A for a proxy that enforces least-privilege access for agents and people.",
+   "url": "https://scworld.com/brief/cybersecurity-startup-formal-raises-35-million-to-secure-ai-agents"
+  },
+  {
+   "date": "2026-12-06",
+   "type": "product",
+   "domain": "cld",
+   "title": "AWS gives AI agents their own identities",
+   "note": "At re:Invent AWS previewed IAM for agents and a Credential Broker for the OAuth tokens and API keys agents use.",
+   "url": "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/"
+  },
+  {
+   "date": "2026-12-02",
+   "type": "market",
+   "domain": "ent",
+   "title": "Campus switch revenue forecast to hit a record in 2027",
+   "note": "Dell'Oro says average selling prices rose 18% in Q3 2026 and expects demand to lift revenue to a new high next year.",
+   "url": "https://www.prnewswire.com/news-releases/higher-prices-to-propel-campus-switch-market-to-record-revenue-in-2027-according-to-delloro-group-302954673.html"
+  },
+  {
+   "date": "2026-10-26",
+   "type": "market",
+   "domain": "ent",
+   "title": "Cisco 360 partner program raises growth incentives",
+   "note": "Partners can earn 50% more for annual contract value growth, the adopt incentive rate doubles, and a distributor value index is due in spring 2027.",
+   "url": "https://www.channeldive.com/news/cisco-360-partner-program-gets-a-late-year-tune-up/872797/"
+  },
+  {
+   "date": "2026-10-21",
+   "type": "market",
+   "domain": "ent",
+   "title": "Data center systems spending forecast to reach $1.37T in 2027",
+   "note": "Gartner expects 55.5% growth in that segment and total IT spending of $7.35T, up 15%.",
+   "url": "https://www.businesswire.com/news/home/20261021492736/en/Gartner-Forecasts-Worldwide-IT-Spending-to-Grow-15-in-2027-Totaling-%247.35-Trillion"
+  },
+  {
+   "date": "2026-10-05",
+   "type": "market",
+   "domain": "sec",
+   "title": "Post-quantum needs are pulling firewall refreshes forward",
+   "note": "Gartner raised its 2027 firewall equipment growth forecast to 13.4% from 7.8% because many installed firewalls cannot run the new algorithms.",
+   "url": "https://softwarestrategiesblog.com/2026/10/05/gartner-3q26-information-security-forecast-post-quantum-firewalls-2030/"
+  },
+  {
    "date": "2026-12-13",
    "type": "market",
    "domain": "ent",
