@@ -26,7 +26,12 @@ def wrap(draw, text, f, width):
             line = word
     return lines + [line]
 
+def plain(text):
+    """Drops emoji, which the slide font and the voice cannot show or say."""
+    return ''.join(ch for ch in text if ord(ch) < 0x2600)
+
 def slide(path, domain, title, body='', foot='', number=''):
+    title, body = plain(title), plain(body)
     im = Image.new('RGB', (W, H), '#eceefb')
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, W, 96], fill='#2b1f73')
@@ -45,7 +50,7 @@ def slide(path, domain, title, body='', foot='', number=''):
     im.save(path)
 
 def speakable(text):
-    text = re.sub(r'https?://\S+', '', text)
+    text = re.sub(r'https?://\S+', '', plain(text))
     return re.sub(r'\s+', ' ', text.replace('…', '.').replace('&', ' and ').replace('/', ' ')).strip()
 
 def speak(text, path):
@@ -101,7 +106,7 @@ def build(domain):
                     '-f', 'concat', '-safe', '0', '-i', str(tmp / 'a.txt'), '-vf', 'fps=5,format=yuv420p',
                     '-c:v', 'libx264', '-tune', 'stillimage', '-crf', '30', '-c:a', 'aac', '-ac', '1', '-b:a', '40k',
                     '-t', f'{total:.2f}', '-movflags', '+faststart', str(OUT / f'{domain}.mp4')], check=True)
-    (OUT / f'{domain}.json').write_text(json.dumps(dict(made=dt.date.today().isoformat(), seconds=round(total), chapters=chapters)))
+    (OUT / f'{domain}.json').write_text(json.dumps(dict(made=dt.date.today().isoformat(), seconds=round(total), voice='piper' if VOICE else 'espeak', chapters=chapters)))
     print(domain, f'{total:.0f}s', (OUT / f'{domain}.mp4').stat().st_size // 1024, 'KB')
     shutil.rmtree(tmp)
 

@@ -71,7 +71,8 @@ def read_feed(f):
     for url in [f['url']] + f.get('alt', []):
         try:
             parsed = feedparser.parse(fetch(url))
-            if not parsed.entries:
+            # arXiv announces nothing at weekends, so its feed is then empty but working
+            if not parsed.entries and not (f.get('may_be_empty') and parsed.get('version')):
                 raise ValueError('no entries in the feed')
             found = []
             for e in parsed.entries[:60]:
@@ -79,7 +80,10 @@ def read_feed(f):
                 if not link.startswith(('http://', 'https://')):
                     continue
                 body = e.get('summary') or (e.get('content') or [{}])[0].get('value', '')
-                found.append(make(link, e.get('title', 'Untitled'), f['name'], f['kind'], f['domain'],
+                title = e.get('title', 'Untitled')
+                if f.get('title_prefix'):
+                    title = f['title_prefix'] + title
+                found.append(make(link, title, f['name'], f['kind'], f['domain'],
                                   entry_date(e), body, f.get('fallback', 'ent')))
             found.sort(key=lambda i: i['date'] or '', reverse=True)
             return f['name'], found[:f.get('max', 15)], None
@@ -110,12 +114,23 @@ def channel_id(handle):
 def read_channel(c, known):
     name = c['name'] + ' (YouTube)'
     try:
-        cid = c.get('id') or known.get(c['handle']) or channel_id(c['handle'])
-        known[c['handle']] = cid
+        key = c.get('handle') or c['feed']
+        cid = c.get('id') or known.get(key)
+        for h in ([] if cid or c.get('feed') else [c['handle']] + c.get('alt', [])):
+            try:
+                cid = channel_id(h)
+                break
+            except Exception as ex:
+                problem = ex
+        if not c.get('feed'):
+            if not cid:
+                raise problem
+            known[key] = cid
         last = None
         # the channel feed fails at times, so try the uploads playlist as well
-        for url in (f'https://www.youtube.com/feeds/videos.xml?channel_id={cid}',
-                    f'https://www.youtube.com/feeds/videos.xml?playlist_id=UU{cid[2:]}'):
+        for url in ([c['feed']] if c.get('feed') else
+                    [f'https://www.youtube.com/feeds/videos.xml?channel_id={cid}',
+                     f'https://www.youtube.com/feeds/videos.xml?playlist_id=UU{cid[2:]}']):
             try:
                 parsed = feedparser.parse(fetch(url, 3))
                 if parsed.entries:
@@ -138,13 +153,14 @@ def read_channel(c, known):
 def age(i):
     return (NOW.date() - dt.date.fromisoformat(i['date'])).days
 
-def pick(items, domain, days=8, limit=12):
+def pick(items, domain, days=10, limit=12):
     """Newest items that match a study topic, mixing sources and kinds."""
-    pool = [i for i in items if i['domain'] == domain and i['kind'] != 'video' and age(i) <= days and i['excerpt']]
+    pool = [i for i in items if i['domain'] == domain and i['kind'] != 'video' and age(i) <= days and i['excerpt']
+            and 'sponsored' not in (i['title'] + i['excerpt']).lower()]
     pool.sort(key=lambda i: (bool(i['topics']), i['date']), reverse=True)
     out, per_source, per_kind = [], {}, {}
     for i in pool:
-        if per_source.get(i['source'], 0) >= 2 or per_kind.get(i['kind'], 0) >= 4:
+        if per_source.get(i['source'], 0) >= 2 or per_kind.get(i['kind'], 0) >= 7:
             continue
         out.append(i)
         per_source[i['source']] = per_source.get(i['source'], 0) + 1
