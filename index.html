@@ -295,7 +295,7 @@ async function findPages(title){
  }
  const res=await Promise.allSettled([
   getJSON('https://www.googleapis.com/books/v1/volumes?maxResults=8&q='+encodeURIComponent(q)).then(j=>(j.items||[]).map(({volumeInfo:v})=>({title:v.title+(v.subtitle?': '+v.subtitle:''),info:[(v.authors||[]).join(' & '),(v.publishedDate||'').slice(0,4),'Google Books'].filter(Boolean).join(', '),pages:v.pageCount}))),
-  getJSON('https://openlibrary.org/search.json?limit=8&fields=title,author_name,first_publish_year,number_of_pages_median&q='+encodeURIComponent(q)).then(j=>(j.docs||[]).map(d=>({title:d.title,info:[(d.author_name||[]).slice(0,2).join(' & '),d.first_publish_year,'Open Library'].filter(Boolean).join(', '),pages:d.number_of_pages_median})))
+  getJSON('https://openlibrary.org/search.json?limit=8&fields=title,author_name,first_publish_year,number_of_pages_median&q='+encodeURIComponent(q+' language:eng')).then(j=>(j.docs||[]).map(d=>({title:d.title,info:[(d.author_name||[]).slice(0,2).join(' & '),d.first_publish_year,'Open Library'].filter(Boolean).join(', '),pages:d.number_of_pages_median})))
  ]);
  if(res.every(r=>r.status==='rejected'))throw new Error('offline');
  return res.flatMap(r=>r.value||[]).filter(m=>m.pages>0).map(m=>({...m,s:score(q,m.title)})).filter(m=>m.s>.25).sort((a,b)=>b.s-a.s).slice(0,5);
@@ -306,8 +306,8 @@ async function showMatches(box,title,input){
   const m=await findPages(title);
   if(!box.isConnected)return;
   if(!m.length){box.textContent='No page count found for this title. Type it in the total field.';return}
-  if(!input.value)input.value=m[0].pages;
-  box.innerHTML='<span>Pick the edition that matches yours:</span>'+m.map(x=>`<button type="button" data-pages="${x.pages}"><b>${x.pages} pages</b> — ${esc(x.title)} (${esc(x.info)})</button>`).join('');
+  if(!input.value&&(m[0].s??1)>=.6)input.value=m[0].pages;
+  box.innerHTML='<span>Pick the closest match, then check the count against your copy:</span>'+m.map(x=>`<button type="button" data-pages="${x.pages}"><b>${x.pages} pages</b> — ${esc(x.title)} (${esc(x.info)})</button>`).join('');
   box.querySelectorAll('button').forEach(b=>b.onclick=()=>input.value=b.dataset.pages);
  }catch(e){box.textContent='The page search could not run right now. Type the total, or try again.'}
 }
