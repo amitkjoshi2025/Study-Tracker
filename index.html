@@ -42,6 +42,14 @@ main{padding:24px clamp(14px,3vw,36px) 80px;min-width:0}
 .ports{display:flex;flex-wrap:wrap;gap:4px}
 .port{width:15px;height:13px;border-radius:2px 2px 5px 5px;background:var(--idle);border:0;padding:0}
 .port.progress{background:var(--prog)}.port.completed{background:var(--done)}.port.incomplete{background:var(--stop)}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.subtabs button{border-radius:99px;padding:5px 13px;font-size:13.5px}
+.subtabs button small{opacity:.7;margin-left:5px}
+.subtabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.subtabs button[aria-pressed=true]{color:#140f33}}
+nav a.sub{padding:5px 10px 5px 22px;font-size:13px;opacity:.85}
+nav a.sub[aria-current]{background:#ffffff30;color:inherit;opacity:1}
+@media (max-width:820px){.subtabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.subtabs button{flex:none}}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:12px}
 .legend i{display:inline-block;width:11px;height:10px;border-radius:2px 2px 4px 4px;margin-right:5px;background:var(--idle)}
 .rack{margin:14px 0 24px}
@@ -140,6 +148,7 @@ function allItems(){
  const out=[];
  for(const s of SEED.items){const d=docs['item_'+s.id]; if(d&&d.deleted)continue; out.push(d?{...s,...d}:s)}
  for(const [k,d] of Object.entries(docs)) if(k.startsWith('item_')&&!seedMap[k.slice(5)]&&!d.deleted&&d.title&&tabName[d.tab]) out.push(d);
+ for(const i of out){const to=SEED.alias?.[i.tab]?.[i.group];if(to)i.group=to}
  return out;
 }
 const getItem=id=>allItems().find(i=>i.id===id);
@@ -188,7 +197,7 @@ function renderNav(){
  const nav=$('nav');
  nav.innerHTML='<div class="brand">'+APP.brand+'</div><select id="jump" aria-label="Go to tab">'+
   views.map(([k,n])=>`<option value="${k}" ${k===view?'selected':''}>${esc(n)}</option>`).join('')+(inClaude?'':`<option value="open:${APP.other.href}">${APP.other.name}</option>`)+'</select>'+
-  views.map(([k,n])=>(k===SEED.tabs[0][0]||k==='notes'?'<hr>':'')+`<a href="#${k}" data-go="${k}" ${k===view?'aria-current="page"':''}>${esc(n)}${tabName[k]?`<small>${count(k)}</small>`:''}</a>`).join('')+(inClaude?'':`<hr><a href="${APP.other.href}">${APP.other.name}</a>`);
+  views.map(([k,n])=>(k===SEED.tabs[0][0]||k==='notes'?'<hr>':'')+`<a href="#${k}" data-go="${k}" ${k===view?'aria-current="page"':''}>${esc(n)}${tabName[k]?`<small>${count(k)}</small>`:''}</a>`+(APP.subtabs&&tabName[k]&&k===view?groupsOf(k).map(g=>`<a class="sub" href="#${k}" data-go="${k}" data-grp="${esc(g)}" ${flt.group===g?'aria-current="true"':''}>${esc(g)}<small>${items.filter(i=>i.tab===k&&i.group===g).length}</small></a>`).join(''):'')).join('')+(inClaude?'':`<hr><a href="${APP.other.href}">${APP.other.name}</a>`);
 }
 const syncLine=()=>`<span class="sync" id="sync">${esc(syncText)}</span>`;
 function setSync(t){syncText=t;const e=$('#sync');if(e)e.textContent=t}
@@ -216,19 +225,23 @@ function renderOverview(){
 const groupsOf=tab=>[...new Set([...(SEED.groups?.[tab]||[]),...allItems().filter(i=>i.tab===tab).map(i=>i.group).filter(Boolean)])];
 function renderTab(){
  $('main').innerHTML=`<div class="head"><h1>${esc(tabName[view])}</h1>${syncLine()}</div>
+ ${APP.subtabs?'<div class="subtabs" id="subtabs" role="group" aria-label="Sections"></div>':''}
  <section class="panel" id="panel"></section>
  <div class="bar">
   <div class="seg" role="group" aria-label="Category">${[['all','All','accent'],['reading','Reading','read'],['watching','Watching','watch'],['handson','Hands-on','lab']].map(([k,n,c])=>`<button data-type="${k}" style="--c:var(--${c})" aria-pressed="${flt.type===k}">${n}</button>`).join('')}</div>
   <div class="seg" role="group" aria-label="Section"><button data-sec="0" aria-pressed="${!flt.done}">Active <span id="na"></span></button><button data-sec="1" style="--c:var(--done)" aria-pressed="${flt.done}">Completed <span id="nc"></span></button></div>
   <input type="search" id="q" placeholder="Search this tab" aria-label="Search this tab" value="${esc(flt.q)}">
   <select id="pri" aria-label="Priority"><option value="">Any priority</option>${['Must','Should','Nice'].map(p=>`<option ${flt.pri===p?'selected':''}>${p}</option>`).join('')}</select>
-  <select id="grp" aria-label="Sub-topic" style="max-width:230px"><option value="">All sub-topics</option>${groupsOf(view).map(g=>`<option ${flt.group===g?'selected':''}>${esc(g)}</option>`).join('')}</select>
+  ${APP.subtabs?'':`<select id="grp" aria-label="Sub-topic" style="max-width:230px"><option value="">All sub-topics</option>${groupsOf(view).map(g=>`<option ${flt.group===g?'selected':''}>${esc(g)}</option>`).join('')}</select>`}
   <span class="spacer"></span><button class="pri" data-add>Add item</button>
  </div><div id="list"></div>`;
  renderList();
 }
 function renderList(){
- const a=allItems().filter(i=>i.tab===view);
+ const whole=allItems().filter(i=>i.tab===view);
+ const a=flt.group?whole.filter(i=>i.group===flt.group):whole;
+ if(APP.subtabs){const bar=$('#subtabs'),x=bar.scrollLeft;
+  bar.innerHTML=['',...groupsOf(view)].map(g=>`<button data-grp="${esc(g)}" aria-pressed="${flt.group===g}">${esc(g||'All sections')}<small>${g?whole.filter(i=>i.group===g).length:whole.length}</small></button>`).join('');bar.scrollLeft=x}
  const done=a.filter(i=>status(i)==='completed');
  $('#na').textContent=a.length-done.length;$('#nc').textContent=done.length;
  $('#panel').innerHTML=ports(a)+legend;
@@ -452,7 +465,8 @@ function renderSettings(){
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,a[data-go]');if(!t||dlg.contains(t))return;
- if(t.dataset.go){e.preventDefault();return go(t.dataset.go)}
+ if(t.dataset.go){e.preventDefault();const g=t.dataset.grp;if(g===undefined)return go(t.dataset.go);flt.group=g;renderNav();return renderTab()}
+ if(t.dataset.grp!==undefined){flt.group=t.dataset.grp;renderNav();return renderTab()}
  if(t.dataset.port){const i=getItem(t.dataset.port);if(view!==i.tab)go(i.tab);flt.done=status(i)==='completed';flt.q=i.title;return renderTab()}
  if(t.dataset.type){flt.type=t.dataset.type;return renderTab()}
  if(t.dataset.sec){flt.done=t.dataset.sec==='1';return renderTab()}
