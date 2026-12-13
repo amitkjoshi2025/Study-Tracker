@@ -30,7 +30,8 @@ def clean(s):
     s = re.sub(r'(?is)<(script|style|figure).*?</\1>', ' ', s or '')
     s = html.unescape(re.sub(r'<[^>]+>', ' ', s))
     s = re.sub(r'^\s*arXiv:\S+\s+Announce Type:\s*\S+\s+Abstract:\s*', '', s)
-    return re.sub(r'\s+', ' ', s).strip()
+    s = re.sub(r'\s*The post .{0,300}? appeared first on .*$', '', re.sub(r'\s+', ' ', s))
+    return s.strip()
 
 def excerpt(s, limit=280):
     out = ''

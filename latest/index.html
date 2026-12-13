@@ -123,7 +123,7 @@ async function market(when){
  let m={radar:[],reports:[]};try{const r=await fetch('market.json?t='+Date.now());if(r.ok)m=await r.json()}catch(e){}
  if(st.view!=='market'||st.domain!==d)return;
  const radar=(m.radar||[]).filter(x=>x.domain===d).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,25);
- const news=data.items.filter(i=>i.domain===d&&(i.kind==='market'||i.topics.includes('Market & Presales'))&&i.kind!=='video').slice(0,15);
+ const news=data.items.filter(i=>i.domain===d&&i.topics.includes('Market & Presales')&&i.kind!=='video').slice(0,15);
  const NAMES={source:'New source',product:'Product to watch',market:'Market change',trend:'Trend'};
  out.innerHTML=when+`<h2>Radar</h2><p class="note">Checked every 2 days for new products, market shifts, trends and sources.</p>`+
   (radar.map(x=>`<article style="--c:var(--accent)"><h3><a href="${link(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></h3><div class="note">${esc(NAMES[x.type]||x.type)}, ${day(x.date)}</div><p>${esc(x.note)}</p></article>`).join('')||'<p>Nothing on the radar yet.</p>')+
