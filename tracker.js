@@ -72,7 +72,7 @@ function renderNav(){
  const nav=$('nav');
  nav.innerHTML='<div class="brand">'+APP.brand+'</div><select id="jump" aria-label="Go to tab">'+
   views.map(([k,n])=>`<option value="${k}" ${k===view?'selected':''}>${esc(n)}</option>`).join('')+(inClaude?'':APP.others.map(o=>`<option value="open:${o.href}">${o.name}</option>`).join(''))+'</select>'+
-  views.map(([k,n])=>(k===SEED.tabs[0][0]||k==='notes'?'<hr>':'')+`<a href="#${k}" data-go="${k}" ${k===view?'aria-current="page"':''}>${esc(n)}${tabName[k]?`<small>${count(k)}</small>`:''}</a>`+(APP.subtabs&&tabName[k]&&k===view?groupsOf(k).map(g=>`<a class="sub" href="#${k}" data-go="${k}" data-grp="${esc(g)}" ${flt.group===g?'aria-current="true"':''}>${esc(g)}<small>${items.filter(i=>i.tab===k&&i.group===g).length}</small></a>`).join(''):'')).join('')+(inClaude?'':'<hr>'+APP.others.map(o=>`<a href="${o.href}">${o.name}</a>`).join(''));
+  views.map(([k,n])=>(k===SEED.tabs[0][0]||k==='notes'?'<hr>':'')+`<a href="#${k}" data-go="${k}" ${k===view?'aria-current="page"':''}>${esc(n)}${tabName[k]?`<small>${count(k)}</small>`:''}</a>`+(APP.subtabs&&tabName[k]&&k===view?subsOf(k).map(g=>`<a class="sub" href="#${k}" data-go="${k}" data-grp="${esc(g)}" ${flt.group===g?'aria-current="true"':''}>${esc(groupName(g))}<small>${items.filter(i=>i.tab===k&&inGroup(i,g)).length}</small></a>`).join(''):'')).join('')+(inClaude?'':'<hr>'+APP.others.map(o=>`<a href="${o.href}">${o.name}</a>`).join(''));
 }
 const syncLine=()=>`<span class="sync" id="sync">${esc(syncText)}</span>`;
 function setSync(t){syncText=t;const e=$('#sync');if(e)e.textContent=t}
@@ -95,9 +95,27 @@ function renderOverview(){
  <div class="stats"><div><b>${a.filter(i=>status(i)==='completed').length}</b>completed of ${a.length}</div><div><b>${active.length}</b>in progress</div><div><b>${pagesToday}</b>pages read today</div><div><b>${streak}</b>day streak</div></div>
  <section class="panel rack">${SEED.tabs.map(([k,n])=>{const x=a.filter(i=>i.tab===k);return `<div class="rackrow"><a href="#${k}" data-go="${k}">${esc(n)}</a>${ports(x)}<span>${x.length?Math.round(x.filter(i=>status(i)==='completed').length/x.length*100):0}%</span></div>`}).join('')}${legend}</section>
  <h2 class="group">In progress now</h2>
- <div id="list">${active.length?active.map(card).join(''):'<div class="empty">Nothing is in progress. Open a technology tab and log your first pages to start the clock.</div>'}</div>`;
+ <div id="list">${active.length?active.map(i=>card(i)).join(''):'<div class="empty">Nothing is in progress. Open a technology tab and log your first pages to start the clock.</div>'}</div>`;
 }
 const groupsOf=tab=>[...new Set([...(SEED.groups?.[tab]||[]),...allItems().filter(i=>i.tab===tab).map(i=>i.group).filter(Boolean)])];
+const OTHER='~other';
+const inGroup=(i,g)=>g===OTHER?!i.group:i.group===g;
+const groupName=g=>g===OTHER?'Other':g;
+/* sub-tabs: the sub-topics, plus "Other" for items that have none */
+const subsOf=tab=>{const g=groupsOf(tab);return APP.other&&g.length&&allItems().some(i=>i.tab===tab&&!i.group)?[...g,OTHER]:g};
+/* manual order: one saved list of ids per tab and category; new items go at the end */
+const orderKey=(tab,type)=>'meta_order_'+tab+'_'+type;
+function ordered(list,tab,type){const pos=new Map((docs[orderKey(tab,type)]?.ids||[]).map((id,n)=>[id,n]));return [...list].sort((a,b)=>(pos.get(a.id)??1e9)-(pos.get(b.id)??1e9))}
+function moveItem(id,to){
+ const item=getItem(id),shown=[...document.querySelectorAll('#list .item.'+item.type)].map(e=>e.dataset.id),from=shown.indexOf(id);
+ const j=Math.max(0,Math.min(shown.length-1,to));
+ if(from<0||j===from)return renderList();
+ const ids=ordered(allItems().filter(i=>i.tab===item.tab&&i.type===item.type),item.tab,item.type).map(i=>i.id);
+ ids.splice(ids.indexOf(id),1);
+ ids.splice(ids.indexOf(shown[j])+(j>from?1:0),0,id);
+ put(orderKey(item.tab,item.type),{ids});
+ renderList();
+}
 function renderTab(){
  $('main').innerHTML=`<div class="head"><h1>${esc(tabName[view])}</h1>${syncLine()}</div>
  ${APP.subtabs?'<div class="subtabs" id="subtabs" role="group" aria-label="Sections"></div>':''}
@@ -114,29 +132,31 @@ function renderTab(){
 }
 function renderList(){
  const whole=allItems().filter(i=>i.tab===view);
- const a=flt.group?whole.filter(i=>i.group===flt.group):whole;
- if(APP.subtabs){const bar=$('#subtabs'),x=bar.scrollLeft;bar.hidden=!groupsOf(view).length;
-  bar.innerHTML=['',...groupsOf(view)].map(g=>`<button data-grp="${esc(g)}" aria-pressed="${flt.group===g}">${esc(g||'All sections')}<small>${g?whole.filter(i=>i.group===g).length:whole.length}</small></button>`).join('');bar.scrollLeft=x}
+ const a=flt.group?whole.filter(i=>inGroup(i,flt.group)):whole;
+ if(APP.subtabs){const bar=$('#subtabs'),x=bar.scrollLeft;bar.hidden=!subsOf(view).length;
+  bar.innerHTML=['',...subsOf(view)].map(g=>`<button data-grp="${esc(g)}" aria-pressed="${flt.group===g}">${esc(groupName(g)||'All sections')}<small>${g?whole.filter(i=>inGroup(i,g)).length:whole.length}</small></button>`).join('');bar.scrollLeft=x}
  const done=a.filter(i=>status(i)==='completed');
  $('#na').textContent=a.length-done.length;$('#nc').textContent=done.length;
  $('#panel').innerHTML=ports(a)+legend;
  const q=flt.q.toLowerCase();
- const list=a.filter(i=>(status(i)==='completed')===flt.done&&(flt.type==='all'||i.type===flt.type)&&(!flt.pri||i.priority===flt.pri)&&(!flt.group||i.group===flt.group)&&(!q||(i.title+' '+i.source+' '+(i.group||'')).toLowerCase().includes(q)));
+ const list=a.filter(i=>(status(i)==='completed')===flt.done&&(flt.type==='all'||i.type===flt.type)&&(!flt.pri||i.priority===flt.pri)&&(!flt.group||inGroup(i,flt.group))&&(!q||(i.title+' '+i.source+' '+(i.group||'')).toLowerCase().includes(q)));
  if(!list.length){
   $('#list').innerHTML=`<div class="empty">${flt.done?'Finished items land here. Mark one Completed, or log its last page.':flt.type==='handson'?'No labs here yet. Add your first AWS, Azure, PNETLab, EVE-NG or Packet Tracer lab.':'Nothing matches. Change the filters or add an item.'}${flt.done?'':'<br><button class="pri" data-add>Add item</button>'}</div>`;return}
  let html='';
  for(const t of ['reading','watching','handson']){
   const x=list.filter(i=>i.type===t); if(!x.length)continue;
-  x.sort((p,r)=>(status(r)==='progress')-(status(p)==='progress'));
-  html+=`<h2 class="group">${TYPES[t].name}</h2>`+x.map(card).join('');
+  let rows=x;
+  if(APP.reorder)rows=ordered(x,view,t);
+  else rows.sort((p,r)=>(status(r)==='progress')-(status(p)==='progress'));
+  html+=`<h2 class="group">${TYPES[t].name}</h2>`+rows.map((i,n)=>card(i,APP.reorder?{n:n+1,of:rows.length}:null)).join('');
  }
  $('#list').innerHTML=html;
 }
 const opt=(arr,cur)=>arr.map(s=>`<option ${s===cur?'selected':''}>${esc(s)}</option>`).join('');
-function card(i){
+function card(i,at){
  const T=TYPES[i.type],c=calc(i),id=esc(i.id);
  return `<article class="item ${i.type}" data-id="${id}">
- <div class="top"><div><div class="title">${esc(i.title)}</div>
+ <div class="top">${at?`<div class="ord"><button data-move="-1" aria-label="Move up" title="Move up" ${at.n===1?'disabled':''}>▲</button><input type="number" inputmode="numeric" data-pos min="1" max="${at.of}" value="${at.n}" aria-label="Position in list"><button data-move="1" aria-label="Move down" title="Move down" ${at.n===at.of?'disabled':''}>▼</button></div>`:''}<div class="what"><div class="title">${esc(i.title)}</div>
   <div class="tags"><b>${T.name}</b>, ${esc(i.source)}${i.group?', '+esc(i.group):''}${i.priority?', '+i.priority+(i.type==='watching'?' watch':' read'):''}${view==='overview'?', '+esc(tabName[i.tab]):''}${i.hasNotes?', you have notes':''}${/^https?:\/\//i.test(i.url||'')?` <a href="${esc(i.url)}" target="_blank" rel="noopener">Open</a>`:''}</div></div>
   <select class="status ${status(i)}" data-f="status" aria-label="Status">${Object.entries(STATUS).map(([k,n])=>`<option value="${k}" ${status(i)===k?'selected':''}>${n}</option>`).join('')}</select></div>
  <div class="cols">
@@ -218,7 +238,7 @@ function itemForm(item,tab){
  <label><span data-l="per"></span><input type="number" min="0" step="any" name="perDay" value="${item?rate(i):''}"></label>
  <label>Start date<input type="date" name="start" value="${i.start||''}"></label>
  <label>End date (target)<input type="date" name="end" value="${i.end||''}"></label>
- <label>Sub-topic (optional)<input name="group" list="groups" value="${esc(i.group||flt.group||'')}"><datalist id="groups">${groupsOf(i.tab).map(g=>`<option value="${esc(g)}">`).join('')}</datalist></label>
+ <label>Sub-topic (optional)<input name="group" list="groups" value="${esc(i.group||(flt.group===OTHER?'':flt.group)||'')}"><datalist id="groups">${groupsOf(i.tab).map(g=>`<option value="${esc(g)}">`).join('')}</datalist></label>
  <label>Priority<select name="priority"><option value="">None</option>${opt(['Must','Should','Nice'],i.priority)}</select></label>
  </div><div class="row">${item?'<button type="button" id="del" style="margin-right:auto;color:var(--stop)">Delete</button>':''}<button type="button" id="cancel">Cancel</button><button class="pri" value="ok">${item?'Save':'Add item'}</button></div></form>`;
  const f=$('form',dlg),el=f.elements,box=$('.matches',dlg);
@@ -351,6 +371,7 @@ document.addEventListener('click',e=>{
   if('open' in t.dataset)return openFile(k);
   if('delnote' in t.dataset){const {updatedAt,...d}=docs[k];put(k,{...d,deleted:true});renderNotes();toast('Note deleted',()=>put(k,d))}return}
  const card=t.closest('[data-id]');if(!card)return;const id=card.dataset.id;
+ if(t.dataset.move){const at=+$('[data-pos]',card).value-1+ +t.dataset.move;moveItem(id,at);$(`.item[data-id="${CSS.escape(id)}"] [data-move="${t.dataset.move}"]:enabled`)?.focus({preventScroll:true});return}
  if('logbtn' in t.dataset){const n=+$('[data-log]',card).value;if(n)change(id,i=>logUnits(i,n));else $('[data-log]',card).focus()}
  if('edit' in t.dataset)itemForm(getItem(id));
  if('note' in t.dataset){pendingLink=id;go('notes')}
@@ -363,6 +384,7 @@ document.addEventListener('change',e=>{
  if(el.id==='jump'){if(el.value.startsWith('open:'))return void(location.href=el.value.slice(5));return go(el.value)}
  if(el.id==='pri'){flt.pri=el.value;return renderList()}
  if(el.id==='grp'){flt.group=el.value;return renderList()}
+ if('pos' in el.dataset){const at=Math.round(+el.value)-1;return el.value===''?renderList():moveItem(el.closest('[data-id]').dataset.id,at)}
  const card=el.closest('[data-id]'),f=el.dataset.f;if(!card||!f)return;
  const id=card.dataset.id,v=el.value;
  if(f==='source'&&v==='__new'){const input=document.createElement('input');input.placeholder='Type the name, then Enter';el.replaceWith(input);input.focus();

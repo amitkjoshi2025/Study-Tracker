@@ -64,6 +64,12 @@ nav a.sub[aria-current]{background:#ffffff30;color:inherit;opacity:1}
 .item.reading{--c:var(--read)}.item.watching{--c:var(--watch)}.item.handson{--c:var(--lab)}
 .top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .title{font-weight:600;overflow-wrap:anywhere}
+.what{flex:1;min-width:0}
+.ord{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}
+.ord button{padding:0 8px;font-size:10px;line-height:18px}
+.ord button:disabled{opacity:.35;cursor:default}
+.ord input{width:44px;padding:2px;text-align:center;font-weight:600;-moz-appearance:textfield;appearance:textfield}
+.ord input::-webkit-inner-spin-button{appearance:none}
 .tags{font-size:12.5px;color:var(--mute);margin-top:2px}
 .tags b{color:var(--c);font-weight:600}
 .status{width:auto;flex:none;font-weight:600;border-width:2px;border-color:var(--idle)}
