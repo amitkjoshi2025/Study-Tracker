@@ -433,9 +433,9 @@ async function download(name,blob){
   try{await d.save({filename:name,data:blob})}catch(e){toast('Download was not completed')}return}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 }
-const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
+const loadScript=(src,integrity)=>new Promise((ok,no)=>{const s=document.createElement('script');s.integrity=integrity;s.crossOrigin='anonymous';s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
 async function exportExcel(){
- try{if(!window.XLSX)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js')}catch(e){toast('Excel export needs an internet connection');return}
+ try{if(!window.XLSX)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js','sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA==')}catch(e){toast('Excel export needs an internet connection');return}
  const wb=XLSX.utils.book_new(),a=allItems();
  for(const [k,n] of SEED.tabs){
   const rows=a.filter(i=>i.tab===k).map(i=>{const c=calc(i);return {Category:TYPES[i.type].name,Source:i.source,'Sub-topic':i.group||'',Name:i.title,Priority:i.priority||'',Status:STATUS[status(i)],Total:i.total||'',Done:i.done||0,'Per day':rate(i),'Days needed':c.days??'','Start date':i.start||'','End date':i.end||'','Completed on':i.completedOn||''}});
