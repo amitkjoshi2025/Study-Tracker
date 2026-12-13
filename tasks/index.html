@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AJ's Task Planner</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tracker.css">
+<style>
+.task{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.task.done{border-left-color:var(--done)}.task.done .title{text-decoration:line-through;opacity:.7}
+.task .top{justify-content:flex-start}
+.tick{width:22px;height:22px;flex:none;margin-top:2px}
+.what{flex:1;min-width:0}
+.logs{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:13px;color:var(--mute);align-items:center}
+.logs input{width:76px;padding:4px 7px}
+.task .meter i{background:var(--done)}
+.bars{display:grid;grid-template-columns:90px minmax(0,1fr) 110px;gap:8px 12px;align-items:center;font-size:13px}
+.bars .meter{margin:0;height:10px}.bars .meter i{background:var(--done)}
+.panel+.panel{margin-top:12px}
+.panel p{margin:8px 0}
+textarea.key{font-family:ui-monospace,monospace;font-size:12px}
+@media (max-width:820px){#jump{display:block}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav aria-label="Task planner"></nav>
+<main></main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="tasks.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+# Copy to .github/workflows/reminders.yml in the PRIVATE data repository, with remind.py at its top level.
+name: Task reminders
+on:
+  schedule:
+    # every 30 minutes, 06:07 to 23:37 India time
+    - cron: "7,37 6-23 * * *"
+      timezone: "Asia/Kolkata"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send a test reminder now"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: reminders
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pywebpush==2.0.3
+      - run: python remind.py
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+          TEST: ${{ inputs.test }}
+      - name: Remember what was sent
+        if: always()
+        run: |
+          [ -f reminders-state.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reminders-state.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Record sent reminders"
+          git pull --rebase -q && git push -q

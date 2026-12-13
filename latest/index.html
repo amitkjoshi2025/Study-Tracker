@@ -52,7 +52,7 @@ td,th{border:1px solid var(--line);padding:6px 9px;text-align:left}
 </style>
 </head>
 <body>
-<header><b>Latest</b><span class="links"><a href="../">Infrastructure tracker</a><a href="../security/">Security tracker</a><a href="../cloud/">Cloud tracker</a></span></header>
+<header><b>Latest</b><span class="links"><a href="../tasks/">Task planner</a><a href="../">Infrastructure tracker</a><a href="../security/">Security tracker</a><a href="../cloud/">Cloud tracker</a></span></header>
 <main>
 <div class="row views" id="views" role="group" aria-label="View"></div>
 <div class="row" id="domains" role="group" aria-label="Domain"></div>
@@ -78,9 +78,9 @@ const added=i=>{const d=cacheOf(i.domain)['item_'+i.id];return d&&!d.deleted};
 const addBtn=i=>added(i)?'<span class="note">In your tracker</span>':`<button data-add="${esc(i.id)}">Add to tracker</button>`;
 const card=i=>`<article><h3><a href="${link(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3>
 <div class="note">${esc(i.source)}, ${day(i.date)}${i.topics.length?', '+esc(i.topics.join(', ')):''}</div>
-${i.excerpt?`<p>${esc(i.excerpt)}</p>`:''}<div class="foot"><a href="${link(i.url)}" target="_blank" rel="noopener">Read the original</a>${addBtn(i)}</div></article>`;
+${i.excerpt?`<p>${esc(i.excerpt)}</p>`:''}<div class="foot"><a href="${link(i.url)}" target="_blank" rel="noopener">Read the original</a><a href="../tasks/#new=news:${esc(i.id)}">Add task</a>${addBtn(i)}</div></article>`;
 const vcard=i=>`<article><button class="thumb" data-play="${esc(i.video)}" aria-label="Play ${esc(i.title)}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(i.video)}/mqdefault.jpg"><span>▶</span></button>
-<div class="body"><h3><a href="${link(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3><div class="note">${esc(i.source)}, ${day(i.date)}</div><div class="foot">${addBtn(i)}</div></div></article>`;
+<div class="body"><h3><a href="${link(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3><div class="note">${esc(i.source)}, ${day(i.date)}</div><div class="foot"><a href="../tasks/#new=news:${esc(i.id)}">Add task</a>${addBtn(i)}</div></div></article>`;
 function list(){
  const q=st.q.toLowerCase(),watch=st.view==='watch';
  return data.items.filter(i=>i.domain===st.domain&&(i.kind==='video')===watch&&(watch||!st.kind||i.kind===st.kind)&&(!st.topic||i.topics.includes(st.topic))&&(!q||(i.title+' '+i.source+' '+i.excerpt).toLowerCase().includes(q)));

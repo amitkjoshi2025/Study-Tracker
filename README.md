@@ -9,3 +9,5 @@ Security tracker: https://amitkjoshi2025.github.io/Study-Tracker/security/
 Cloud tracker: https://amitkjoshi2025.github.io/Study-Tracker/cloud/
 
 Latest reading, videos and summaries: https://amitkjoshi2025.github.io/Study-Tracker/latest/
+
+Task planner: https://amitkjoshi2025.github.io/Study-Tracker/tasks/ (reminder setup in tasks/reminder-setup/)

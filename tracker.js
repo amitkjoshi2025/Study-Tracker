@@ -172,7 +172,7 @@ function card(i,at){
   ${status(i)==='completed'?'':`<label>Add today (${(i.log||{})[today()]||0} so far)<span class="logbox"><input type="number" inputmode="numeric" data-log aria-label="${T.unit} done today" placeholder="${T.unit}"><button data-logbtn>Log</button></span></label>`}
  </div>
  <div class="meter" title="${c.pct}%"><i style="width:${c.pct}%"></i></div>
- <div class="acts">${c.note?`<span class="tags" style="margin-right:auto">${c.note}</span>`:''}${i.type==='reading'&&!i.total?'<button data-find>Find page count</button>':''}<button data-note>Add note</button><button data-edit>Edit</button></div>
+ <div class="acts">${c.note?`<span class="tags" style="margin-right:auto">${c.note}</span>`:''}${i.type==='reading'&&!i.total?'<button data-find>Find page count</button>':''}${inClaude?'':'<button data-task>Add task</button>'}<button data-note>Add note</button><button data-edit>Edit</button></div>
  </article>`;
 }
 function refresh(){
@@ -374,6 +374,7 @@ document.addEventListener('click',e=>{
  const card=t.closest('[data-id]');if(!card)return;const id=card.dataset.id;
  if(t.dataset.move){const at=+$('[data-pos]',card).value-1+ +t.dataset.move;moveItem(id,at);$(`.item[data-id="${CSS.escape(id)}"] [data-move="${t.dataset.move}"]:enabled`)?.focus({preventScroll:true});return}
  if('logbtn' in t.dataset){const n=+$('[data-log]',card).value;if(n)change(id,i=>logUnits(i,n));else $('[data-log]',card).focus()}
+ if('task' in t.dataset)location.href=(APP.slug==='study'?'':'../')+'tasks/#new='+APP.slug+':'+id;
  if('edit' in t.dataset)itemForm(getItem(id));
  if('note' in t.dataset){pendingLink=id;go('notes')}
  if('find' in t.dataset){itemForm(getItem(id));showMatches($('.matches',dlg),getItem(id).title,$('[name=total]',dlg))}
