@@ -43,7 +43,6 @@
   {"name": "InfoQ", "url": "https://feed.infoq.com/", "kind": "market", "domain": "auto", "require_topic": true, "max": 10},
   {"name": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/feed.rss", "kind": "market", "domain": "auto", "require_topic": true, "max": 10},
   {"name": "Dell'Oro Group", "url": "https://www.delloro.com/feed/", "kind": "market", "domain": "auto", "require_topic": true, "max": 10},
-  {"name": "Synergy Research", "url": "https://www.srgresearch.com/rss.xml", "kind": "market", "domain": "auto", "require_topic": true, "max": 10},
   {"name": "Light Reading", "url": "https://www.lightreading.com/rss.xml", "kind": "market", "domain": "auto", "require_topic": true, "max": 10}
  ],
  "kev": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
