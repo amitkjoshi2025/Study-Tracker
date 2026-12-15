@@ -1,6 +1,78 @@
 {
  "radar": [
   {
+   "date": "2026-12-14",
+   "type": "trend",
+   "domain": "ent",
+   "title": "BT opens a quantum-safe link between two UK cities",
+   "note": "The 510 km fibre route from Manchester to Croydon uses Ciena equipment to encrypt at the optical layer with the NIST-standardised ML-KEM algorithm.",
+   "url": "https://telecomstechnews.com/news/bt-launches-uk-first-intercity-quantum-safe-link"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "trend",
+   "domain": "ent",
+   "title": "North American firms form a 6G leadership coalition",
+   "note": "ATIS's Next G Alliance brought together 11 companies, including AT&T, Verizon, AWS, Apple, Ericsson and Nokia, to steer 6G standards with an eye on commercial viability and AI in network design.",
+   "url": "https://iotbusinessnews.com/2026/12/14/north-american-tech-leaders-unite-to-shape-a-commercially-viable-6g"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "market",
+   "domain": "cld",
+   "title": "Big three clouds all grew fast last quarter",
+   "note": "Forbes reports year-on-year growth of 39.3% for AWS, 48% for Azure and 103% for Google Cloud in the quarter to September.",
+   "url": "https://forbes.com/sites/janakirammsv/2026/12/14/aws-ends-2026-with-a-comeback-and-enters-2027-with-a-clean-ai-strategy"
+  },
+  {
+   "date": "2026-12-12",
+   "type": "market",
+   "domain": "ent",
+   "title": "Data center Ethernet switching up 73% in Q3 2026",
+   "note": "IDC data puts the segment at $15.3B, with 800GbE at 47% of revenue; campus and branch switching grew 19% to $7.0B.",
+   "url": "https://convergedigest.com/idc-800gbe-data-center-ethernet-switch-market-q3-2026/"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "product",
+   "domain": "sec",
+   "title": "Xage raises $65M for zero trust around AI agents",
+   "note": "GI Partners led the round for the company's identity-based protection of critical infrastructure and AI agents, bringing its total funding to $155M.",
+   "url": "https://siliconangle.com/2026/12/09/xage-security-raises-65m-to-protect-critical-infrastructure-and-ai-agents/"
+  },
+  {
+   "date": "2026-12-08",
+   "type": "market",
+   "domain": "ent",
+   "title": "Wi-Fi 7 passes half of indoor access point shipments",
+   "note": "Dell'Oro reports record WLAN revenue in Q3 2026, forecasts Wi-Fi 7 revenue growth above 40% in 2027 and expects early Wi-Fi 8 access points at the end of 2027.",
+   "url": "https://www.delloro.com/newsroom/wlan-market-record-revenue-3q-2026/"
+  },
+  {
+   "date": "2026-12-04",
+   "type": "product",
+   "domain": "sec",
+   "title": "F5 agrees to buy Zenity for about $700M",
+   "note": "The deal adds AI agent security and is F5's third AI security acquisition since September 2025.",
+   "url": "https://www.securityweek.com/f5-bets-700-million-on-ai-agent-security-with-zenity-deal/"
+  },
+  {
+   "date": "2026-12-04",
+   "type": "market",
+   "domain": "sec",
+   "title": "Elastic offers partners a 10% rebate on security deals",
+   "note": "Its new SPARK programme covers eligible net-new and cross-sell Elastic Security sales and adds seller bonuses, training and marketing funds for resellers, integrators and managed service providers.",
+   "url": "https://www.channeldive.com/news/elastic-security-software-partner-program-incentives/876433/"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "product",
+   "domain": "cld",
+   "title": "AWS adds free AI cost controls to billing",
+   "note": "A dashboard and AI budgets track spend by account, model and user across Bedrock, Quick and Kiro; blocking further spend works only for Bedrock at account level at launch.",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-cost-governance/"
+  },
+  {
    "date": "2026-12-11",
    "type": "trend",
    "domain": "ent",
