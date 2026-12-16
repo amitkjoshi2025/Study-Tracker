@@ -1,6 +1,70 @@
 {
  "radar": [
   {
+   "date": "2026-12-16",
+   "type": "trend",
+   "domain": "sec",
+   "title": "Cisco firewall VPN flaw rated 10.0 is under active attack",
+   "note": "CVE-2026-131524 lets an unauthenticated attacker run code as root or crash ASA and FTD firewalls with affected releases and VPN services enabled. Cisco reports exploitation since November, so check customer versions against the fixed releases.",
+   "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+  },
+  {
+   "date": "2026-12-16",
+   "type": "market",
+   "domain": "sec",
+   "title": "Cyera raises $1B at a $20B valuation for AI agent security",
+   "note": "The round led by Cyberstarts lifts the valuation from $12B in June; the company's Omni platform monitors and approves what AI agents do in real time.",
+   "url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/"
+  },
+  {
+   "date": "2026-12-16",
+   "type": "product",
+   "domain": "sec",
+   "title": "WitnessAI model checks whether an agent's request fits its job",
+   "note": "Witness Intent applies plain-English policies to requests from people and AI agents so that ones breaking company rules can be blocked; the accuracy figures published are the vendor's own tests.",
+   "url": "https://siliconangle.com/2026/12/16/witnessai-launches-model-to-spot-when-people-or-ai-agents-break-company-policy/"
+  },
+  {
+   "date": "2026-12-16",
+   "type": "trend",
+   "domain": "ent",
+   "title": "EU puts €225M into 6G pilots and AI-native networks",
+   "note": "The SNS JU 2027 work programme covers large-scale trials, a European telco AI platform and quantum-safe communications, with about €53M for AI work; the call is expected to open on 14 January and close on 15 April 2027.",
+   "url": "https://smart-networks.europa.eu/europe-puts-e225-million-behind-6g-in-push-from-research-alone-to-deployment-and-resilience"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "market",
+   "domain": "cld",
+   "title": "Microsoft will end volume discounts on on-premises software",
+   "note": "From 1 March 2027 enterprise agreements get one starting price regardless of size, with active agreements unaffected; Gartner projects baseline costs rising 18% to 60%, which makes licensing and Azure billing a presales conversation.",
+   "url": "https://www.channeldive.com/news/microsoft-axes-volume-discounts-on-premises-software-shi-opkalla/885968/"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "market",
+   "domain": "cld",
+   "title": "Google Cloud widens distributor deals to reach smaller firms",
+   "note": "Ingram Micro, TD Synnex, Pax8 and Arrow partners can offer Gemini, Workspace and security tools, and TD Synnex will add presales engineering and demo support.",
+   "url": "https://www.channeldive.com/news/google-cloud-recruits-igram-micro-td-synnex-to-drive-midmarket-ai-adoption/885976/"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "market",
+   "domain": "ent",
+   "title": "AI build-outs nearly double Ethernet adapter revenue",
+   "note": "Dell'Oro Group puts Q3 2026 Ethernet controller and adapter revenue above $6B, with back-end adapter revenue more than doubling year on year.",
+   "url": "https://www.delloro.com/newsroom/ethernet-adapter-and-smart-nic-market-revenue-3q-2026/"
+  },
+  {
+   "date": "2026-12-08",
+   "type": "trend",
+   "domain": "cld",
+   "title": "Wiz: access control failures lead verified cloud findings",
+   "note": "In Wiz's autonomous offensive testing, 52% of verified findings were access control and exposure failures, and the median time to a first Critical finding was 14 hours.",
+   "url": "https://www.wiz.io/blog/ai-offensive-security-report-key-takeaways"
+  },
+  {
    "date": "2026-12-14",
    "type": "trend",
    "domain": "ent",
