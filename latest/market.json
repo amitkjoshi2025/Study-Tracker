@@ -1,6 +1,38 @@
 {
  "radar": [
   {
+   "date": "2026-12-08",
+   "type": "market",
+   "domain": "sec",
+   "title": "Network security hits $8.4B a quarter, firewalls lead",
+   "note": "Dell'Oro reports network security up 19% to $8.4B in Q3 2026, with firewalls supplying nearly half of the growth and virtual firewalls up 31%. Microsegmentation grew 21% towards $1.5B annualized.",
+   "url": "https://www.delloro.com/newsroom/network-security-market-3q-2026/"
+  },
+  {
+   "date": "2026-12-08",
+   "type": "market",
+   "domain": "sec",
+   "title": "November saw 31 cybersecurity deals, many for AI security",
+   "note": "SecurityWeek's roundup lists Palo Alto Networks buying Applied Compute for $4.5B, CrowdStrike buying Fiddler AI (about $400M), and Vanta buying Pillar Security. AI governance and agent security are driving buyers.",
+   "url": "https://www.securityweek.com/cybersecurity-ma-roundup-31-deals-announced-in-november-2026/"
+  },
+  {
+   "date": "2026-11-24",
+   "type": "market",
+   "domain": "sec",
+   "title": "CrowdStrike agrees to buy Zscaler for about $43.9B",
+   "note": "All-stock deal joins endpoint and cloud workload security with network traffic inspection; the companies say combined ARR would top $10B. Needs Zscaler holder and regulator approval, with close expected between August 2027 and January 2028.",
+   "url": "https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-915922"
+  },
+  {
+   "date": "2026-10-30",
+   "type": "market",
+   "domain": "cld",
+   "title": "Cloud infrastructure spend up 55% to $167.7B in Q3",
+   "note": "Synergy Research (now part of TechInsights) estimates AI services are about a third of the market. Shares were Amazon 26%, Microsoft 19%, Google 16%; IaaS and PaaS grew 59%.",
+   "url": "https://techinsights.com/blog/global-cloud-market-q3-2026-growth"
+  },
+  {
    "date": "2026-12-16",
    "type": "trend",
    "domain": "sec",

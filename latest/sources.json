@@ -12,7 +12,7 @@
 
   {"name":"ipSpace.net","url":"https://blog.ipspace.net/atom.xml","alt":["https://feed.ipspace.net/blog/?rss=1"],"kind":"blog","domain":"ent"},
   {"name":"APNIC Blog","url":"https://blog.apnic.net/feed/","kind":"blog","domain":"ent"},
-  {"name":"Packet Pushers","url":"https://packetpushers.net/feed/","kind":"blog","domain":"ent"},
+  {"name":"Packet Pushers Total Network Operations","url":"https://feeds.packetpushers.net/total-network-operations/","kind":"blog","domain":"ent"},
   {"name":"Cloudflare Blog","url":"https://blog.cloudflare.com/rss/","kind":"blog","domain":"auto","fallback":"ent"},
   {"name":"Cisco Networking","url":"https://blogs.cisco.com/networking/feed","kind":"blog","domain":"ent"},
   {"name":"Arista","url":"https://blogs.arista.com/blog/rss.xml","kind":"blog","domain":"ent"},
