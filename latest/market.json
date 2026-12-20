@@ -1,407 +1,447 @@
 {
- "radar": [
-  {
-   "date": "2026-12-08",
-   "type": "market",
-   "domain": "sec",
-   "title": "Network security hits $8.4B a quarter, firewalls lead",
-   "note": "Dell'Oro reports network security up 19% to $8.4B in Q3 2026, with firewalls supplying nearly half of the growth and virtual firewalls up 31%. Microsegmentation grew 21% towards $1.5B annualized.",
-   "url": "https://www.delloro.com/newsroom/network-security-market-3q-2026/"
-  },
-  {
-   "date": "2026-12-08",
-   "type": "market",
-   "domain": "sec",
-   "title": "November saw 31 cybersecurity deals, many for AI security",
-   "note": "SecurityWeek's roundup lists Palo Alto Networks buying Applied Compute for $4.5B, CrowdStrike buying Fiddler AI (about $400M), and Vanta buying Pillar Security. AI governance and agent security are driving buyers.",
-   "url": "https://www.securityweek.com/cybersecurity-ma-roundup-31-deals-announced-in-november-2026/"
-  },
-  {
-   "date": "2026-11-24",
-   "type": "market",
-   "domain": "sec",
-   "title": "CrowdStrike agrees to buy Zscaler for about $43.9B",
-   "note": "All-stock deal joins endpoint and cloud workload security with network traffic inspection; the companies say combined ARR would top $10B. Needs Zscaler holder and regulator approval, with close expected between August 2027 and January 2028.",
-   "url": "https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-915922"
-  },
-  {
-   "date": "2026-10-30",
-   "type": "market",
-   "domain": "cld",
-   "title": "Cloud infrastructure spend up 55% to $167.7B in Q3",
-   "note": "Synergy Research (now part of TechInsights) estimates AI services are about a third of the market. Shares were Amazon 26%, Microsoft 19%, Google 16%; IaaS and PaaS grew 59%.",
-   "url": "https://techinsights.com/blog/global-cloud-market-q3-2026-growth"
-  },
-  {
-   "date": "2026-12-16",
-   "type": "trend",
-   "domain": "sec",
-   "title": "Cisco firewall VPN flaw rated 10.0 is under active attack",
-   "note": "CVE-2026-131524 lets an unauthenticated attacker run code as root or crash ASA and FTD firewalls with affected releases and VPN services enabled. Cisco reports exploitation since November, so check customer versions against the fixed releases.",
-   "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
-  },
-  {
-   "date": "2026-12-16",
-   "type": "market",
-   "domain": "sec",
-   "title": "Cyera raises $1B at a $20B valuation for AI agent security",
-   "note": "The round led by Cyberstarts lifts the valuation from $12B in June; the company's Omni platform monitors and approves what AI agents do in real time.",
-   "url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/"
-  },
-  {
-   "date": "2026-12-16",
-   "type": "product",
-   "domain": "sec",
-   "title": "WitnessAI model checks whether an agent's request fits its job",
-   "note": "Witness Intent applies plain-English policies to requests from people and AI agents so that ones breaking company rules can be blocked; the accuracy figures published are the vendor's own tests.",
-   "url": "https://siliconangle.com/2026/12/16/witnessai-launches-model-to-spot-when-people-or-ai-agents-break-company-policy/"
-  },
-  {
-   "date": "2026-12-16",
-   "type": "trend",
-   "domain": "ent",
-   "title": "EU puts €225M into 6G pilots and AI-native networks",
-   "note": "The SNS JU 2027 work programme covers large-scale trials, a European telco AI platform and quantum-safe communications, with about €53M for AI work; the call is expected to open on 14 January and close on 15 April 2027.",
-   "url": "https://smart-networks.europa.eu/europe-puts-e225-million-behind-6g-in-push-from-research-alone-to-deployment-and-resilience"
-  },
-  {
-   "date": "2026-12-15",
-   "type": "market",
-   "domain": "cld",
-   "title": "Microsoft will end volume discounts on on-premises software",
-   "note": "From 1 March 2027 enterprise agreements get one starting price regardless of size, with active agreements unaffected; Gartner projects baseline costs rising 18% to 60%, which makes licensing and Azure billing a presales conversation.",
-   "url": "https://www.channeldive.com/news/microsoft-axes-volume-discounts-on-premises-software-shi-opkalla/885968/"
-  },
-  {
-   "date": "2026-12-15",
-   "type": "market",
-   "domain": "cld",
-   "title": "Google Cloud widens distributor deals to reach smaller firms",
-   "note": "Ingram Micro, TD Synnex, Pax8 and Arrow partners can offer Gemini, Workspace and security tools, and TD Synnex will add presales engineering and demo support.",
-   "url": "https://www.channeldive.com/news/google-cloud-recruits-igram-micro-td-synnex-to-drive-midmarket-ai-adoption/885976/"
-  },
-  {
-   "date": "2026-12-09",
-   "type": "market",
-   "domain": "ent",
-   "title": "AI build-outs nearly double Ethernet adapter revenue",
-   "note": "Dell'Oro Group puts Q3 2026 Ethernet controller and adapter revenue above $6B, with back-end adapter revenue more than doubling year on year.",
-   "url": "https://www.delloro.com/newsroom/ethernet-adapter-and-smart-nic-market-revenue-3q-2026/"
-  },
-  {
-   "date": "2026-12-08",
-   "type": "trend",
-   "domain": "cld",
-   "title": "Wiz: access control failures lead verified cloud findings",
-   "note": "In Wiz's autonomous offensive testing, 52% of verified findings were access control and exposure failures, and the median time to a first Critical finding was 14 hours.",
-   "url": "https://www.wiz.io/blog/ai-offensive-security-report-key-takeaways"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "trend",
-   "domain": "ent",
-   "title": "BT opens a quantum-safe link between two UK cities",
-   "note": "The 510 km fibre route from Manchester to Croydon uses Ciena equipment to encrypt at the optical layer with the NIST-standardised ML-KEM algorithm.",
-   "url": "https://telecomstechnews.com/news/bt-launches-uk-first-intercity-quantum-safe-link"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "trend",
-   "domain": "ent",
-   "title": "North American firms form a 6G leadership coalition",
-   "note": "ATIS's Next G Alliance brought together 11 companies, including AT&T, Verizon, AWS, Apple, Ericsson and Nokia, to steer 6G standards with an eye on commercial viability and AI in network design.",
-   "url": "https://iotbusinessnews.com/2026/12/14/north-american-tech-leaders-unite-to-shape-a-commercially-viable-6g"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "market",
-   "domain": "cld",
-   "title": "Big three clouds all grew fast last quarter",
-   "note": "Forbes reports year-on-year growth of 39.3% for AWS, 48% for Azure and 103% for Google Cloud in the quarter to September.",
-   "url": "https://forbes.com/sites/janakirammsv/2026/12/14/aws-ends-2026-with-a-comeback-and-enters-2027-with-a-clean-ai-strategy"
-  },
-  {
-   "date": "2026-12-12",
-   "type": "market",
-   "domain": "ent",
-   "title": "Data center Ethernet switching up 73% in Q3 2026",
-   "note": "IDC data puts the segment at $15.3B, with 800GbE at 47% of revenue; campus and branch switching grew 19% to $7.0B.",
-   "url": "https://convergedigest.com/idc-800gbe-data-center-ethernet-switch-market-q3-2026/"
-  },
-  {
-   "date": "2026-12-09",
-   "type": "product",
-   "domain": "sec",
-   "title": "Xage raises $65M for zero trust around AI agents",
-   "note": "GI Partners led the round for the company's identity-based protection of critical infrastructure and AI agents, bringing its total funding to $155M.",
-   "url": "https://siliconangle.com/2026/12/09/xage-security-raises-65m-to-protect-critical-infrastructure-and-ai-agents/"
-  },
-  {
-   "date": "2026-12-08",
-   "type": "market",
-   "domain": "ent",
-   "title": "Wi-Fi 7 passes half of indoor access point shipments",
-   "note": "Dell'Oro reports record WLAN revenue in Q3 2026, forecasts Wi-Fi 7 revenue growth above 40% in 2027 and expects early Wi-Fi 8 access points at the end of 2027.",
-   "url": "https://www.delloro.com/newsroom/wlan-market-record-revenue-3q-2026/"
-  },
-  {
-   "date": "2026-12-04",
-   "type": "product",
-   "domain": "sec",
-   "title": "F5 agrees to buy Zenity for about $700M",
-   "note": "The deal adds AI agent security and is F5's third AI security acquisition since September 2025.",
-   "url": "https://www.securityweek.com/f5-bets-700-million-on-ai-agent-security-with-zenity-deal/"
-  },
-  {
-   "date": "2026-12-04",
-   "type": "market",
-   "domain": "sec",
-   "title": "Elastic offers partners a 10% rebate on security deals",
-   "note": "Its new SPARK programme covers eligible net-new and cross-sell Elastic Security sales and adds seller bonuses, training and marketing funds for resellers, integrators and managed service providers.",
-   "url": "https://www.channeldive.com/news/elastic-security-software-partner-program-incentives/876433/"
-  },
-  {
-   "date": "2026-12-01",
-   "type": "product",
-   "domain": "cld",
-   "title": "AWS adds free AI cost controls to billing",
-   "note": "A dashboard and AI budgets track spend by account, model and user across Bedrock, Quick and Kiro; blocking further spend works only for Bedrock at account level at launch.",
-   "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-cost-governance/"
-  },
-  {
-   "date": "2026-12-11",
-   "type": "trend",
-   "domain": "ent",
-   "title": "IEEE approves 1.6 Terabit Ethernet",
-   "note": "The P802.3dj standard runs 200 Gbps per lane over eight lanes; Gartner expects large-scale adoption within one to three years.",
-   "url": "https://dataconomy.com/2026/12/11/ieee-approves-16-tb-ethernet-standard-for-ai-data-centers/"
-  },
-  {
-   "date": "2026-12-11",
-   "type": "product",
-   "domain": "sec",
-   "title": "Cisco buys AI security startup CrimsonRay",
-   "note": "Its workspace pulls company data together for security teams and turns investigations into reusable agents; terms were not disclosed.",
-   "url": "https://digitaltoday.co.kr/en/view/138390/cisco-acquires-ai-security-startup-crimsonray"
-  },
-  {
-   "date": "2026-12-08",
-   "type": "trend",
-   "domain": "sec",
-   "title": "Post-quantum migration deadlines move closer",
-   "note": "Cloudflare now targets full migration by the end of 2027 instead of 2029, and Microsoft aims to move critical products by 2029.",
-   "url": "https://virtualizationreview.com/articles/2026/12/08/ai-cryptography-discoveries-prompt-cloud-giants-to-accelerate-quantum-safe-security-plans.aspx"
-  },
-  {
-   "date": "2026-12-08",
-   "type": "product",
-   "domain": "sec",
-   "title": "Formal raises $35M to limit AI agent permissions",
-   "note": "Andreessen Horowitz led the Series A for a proxy that enforces least-privilege access for agents and people.",
-   "url": "https://scworld.com/brief/cybersecurity-startup-formal-raises-35-million-to-secure-ai-agents"
-  },
-  {
-   "date": "2026-12-06",
-   "type": "product",
-   "domain": "cld",
-   "title": "AWS gives AI agents their own identities",
-   "note": "At re:Invent AWS previewed IAM for agents and a Credential Broker for the OAuth tokens and API keys agents use.",
-   "url": "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/"
-  },
-  {
-   "date": "2026-12-02",
-   "type": "market",
-   "domain": "ent",
-   "title": "Campus switch revenue forecast to hit a record in 2027",
-   "note": "Dell'Oro says average selling prices rose 18% in Q3 2026 and expects demand to lift revenue to a new high next year.",
-   "url": "https://www.prnewswire.com/news-releases/higher-prices-to-propel-campus-switch-market-to-record-revenue-in-2027-according-to-delloro-group-302954673.html"
-  },
-  {
-   "date": "2026-10-26",
-   "type": "market",
-   "domain": "ent",
-   "title": "Cisco 360 partner program raises growth incentives",
-   "note": "Partners can earn 50% more for annual contract value growth, the adopt incentive rate doubles, and a distributor value index is due in spring 2027.",
-   "url": "https://www.channeldive.com/news/cisco-360-partner-program-gets-a-late-year-tune-up/872797/"
-  },
-  {
-   "date": "2026-10-21",
-   "type": "market",
-   "domain": "ent",
-   "title": "Data center systems spending forecast to reach $1.37T in 2027",
-   "note": "Gartner expects 55.5% growth in that segment and total IT spending of $7.35T, up 15%.",
-   "url": "https://www.businesswire.com/news/home/20261021492736/en/Gartner-Forecasts-Worldwide-IT-Spending-to-Grow-15-in-2027-Totaling-%247.35-Trillion"
-  },
-  {
-   "date": "2026-10-05",
-   "type": "market",
-   "domain": "sec",
-   "title": "Post-quantum needs are pulling firewall refreshes forward",
-   "note": "Gartner raised its 2027 firewall equipment growth forecast to 13.4% from 7.8% because many installed firewalls cannot run the new algorithms.",
-   "url": "https://softwarestrategiesblog.com/2026/10/05/gartner-3q26-information-security-forecast-post-quantum-firewalls-2030/"
-  },
-  {
-   "date": "2026-12-13",
-   "type": "market",
-   "domain": "ent",
-   "title": "SASE market up 23% in Q3 2026",
-   "note": "Dell'Oro reports SD-WAN is reshaping which vendors lead.",
-   "url": "https://www.delloro.com/"
-  },
-  {
-   "date": "2026-12-13",
-   "type": "market",
-   "domain": "ent",
-   "title": "Data center capex up 95% in Q3 2026",
-   "note": "Dell'Oro links the growth to broader AI infrastructure investment.",
-   "url": "https://www.delloro.com/"
-  },
-  {
-   "date": "2026-12-13",
-   "type": "market",
-   "domain": "sec",
-   "title": "Network security market up 19% to $8.4B in Q3 2026",
-   "note": "Dell'Oro sees distributed enforcement as the next area of competition.",
-   "url": "https://www.delloro.com/"
-  },
-  {
-   "date": "2026-12-13",
-   "type": "market",
-   "domain": "sec",
-   "title": "India cybersecurity services estimated at $21.29B in FY2026",
-   "note": "DSCI estimate, up from $17B in FY2025.",
-   "url": "https://www.communicationstoday.co.in/indias-cybersecurity-services-market-to-reach-21-29b-in-fy26/"
-  },
-  {
-   "date": "2026-12-13",
-   "type": "trend",
-   "domain": "sec",
-   "title": "AI agent identity is becoming a security priority",
-   "note": "Gartner forecasts that by 2028, 25% of enterprise security breaches will trace to AI agent abuse.",
-   "url": "https://www.gartner.com/en/articles/top-technology-trends-2027"
-  },
-  {
-   "date": "2026-12-13",
-   "type": "market",
-   "domain": "cld",
-   "title": "Cloud market reached $168B in one quarter",
-   "note": "Synergy Research says Q3 growth ran well over 50% a year.",
-   "url": "https://www.srgresearch.com/"
-  },
-  {
-   "date": "2026-12-13",
-   "type": "trend",
-   "domain": "cld",
-   "title": "AI cost control is joining FinOps",
-   "note": "Gartner predicts 60% of Fortune companies will embed AI FinOps in inference.",
-   "url": "https://www.techtarget.com/news/gartner-presents-its-top-strategic-predictions-for-2027-and-beyond/873253/"
-  }
- ],
- "reports": [
-  {
-   "name": "Dell'Oro Group news",
-   "url": "https://www.delloro.com/",
-   "domain": "ent",
-   "what": "Market size and vendor shifts: SASE, SD-WAN, data center, network security",
-   "how": "Quarterly"
-  },
-  {
-   "name": "Synergy Research Group",
-   "url": "https://www.srgresearch.com/",
-   "domain": "cld",
-   "what": "Cloud provider market share and growth",
-   "how": "Quarterly"
-  },
-  {
-   "name": "Ericsson Mobility Report",
-   "url": "https://www.ericsson.com/en/reports-and-papers/mobility-report",
-   "domain": "ent",
-   "what": "5G and mobile traffic statistics and forecasts",
-   "how": "Twice a year"
-  },
-  {
-   "name": "APNIC Labs measurements",
-   "url": "https://stats.labs.apnic.net/",
-   "domain": "ent",
-   "what": "IPv6, DNSSEC and RPKI adoption by country",
-   "how": "Daily"
-  },
-  {
-   "name": "Cloudflare Radar",
-   "url": "https://radar.cloudflare.com/",
-   "domain": "ent",
-   "what": "Live internet traffic and attack trends",
-   "how": "Live"
-  },
-  {
-   "name": "Gartner strategic technology trends",
-   "url": "https://www.gartner.com/en/articles/top-technology-trends-2027",
-   "domain": "ent",
-   "what": "Where emerging technology is heading",
-   "how": "Yearly"
-  },
-  {
-   "name": "Stanford AI Index",
-   "url": "https://aiindex.stanford.edu/report/",
-   "domain": "ent",
-   "what": "AI adoption, cost and capability data",
-   "how": "Yearly"
-  },
-  {
-   "name": "Verizon Data Breach Investigations Report",
-   "url": "https://www.verizon.com/business/resources/reports/dbir/",
-   "domain": "sec",
-   "what": "How breaches happen, with figures",
-   "how": "Yearly"
-  },
-  {
-   "name": "IBM Cost of a Data Breach",
-   "url": "https://www.ibm.com/reports/data-breach",
-   "domain": "sec",
-   "what": "Breach cost figures, useful in customer business cases",
-   "how": "Yearly"
-  },
-  {
-   "name": "WEF Global Cybersecurity Outlook",
-   "url": "https://www.weforum.org/",
-   "domain": "sec",
-   "what": "What leaders expect next",
-   "how": "Yearly"
-  },
-  {
-   "name": "DSCI (India)",
-   "url": "https://www.dsci.in/",
-   "domain": "sec",
-   "what": "Indian cybersecurity market size and skills",
-   "how": "Through the year"
-  },
-  {
-   "name": "Gartner strategic technology trends",
-   "url": "https://www.gartner.com/en/articles/top-technology-trends-2027",
-   "domain": "sec",
-   "what": "AI agent identity and automated exposure fixing",
-   "how": "Yearly"
-  },
-  {
-   "name": "Flexera State of the Cloud",
-   "url": "https://www.flexera.com/",
-   "domain": "cld",
-   "what": "Cloud adoption and cost statistics",
-   "how": "Yearly"
-  },
-  {
-   "name": "CNCF research reports",
-   "url": "https://www.cncf.io/reports/",
-   "domain": "cld",
-   "what": "Kubernetes and cloud native adoption",
-   "how": "Through the year"
-  },
-  {
-   "name": "Synergy Research Group",
-   "url": "https://www.srgresearch.com/",
-   "domain": "ent",
-   "what": "Enterprise data center market share",
-   "how": "Quarterly"
-  }
- ]
+  "radar": [
+    {
+      "date": "2026-12-15",
+      "type": "trend",
+      "domain": "sec",
+      "title": "IBM pulls its post-quantum trust-root work forward",
+      "note": "IBM is moving digital signatures, certificates and PKI up from a 2028-2029 slot to an end of Q1 2027 target, the date it says Google and Cloudflare have set. Dark Reading ties the shift to a 2 December NSA warning.",
+      "url": "https://darkreading.com/cybersecurity-operations/ibm-resets-pqc-timeline-moves-trust-roots"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "trend",
+      "domain": "sec",
+      "title": "NSA tells national security systems to speed up post-quantum moves",
+      "note": "After frontier AI firms disclosed findings affecting some cryptography in use, NSA said to accelerate migration and inventory cryptographic dependencies now, though it named no algorithms. CSO notes the CNSA 2.0 end date is still 2035.",
+      "url": "https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "market",
+      "domain": "ent",
+      "title": "Cisco leads Ethernet switching while NVIDIA tops data center",
+      "note": "IDC puts Q3 2026 Ethernet switching at $22.3B, up 51.4%, with Cisco first at 27.6% overall. NVIDIA is the leading branded data center vendor at 20.3%, and Arista holds 13.9% overall.",
+      "url": "https://www.idc.com/resource-center/blog/ethernet-switch-market-surges-51-4-to-22-3b-in-3q26-as-ai-infrastructure-demand-drives-record-datacenter-spending/"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "market",
+      "domain": "sec",
+      "title": "Cisco takes SASE revenue lead from Zscaler",
+      "note": "Per Dell'Oro as reported by SDxCentral, Cisco ended Zscaler's run of 12 straight quarters on top in Q3 2026. SASE sales were $3.7B, up 23%, with SD-WAN up 33% and over half of the increase.",
+      "url": "https://www.sdxcentral.com/news/cisco-saddles-sd-wan-to-snatch-zscalers-sase-cap/"
+    },
+    {
+      "date": "2026-11-04",
+      "type": "market",
+      "domain": "cld",
+      "title": "Google Cloud gains share as AWS slips; AI labs enter the top 10",
+      "note": "Synergy data cited by CRN puts Q3 2026 share at AWS 26% (from 29%), Azure 19% and Google Cloud 16% (from 13%). SpaceX/xAI at 3% and Anthropic at 2% appear in the top 10 for the first time.",
+      "url": "https://www.crnasia.com/news-network/2026/cloud-market-share-q3-google-cloud-gains-as-aws-loses-ground-anthropic-and-spacex-crack-into-top-10"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "market",
+      "domain": "sec",
+      "title": "Network security hits $8.4B a quarter, firewalls lead",
+      "note": "Dell'Oro reports network security up 19% to $8.4B in Q3 2026, with firewalls supplying nearly half of the growth and virtual firewalls up 31%. Microsegmentation grew 21% towards $1.5B annualized.",
+      "url": "https://www.delloro.com/newsroom/network-security-market-3q-2026/"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "market",
+      "domain": "sec",
+      "title": "November saw 31 cybersecurity deals, many for AI security",
+      "note": "SecurityWeek's roundup lists Palo Alto Networks buying Applied Compute for $4.5B, CrowdStrike buying Fiddler AI (about $400M), and Vanta buying Pillar Security. AI governance and agent security are driving buyers.",
+      "url": "https://www.securityweek.com/cybersecurity-ma-roundup-31-deals-announced-in-november-2026/"
+    },
+    {
+      "date": "2026-11-24",
+      "type": "market",
+      "domain": "sec",
+      "title": "CrowdStrike agrees to buy Zscaler for about $43.9B",
+      "note": "All-stock deal joins endpoint and cloud workload security with network traffic inspection; the companies say combined ARR would top $10B. Needs Zscaler holder and regulator approval, with close expected between August 2027 and January 2028.",
+      "url": "https://www.jpost.com/business-and-innovation/tech-and-start-ups/article-915922"
+    },
+    {
+      "date": "2026-10-30",
+      "type": "market",
+      "domain": "cld",
+      "title": "Cloud infrastructure spend up 55% to $167.7B in Q3",
+      "note": "Synergy Research (now part of TechInsights) estimates AI services are about a third of the market. Shares were Amazon 26%, Microsoft 19%, Google 16%; IaaS and PaaS grew 59%.",
+      "url": "https://techinsights.com/blog/global-cloud-market-q3-2026-growth"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "trend",
+      "domain": "sec",
+      "title": "Cisco firewall VPN flaw rated 10.0 is under active attack",
+      "note": "CVE-2026-131524 lets an unauthenticated attacker run code as root or crash ASA and FTD firewalls with affected releases and VPN services enabled. Cisco reports exploitation since November, so check customer versions against the fixed releases.",
+      "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "market",
+      "domain": "sec",
+      "title": "Cyera raises $1B at a $20B valuation for AI agent security",
+      "note": "The round led by Cyberstarts lifts the valuation from $12B in June; the company's Omni platform monitors and approves what AI agents do in real time.",
+      "url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "product",
+      "domain": "sec",
+      "title": "WitnessAI model checks whether an agent's request fits its job",
+      "note": "Witness Intent applies plain-English policies to requests from people and AI agents so that ones breaking company rules can be blocked; the accuracy figures published are the vendor's own tests.",
+      "url": "https://siliconangle.com/2026/12/16/witnessai-launches-model-to-spot-when-people-or-ai-agents-break-company-policy/"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "trend",
+      "domain": "ent",
+      "title": "EU puts €225M into 6G pilots and AI-native networks",
+      "note": "The SNS JU 2027 work programme covers large-scale trials, a European telco AI platform and quantum-safe communications, with about €53M for AI work; the call is expected to open on 14 January and close on 15 April 2027.",
+      "url": "https://smart-networks.europa.eu/europe-puts-e225-million-behind-6g-in-push-from-research-alone-to-deployment-and-resilience"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "market",
+      "domain": "cld",
+      "title": "Microsoft will end volume discounts on on-premises software",
+      "note": "From 1 March 2027 enterprise agreements get one starting price regardless of size, with active agreements unaffected; Gartner projects baseline costs rising 18% to 60%, which makes licensing and Azure billing a presales conversation.",
+      "url": "https://www.channeldive.com/news/microsoft-axes-volume-discounts-on-premises-software-shi-opkalla/885968/"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "market",
+      "domain": "cld",
+      "title": "Google Cloud widens distributor deals to reach smaller firms",
+      "note": "Ingram Micro, TD Synnex, Pax8 and Arrow partners can offer Gemini, Workspace and security tools, and TD Synnex will add presales engineering and demo support.",
+      "url": "https://www.channeldive.com/news/google-cloud-recruits-igram-micro-td-synnex-to-drive-midmarket-ai-adoption/885976/"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "market",
+      "domain": "ent",
+      "title": "AI build-outs nearly double Ethernet adapter revenue",
+      "note": "Dell'Oro Group puts Q3 2026 Ethernet controller and adapter revenue above $6B, with back-end adapter revenue more than doubling year on year.",
+      "url": "https://www.delloro.com/newsroom/ethernet-adapter-and-smart-nic-market-revenue-3q-2026/"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "trend",
+      "domain": "cld",
+      "title": "Wiz: access control failures lead verified cloud findings",
+      "note": "In Wiz's autonomous offensive testing, 52% of verified findings were access control and exposure failures, and the median time to a first Critical finding was 14 hours.",
+      "url": "https://www.wiz.io/blog/ai-offensive-security-report-key-takeaways"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "trend",
+      "domain": "ent",
+      "title": "BT opens a quantum-safe link between two UK cities",
+      "note": "The 510 km fibre route from Manchester to Croydon uses Ciena equipment to encrypt at the optical layer with the NIST-standardised ML-KEM algorithm.",
+      "url": "https://telecomstechnews.com/news/bt-launches-uk-first-intercity-quantum-safe-link"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "trend",
+      "domain": "ent",
+      "title": "North American firms form a 6G leadership coalition",
+      "note": "ATIS's Next G Alliance brought together 11 companies, including AT&T, Verizon, AWS, Apple, Ericsson and Nokia, to steer 6G standards with an eye on commercial viability and AI in network design.",
+      "url": "https://iotbusinessnews.com/2026/12/14/north-american-tech-leaders-unite-to-shape-a-commercially-viable-6g"
+    },
+    {
+      "date": "2026-12-14",
+      "type": "market",
+      "domain": "cld",
+      "title": "Big three clouds all grew fast last quarter",
+      "note": "Forbes reports year-on-year growth of 39.3% for AWS, 48% for Azure and 103% for Google Cloud in the quarter to September.",
+      "url": "https://forbes.com/sites/janakirammsv/2026/12/14/aws-ends-2026-with-a-comeback-and-enters-2027-with-a-clean-ai-strategy"
+    },
+    {
+      "date": "2026-12-12",
+      "type": "market",
+      "domain": "ent",
+      "title": "Data center Ethernet switching up 73% in Q3 2026",
+      "note": "IDC data puts the segment at $15.3B, with 800GbE at 47% of revenue; campus and branch switching grew 19% to $7.0B.",
+      "url": "https://convergedigest.com/idc-800gbe-data-center-ethernet-switch-market-q3-2026/"
+    },
+    {
+      "date": "2026-12-09",
+      "type": "product",
+      "domain": "sec",
+      "title": "Xage raises $65M for zero trust around AI agents",
+      "note": "GI Partners led the round for the company's identity-based protection of critical infrastructure and AI agents, bringing its total funding to $155M.",
+      "url": "https://siliconangle.com/2026/12/09/xage-security-raises-65m-to-protect-critical-infrastructure-and-ai-agents/"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "market",
+      "domain": "ent",
+      "title": "Wi-Fi 7 passes half of indoor access point shipments",
+      "note": "Dell'Oro reports record WLAN revenue in Q3 2026, forecasts Wi-Fi 7 revenue growth above 40% in 2027 and expects early Wi-Fi 8 access points at the end of 2027.",
+      "url": "https://www.delloro.com/newsroom/wlan-market-record-revenue-3q-2026/"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "product",
+      "domain": "sec",
+      "title": "F5 agrees to buy Zenity for about $700M",
+      "note": "The deal adds AI agent security and is F5's third AI security acquisition since September 2025.",
+      "url": "https://www.securityweek.com/f5-bets-700-million-on-ai-agent-security-with-zenity-deal/"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "market",
+      "domain": "sec",
+      "title": "Elastic offers partners a 10% rebate on security deals",
+      "note": "Its new SPARK programme covers eligible net-new and cross-sell Elastic Security sales and adds seller bonuses, training and marketing funds for resellers, integrators and managed service providers.",
+      "url": "https://www.channeldive.com/news/elastic-security-software-partner-program-incentives/876433/"
+    },
+    {
+      "date": "2026-12-01",
+      "type": "product",
+      "domain": "cld",
+      "title": "AWS adds free AI cost controls to billing",
+      "note": "A dashboard and AI budgets track spend by account, model and user across Bedrock, Quick and Kiro; blocking further spend works only for Bedrock at account level at launch.",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-cost-governance/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "trend",
+      "domain": "ent",
+      "title": "IEEE approves 1.6 Terabit Ethernet",
+      "note": "The P802.3dj standard runs 200 Gbps per lane over eight lanes; Gartner expects large-scale adoption within one to three years.",
+      "url": "https://dataconomy.com/2026/12/11/ieee-approves-16-tb-ethernet-standard-for-ai-data-centers/"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "product",
+      "domain": "sec",
+      "title": "Cisco buys AI security startup CrimsonRay",
+      "note": "Its workspace pulls company data together for security teams and turns investigations into reusable agents; terms were not disclosed.",
+      "url": "https://digitaltoday.co.kr/en/view/138390/cisco-acquires-ai-security-startup-crimsonray"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "trend",
+      "domain": "sec",
+      "title": "Post-quantum migration deadlines move closer",
+      "note": "Cloudflare now targets full migration by the end of 2027 instead of 2029, and Microsoft aims to move critical products by 2029.",
+      "url": "https://virtualizationreview.com/articles/2026/12/08/ai-cryptography-discoveries-prompt-cloud-giants-to-accelerate-quantum-safe-security-plans.aspx"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "product",
+      "domain": "sec",
+      "title": "Formal raises $35M to limit AI agent permissions",
+      "note": "Andreessen Horowitz led the Series A for a proxy that enforces least-privilege access for agents and people.",
+      "url": "https://scworld.com/brief/cybersecurity-startup-formal-raises-35-million-to-secure-ai-agents"
+    },
+    {
+      "date": "2026-12-06",
+      "type": "product",
+      "domain": "cld",
+      "title": "AWS gives AI agents their own identities",
+      "note": "At re:Invent AWS previewed IAM for agents and a Credential Broker for the OAuth tokens and API keys agents use.",
+      "url": "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/"
+    },
+    {
+      "date": "2026-12-02",
+      "type": "market",
+      "domain": "ent",
+      "title": "Campus switch revenue forecast to hit a record in 2027",
+      "note": "Dell'Oro says average selling prices rose 18% in Q3 2026 and expects demand to lift revenue to a new high next year.",
+      "url": "https://www.prnewswire.com/news-releases/higher-prices-to-propel-campus-switch-market-to-record-revenue-in-2027-according-to-delloro-group-302954673.html"
+    },
+    {
+      "date": "2026-10-26",
+      "type": "market",
+      "domain": "ent",
+      "title": "Cisco 360 partner program raises growth incentives",
+      "note": "Partners can earn 50% more for annual contract value growth, the adopt incentive rate doubles, and a distributor value index is due in spring 2027.",
+      "url": "https://www.channeldive.com/news/cisco-360-partner-program-gets-a-late-year-tune-up/872797/"
+    },
+    {
+      "date": "2026-10-21",
+      "type": "market",
+      "domain": "ent",
+      "title": "Data center systems spending forecast to reach $1.37T in 2027",
+      "note": "Gartner expects 55.5% growth in that segment and total IT spending of $7.35T, up 15%.",
+      "url": "https://www.businesswire.com/news/home/20261021492736/en/Gartner-Forecasts-Worldwide-IT-Spending-to-Grow-15-in-2027-Totaling-%247.35-Trillion"
+    },
+    {
+      "date": "2026-10-05",
+      "type": "market",
+      "domain": "sec",
+      "title": "Post-quantum needs are pulling firewall refreshes forward",
+      "note": "Gartner raised its 2027 firewall equipment growth forecast to 13.4% from 7.8% because many installed firewalls cannot run the new algorithms.",
+      "url": "https://softwarestrategiesblog.com/2026/10/05/gartner-3q26-information-security-forecast-post-quantum-firewalls-2030/"
+    },
+    {
+      "date": "2026-12-13",
+      "type": "market",
+      "domain": "ent",
+      "title": "SASE market up 23% in Q3 2026",
+      "note": "Dell'Oro reports SD-WAN is reshaping which vendors lead.",
+      "url": "https://www.delloro.com/"
+    },
+    {
+      "date": "2026-12-13",
+      "type": "market",
+      "domain": "ent",
+      "title": "Data center capex up 95% in Q3 2026",
+      "note": "Dell'Oro links the growth to broader AI infrastructure investment.",
+      "url": "https://www.delloro.com/"
+    },
+    {
+      "date": "2026-12-13",
+      "type": "market",
+      "domain": "sec",
+      "title": "Network security market up 19% to $8.4B in Q3 2026",
+      "note": "Dell'Oro sees distributed enforcement as the next area of competition.",
+      "url": "https://www.delloro.com/"
+    },
+    {
+      "date": "2026-12-13",
+      "type": "market",
+      "domain": "sec",
+      "title": "India cybersecurity services estimated at $21.29B in FY2026",
+      "note": "DSCI estimate, up from $17B in FY2025.",
+      "url": "https://www.communicationstoday.co.in/indias-cybersecurity-services-market-to-reach-21-29b-in-fy26/"
+    },
+    {
+      "date": "2026-12-13",
+      "type": "trend",
+      "domain": "sec",
+      "title": "AI agent identity is becoming a security priority",
+      "note": "Gartner forecasts that by 2028, 25% of enterprise security breaches will trace to AI agent abuse.",
+      "url": "https://www.gartner.com/en/articles/top-technology-trends-2027"
+    },
+    {
+      "date": "2026-12-13",
+      "type": "market",
+      "domain": "cld",
+      "title": "Cloud market reached $168B in one quarter",
+      "note": "Synergy Research says Q3 growth ran well over 50% a year.",
+      "url": "https://www.srgresearch.com/"
+    },
+    {
+      "date": "2026-12-13",
+      "type": "trend",
+      "domain": "cld",
+      "title": "AI cost control is joining FinOps",
+      "note": "Gartner predicts 60% of Fortune companies will embed AI FinOps in inference.",
+      "url": "https://www.techtarget.com/news/gartner-presents-its-top-strategic-predictions-for-2027-and-beyond/873253/"
+    }
+  ],
+  "reports": [
+    {
+      "name": "Dell'Oro Group news",
+      "url": "https://www.delloro.com/",
+      "domain": "ent",
+      "what": "Market size and vendor shifts: SASE, SD-WAN, data center, network security",
+      "how": "Quarterly"
+    },
+    {
+      "name": "Synergy Research Group",
+      "url": "https://www.srgresearch.com/",
+      "domain": "cld",
+      "what": "Cloud provider market share and growth",
+      "how": "Quarterly"
+    },
+    {
+      "name": "Ericsson Mobility Report",
+      "url": "https://www.ericsson.com/en/reports-and-papers/mobility-report",
+      "domain": "ent",
+      "what": "5G and mobile traffic statistics and forecasts",
+      "how": "Twice a year"
+    },
+    {
+      "name": "APNIC Labs measurements",
+      "url": "https://stats.labs.apnic.net/",
+      "domain": "ent",
+      "what": "IPv6, DNSSEC and RPKI adoption by country",
+      "how": "Daily"
+    },
+    {
+      "name": "Cloudflare Radar",
+      "url": "https://radar.cloudflare.com/",
+      "domain": "ent",
+      "what": "Live internet traffic and attack trends",
+      "how": "Live"
+    },
+    {
+      "name": "Gartner strategic technology trends",
+      "url": "https://www.gartner.com/en/articles/top-technology-trends-2027",
+      "domain": "ent",
+      "what": "Where emerging technology is heading",
+      "how": "Yearly"
+    },
+    {
+      "name": "Stanford AI Index",
+      "url": "https://aiindex.stanford.edu/report/",
+      "domain": "ent",
+      "what": "AI adoption, cost and capability data",
+      "how": "Yearly"
+    },
+    {
+      "name": "Verizon Data Breach Investigations Report",
+      "url": "https://www.verizon.com/business/resources/reports/dbir/",
+      "domain": "sec",
+      "what": "How breaches happen, with figures",
+      "how": "Yearly"
+    },
+    {
+      "name": "IBM Cost of a Data Breach",
+      "url": "https://www.ibm.com/reports/data-breach",
+      "domain": "sec",
+      "what": "Breach cost figures, useful in customer business cases",
+      "how": "Yearly"
+    },
+    {
+      "name": "WEF Global Cybersecurity Outlook",
+      "url": "https://www.weforum.org/",
+      "domain": "sec",
+      "what": "What leaders expect next",
+      "how": "Yearly"
+    },
+    {
+      "name": "DSCI (India)",
+      "url": "https://www.dsci.in/",
+      "domain": "sec",
+      "what": "Indian cybersecurity market size and skills",
+      "how": "Through the year"
+    },
+    {
+      "name": "Gartner strategic technology trends",
+      "url": "https://www.gartner.com/en/articles/top-technology-trends-2027",
+      "domain": "sec",
+      "what": "AI agent identity and automated exposure fixing",
+      "how": "Yearly"
+    },
+    {
+      "name": "Flexera State of the Cloud",
+      "url": "https://www.flexera.com/",
+      "domain": "cld",
+      "what": "Cloud adoption and cost statistics",
+      "how": "Yearly"
+    },
+    {
+      "name": "CNCF research reports",
+      "url": "https://www.cncf.io/reports/",
+      "domain": "cld",
+      "what": "Kubernetes and cloud native adoption",
+      "how": "Through the year"
+    },
+    {
+      "name": "Synergy Research Group",
+      "url": "https://www.srgresearch.com/",
+      "domain": "ent",
+      "what": "Enterprise data center market share",
+      "how": "Quarterly"
+    }
+  ]
 }
