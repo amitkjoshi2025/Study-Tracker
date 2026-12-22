@@ -1,6 +1,38 @@
 {
   "radar": [
     {
+      "date": "2026-11-25",
+      "type": "market",
+      "domain": "ent",
+      "title": "1.6T Ethernet ports pass a million in their first quarter",
+      "note": "Dell'Oro says AI back-end Ethernet switch sales more than doubled in Q3 2026, with Celestica and NVIDIA sharing first place, Arista third and Cisco fourth but gaining most share. Over one million 1.6 Tbps switch ports shipped in the first quarter of volume.",
+      "url": "https://www.delloro.com/newsroom/ai-back-end-ethernet-sales-3q-2026/"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "market",
+      "domain": "sec",
+      "title": "Securonix buys OpenText's small-business security lines for $800M",
+      "note": "Securonix will take over OpenText's SMB and consumer security units, including Webroot, Carbonite and Zix, for an $800 million base price. It plans to pair them with its SIEM and AI security operations platform.",
+      "url": "https://techintelpro.com/news/cybersecurity/ai/securonix-to-acquire-opentexts-cybersecurity-smbc-business"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "product",
+      "domain": "ent",
+      "title": "Colt launches commercial quantum-safe optical encryption",
+      "note": "Colt now sells Layer 1 encryption from 10G to 400G with a choice of pre-shared keys, post-quantum cryptography or quantum key distribution, delivering from Q1 2027. Its own survey of 1,020 IT leaders found 63% expect a quantum-breaking event within three years.",
+      "url": "https://quantumcomputingreport.com/colt-technology-services-launches-commercial-layer-1-quantum-safe-optical-encryption-services-across-10g-400g-networks/amp/"
+    },
+    {
+      "date": "2026-11-10",
+      "type": "trend",
+      "domain": "cld",
+      "title": "Platform team structure shapes how firms run AI on Kubernetes",
+      "note": "A CNCF and SlashData survey finds hybrid AI use at 54% of developers where teams manage their own tooling versus 43% with shared platform duties, and only 5% where firms build custom internal platforms. Prometheus is rated mature by 80% of respondents.",
+      "url": "https://www.cncf.io/announcements/2026/11/10/cncf-and-slashdata-report-finds-platform-engineering-strategies-are-shaping-ai-infrastructure-adoption/"
+    },
+    {
       "date": "2026-12-15",
       "type": "trend",
       "domain": "sec",

@@ -5,10 +5,6 @@
   {"name":"arXiv Networking","url":"https://rss.arxiv.org/rss/cs.NI","may_be_empty":true,"kind":"research","domain":"ent","max":8},
   {"name":"arXiv Security","url":"https://rss.arxiv.org/rss/cs.CR","may_be_empty":true,"kind":"research","domain":"sec","max":8},
   {"name":"arXiv Distributed and Cloud","url":"https://rss.arxiv.org/rss/cs.DC","may_be_empty":true,"kind":"research","domain":"cld","max":8},
-  {"name":"IEEE Network and Service Management","url":"https://ieeexplore.ieee.org/rss/TOC4275028.XML","kind":"research","domain":"ent","max":6},
-  {"name":"IEEE Communications Surveys","url":"https://ieeexplore.ieee.org/rss/TOC9739.XML","kind":"research","domain":"ent","max":6},
-  {"name":"IEEE Dependable and Secure Computing","url":"https://ieeexplore.ieee.org/rss/TOC8858.XML","kind":"research","domain":"sec","max":6},
-  {"name":"IEEE Cloud Computing","url":"https://ieeexplore.ieee.org/rss/TOC6245519.XML","kind":"research","domain":"cld","max":6},
 
   {"name":"ipSpace.net","url":"https://blog.ipspace.net/atom.xml","alt":["https://feed.ipspace.net/blog/?rss=1"],"kind":"blog","domain":"ent"},
   {"name":"APNIC Blog","url":"https://blog.apnic.net/feed/","kind":"blog","domain":"ent"},
@@ -48,7 +44,8 @@
   {"name": "IEEE Spectrum", "url": "https://spectrum.ieee.org/feeds/feed.rss", "kind": "market", "domain": "auto", "require_topic": true, "max": 10},
   {"name": "Dell'Oro Group", "url": "https://www.delloro.com/feed/", "kind": "market", "domain": "auto", "require_topic": true, "max": 10},
   {"name": "Light Reading", "url": "https://www.lightreading.com/rss.xml", "kind": "market", "domain": "auto", "require_topic": true, "max": 10},
-  {"name": "Channel Dive", "url": "https://www.channeldive.com/feeds/news/", "kind": "market", "domain": "auto", "require_topic": true, "max": 10}
+  {"name": "Channel Dive", "url": "https://www.channeldive.com/feeds/news/", "kind": "market", "domain": "auto", "require_topic": true, "max": 10},
+  {"name": "Dark Reading", "url": "https://www.darkreading.com/rss.xml", "kind": "news", "domain": "sec"}
  ],
  "kev": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
  "channels": [
