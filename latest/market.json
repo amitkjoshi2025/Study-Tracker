@@ -367,6 +367,46 @@
       "title": "AI cost control is joining FinOps",
       "note": "Gartner predicts 60% of Fortune companies will embed AI FinOps in inference.",
       "url": "https://www.techtarget.com/news/gartner-presents-its-top-strategic-predictions-for-2027-and-beyond/873253/"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "market",
+      "domain": "ent",
+      "title": "Scale-across data center links become a $1.3B market",
+      "note": "Dell'Oro expects 2026, the first full year of scale-across deployments, to bring $1.3B in DCI sales, all on IP-over-DWDM with 800G ZR+ pluggables. It also forecasts ZR/ZR+ module revenue to double to nearly $3B, with Ciena, Cisco Acacia, Nokia and Marvell leading.",
+      "url": "https://www.delloro.com/newsroom/scale-across-dci-market-2026/"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "market",
+      "domain": "sec",
+      "title": "AI systems security forecast to pass $1B in 2027",
+      "note": "Dell'Oro's Mauricio Sanchez forecasts revenue above $1B in 2027 from about $19M in 2024, with Q3 2026 alone beating 2024 and 2025 combined. Of 50 vendors tracked, only 20 cover the full build-to-runtime lifecycle, and specialists lost share despite tripling revenue.",
+      "url": "https://www.delloro.com/newsroom/ai-systems-security-market-growth/"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "market",
+      "domain": "sec",
+      "title": "Arctic Wolf to buy RAD Security for AI agent control",
+      "note": "Arctic Wolf signed a deal, price undisclosed and not yet closed, to acquire RAD Security, which tracks which AI tools and agents staff use and what they do. It will become the fourth product family on Arctic Wolf's Aurora platform.",
+      "url": "https://dealroom.co/news/183832-arctic-wolf-to-buy-rad-security-to-lock-down-enterprise-ai-agents/"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "market",
+      "domain": "sec",
+      "title": "Tidal Cyber buys Detecteam to automate detection rules",
+      "note": "Tidal Cyber, buying for the second time, acquired Detecteam, whose REFLEX tool uses AI to write and test detection rules in a SIEM's own syntax using synthetic attacker telemetry. Terms were not disclosed.",
+      "url": "https://dealroom.co/news/182444-tidal-cyber-buys-detecteam-to-automate-detection-engineering-with-ai/"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "product",
+      "domain": "cld",
+      "title": "AWS previews Greenlight to keep AI agents inside set limits",
+      "note": "SiliconANGLE's re:Invent wrap-up says AWS Greenlight, in preview, uses automated reasoning to hold agents to defined bounds, which analysts see as a route out of pilot stalls caused by data-leak fears. Cost from token bills is named as the next customer worry. TheCUBE is a paid AWS event partner.",
+      "url": "https://siliconangle.com/2026/12/04/aws-re-invent-takeaways-provable-security-could-unlock-agents-awsreinvent/"
     }
   ],
   "reports": [
