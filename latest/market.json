@@ -407,6 +407,30 @@
       "title": "AWS previews Greenlight to keep AI agents inside set limits",
       "note": "SiliconANGLE's re:Invent wrap-up says AWS Greenlight, in preview, uses automated reasoning to hold agents to defined bounds, which analysts see as a route out of pilot stalls caused by data-leak fears. Cost from token bills is named as the next customer worry. TheCUBE is a paid AWS event partner.",
       "url": "https://siliconangle.com/2026/12/04/aws-re-invent-takeaways-provable-security-could-unlock-agents-awsreinvent/"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "market",
+      "domain": "sec",
+      "title": "AI systems security forecast to pass $1B in 2027",
+      "note": "Dell'Oro's Mauricio Sanchez forecasts revenue above $1B in 2027 from about $19M in 2024, with Q3 2026 alone beating 2024 and 2025 combined. Of 50 vendors tracked, only 20 cover the full build-to-runtime lifecycle, and specialists lost share despite tripling revenue.",
+      "url": "https://www.delloro.com/newsroom/ai-systems-security-market-growth/"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "market",
+      "domain": "sec",
+      "title": "Arctic Wolf to buy RAD Security for AI agent control",
+      "note": "Arctic Wolf signed a deal, price undisclosed and not yet closed, to acquire RAD Security, which tracks which AI tools and agents staff use and what they do. It will become the fourth product family on Arctic Wolf's Aurora platform.",
+      "url": "https://dealroom.co/news/183832-arctic-wolf-to-buy-rad-security-to-lock-down-enterprise-ai-agents/"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "market",
+      "domain": "ent",
+      "title": "Dell'Oro sees 6G RAN revenue nearing $30B by 2035",
+      "note": "Dell'Oro's December forecast trims cumulative 6G RAN revenue by about 5% and calls the path evolutionary, with the 6.4-8.4 GHz band playing a role like C-band did for 5G.",
+      "url": "https://www.delloro.com/newsroom/6g-ran-market-forecast-2035/"
     }
   ],
   "reports": [
