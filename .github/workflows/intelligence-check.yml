@@ -25,6 +25,9 @@ jobs:
       - run: node --check latest/intelligence/intelligence.js
       - run: python scripts/intelligence.py
       - run: python scripts/daily_intelligence.py
+      - run: python scripts/incident_watch.py
+      - run: python tests/incident_watch_test.py
+      - run: node tests/bookmark_sync_test.js
       - run: python tests/daily_intelligence_test.py
       - run: python tests/intelligence_smoke.py
       - name: Validate narrated video generation
@@ -33,6 +36,7 @@ jobs:
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng
           python scripts/focus_video.py
           python scripts/cyber_video.py
+          python scripts/incident_video.py
           ffprobe -v error -show_entries stream=codec_type,codec_name -of json latest/video/focus.mp4
           python - <<'PY'
           import json
@@ -45,5 +49,8 @@ jobs:
           assert (p/'cyber.mp4').stat().st_size > 10000
           assert (p/'cyber.vtt').read_text().startswith('WEBVTT')
           assert json.loads((p/'cyber.json').read_text())['seconds'] > 0
+          assert (p/'incidents.mp4').stat().st_size > 10000
+          assert (p/'incidents.vtt').read_text().startswith('WEBVTT')
+          assert 900 <= json.loads((p/'incidents.json').read_text())['seconds'] <= 1200
           PY
 
