@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.281
+Weekly focus. Architecture and presales intelligence. Start with what the customer needs, rather than choosing a product.
+
+2
+00:00:08.281 --> 00:00:26.489
+Infrastructure architecture: DNSSEC with ECDSA P-384. Map the impact to availability, scale, operations and a measurable service KPI. Build a small EVE-NG topology; document baseline, failure behavior and rollback.
+
+3
+00:00:26.489 --> 00:00:44.639
+Security and resilience: CISA Adds Four Known Exploited Vulnerabilities to Catalog. Prioritize attack-surface reduction, evidence, recovery and operational staffing. Draft a customer risk assessment, control matrix and PoC acceptance criteria.
+
+4
+00:00:44.639 --> 00:01:08.176
+Cloud and cloud security: RFC 10103: Supply Chain Integrity, Transparency, and Trust (SCITT) Reference APIs. Assess workload dependencies, landing-zone controls, recovery, data location and TCO. Sketch a landing zone and compare migration patterns, cost drivers and security controls.
+
+5
+00:01:08.176 --> 00:01:38.295
+Market signal: Dell'Oro sees 6G RAN revenue nearing $30B by 2035. Dell'Oro's December forecast trims cumulative 6G RAN revenue by about 5% and calls the path evolutionary, with the 6.4-8.4 GHz band playing a role like C-band did for 5G. Suggested focus: Map the impact to availability, scale, operations and a measurable service KPI.
+
+6
+00:01:38.295 --> 00:02:06.304
+Market signal: Arctic Wolf to buy RAD Security for AI agent control. Arctic Wolf signed a deal, price undisclosed and not yet closed, to acquire RAD Security, which tracks which AI tools and agents staff use and what they do. It will become the fourth product family on Arctic Wolf's Aurora platform. Suggested focus: Prioritize attack-surface reduction, evidence, recovery and operational staffing.
+
+7
+00:02:06.304 --> 00:02:30.099
+Luana Savings Bank | BFSI. Reported 100+ staff, six branches; small classification provisional. Recurring malware and a two-person IT team. Vendor reports $23,000 annual computer-repair savings. Assess infection history, browser workflows, application compatibility and support hours.
+
+8
+00:02:30.099 --> 00:02:53.453
+Drata | IT & IT Services. Nearly 400 employees distributed globally at time of case. Protect internal systems without obstructing distributed teams. Vendor reports secure access for nearly 400 employees. Map roles, app access, identity provider and contractor lifecycle; validate pilot access policies.
+
+9
+00:02:53.453 --> 00:03:20.186
+Voith | Manufacturing. 22,000+ employees, 60 countries; 146 locations. Expensive legacy applications and distributed server operations. 30% expected cost savings versus legacy; forecast, not realized result. Baseline infrastructure and licenses; test dependency, residency and migration-wave assumptions.
+
+10
+00:03:20.186 --> 00:03:40.043
+Initial breach access via vulnerability exploitation — 31%. Known initial access vectors, non-error/non-misuse breach dataset, n=19,905. Prioritize asset inventory, vulnerability remediation SLAs and managed patching.
+
+11
+00:03:40.043 --> 00:03:56.625
+Container users running Kubernetes in production — 82%. Surveyed container users; not all companies or general market share. Study cluster networking, platform engineering, container security and operational cost.
+
+12
+00:03:56.625 --> 00:04:14.359
+What to concentrate on. Practice discovery. Quantify the pain, confirm the baseline, propose two architecture options, and define the proof of concept success criteria. Prepare a business value statement for sales and an evidence based industry message for marketing.
