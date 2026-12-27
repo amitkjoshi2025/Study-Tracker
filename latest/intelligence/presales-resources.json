@@ -1,0 +1,211 @@
+{
+  "reviewed": "2026-12-27",
+  "edition": "2026-12-27",
+  "daily": [
+    "psc-discovery",
+    "medd",
+    "apmp",
+    "finops",
+    "aws-job"
+  ],
+  "sources": [
+    {
+      "id": "psc-discovery",
+      "title": "Discovery that goes beyond data collection",
+      "publisher": "PreSales Collective",
+      "category": "Discovery",
+      "type": "Practitioner article",
+      "url": "https://www.presalescollective.com/content/discovery-isnt-just-data-collection-its-a-persuasion-tool",
+      "learning": "Use current state, target state, operational impact and measurable outcomes to guide a discovery conversation.",
+      "practice": "Prepare five questions about downtime, current controls, stakeholders, consequences and a success metric.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "spin",
+      "title": "SPIN Selling methodology",
+      "publisher": "Huthwaite International",
+      "category": "Discovery",
+      "type": "Methodology",
+      "url": "https://www.huthwaiteinternational.com/spin-methodology",
+      "learning": "Use situation, problem, implication and need-payoff questions; focus on the buyer's need rather than product features.",
+      "practice": "Role-play a manufacturing WAN modernization discovery with a plant manager.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "medd",
+      "title": "MEDDPICC qualification",
+      "publisher": "MEDDICC",
+      "category": "Qualification",
+      "type": "Methodology",
+      "url": "https://meddicc.com/faqs",
+      "learning": "Assess buyer authority, decision criteria, process, commercial approvals, measurable impact, champions and competition; unknowns remain unknown.",
+      "practice": "Build a deal qualification map from a fictional customer and mark missing evidence.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "criteria",
+      "title": "Decision criteria and buyer evaluation",
+      "publisher": "MEDDICC",
+      "category": "Qualification",
+      "type": "Methodology",
+      "url": "https://meddicc.com/what-is-meddpicc/decision-criteria",
+      "learning": "Separate technical, financial and relationship considerations and distinguish them from the decision process.",
+      "practice": "Draft a neutral evaluation matrix with weights approved by the customer.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "apmp",
+      "title": "Proposal writing and compliance",
+      "publisher": "APMP",
+      "category": "RFx & commercial",
+      "type": "Professional body",
+      "url": "https://www.apmp.org/assets/BoK-BW-M.v4.pdf",
+      "learning": "Structure a proposal around evaluation criteria, trace requirements, and organize evidence for reviewers.",
+      "practice": "Write five RFP compliance rows: reference, requirement, response, evidence, assumptions and exception.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "apmp-ecosystem",
+      "title": "Winning business ecosystem",
+      "publisher": "APMP",
+      "category": "RFx & commercial",
+      "type": "Professional body",
+      "url": "https://members.apmp.org/Web/Web/About-Us/Winning-Business-Ecosystem.aspx?hkey=78f94982-b424-49fe-b276-f890f0ab744c",
+      "learning": "Connect opportunity capture, bid planning, pricing, win themes and proposal execution.",
+      "practice": "Create a bid/no-bid checklist with delivery capability, risk, budget and decision access.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "finops",
+      "title": "Quantify business value",
+      "publisher": "FinOps Foundation",
+      "category": "Value & finance",
+      "type": "Framework",
+      "url": "https://www.finops.org/framework/domains/quantify-business-value/",
+      "learning": "Use cost and outcome metrics together; include reliability, customer satisfaction, and unit economics.",
+      "practice": "Compare three-year TCO of two cloud designs using stated assumptions and a sensitivity range.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "unit",
+      "title": "Unit economics",
+      "publisher": "FinOps Foundation",
+      "category": "Value & finance",
+      "type": "Framework",
+      "url": "https://framework.finops.org/framework/capabilities/unit-economics/",
+      "learning": "Connect consumption to meaningful units such as transactions, locations or workloads.",
+      "practice": "Calculate cost per protected endpoint and cost per branch for a fictional customer.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "azure",
+      "title": "Cloud Adoption Framework strategy",
+      "publisher": "Microsoft Learn",
+      "category": "Architecture & advisory",
+      "type": "Vendor framework",
+      "url": "https://learn.microsoft.com/en-gb/azure/cloud-adoption-framework/strategy/azure-adoption-strategy",
+      "learning": "Map business goals, organizational readiness, governance, cost and outcomes to cloud adoption decisions.",
+      "practice": "Produce a one-page cloud roadmap with decision points and measurable outcomes; compare against non-Azure alternatives.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "aws",
+      "title": "Well-Architected migration design principles",
+      "publisher": "AWS",
+      "category": "Architecture & advisory",
+      "type": "Vendor framework",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/migration-lens/well-architected-migration-design-principles.html",
+      "learning": "Link migration design decisions to transformation goals, sponsorship and technical trade-offs.",
+      "practice": "Prepare migration choices with dependencies, rollback, risk and business continuity.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "nist",
+      "title": "CSF organizational profiles",
+      "publisher": "NIST",
+      "category": "Architecture & advisory",
+      "type": "Government framework",
+      "url": "https://csrc.nist.gov/pubs/sp/1301/final",
+      "learning": "Translate current and target cybersecurity outcomes into a prioritized gap plan.",
+      "practice": "Create current/target profiles for a hypothetical healthcare customer and prioritize gaps.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "togaf",
+      "title": "Enterprise architecture role-based skills",
+      "publisher": "The Open Group",
+      "category": "Architecture & advisory",
+      "type": "Professional framework",
+      "url": "https://help.opengroup.org/hc/en-us/articles/32127520103186-Role-Based-Benefits-Matrix-TOGAF-Enterprise-Architecture-Practitioner",
+      "learning": "Connect solution design to enterprise architecture, stakeholders and governance.",
+      "practice": "Map business capabilities, dependencies and architecture decisions for a regional bank.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "psc-demo",
+      "title": "From novice to expert: presales career paths",
+      "publisher": "PreSales Collective",
+      "category": "Demo & validation",
+      "type": "Podcast",
+      "url": "https://www.presalescollective.com/podcast/from-novice-to-expert-presales-career-paths-with-kalyan-ramkumar",
+      "learning": "Practitioner perspectives on security domain knowledge, demonstrations and proof of concept management.",
+      "practice": "Design a 10-minute technical demonstration with one business objective and a clear acceptance test.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "psc-lead",
+      "title": "Building a world-class SE team",
+      "publisher": "PreSales Collective",
+      "category": "Leadership",
+      "type": "Practitioner article",
+      "url": "https://www.presalescollective.com/content/building-a-world-class-se-team",
+      "learning": "Use interview discussions to explain your approach to operating a presales team, POCs and repeatability.",
+      "practice": "Prepare a 30/60/90-day leadership plan with coaching, allocation, governance and quality measures.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "psc-metrics",
+      "title": "Proving the value of demo engineering",
+      "publisher": "PreSales Collective",
+      "category": "Leadership",
+      "type": "Podcast",
+      "url": "https://www.presalescollective.com/podcast/proving-the-value-of-demo-engineering-metrics-that-matter-with-micah-joel",
+      "learning": "Explain the value of enablement through productivity, cost, revenue influence and evidence of impact.",
+      "practice": "Define fair metrics for technical wins, POC conversion, time to validation and influenced pipeline; avoid claiming causation.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "psc-gap",
+      "title": "More demos, more data, but more deals?",
+      "publisher": "PreSales Collective",
+      "category": "Demo & validation",
+      "type": "Practitioner research commentary",
+      "url": "https://www.presalescollective.com/content/more-demos-more-data-but-more-deals-2",
+      "learning": "A technical win does not automatically mean commercial success; connect validation to buyer decisions.",
+      "practice": "Discuss a hypothetical technically successful POC that stalled at procurement, and identify missing information.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "aws-job",
+      "title": "Senior Professional Services Cloud Architect — India",
+      "publisher": "AWS Careers",
+      "category": "Job intelligence",
+      "type": "Job description snapshot",
+      "url": "https://amazon.jobs/en/jobs/10586149/senior-professional-services-cloud-architect-professional-services-proserve-india",
+      "learning": "Sample role calls for technical sales engagement, architecture aligned to business outcomes and coordination with sales/delivery.",
+      "practice": "Identify real advisory engagements matching the role; list commercial experience gaps honestly.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "aws-fsi",
+      "title": "Senior Solutions Architect, FSI Fintech — India",
+      "publisher": "AWS Careers",
+      "category": "Job intelligence",
+      "type": "Job description snapshot",
+      "url": "https://www.amazon.jobs/jp/jobs/10560288/senior-solutions-architect-fsi-fintech-fsi-sa",
+      "learning": "Sample role emphasizes mapping requirements to design, resilience, security, cost and communicating with customer executives.",
+      "practice": "Prepare a banking design review and C-suite explanation grounded in your actual advisory work.",
+      "reviewed": "2026-12-27"
+    }
+  ]
+}
