@@ -1,0 +1,687 @@
+{
+  "updated": "2026-12-27T05:21+00:00",
+  "date": "2026-12-27",
+  "market": [
+    {
+      "id": "n494cf5a88c84",
+      "url": "https://thenewstack.io/perplexity-agents-faster-sessions/",
+      "title": "Perplexity’s AI agents audit its code every morning — session switching is now 37% faster",
+      "source": "The New Stack",
+      "kind": "market",
+      "domain": "ent",
+      "date": "2026-12-26",
+      "excerpt": "While investigating the reason why Perplexity’s web app was running slower in Safari, one of the company’s coding agents exposed",
+      "topics": [
+        "AI & Emerging Tech"
+      ],
+      "related_domains": [
+        "sec",
+        "cld"
+      ],
+      "seen": "2026-12-27"
+    },
+    {
+      "id": "nfa671f17446a",
+      "url": "https://siliconangle.com/2026/12/26/your-security-budget-shouldnt-be-set-by-the-people-who-feel-safest/",
+      "title": "Your security budget shouldn’t be set by the people who feel safest",
+      "source": "SiliconANGLE",
+      "kind": "market",
+      "domain": "sec",
+      "date": "2026-12-26",
+      "excerpt": "Threat actors are launching artificial intelligence-enabled cyberattacks faster and more broadly than ever, and shadow AI is proliferating across the enterprise, but one of the most overlooked cybersecurity gaps lies between executives and cybersecurity practitioners.",
+      "topics": [
+        "Threat Intelligence",
+        "AI Security"
+      ],
+      "related_domains": [
+        "ent",
+        "cld"
+      ],
+      "seen": "2026-12-27"
+    },
+    {
+      "id": "ndd2e5da15af4",
+      "url": "https://siliconangle.com/2026/12/26/dont-suppress-the-jevons-paradox-in-the-ai-era-own-it-instead/",
+      "title": "Don’t suppress the Jevons paradox. In the AI era, own it instead",
+      "source": "SiliconANGLE",
+      "kind": "market",
+      "domain": "ent",
+      "date": "2026-12-26",
+      "excerpt": "The Jevons paradox dictates that the more efficient a resource’s usage becomes, the more the demand for it grows. Economist William Stanley Jevons observed this in 1865, when steam engines became more efficient and Britain’s coal consumption surged as a result.",
+      "topics": [
+        "AI & Emerging Tech"
+      ],
+      "related_domains": [
+        "sec",
+        "cld"
+      ],
+      "seen": "2026-12-27"
+    },
+    {
+      "id": "n55e68a699c93",
+      "url": "https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "title": "Netflix at QCon AI NY 2026: One Infrastructure, Every Model",
+      "source": "InfoQ",
+      "kind": "market",
+      "domain": "cld",
+      "date": "2026-12-26",
+      "excerpt": "At QCon AI New York 2026, Netflix's Rajat Shah and Fan Yang described five years of consolidating ML inference onto one platform that serves about one million requests per second across more than 300 models.",
+      "topics": [
+        "Kubernetes & Containers",
+        "AI & Emerging Tech"
+      ],
+      "related_domains": [
+        "ent"
+      ],
+      "seen": "2026-12-27"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "market",
+      "domain": "ent",
+      "title": "Dell'Oro sees 6G RAN revenue nearing $30B by 2035",
+      "note": "Dell'Oro's December forecast trims cumulative 6G RAN revenue by about 5% and calls the path evolutionary, with the 6.4-8.4 GHz band playing a role like C-band did for 5G.",
+      "url": "https://www.delloro.com/newsroom/6g-ran-market-forecast-2035/",
+      "source": "www.delloro.com",
+      "kind": "market"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "market",
+      "domain": "sec",
+      "title": "Arctic Wolf to buy RAD Security for AI agent control",
+      "note": "Arctic Wolf signed a deal, price undisclosed and not yet closed, to acquire RAD Security, which tracks which AI tools and agents staff use and what they do. It will become the fourth product family on Arctic Wolf's Aurora platform.",
+      "url": "https://dealroom.co/news/183832-arctic-wolf-to-buy-rad-security-to-lock-down-enterprise-ai-agents/",
+      "source": "dealroom.co",
+      "kind": "market"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "market",
+      "domain": "sec",
+      "title": "AI systems security forecast to pass $1B in 2027",
+      "note": "Dell'Oro's Mauricio Sanchez forecasts revenue above $1B in 2027 from about $19M in 2024, with Q3 2026 alone beating 2024 and 2025 combined. Of 50 vendors tracked, only 20 cover the full build-to-runtime lifecycle, and specialists lost share despite tripling revenue.",
+      "url": "https://www.delloro.com/newsroom/ai-systems-security-market-growth/",
+      "source": "www.delloro.com",
+      "kind": "market"
+    }
+  ],
+  "cases": [
+    {
+      "id": "nb009a06c1c94",
+      "url": "https://arxiv.org/abs/2612.27269",
+      "title": "Toward Wireless Foundation Models: Architecture, Training Pipeline, and Case Study",
+      "source": "arXiv Networking",
+      "kind": "research",
+      "domain": "ent",
+      "date": "2026-12-18",
+      "excerpt": "Driven by the intelligentization of 6G networks, Wireless Foundation Models (WFMs) have become a new paradigm of future networks by establishing unified representations for heterogeneous communication and sensing data, while supporting multimodal inputs, multi-task learning, and…",
+      "topics": [
+        "Wireless & 5G",
+        "AI & Emerging Tech"
+      ],
+      "seen": "2026-12-18",
+      "evidence": "Candidate • title/excerpt match, not a verified customer case"
+    },
+    {
+      "id": "n653dc31867a0",
+      "url": "https://arxiv.org/abs/2612.25487",
+      "title": "Real-World Deployment and Evaluation of Roadside Infrastructure-Enabled C-V2X Hazard Warning and Speed Advisory System on Rural Roadways: A Case Study",
+      "source": "arXiv Networking",
+      "kind": "research",
+      "domain": "ent",
+      "date": "2026-12-17",
+      "excerpt": "Adverse weather and roadway hazards are substantial contributors to crashes on rural roadways involving commercial motor vehicles (CMVs), where drivers cannot fully perceive the effects of inclement weather on pavement condition, reduced visibility, traffic dynamics, and…",
+      "topics": [],
+      "seen": "2026-12-17",
+      "evidence": "Candidate • title/excerpt match, not a verified customer case"
+    },
+    {
+      "id": "n549871d73d97",
+      "url": "http://ieeexplore.ieee.org/document/11840133",
+      "title": "Observing HTTP/3-Over-QUIC Handshakes Across ASEAN: An IP-Level Measurement and a Longitudinal Vietnam Case Study",
+      "source": "IEEE Network and Service Management",
+      "kind": "research",
+      "domain": "ent",
+      "date": "2026-12-09",
+      "excerpt": "QUIC, the transport substrate of HTTP/3, is increasingly deployed across modern Web, cloud, and mobile Internet services.",
+      "topics": [
+        "TCP/IP & DNS"
+      ],
+      "seen": "2026-12-18",
+      "evidence": "Candidate • title/excerpt match, not a verified customer case"
+    },
+    {
+      "title": "Siemens Energy",
+      "url": "https://cloud.google.com/customers/siemens-energy",
+      "source": "Google Cloud",
+      "excerpt": "Complex SAP estate needed reliability and cost efficiency without disrupting core energy and factory operations. Publisher reports 16 application landscapes and 274 servers migrated in 18 months; application-level savings not quantified.",
+      "evidence": "Reviewed library • not new today",
+      "case_id": "siemens-energy",
+      "vertical": "Energy & Utilities",
+      "size": "Enterprise",
+      "scope": "Global",
+      "date": null
+    },
+    {
+      "title": "Conduit Power",
+      "url": "https://aws.amazon.com/solutions/case-studies/conduit-power-hitachi-energy-scada/",
+      "source": "AWS",
+      "excerpt": "On-premises SCADA was judged too expensive and operationally burdensome. Vendor reports deployment reduced from 18 to 6 months.",
+      "evidence": "Reviewed library • not new today",
+      "case_id": "conduit-power",
+      "vertical": "Energy & Utilities",
+      "size": "Unknown",
+      "scope": "Unknown",
+      "date": null
+    },
+    {
+      "title": "Verizon",
+      "url": "https://aws.amazon.com/solutions/case-studies/innovators/verizon/",
+      "source": "AWS",
+      "excerpt": "Latency-sensitive applications need compute close to mobile devices. Publisher describes edge support for traffic and emergency applications; no comparative latency figure given.",
+      "evidence": "Reviewed library • not new today",
+      "case_id": "verizon-edge",
+      "vertical": "Service Provider & ISP",
+      "size": "Enterprise",
+      "scope": "Regional",
+      "date": null
+    },
+    {
+      "title": "PropertyGuru",
+      "url": "https://www.cloudflare.com/en-in/case-studies/propertyguru/",
+      "source": "Cloudflare",
+      "excerpt": "Malicious bots, listing scraping and attacks on online property services. Vendor reports about 23 million threats blocked monthly at the Singapore site; vendor-defined count.",
+      "evidence": "Reviewed library • not new today",
+      "case_id": "propertyguru",
+      "vertical": "Real Estate",
+      "size": "Unknown",
+      "scope": "Regional",
+      "date": null
+    }
+  ],
+  "technology": [
+    {
+      "id": "n56ef6f2fcd2b",
+      "url": "https://eprint.iacr.org/2026/3640",
+      "title": "Reed: Post-Quantum-Secure Byzantine Consensus via Coded Authentication",
+      "source": "IACR ePrint",
+      "kind": "research",
+      "domain": "sec",
+      "date": "2026-12-26",
+      "excerpt": "Post-quantum signatures can make quorum certificates expensive to transmit.",
+      "topics": [
+        "Identity",
+        "Cryptography"
+      ],
+      "related_domains": [
+        "ent",
+        "cld"
+      ],
+      "seen": "2026-12-27"
+    },
+    {
+      "id": "n00e621e071cb",
+      "url": "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/",
+      "title": "When can you retire a signing algorithm?",
+      "source": "CNCF Blog",
+      "kind": "blog",
+      "domain": "cld",
+      "date": "2026-12-25",
+      "excerpt": "A path to cryptoagility with SPIRE If you maintain a software library, you probably know when you last shipped a security fix. It’s usually harder to say when the last application that depends on your library...",
+      "topics": [
+        "Cloud Security"
+      ],
+      "related_domains": [],
+      "seen": "2026-12-26"
+    },
+    {
+      "id": "n585187ec5e6e",
+      "url": "https://blog.apnic.net/2026/12/24/dnssec-with-ecdsa-p-384/",
+      "title": "DNSSEC with ECDSA P-384",
+      "source": "APNIC Blog",
+      "kind": "blog",
+      "domain": "ent",
+      "date": "2026-12-23",
+      "excerpt": "We conducted tests in parallel of end-user support of DNSSEC using ECDSA P-256 and P-384. The pool of users who use DNS infrastructure that can validate digital signatures signed using ECDSA P-384 is large enough to support DNSSEC signing using this algorithm.",
+      "topics": [
+        "TCP/IP & DNS"
+      ],
+      "related_domains": [],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "n2f18cb91dbf4",
+      "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+      "source": "Cloudflare Blog",
+      "kind": "blog",
+      "domain": "sec",
+      "date": "2026-12-23",
+      "excerpt": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here’s how we disaggregated the tokenizer and vision encoder to enable more efficient routing and greater throughput.",
+      "topics": [
+        "AI Security"
+      ],
+      "related_domains": [],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "na6dd26e2925d",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+      "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
+      "source": "Microsoft Security Blog",
+      "kind": "blog",
+      "domain": "sec",
+      "date": "2026-12-23",
+      "excerpt": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes.",
+      "topics": [
+        "AI Security"
+      ],
+      "related_domains": [
+        "ent",
+        "cld"
+      ],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "n2eadd52acd10",
+      "url": "https://www.rfc-editor.org/info/rfc10103/",
+      "title": "RFC 10103: Supply Chain Integrity, Transparency, and Trust (SCITT) Reference APIs",
+      "source": "RFC Editor",
+      "kind": "rfc",
+      "domain": "cld",
+      "date": "2026-12-23",
+      "excerpt": "This document specifies a Representational State Transfer (REST) API with the HTTP resources, request and response messages, and error handling needed for an interoperable implementation of a Transparency Service, as defined by the Supply Chain Integrity, Transparency, and Trust…",
+      "topics": [
+        "Architecture & Migration"
+      ],
+      "related_domains": [],
+      "seen": "2026-12-24"
+    },
+    {
+      "id": "n12cf3ba514d6",
+      "url": "https://blog.ipspace.net/2026/12/netconf-videos/?utm_source=atom_feed",
+      "title": "Public Videos: NETCONF",
+      "source": "ipSpace.net",
+      "kind": "blog",
+      "domain": "ent",
+      "date": "2026-12-22",
+      "excerpt": "Santa dropped by a few days early (aka: Ivan is disappearing until January) and brought a weird gift: NETCONF videos are public. I’ll leave it up to you to decide whether that’s a lovely gift or a lump of coal 😇😁. Explore the videos",
+      "topics": [
+        "Automation"
+      ],
+      "related_domains": [],
+      "seen": "2026-12-22"
+    }
+  ],
+  "cyber": {
+    "vulnerabilities": [
+      {
+        "id": "n4cb3b36621e7",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
+        "title": "Actively exploited: CVE-2026-156442, Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-23",
+        "excerpt": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [
+          "ent",
+          "cld"
+        ],
+        "seen": "2026-12-24",
+        "cve": "CVE-2026-156442",
+        "class": "Database injection",
+        "mechanism": "Application data is not adequately separated from database commands; confidentiality or integrity can be affected within the application account’s permissions.",
+        "defence": "Apply vendor updates, enforce least-privilege database access and review unusual database activity and application errors.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "n5cbba082294e",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441",
+        "title": "Actively exploited: CVE-2026-156441, Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-23",
+        "excerpt": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.",
+        "topics": [
+          "Vulnerabilities",
+          "Identity"
+        ],
+        "related_domains": [
+          "ent",
+          "cld"
+        ],
+        "seen": "2026-12-24",
+        "cve": "CVE-2026-156441",
+        "class": "Identity / authorization",
+        "mechanism": "Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes. Consequences depend on the affected product and account scope.",
+        "defence": "Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least privilege and isolate administration.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "n2a20004da432",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
+        "title": "Actively exploited: CVE-2026-125615, Six Apart Movable Type OS Command Injection Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-23",
+        "excerpt": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [],
+        "seen": "2026-12-24",
+        "cve": "CVE-2026-125615",
+        "class": "Execution / memory safety",
+        "mechanism": "Untrusted data can reach a component that fails to enforce safe execution or memory boundaries. If affected and exposed, unwanted code execution or service disruption may result.",
+        "defence": "Review vendor-fixed versions; restrict exposed services and monitor endpoint and service telemetry for unexpected execution or restarts.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "n8ff3fb6a3268",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
+        "title": "Actively exploited: CVE-2026-144980, Six Apart Movable Type Observable Discrepancy Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-23",
+        "excerpt": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [],
+        "seen": "2026-12-24",
+        "cve": "CVE-2026-144980",
+        "class": "Information exposure",
+        "mechanism": "An affected service may expose data outside its intended authorization boundary. The business impact depends on the information and exposure.",
+        "defence": "Apply vendor fixes; limit access and review access logs, data classification and evidence of unexpected retrieval.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "n03da5e1a82be",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+        "title": "Actively exploited: CVE-2026-138442, ServiceNow AI Platform Unsafe Reflection Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-22",
+        "excerpt": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [
+          "ent",
+          "cld"
+        ],
+        "seen": "2026-12-22",
+        "cve": "CVE-2026-138442",
+        "class": "Other / verify advisory",
+        "mechanism": "The published vulnerability indicates a security control failure; the precise mechanism and impact require checking the official advisory.",
+        "defence": "Verify affected versions, exposure and vendor mitigation. Preserve relevant logs and confirm remediation with the asset owner.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "n02695a13cdad",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+        "title": "Actively exploited: CVE-2026-145459, Apple iOS and iPadOS SQL Injection Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-22",
+        "excerpt": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [],
+        "seen": "2026-12-22",
+        "cve": "CVE-2026-145459",
+        "class": "Database injection",
+        "mechanism": "Application data is not adequately separated from database commands; confidentiality or integrity can be affected within the application account’s permissions.",
+        "defence": "Apply vendor updates, enforce least-privilege database access and review unusual database activity and application errors.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "ncd6ee4f63cb4",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070",
+        "title": "Actively exploited: CVE-2026-152070, Acronis Backup Improper Authorization Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-18",
+        "excerpt": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collection that allows for local privilege escalation.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [],
+        "seen": "2026-12-18",
+        "cve": "CVE-2026-152070",
+        "class": "Identity / authorization",
+        "mechanism": "Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes. Consequences depend on the affected product and account scope.",
+        "defence": "Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least privilege and isolate administration.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "n79661c01de94",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079",
+        "title": "Actively exploited: CVE-2026-152079, Acronis Backup OS Command Injection Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-18",
+        "excerpt": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local privilege escalation.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [],
+        "seen": "2026-12-18",
+        "cve": "CVE-2026-152079",
+        "class": "Execution / memory safety",
+        "mechanism": "Untrusted data can reach a component that fails to enforce safe execution or memory boundaries. If affected and exposed, unwanted code execution or service disruption may result.",
+        "defence": "Review vendor-fixed versions; restrict exposed services and monitor endpoint and service telemetry for unexpected execution or restarts.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "na228ddf7f386",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
+        "title": "Actively exploited: CVE-2026-146888, Mitel MiCollab OS Command Injection Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-18",
+        "excerpt": "Mitel MiCollab contains an OS command injection vulnerability that could allow an unauthenticated remote attacker to execute arbitrary commands on the affected system due to insufficient validation of attacker-controlled input.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [],
+        "seen": "2026-12-18",
+        "cve": "CVE-2026-146888",
+        "class": "Execution / memory safety",
+        "mechanism": "Untrusted data can reach a component that fails to enforce safe execution or memory boundaries. If affected and exposed, unwanted code execution or service disruption may result.",
+        "defence": "Review vendor-fixed versions; restrict exposed services and monitor endpoint and service telemetry for unexpected execution or restarts.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "na2c40dd824dc",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879",
+        "title": "Actively exploited: CVE-2026-146879, Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-18",
+        "excerpt": "Mitel MiCollab contains a use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to embedded service account…",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [],
+        "seen": "2026-12-18",
+        "cve": "CVE-2026-146879",
+        "class": "Identity / authorization",
+        "mechanism": "Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes. Consequences depend on the affected product and account scope.",
+        "defence": "Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least privilege and isolate administration.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      }
+    ],
+    "news": [
+      {
+        "id": "nb9394972bca7",
+        "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+        "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+        "source": "The Hacker News",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2026-12-26",
+        "excerpt": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers.",
+        "topics": [],
+        "related_domains": [],
+        "seen": "2026-12-27"
+      },
+      {
+        "id": "nada30f1d438a",
+        "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+        "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+        "source": "BleepingComputer",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2026-12-26",
+        "excerpt": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. [...]",
+        "topics": [],
+        "related_domains": [
+          "ent",
+          "cld"
+        ],
+        "seen": "2026-12-27"
+      },
+      {
+        "id": "n17a9de14ad22",
+        "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+        "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+        "source": "BleepingComputer",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2026-12-26",
+        "excerpt": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals. [...]",
+        "topics": [
+          "Vulnerabilities",
+          "Threat Intelligence"
+        ],
+        "related_domains": [],
+        "seen": "2026-12-27"
+      },
+      {
+        "id": "nfa671f17446a",
+        "url": "https://siliconangle.com/2026/12/26/your-security-budget-shouldnt-be-set-by-the-people-who-feel-safest/",
+        "title": "Your security budget shouldn’t be set by the people who feel safest",
+        "source": "SiliconANGLE",
+        "kind": "market",
+        "domain": "sec",
+        "date": "2026-12-26",
+        "excerpt": "Threat actors are launching artificial intelligence-enabled cyberattacks faster and more broadly than ever, and shadow AI is proliferating across the enterprise, but one of the most overlooked cybersecurity gaps lies between executives and cybersecurity practitioners.",
+        "topics": [
+          "Threat Intelligence",
+          "AI Security"
+        ],
+        "related_domains": [
+          "ent",
+          "cld"
+        ],
+        "seen": "2026-12-27"
+      },
+      {
+        "id": "n90da9cebf1c7",
+        "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+        "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
+        "source": "The Hacker News",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2026-12-26",
+        "excerpt": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light.",
+        "topics": [
+          "Threat Intelligence"
+        ],
+        "related_domains": [],
+        "seen": "2026-12-26"
+      },
+      {
+        "id": "ncde9df20e81e",
+        "url": "https://isc.sans.edu/diary/rss/33654",
+        "title": "Wireshark's Distribution Feature, (Fri, Dec 25th)",
+        "source": "SANS Internet Storm Center",
+        "kind": "blog",
+        "domain": "sec",
+        "date": "2026-12-25",
+        "excerpt": "Wireshark has a new, nifty feature: distribution statistics.",
+        "topics": [],
+        "related_domains": [],
+        "seen": "2026-12-26"
+      },
+      {
+        "id": "nd40cf565d754",
+        "url": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
+        "title": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
+        "source": "SecurityWeek",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2026-12-25",
+        "excerpt": "Other noteworthy stories that might have slipped under the radar: USPS cyber incident, Chinese espionage targets The Intercept, MOTT.ADB botnet targets Android devices.",
+        "topics": [
+          "Ransomware & Malware"
+        ],
+        "related_domains": [
+          "ent",
+          "cld"
+        ],
+        "seen": "2026-12-26"
+      }
+    ],
+    "videos": [
+      {
+        "id": "n94d96dd618ac",
+        "url": "https://www.youtube.com/watch?v=ipwxobkLiEA",
+        "title": "HackTheBox - Enigma",
+        "source": "IppSec",
+        "kind": "video",
+        "domain": "sec",
+        "date": "2026-12-19",
+        "excerpt": "00:00 - Introduction 00:46 - Start of nmap, seeing mail (POP3/IMAP), HTTP, and rpcbind with NFS on 2049 02:21 - Starting with file servers, showmount shows the onboarding export but we go the unintended route first with NetExec's NFS module 03:05 - NetExec shows root escape is…",
+        "topics": [],
+        "related_domains": [],
+        "video": "ipwxobkLiEA",
+        "seen": "2026-12-20"
+      }
+    ],
+    "kev_source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    "response_playbook": "https://www.cisa.gov/sites/default/files/publications/Cybersecurity_Incident_Vulnerability_Response_Playbooks_508C.pdf",
+    "kev_status": {
+      "source": "CISA Exploited Vulnerabilities",
+      "ok": true,
+      "count": 15,
+      "error": null
+    }
+  }
+}

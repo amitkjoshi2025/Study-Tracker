@@ -104,7 +104,8 @@ def read_kev():
     try:
         data = json.loads(fetch(CFG['kev']))
         found = [make(f"https://nvd.nist.gov/vuln/detail/{v['cveID']}", f"Actively exploited: {v['cveID']}, {v['vulnerabilityName']}",
-                      'CISA Exploited Vulnerabilities', 'advisory', 'sec', v['dateAdded'], v.get('shortDescription', ''))
+                      'CISA Exploited Vulnerabilities', 'advisory', 'sec', v['dateAdded'], v.get('shortDescription', ''),
+                      vendor=v.get('vendorProject',''), product=v.get('product',''), required_action=v.get('requiredAction',''), due_date=v.get('dueDate',''), ransomware=v.get('knownRansomwareCampaignUse','Unknown'))
                  for v in data['vulnerabilities']]
         found.sort(key=lambda i: i['date'], reverse=True)
         return 'CISA Exploited Vulnerabilities', found[:15], None
@@ -237,3 +238,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
