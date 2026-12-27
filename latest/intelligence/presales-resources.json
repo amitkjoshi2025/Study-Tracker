@@ -2,11 +2,11 @@
   "reviewed": "2026-12-27",
   "edition": "2026-12-27",
   "daily": [
-    "psc-discovery",
     "medd",
     "apmp",
-    "finops",
-    "aws-job"
+    "finops-estimate",
+    "pan-role",
+    "otel-observe"
   ],
   "sources": [
     {
@@ -205,6 +205,83 @@
       "url": "https://www.amazon.jobs/jp/jobs/10560288/senior-solutions-architect-fsi-fintech-fsi-sa",
       "learning": "Sample role emphasizes mapping requirements to design, resilience, security, cost and communicating with customer executives.",
       "practice": "Prepare a banking design review and C-suite explanation grounded in your actual advisory work.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "pan-role",
+      "title": "Solutions Consultant — IT/ITES, India",
+      "publisher": "Palo Alto Networks Careers",
+      "category": "Job intelligence",
+      "type": "Job description snapshot",
+      "url": "https://jobs.paloaltonetworks.com/en/job/bengaluru/solutions-consultant-it-ites/47263/96174868784",
+      "learning": "Customer-facing solution guidance, architecture, demonstrations and value realization across network security, SASE, cloud security and security operations.",
+      "practice": "Map demonstrable security design experience to each role requirement; distinguish technical influence from ownership of the commercial sale.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "aws-partner-role",
+      "title": "Senior Partner Solutions Architect — India",
+      "publisher": "AWS Careers",
+      "category": "Job intelligence",
+      "type": "Job description snapshot",
+      "url": "https://www.amazon.jobs/en/jobs/10590857/sr-partner-solutions-architect-aws-partner-field-india",
+      "learning": "Partner-facing architecture, trusted advisory, reusable solutions and enablement across cloud and AI.",
+      "practice": "Build a partner enablement plan and co-sell solution storyboard, separating your strengths from cloud platform engineering gaps.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "aws-industry-role",
+      "title": "Senior Solutions Architect — Strategic Accounts, India",
+      "publisher": "AWS Careers",
+      "category": "Job intelligence",
+      "type": "Job description snapshot",
+      "url": "https://amazon.jobs/fr/jobs/10564567/sr-solutions-architect-aws-industries-india-strat-acc",
+      "learning": "Business aptitude, architecture and engagement with senior technical and executive stakeholders.",
+      "practice": "Practice a two-minute C-suite recommendation and a separate technical design review for a large enterprise.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "finops-estimate",
+      "title": "Planning and estimating",
+      "publisher": "FinOps Foundation",
+      "category": "Value & finance",
+      "type": "Framework",
+      "url": "https://www.finops.org/framework/capabilities/planning-estimating/",
+      "learning": "Estimate costs and benefits under alternative scenarios; scope assumptions, demand and support costs with finance and stakeholders.",
+      "practice": "Build a fictional 3-year business case with baseline, target, migration, recurring costs, sensitivity and risks.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "aws-business-case",
+      "title": "Detailed migration business case",
+      "publisher": "AWS Prescriptive Guidance",
+      "category": "Value & finance",
+      "type": "Vendor framework",
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/detailed-business-case.html",
+      "learning": "Compare current and future operating models, migration investment, uncertainty and sequencing; validate data before committing.",
+      "practice": "Present a three-option hybrid cloud modernization business case, keeping alternative providers and assumptions explicit.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "otel-observe",
+      "title": "Observability primer",
+      "publisher": "OpenTelemetry",
+      "category": "Architecture & advisory",
+      "type": "Open-source documentation",
+      "url": "https://opentelemetry.io/docs/concepts/observability-primer/",
+      "learning": "Use telemetry across distributed systems to understand reliability and diagnose issues; connect signals to service-level outcomes.",
+      "practice": "Design a vendor-neutral observability approach with metrics, logs, traces, coverage, cost and measurable incident-response objectives.",
+      "reviewed": "2026-12-27"
+    },
+    {
+      "id": "csa-controls",
+      "title": "Cloud Controls Matrix and CAIQ v4.1",
+      "publisher": "Cloud Security Alliance",
+      "category": "Architecture & advisory",
+      "type": "Professional framework",
+      "url": "https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1",
+      "learning": "Assess cloud security control coverage, shared responsibility and evidence against requirements.",
+      "practice": "Produce a cloud security discovery matrix and a prioritized CNAPP/IAM/SOC roadmap for a fictional enterprise.",
       "reviewed": "2026-12-27"
     }
   ]
