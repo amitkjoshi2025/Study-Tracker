@@ -1,0 +1,629 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.530
+Welcome to your extended incident investigation.
+
+2
+00:00:02.530 --> 00:00:07.169
+This is an analyst-led study session, not an operational threat feed.
+
+3
+00:00:07.169 --> 00:00:10.964
+We have 3 current incident selections from public reports.
+
+4
+00:00:10.964 --> 00:00:16.867
+We will walk through each slowly enough to understand business impact, controls and monitoring.
+
+5
+00:00:16.867 --> 00:00:21.506
+Publication dates do not tell us exactly when an intrusion began.
+
+6
+00:00:21.506 --> 00:00:29.518
+When an organization announces a breach, the first statement is often intentionally narrow because investigators are still validating evidence.
+
+7
+00:00:29.518 --> 00:00:38.795
+A good architect distinguishes three things: confirmed impact, an unknown technical cause, and a defensive hypothesis to test in the customer's environment.
+
+8
+00:00:38.795 --> 00:00:41.325
+We will use that format throughout.
+
+9
+00:00:41.325 --> 00:00:48.072
+You do not need to know the attacker's exact procedure to build a useful defensive plan.
+
+10
+00:00:48.072 --> 00:00:56.927
+You need to know which services are valuable, which control boundaries are important, which telemetry exists and how teams will respond.
+
+11
+00:00:56.927 --> 00:01:02.409
+We will also discuss what to collect in a follow-up a week later.
+
+12
+00:01:02.409 --> 00:01:07.469
+Keep a notebook open and record questions for a customer discovery meeting.
+
+13
+00:01:07.469 --> 00:01:14.637
+The specific signals in this briefing are examples to validate, not confirmed indicators from the reported incidents.
+
+14
+00:01:14.637 --> 00:01:16.790
+Let's turn to Orlando Health.
+
+15
+00:01:16.790 --> 00:01:20.233
+The classification for this case is Organization statement.
+
+16
+00:01:20.233 --> 00:01:21.955
+The sector is Healthcare.
+
+17
+00:01:21.955 --> 00:01:25.398
+Here is the information documented in the register.
+
+18
+00:01:25.398 --> 00:01:31.424
+Orlando Health said it deliberately disconnected selected technology systems to protect patients and staff.
+
+19
+00:01:31.424 --> 00:01:43.046
+Its 26 December update said it believed the incident was contained and was working with consultants on assurance before restoration planning; emergency rooms in Florida remained open.
+
+20
+00:01:43.046 --> 00:01:48.642
+Now listen carefully to the distinction between a report and a technical finding.
+
+21
+00:01:48.642 --> 00:01:58.111
+Initial access, exact root cause, scope of any data theft and definitive technical indicators are not established by the cited organization update.
+
+22
+00:01:58.111 --> 00:02:01.554
+Containment is the organization's assessment, not independent verification.
+
+23
+00:02:01.554 --> 00:02:07.580
+We should not fill gaps with common attack stories just because they sound plausible.
+
+24
+00:02:07.580 --> 00:02:20.063
+In a presales discussion, frame the impact around who depends on the affected service, whether information was exposed, how business continuity was maintained and how recovery will be validated.
+
+25
+00:02:20.063 --> 00:02:26.950
+A follow-up should look for an updated organization statement, government advisory or a credible forensic report.
+
+26
+00:02:26.950 --> 00:02:34.267
+Record the source date and confidence, and retain earlier information so that a later correction is visible.
+
+27
+00:02:34.267 --> 00:02:38.558
+Now let's discuss the architectural lesson for Orlando Health.
+
+28
+00:02:38.558 --> 00:02:46.185
+The defensive boundary to examine is Clinical or critical application availability, trust boundaries and recovery readiness.
+
+29
+00:02:46.185 --> 00:02:52.860
+This is a study hypothesis, not an assertion that the victim lacked these safeguards.
+
+30
+00:02:52.860 --> 00:03:01.917
+Segment critical workloads, require strong access controls, maintain tested isolated backups, use risk-based patching and exercise service-specific downtime procedures.
+
+31
+00:03:01.917 --> 00:03:16.219
+Where an outside service is involved, the relationship should have a named business owner, an inventory entry, a change approval process, and a way to remove access safely if required.
+
+32
+00:03:16.219 --> 00:03:24.800
+The architecture diagram should identify the customer-facing service, identity provider, application dependencies, security control boundaries and recovery resources.
+
+33
+00:03:24.800 --> 00:03:36.718
+In a proposal, include an acceptance criterion: demonstrate that normal authorized workflows continue to operate while unauthorized access is rejected and relevant events are visible.
+
+34
+00:03:36.718 --> 00:03:43.869
+Avoid claiming that one preventive control could have guaranteed a different outcome in this case.
+
+35
+00:03:43.869 --> 00:03:46.643
+Let's shift from prevention to detection.
+
+36
+00:03:46.643 --> 00:03:52.191
+For this incident category, we would investigate the following defensive warning signals.
+
+37
+00:03:52.191 --> 00:04:00.976
+Unusual service failures, unexpected identity or endpoint alerts, loss of monitoring visibility and abnormal privileged changes affecting critical services.
+
+38
+00:04:00.976 --> 00:04:11.610
+The telemetry we would ask the customer to collect includes Endpoint detection, identity logs, service availability monitoring, network telemetry and backup health records.
+
+39
+00:04:11.610 --> 00:04:16.233
+These are example signals, not confirmed indicators from Orlando Health.
+
+40
+00:04:16.233 --> 00:04:25.942
+Alerting works only when the relevant data arrives in time, has an accountable owner and is interpreted in its business context.
+
+41
+00:04:25.942 --> 00:04:38.426
+A planned system change, a scheduled data export or an authorized recovery exercise may create unusual-looking events, so a single anomaly should not automatically be labelled malicious.
+
+42
+00:04:38.426 --> 00:04:49.984
+Instead, correlate independent evidence, such as an identity event and an unexpected application operation, and have an analyst check approved change records and asset criticality.
+
+43
+00:04:49.984 --> 00:05:00.618
+For a presales proof of concept, use approved synthetic or recorded benign test events to demonstrate that a detection reaches the correct responder.
+
+44
+00:05:00.618 --> 00:05:06.629
+This is early detection, not a guarantee that tomorrow's attack can be predicted.
+
+45
+00:05:06.629 --> 00:05:12.591
+The next question is what the customer can do when an incident is suspected.
+
+46
+00:05:12.591 --> 00:05:23.238
+Coordinate with service and safety owners, preserve evidence, limit affected connections safely, use approved continuity procedures, validate clean recovery and restore according to service priority.
+
+47
+00:05:23.238 --> 00:05:33.034
+Containment should not be automatic if it could cause unanticipated disruption to a critical workflow; the responsible team should follow its approved procedure.
+
+48
+00:05:33.034 --> 00:05:47.940
+Preserve records for the investigation, establish a communications channel that is not dependent on the affected systems, and verify the integrity of restored services rather than relying on the fact that a system simply restarted.
+
+49
+00:05:47.940 --> 00:05:59.864
+Here is the customer discovery question I want you to practice: Which workflows must continue safely during technology outages, and when was recovery last exercised with business owners?
+
+50
+00:05:59.864 --> 00:06:08.382
+Use measurable outcomes such as Critical-service monitoring coverage, time to acknowledge an alert, recovery objective fulfillment and tested restoration rate.
+
+51
+00:06:08.382 --> 00:06:16.048
+For a small organization, a managed service may be a practical way to obtain monitoring and response coverage.
+
+52
+00:06:16.048 --> 00:06:25.418
+A regional organization might need a consistent policy across locations, and a global enterprise may require common governance with regional response ownership.
+
+53
+00:06:25.418 --> 00:06:25.844
+
+
+54
+00:06:25.844 --> 00:06:27.596
+Let's turn to Nexi.
+
+55
+00:06:27.596 --> 00:06:31.102
+The classification for this case is Organization statement.
+
+56
+00:06:31.102 --> 00:06:33.731
+The sector is BFSI / payments.
+
+57
+00:06:33.731 --> 00:06:37.236
+Here is the information documented in the register.
+
+58
+00:06:37.236 --> 00:06:47.314
+Nexi's 25 December clarification says card data associated with approximately 42,000 transactions was affected and affected customers and payment schemes had been notified.
+
+59
+00:06:47.314 --> 00:06:51.696
+Strong customer authentication can limit transaction misuse where it applies.
+
+60
+00:06:51.696 --> 00:06:57.392
+Now listen carefully to the distinction between a report and a technical finding.
+
+61
+00:06:57.392 --> 00:07:04.403
+The statement does not establish the initial access mechanism, exact technical sequence or incident-specific detection signals.
+
+62
+00:07:04.403 --> 00:07:09.223
+The number of transactions is not a count of affected people.
+
+63
+00:07:09.223 --> 00:07:15.357
+We should not fill gaps with common attack stories just because they sound plausible.
+
+64
+00:07:15.357 --> 00:07:28.065
+In a presales discussion, frame the impact around who depends on the affected service, whether information was exposed, how business continuity was maintained and how recovery will be validated.
+
+65
+00:07:28.065 --> 00:07:35.075
+A follow-up should look for an updated organization statement, government advisory or a credible forensic report.
+
+66
+00:07:35.075 --> 00:07:42.524
+Record the source date and confidence, and retain earlier information so that a later correction is visible.
+
+67
+00:07:42.524 --> 00:07:46.387
+Now let's discuss the architectural lesson for Nexi.
+
+68
+00:07:46.387 --> 00:07:52.663
+The defensive boundary to examine is Transaction processing, privileged access and payment-data storage.
+
+69
+00:07:52.663 --> 00:07:59.421
+This is a study hypothesis, not an assertion that the victim lacked these safeguards.
+
+70
+00:07:59.421 --> 00:08:10.525
+Minimize retained payment data; tokenize where appropriate; enforce strong authentication for privileged access; separate payment systems; validate third-party access and encryption key governance.
+
+71
+00:08:10.525 --> 00:08:25.008
+Where an outside service is involved, the relationship should have a named business owner, an inventory entry, a change approval process, and a way to remove access safely if required.
+
+72
+00:08:25.008 --> 00:08:33.698
+The architecture diagram should identify the customer-facing service, identity provider, application dependencies, security control boundaries and recovery resources.
+
+73
+00:08:33.698 --> 00:08:45.767
+In a proposal, include an acceptance criterion: demonstrate that normal authorized workflows continue to operate while unauthorized access is rejected and relevant events are visible.
+
+74
+00:08:45.767 --> 00:08:53.009
+Avoid claiming that one preventive control could have guaranteed a different outcome in this case.
+
+75
+00:08:53.009 --> 00:08:55.761
+Let's shift from prevention to detection.
+
+76
+00:08:55.761 --> 00:09:01.265
+For this incident category, we would investigate the following defensive warning signals.
+
+77
+00:09:01.265 --> 00:09:09.980
+Unusual privileged access to payment systems, unexpected bulk data retrieval, abnormal service-account activity or changes to policy and logging.
+
+78
+00:09:09.980 --> 00:09:21.447
+The telemetry we would ask the customer to collect includes Identity and access logs, payment application audit records, database monitoring, network egress and fraud monitoring.
+
+79
+00:09:21.447 --> 00:09:25.575
+These are example signals, not confirmed indicators from Nexi.
+
+80
+00:09:25.575 --> 00:09:35.207
+Alerting works only when the relevant data arrives in time, has an accountable owner and is interpreted in its business context.
+
+81
+00:09:35.207 --> 00:09:47.591
+A planned system change, a scheduled data export or an authorized recovery exercise may create unusual-looking events, so a single anomaly should not automatically be labelled malicious.
+
+82
+00:09:47.591 --> 00:09:59.058
+Instead, correlate independent evidence, such as an identity event and an unexpected application operation, and have an analyst check approved change records and asset criticality.
+
+83
+00:09:59.058 --> 00:10:09.608
+For a presales proof of concept, use approved synthetic or recorded benign test events to demonstrate that a detection reaches the correct responder.
+
+84
+00:10:09.608 --> 00:10:15.571
+This is early detection, not a guarantee that tomorrow's attack can be predicted.
+
+85
+00:10:15.571 --> 00:10:21.572
+The next question is what the customer can do when an incident is suspected.
+
+86
+00:10:21.572 --> 00:10:30.575
+Preserve audit evidence, isolate affected access with business-owner approval, coordinate fraud monitoring with payment partners, validate containment and restore trusted services.
+
+87
+00:10:30.575 --> 00:10:40.435
+Containment should not be automatic if it could cause unanticipated disruption to a critical workflow; the responsible team should follow its approved procedure.
+
+88
+00:10:40.435 --> 00:10:55.439
+Preserve records for the investigation, establish a communications channel that is not dependent on the affected systems, and verify the integrity of restored services rather than relying on the fact that a system simply restarted.
+
+89
+00:10:55.439 --> 00:11:08.300
+Here is the customer discovery question I want you to practice: Which payment services and sensitive data stores are critical, and can their access and retrieval activity be independently audited?
+
+90
+00:11:08.300 --> 00:11:17.732
+Use measurable outcomes such as Coverage of payment-data access logs, time to triage unusual access, time to notify accountable stakeholders, recovery verification.
+
+91
+00:11:17.732 --> 00:11:25.448
+For a small organization, a managed service may be a practical way to obtain monitoring and response coverage.
+
+92
+00:11:25.448 --> 00:11:34.880
+A regional organization might need a consistent policy across locations, and a global enterprise may require common governance with regional response ownership.
+
+93
+00:11:34.880 --> 00:11:35.308
+
+
+94
+00:11:35.308 --> 00:11:37.080
+Let's turn to Supré.
+
+95
+00:11:37.080 --> 00:11:41.068
+The classification for this case is Media quoting organization.
+
+96
+00:11:41.068 --> 00:11:43.726
+The sector is Retail / ecommerce.
+
+97
+00:11:43.726 --> 00:11:47.270
+Here is the information documented in the register.
+
+98
+00:11:47.270 --> 00:11:56.573
+Media reporting quoting Supré says unauthorized activity involving an external website analytics service could have captured information entered during online checkout.
+
+99
+00:11:56.573 --> 00:12:00.561
+Potential exposure concerns payment card data and personal information.
+
+100
+00:12:00.561 --> 00:12:06.320
+Now listen carefully to the distinction between a report and a technical finding.
+
+101
+00:12:06.320 --> 00:12:09.421
+No independent forensic report is linked here.
+
+102
+00:12:09.421 --> 00:12:16.067
+How the external service became involved, the exact scope and incident-specific technical indicators remain unverified.
+
+103
+00:12:16.067 --> 00:12:22.269
+We should not fill gaps with common attack stories just because they sound plausible.
+
+104
+00:12:22.269 --> 00:12:35.117
+In a presales discussion, frame the impact around who depends on the affected service, whether information was exposed, how business continuity was maintained and how recovery will be validated.
+
+105
+00:12:35.117 --> 00:12:42.205
+A follow-up should look for an updated organization statement, government advisory or a credible forensic report.
+
+106
+00:12:42.205 --> 00:12:49.737
+Record the source date and confidence, and retain earlier information so that a later correction is visible.
+
+107
+00:12:49.737 --> 00:12:53.421
+Now let's discuss the architectural lesson for Supré.
+
+108
+00:12:53.421 --> 00:12:59.868
+The defensive boundary to examine is Browser checkout, approved scripts and external service dependencies.
+
+109
+00:12:59.868 --> 00:13:06.315
+This is a study hypothesis, not an assertion that the victim lacked these safeguards.
+
+110
+00:13:06.315 --> 00:13:17.827
+Maintain an inventory of authorized checkout scripts and third-party providers, review necessity and permissions, apply restrictive browser security policy, and monitor integrity of payment pages.
+
+111
+00:13:17.827 --> 00:13:31.643
+Where an outside service is involved, the relationship should have a named business owner, an inventory entry, a change approval process, and a way to remove access safely if required.
+
+112
+00:13:31.643 --> 00:13:39.932
+The architecture diagram should identify the customer-facing service, identity provider, application dependencies, security control boundaries and recovery resources.
+
+113
+00:13:39.932 --> 00:13:51.444
+In a proposal, include an acceptance criterion: demonstrate that normal authorized workflows continue to operate while unauthorized access is rejected and relevant events are visible.
+
+114
+00:13:51.444 --> 00:13:58.352
+Avoid claiming that one preventive control could have guaranteed a different outcome in this case.
+
+115
+00:13:58.352 --> 00:14:01.181
+Let's shift from prevention to detection.
+
+116
+00:14:01.181 --> 00:14:06.841
+For this incident category, we would investigate the following defensive warning signals.
+
+117
+00:14:06.841 --> 00:14:14.858
+Unapproved changes to payment-page content, unexpected external connections, unexpected script inventory changes or disruptions to integrity monitoring.
+
+118
+00:14:14.858 --> 00:14:27.120
+The telemetry we would ask the customer to collect includes Web application change records, content integrity monitoring, browser security reports, egress metadata and supplier incident notifications.
+
+119
+00:14:27.120 --> 00:14:31.365
+These are example signals, not confirmed indicators from Supré.
+
+120
+00:14:31.365 --> 00:14:41.269
+Alerting works only when the relevant data arrives in time, has an accountable owner and is interpreted in its business context.
+
+121
+00:14:41.269 --> 00:14:54.003
+A planned system change, a scheduled data export or an authorized recovery exercise may create unusual-looking events, so a single anomaly should not automatically be labelled malicious.
+
+122
+00:14:54.003 --> 00:15:05.793
+Instead, correlate independent evidence, such as an identity event and an unexpected application operation, and have an analyst check approved change records and asset criticality.
+
+123
+00:15:05.793 --> 00:15:16.640
+For a presales proof of concept, use approved synthetic or recorded benign test events to demonstrate that a detection reaches the correct responder.
+
+124
+00:15:16.640 --> 00:15:22.771
+This is early detection, not a guarantee that tomorrow's attack can be predicted.
+
+125
+00:15:22.771 --> 00:15:28.700
+The next question is what the customer can do when an incident is suspected.
+
+126
+00:15:28.700 --> 00:15:38.864
+Coordinate safe isolation of suspect dependencies with the ecommerce owner, preserve web and change evidence, verify clean deployment and coordinate customer and payment-provider communication.
+
+127
+00:15:38.864 --> 00:15:48.604
+Containment should not be automatic if it could cause unanticipated disruption to a critical workflow; the responsible team should follow its approved procedure.
+
+128
+00:15:48.604 --> 00:16:03.426
+Preserve records for the investigation, establish a communications channel that is not dependent on the affected systems, and verify the integrity of restored services rather than relying on the fact that a system simply restarted.
+
+129
+00:16:03.426 --> 00:16:14.860
+Here is the customer discovery question I want you to practice: Who owns checkout-page integrity, and can the customer prove that every active third-party script is authorized?
+
+130
+00:16:14.860 --> 00:16:23.753
+Use measurable outcomes such as Percentage of checkout scripts inventoried, time to detect unauthorized changes, integrity monitoring coverage, recovery test completion.
+
+131
+00:16:23.753 --> 00:16:31.376
+For a small organization, a managed service may be a practical way to obtain monitoring and response coverage.
+
+132
+00:16:31.376 --> 00:16:40.692
+A regional organization might need a consistent policy across locations, and a global enterprise may require common governance with regional response ownership.
+
+133
+00:16:40.692 --> 00:16:41.116
+
+
+134
+00:16:41.116 --> 00:16:47.463
+Let's finish with a practical design exercise that you can reuse for every customer.
+
+135
+00:16:47.463 --> 00:16:55.171
+Draw the customer's critical services and list which identity, endpoint, network, application and cloud logs are available.
+
+136
+00:16:55.171 --> 00:17:00.612
+Also include backup health and recovery administration because continuity depends on them.
+
+137
+00:17:00.612 --> 00:17:03.333
+Now choose one high-priority business service.
+
+138
+00:17:03.333 --> 00:17:08.320
+Describe an authorized event and a suspicious deviation in conceptual terms.
+
+139
+00:17:08.320 --> 00:17:18.295
+Determine which approved data sources would show the deviation and what independent evidence would help an analyst distinguish it from normal operations.
+
+140
+00:17:18.295 --> 00:17:23.283
+Record the alert's purpose, expected context, accountable responder and escalation policy.
+
+141
+00:17:23.283 --> 00:17:30.538
+Agree on how to test the proposed detection using synthetic events in a controlled test environment.
+
+142
+00:17:30.538 --> 00:17:39.152
+Measure whether the signal arrived, whether a responder acknowledged it and whether the responder could identify the affected asset.
+
+143
+00:17:39.152 --> 00:17:44.140
+Ask whether alert noise can be reduced without losing important coverage.
+
+144
+00:17:44.140 --> 00:17:51.394
+Establish retention and privacy requirements with customer stakeholders rather than collecting everything without a defined purpose.
+
+145
+00:17:51.394 --> 00:18:02.276
+The strongest presales deliverable is an evidence-linked design that connects the proposed control to a documented business risk and a measurable proof of concept.
+
+146
+00:18:02.276 --> 00:18:09.062
+Before you close today's briefing, choose one of the incidents and write a short investigation record.
+
+147
+00:18:09.062 --> 00:18:20.936
+Include the organization, sector, first public report date, the most recent source, what is documented, what is still unknown and the consequences for business continuity or information protection.
+
+148
+00:18:20.936 --> 00:18:26.025
+Then list preventive hypotheses and early-warning opportunities separately from verified incident indicators.
+
+149
+00:18:26.025 --> 00:18:32.387
+A week later, look for the organization's latest statement or a relevant public investigative report.
+
+150
+00:18:32.387 --> 00:18:36.628
+Follow again at fourteen, thirty and sixty days where appropriate.
+
+151
+00:18:36.628 --> 00:18:47.230
+A related headline about the same organization is a lead; it might concern another matter, so verify linkage before adding it as a confirmed update.
+
+152
+00:18:47.230 --> 00:18:52.319
+Your record should preserve the date of review and original source link.
+
+153
+00:18:52.319 --> 00:18:55.712
+If no further information is available, say so.
+
+154
+00:18:55.712 --> 00:19:06.738
+For your own skill development, use a separate historical investigation such as Sony Pictures to study resilience and data protection without treating it as fresh news.
+
+155
+00:19:06.738 --> 00:19:18.189
+Finally, prepare a two-minute customer-facing explanation: what happened at a high level, why the business should care, which controls are worth evaluating and how to measure success.
+
+156
+00:19:18.189 --> 00:19:23.278
+That is how an architect translates threat intelligence into responsible customer value.
+
+157
+00:19:23.278 --> 00:19:26.246
+Thank you for joining today's incident investigation.
