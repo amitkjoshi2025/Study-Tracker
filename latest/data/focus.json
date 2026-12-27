@@ -1,0 +1,85 @@
+{
+  "updated": "2026-12-26T07:27+00:00",
+  "focus": [
+    {
+      "title": "Infrastructure architecture: RFC 10101: Virtual Private Network (VPN) Prefix Outbound Route Filter (ORF) for BGP-4",
+      "focus": "Map the impact to availability, scale, operations and a measurable service KPI.",
+      "exercise": "Build a small EVE-NG topology; document baseline, failure behavior and rollback.",
+      "url": "https://www.rfc-editor.org/info/rfc10101/",
+      "source": "RFC Editor",
+      "date": "2026-12-16",
+      "item_id": "nded065851f11"
+    },
+    {
+      "title": "Security and resilience: CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+      "focus": "Prioritize attack-surface reduction, evidence, recovery and operational staffing.",
+      "exercise": "Draft a customer risk assessment, control matrix and PoC acceptance criteria.",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Advisories",
+      "date": "2026-12-23",
+      "item_id": "nf4d505633057"
+    },
+    {
+      "title": "Cloud and cloud security: RFC 10103: Supply Chain Integrity, Transparency, and Trust (SCITT) Reference APIs",
+      "focus": "Assess workload dependencies, landing-zone controls, recovery, data location and TCO.",
+      "exercise": "Sketch a landing zone and compare migration patterns, cost drivers and security controls.",
+      "url": "https://www.rfc-editor.org/info/rfc10103/",
+      "source": "RFC Editor",
+      "date": "2026-12-23",
+      "item_id": "n2eadd52acd10"
+    }
+  ],
+  "market_signals": [
+    {
+      "date": "2026-12-22",
+      "type": "market",
+      "domain": "ent",
+      "title": "Dell'Oro sees 6G RAN revenue nearing $30B by 2035",
+      "note": "Dell'Oro's December forecast trims cumulative 6G RAN revenue by about 5% and calls the path evolutionary, with the 6.4-8.4 GHz band playing a role like C-band did for 5G.",
+      "url": "https://www.delloro.com/newsroom/6g-ran-market-forecast-2035/",
+      "focus": "Map the impact to availability, scale, operations and a measurable service KPI."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "market",
+      "domain": "sec",
+      "title": "Arctic Wolf to buy RAD Security for AI agent control",
+      "note": "Arctic Wolf signed a deal, price undisclosed and not yet closed, to acquire RAD Security, which tracks which AI tools and agents staff use and what they do. It will become the fourth product family on Arctic Wolf's Aurora platform.",
+      "url": "https://dealroom.co/news/183832-arctic-wolf-to-buy-rad-security-to-lock-down-enterprise-ai-agents/",
+      "focus": "Prioritize attack-surface reduction, evidence, recovery and operational staffing."
+    }
+  ],
+  "topic_counts": {
+    "Threat Intelligence": 38,
+    "AI & Emerging Tech": 245,
+    "AWS": 95,
+    "FinOps": 43,
+    "Firewall & Network Security": 19,
+    "Vulnerabilities": 157,
+    "Ransomware & Malware": 34,
+    "Cryptography": 38,
+    "Identity": 45,
+    "Cloud Security": 58,
+    "Wireless & 5G": 27,
+    "AI Security": 75,
+    "SIEM, XDR & Hunting": 16,
+    "Architecture & Migration": 30,
+    "Serverless & IaC": 14,
+    "GRC & Compliance": 34,
+    "Automation": 5,
+    "Market & Presales": 38,
+    "Azure": 27,
+    "MPLS / Segment Routing": 3,
+    "Kubernetes & Containers": 18,
+    "TCP/IP & DNS": 7,
+    "Google Cloud": 12,
+    "Service Provider": 5,
+    "Data Center": 11,
+    "OSPF / IS-IS": 2,
+    "Switching": 3,
+    "BGP": 5,
+    "SD-WAN & SASE": 1
+  },
+  "cases": 9,
+  "statistics": 4
+}

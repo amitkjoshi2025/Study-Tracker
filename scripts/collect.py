@@ -1,6 +1,6 @@
 """Collects new reading and video items from the feeds in latest/sources.json.
 Writes latest/data/news.json. A source that fails keeps its earlier items."""
-import json, re, html, hashlib, time, calendar, datetime as dt, urllib.request
+import json, re, html, hashlib, time, calendar, datetime as dt, urllib.request, urllib.parse, os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import feedparser
@@ -48,7 +48,7 @@ def has(text, word):
 
 def topics_for(text, domain):
     text = text.lower()
-    return [t for t, words in CFG['topics'][domain].items() if any(has(text, w) for w in words)][:3]
+    return [t for t, words in CFG['topics'][domain].items() if any(has(text, w) for w in words)]
 
 def auto_domain(text, fallback='ent'):
     scores = {d: len(topics_for(text, d)) for d in ('ent', 'sec', 'cld')}
@@ -61,7 +61,8 @@ def make(url, title, source, kind, domain, date, text, fallback='ent', **extra):
     if domain == 'auto':
         domain = auto_domain(both, fallback)
     return dict(id='n' + hashlib.sha1(url.encode()).hexdigest()[:12], url=url, title=title[:220], source=source,
-                kind=kind, domain=domain, date=date, excerpt=excerpt(text), topics=topics_for(both, domain), **extra)
+                kind=kind, domain=domain, date=date, excerpt=excerpt(text), topics=topics_for(both, domain),
+                related_domains=[d for d in ('ent','sec','cld') if d != domain and topics_for(both,d)], **extra)
 
 def entry_date(e):
     t = e.get('published_parsed') or e.get('updated_parsed')
@@ -119,6 +120,23 @@ def channel_id(handle):
             return m.group(1)
     raise ValueError('channel id not found')
 
+def youtube_api(c, cid):
+    key=os.environ.get('YOUTUBE_API_KEY','')
+    if not key: return None
+    if not cid and c.get('handle','').startswith('@'):
+        params=urllib.parse.urlencode({'part':'id','forHandle':c['handle'],'key':key})
+        payload=json.loads(fetch('https://www.googleapis.com/youtube/v3/channels?'+params,1))
+        cid=next((x['id'] for x in payload.get('items',[])),None)
+    if not cid: return None
+    params=urllib.parse.urlencode({'part':'snippet','playlistId':'UU'+cid[2:],'maxResults':12,'key':key})
+    payload=json.loads(fetch('https://www.googleapis.com/youtube/v3/playlistItems?'+params,1))
+    found=[]
+    for entry in payload.get('items',[]):
+        sn=entry['snippet']; vid=sn.get('resourceId',{}).get('videoId')
+        if not vid or '#shorts' in sn.get('title','').lower(): continue
+        found.append(make('https://www.youtube.com/watch?v='+vid,sn['title'],c['name'],'video',c['domain'],sn.get('publishedAt','')[:10] or None,sn.get('description',''),video=vid))
+    return found[:8] if found else None
+
 def read_channel(c, known):
     name = c['name'] + ' (YouTube)'
     try:
@@ -156,6 +174,12 @@ def read_channel(c, known):
                               c['domain'], entry_date(e), e.get('summary', ''), video=vid))
         return name, found[:8], None
     except Exception as ex:
+        try:
+            found=youtube_api(c,c.get('id') or known.get(c.get('handle') or c.get('feed')))
+            if found: return name,found,None
+        except Exception:
+            # Never expose API key or URL in an error message.
+            return name, [], 'YouTube RSS and API fallback failed'
         return name, [], f'{type(ex).__name__}: {ex}'[:160]
 
 def age(i):
@@ -165,11 +189,16 @@ def pick(items, domain, days=10, limit=12):
     """Newest items that match a study topic, mixing sources and kinds."""
     pool = [i for i in items if i['domain'] == domain and i['kind'] != 'video' and age(i) <= days and i['excerpt']
             and 'sponsored' not in (i['title'] + i['excerpt']).lower()]
-    pool.sort(key=lambda i: (bool(i['topics']), i['date']), reverse=True)
-    out, per_source, per_kind = [], {}, {}
+    core=lambda i: any(t not in ('AI & Emerging Tech','Market & Presales') for t in i['topics'])
+    pool.sort(key=lambda i: (core(i), bool(i['topics']), i['date']), reverse=True)
+    out, per_source, per_kind, per_topic = [], {}, {}, {}
     for i in pool:
         if per_source.get(i['source'], 0) >= 2 or per_kind.get(i['kind'], 0) >= 7:
             continue
+        key=next((t for t in i['topics'] if t not in ('AI & Emerging Tech','Market & Presales')), 'General / emerging')
+        if per_topic.get(key,0)>=3:
+            continue
+        per_topic[key]=per_topic.get(key,0)+1
         out.append(i)
         per_source[i['source']] = per_source.get(i['source'], 0) + 1
         per_kind[i['kind']] = per_kind.get(i['kind'], 0) + 1
@@ -184,7 +213,8 @@ def main():
     with ThreadPoolExecutor(8) as ex:
         results = list(ex.map(read_feed, CFG['feeds']))
     results.append(read_kev())
-    results += [read_channel(c, known) for c in CFG['channels']]
+    with ThreadPoolExecutor(4) as ex:
+        results += list(ex.map(lambda c: read_channel(c, known), CFG['channels']))
 
     merged = dict(before)
     status = []
