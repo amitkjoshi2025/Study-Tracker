@@ -66,6 +66,8 @@ try:
             expect(page.get_by_role("heading", name="Microsoft Sentinel", exact=True)).to_be_visible()
             assert not errors, errors
             page.goto(f"http://127.0.0.1:{server.server_port}/latest/intelligence/presales.html")
+            expect(page.locator("#advanced h2")).to_have_text("Advanced 12-week track · experienced consulting professionals")
+            expect(page.locator("#advanced tbody tr")).to_have_count(12)
             presales = json.loads((root / "latest/intelligence/presales-resources.json").read_text())
             expect(page.locator("#daily article")).to_have_count(len(presales["daily"]))
             assert 5 <= len(presales["daily"]) <= 7
