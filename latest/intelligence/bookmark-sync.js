@@ -1,7 +1,7 @@
 'use strict';
 // Opt-in reuse of the existing browser-local tracker connection; private repo only.
 const SYNC_PREF='aj-intelligence-sync-enabled',SYNC_STATE='aj-intelligence-bookmark-records-v1',SYNC_PATH='intelligence/bookmarks-v1.json';
-let records={},syncBusy=false,syncTimer,syncMessage='Not enabled';
+let records={},syncBusy=false,syncPending=false,syncTimer,syncMessage='Not enabled';
 try{records=JSON.parse(localStorage.getItem(SYNC_STATE)||'{}')||{}}catch{}
 const isEnabled=()=>localStorage.getItem(SYNC_PREF)==='yes';
 function syncPanel(){return '<section class="section card"><h3>Private repository bookmark sync</h3><p class="muted">Optional: reuse the existing tracker connection on this device. Only your intelligence bookmarks and deletion timestamps are stored in a separate file of your verified private repository. No credentials are copied to that file.</p><p id="syncStatus">'+esc(syncMessage)+'</p><div class="actions"><button id="toggleSync">'+(isEnabled()?'Disable sync':'Enable sync')+'</button><button id="syncNow" '+(!isEnabled()?'disabled':'')+'>Sync now</button><a href="../../">Manage tracker connection</a></div></section>'}
@@ -16,7 +16,7 @@ function reconcile(remote){
  saved=result;localStorage.setItem('aj-intelligence-library-v1',JSON.stringify(saved));localStorage.setItem(SYNC_STATE,JSON.stringify(records));
 }
 async function syncBookmarks(){
- if(!isEnabled()||syncBusy)return;
+ if(!isEnabled())return;if(syncBusy){syncPending=true;return;}
  const c=syncConfig();if(!c){statusSync('Connect the private data repository under the existing tracker’s Backup & sync first.');return}
  syncBusy=true;statusSync('Syncing…');
  try{
@@ -38,7 +38,7 @@ async function syncBookmarks(){
    if(w.ok){statusSync('Bookmarks synced.');break}
    if(![409,422].includes(w.status)||attempt===2)throw Error('Sync conflict or write permission unavailable. Local data retained.');
   }
- }catch(e){statusSync('Sync unavailable: '+e.message)}finally{syncBusy=false;if(view==='My Library')render()}
+ }catch(e){statusSync('Sync unavailable: '+e.message)}finally{syncBusy=false;if(view==='My Library')render();if(syncPending){syncPending=false;setTimeout(syncBookmarks,250)}}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='toggleSync'){if(isEnabled()){localStorage.removeItem(SYNC_PREF);statusSync('Sync disabled; local bookmarks retained.');render()}else{if(!syncConfig()){statusSync('Connect the existing tracker first.');return}localStorage.setItem(SYNC_PREF,'yes');render();syncBookmarks()}}else if(b.id==='syncNow')syncBookmarks()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&isEnabled())syncBookmarks()});

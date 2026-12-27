@@ -55,6 +55,16 @@ try:
             expect(page.locator(".cyber-card details").first).to_have_attribute("open", "")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "Cyber page overflows"
             assert not errors, errors
+            page.goto(f"http://127.0.0.1:{server.server_port}/latest/intelligence/cybersecurity/incidents/")
+            expect(page.get_by_role("heading", name="Incident investigations", exact=True)).to_be_visible()
+            assert 1 <= page.locator(".incident-card").count() <= 3
+            page.get_by_role("button", name="Historical lessons").click()
+            expect(page.get_by_role("heading", name="Sony Pictures Entertainment")).to_be_visible()
+            page.get_by_role("button", name="Follow-up queue").click()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "Incident page overflows"
+            page.goto(f"http://127.0.0.1:{server.server_port}/latest/intelligence/oem.html")
+            expect(page.get_by_role("heading", name="Microsoft Sentinel", exact=True)).to_be_visible()
+            assert not errors, errors
             page.close()
         browser.close()
 finally:

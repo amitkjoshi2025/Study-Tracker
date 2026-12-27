@@ -1,0 +1,106 @@
+{
+  "reviewed": "2026-12-27",
+  "incidents": [
+    {
+      "id": "nexi-2026-12",
+      "organization": "Nexi",
+      "aliases": [
+        "Nexi"
+      ],
+      "vertical": "BFSI / payments",
+      "first_report": "2026-12-21",
+      "last_reviewed": "2026-12-27",
+      "profile": "payment",
+      "evidence_level": "Organization statement",
+      "facts": "Nexi's 25 December clarification says card data associated with approximately 42,000 transactions was affected and affected customers and payment schemes had been notified. Strong customer authentication can limit transaction misuse where it applies.",
+      "unknowns": "The statement does not establish the initial access mechanism, exact technical sequence or incident-specific detection signals. The number of transactions is not a count of affected people.",
+      "sources": [
+        {
+          "date": "2026-12-25",
+          "publisher": "Nexi",
+          "type": "Primary statement",
+          "url": "https://www.nexigroup.com/content/dam/corp/downloads/media/press-release/2026/2026-12-25-pr-press-note.pdf",
+          "finding": "Clarified affected transaction data and notifications."
+        }
+      ]
+    },
+    {
+      "id": "orlando-health-2026-12",
+      "organization": "Orlando Health",
+      "aliases": [
+        "Orlando Health"
+      ],
+      "vertical": "Healthcare",
+      "first_report": "2026-12-23",
+      "last_reviewed": "2026-12-27",
+      "profile": "availability",
+      "evidence_level": "Organization statement",
+      "facts": "Orlando Health said it deliberately disconnected selected technology systems to protect patients and staff. Its 26 December update said it believed the incident was contained and was working with consultants on assurance before restoration planning; emergency rooms in Florida remained open.",
+      "unknowns": "Initial access, exact root cause, scope of any data theft and definitive technical indicators are not established by the cited organization update. Containment is the organization's assessment, not independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-26",
+          "publisher": "Orlando Health",
+          "type": "Primary statement",
+          "url": "https://www.orlandohealth.com/updates",
+          "finding": "Reported containment assessment and planned restoration verification."
+        }
+      ]
+    },
+    {
+      "id": "supre-2026-12",
+      "organization": "Supré",
+      "aliases": [
+        "Supré",
+        "Supre"
+      ],
+      "vertical": "Retail / ecommerce",
+      "first_report": "2026-12-24",
+      "last_reviewed": "2026-12-27",
+      "profile": "web-payment",
+      "evidence_level": "Media quoting organization",
+      "facts": "Media reporting quoting Supré says unauthorized activity involving an external website analytics service could have captured information entered during online checkout. Potential exposure concerns payment card data and personal information.",
+      "unknowns": "No independent forensic report is linked here. How the external service became involved, the exact scope and incident-specific technical indicators remain unverified.",
+      "sources": [
+        {
+          "date": "2026-12-25",
+          "publisher": "SBS News",
+          "type": "Secondary reporting quoting organization",
+          "url": "https://www.sbs.com.au/news/article/supre-apologises-after-possible-breach-of-tens-of-thousands-of-customer-payment-card-details/u1yz7i70v",
+          "finding": "Reported the retailer's account of third-party analytics involvement."
+        },
+        {
+          "date": "2026-12-25",
+          "publisher": "7NEWS",
+          "type": "Secondary reporting quoting organization",
+          "url": "https://7news.com.au/news/cyber-attack/more-than-30000-supr-customers-caught-up-in-card-skimming-cyberattack-c-23339727",
+          "finding": "Reported potential exposure of checkout information."
+        }
+      ]
+    },
+    {
+      "id": "sony-pictures-2014",
+      "organization": "Sony Pictures Entertainment",
+      "aliases": [
+        "Sony Pictures"
+      ],
+      "vertical": "Media / entertainment",
+      "first_report": "2014-12-19",
+      "last_reviewed": "2026-12-27",
+      "profile": "destructive",
+      "evidence_level": "Government investigation",
+      "historical": true,
+      "facts": "The FBI's December 2014 investigation update confirmed a destructive intrusion involving data theft, widespread system damage and major operational disruption. The FBI attributed the incident to North Korea.",
+      "unknowns": "The cited public update does not establish a complete initial-access sequence. The defensive lessons below are recommendations, not claims about controls Sony had or lacked.",
+      "sources": [
+        {
+          "date": "2014-12-19",
+          "publisher": "FBI",
+          "type": "Primary government investigation",
+          "url": "https://www.fbi.gov/news/press-releases/update-on-sony-investigation",
+          "finding": "Confirmed data theft, destructive malware and business disruption."
+        }
+      ]
+    }
+  ]
+}

@@ -32,6 +32,7 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - run: python scripts/intelligence.py
       - run: python scripts/daily_intelligence.py
+      - run: python scripts/incident_watch.py
       - name: Decide whether to make videos (Sundays, when asked, or when missing)
         id: v
         env:
@@ -49,6 +50,8 @@ jobs:
             export PIPER_VOICE="$RUNNER_TEMP/voices/en_US-ljspeech-medium.onnx"
           fi
           # Daily security briefing first; legacy domain videos remain weekly.
+          python -c 'import json, pathlib, sys; p=pathlib.Path("latest/video/incidents.json"); sys.exit(0 if p.exists() and json.loads(p.read_text())["made"] == json.loads(pathlib.Path("latest/data/incidents.json").read_text())["date"] else 1)' && SAME=1 || SAME=0
+          if [ "$SAME" = 0 ] || [ "${{ inputs.videos }}" = true ]; then python scripts/incident_video.py; fi
           python scripts/cyber_video.py
           if [ "${{ steps.v.outputs.make }}" = 1 ]; then
             python scripts/video.py

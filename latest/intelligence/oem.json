@@ -1,0 +1,15 @@
+{
+  "reviewed":"2026-12-27",
+  "scope":"Security operations platform shortlist; no ranking or pricing inferred.",
+  "products":[
+    {"vendor":"Microsoft","product":"Microsoft Sentinel","documented":"Cloud-native SIEM; collects multi-environment telemetry, detection, hunting, investigation, response and automation.","source":"https://learn.microsoft.com/en-us/azure/sentinel/overview/","fit":"Evaluate when Microsoft identity, security or Azure services are already prominent; test non-Microsoft sources.","validate":"Connector support, data residency, retention, ingestion costs, detection coverage, response permissions and licensing."},
+    {"vendor":"Cisco / Splunk","product":"Splunk Enterprise Security","documented":"SIEM with detection, investigation, response, SOAR and behavior analytics across security data; features depend on edition.","source":"https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions/overview-of-splunk-enterprise-security-editions","fit":"Evaluate where varied on-premises and cloud log sources, existing Splunk skills or custom analytics matter.","validate":"Edition features, ingestion or workload pricing, data onboarding effort, retention, deployment operations and analyst workflow."},
+    {"vendor":"Palo Alto Networks","product":"Cortex XSIAM","documented":"Unified SOC platform with analytics, centralized telemetry, threat intelligence, incident management and automation.","source":"https://www.paloaltonetworks.com/cortex/cortex-xsiam","fit":"Evaluate where customer wants integrated endpoint and SOC workflows and consolidation of security tooling.","validate":"Supported third-party sources, migration scope, endpoints and integrations, approval controls, licensing and operational readiness."}
+  ],
+  "poc":[
+    "Use identical, authorized synthetic test events and business use cases across products.",
+    "Measure log freshness, collection completeness, incident triage time and false-positive handling.",
+    "Test human approval and auditability for response actions; verify least privilege.",
+    "Compare deployment, ongoing support, integration, retention, training, and exit costs using actual quotations."
+  ]
+}

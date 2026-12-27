@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-27",
+  "updated": "2026-12-27T05:21+00:00",
+  "editorial_reviewed": "2026-12-27",
+  "daily_ids": [
+    "orlando-health-2026-12",
+    "nexi-2026-12",
+    "supre-2026-12"
+  ],
+  "followup_ids": [],
+  "records": [
+    {
+      "id": "nexi-2026-12",
+      "organization": "Nexi",
+      "aliases": [
+        "Nexi"
+      ],
+      "vertical": "BFSI / payments",
+      "first_report": "2026-12-21",
+      "last_reviewed": "2026-12-27",
+      "profile": "payment",
+      "evidence_level": "Organization statement",
+      "facts": "Nexi's 25 December clarification says card data associated with approximately 42,000 transactions was affected and affected customers and payment schemes had been notified. Strong customer authentication can limit transaction misuse where it applies.",
+      "unknowns": "The statement does not establish the initial access mechanism, exact technical sequence or incident-specific detection signals. The number of transactions is not a count of affected people.",
+      "sources": [
+        {
+          "date": "2026-12-25",
+          "publisher": "Nexi",
+          "type": "Primary statement",
+          "url": "https://www.nexigroup.com/content/dam/corp/downloads/media/press-release/2026/2026-12-25-pr-press-note.pdf",
+          "finding": "Clarified affected transaction data and notifications."
+        }
+      ],
+      "related_reports": [
+        {
+          "date": "2026-12-26",
+          "publisher": "The Hacker News",
+          "type": "Feed report; not independently verified",
+          "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+          "finding": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers.",
+          "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs"
+        }
+      ],
+      "reviews": [],
+      "next_check": "2026-12-28",
+      "defense": {
+        "name": "Payment data exposure",
+        "boundary": "Transaction processing, privileged access and payment-data storage",
+        "prevent": "Minimize retained payment data; tokenize where appropriate; enforce strong authentication for privileged access; separate payment systems; validate third-party access and encryption key governance.",
+        "signals": "Unusual privileged access to payment systems, unexpected bulk data retrieval, abnormal service-account activity or changes to policy and logging.",
+        "telemetry": "Identity and access logs, payment application audit records, database monitoring, network egress and fraud monitoring.",
+        "response": "Preserve audit evidence, isolate affected access with business-owner approval, coordinate fraud monitoring with payment partners, validate containment and restore trusted services.",
+        "question": "Which payment services and sensitive data stores are critical, and can their access and retrieval activity be independently audited?",
+        "kpi": "Coverage of payment-data access logs, time to triage unusual access, time to notify accountable stakeholders, recovery verification."
+      },
+      "latest_report": "2026-12-26"
+    },
+    {
+      "id": "orlando-health-2026-12",
+      "organization": "Orlando Health",
+      "aliases": [
+        "Orlando Health"
+      ],
+      "vertical": "Healthcare",
+      "first_report": "2026-12-23",
+      "last_reviewed": "2026-12-27",
+      "profile": "availability",
+      "evidence_level": "Organization statement",
+      "facts": "Orlando Health said it deliberately disconnected selected technology systems to protect patients and staff. Its 26 December update said it believed the incident was contained and was working with consultants on assurance before restoration planning; emergency rooms in Florida remained open.",
+      "unknowns": "Initial access, exact root cause, scope of any data theft and definitive technical indicators are not established by the cited organization update. Containment is the organization's assessment, not independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-26",
+          "publisher": "Orlando Health",
+          "type": "Primary statement",
+          "url": "https://www.orlandohealth.com/updates",
+          "finding": "Reported containment assessment and planned restoration verification."
+        }
+      ],
+      "related_reports": [
+        {
+          "date": "2026-12-26",
+          "publisher": "BleepingComputer",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+          "finding": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. [...]",
+          "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack"
+        }
+      ],
+      "reviews": [],
+      "next_check": "2026-12-30",
+      "defense": {
+        "name": "Critical service disruption",
+        "boundary": "Clinical or critical application availability, trust boundaries and recovery readiness",
+        "prevent": "Segment critical workloads, require strong access controls, maintain tested isolated backups, use risk-based patching and exercise service-specific downtime procedures.",
+        "signals": "Unusual service failures, unexpected identity or endpoint alerts, loss of monitoring visibility and abnormal privileged changes affecting critical services.",
+        "telemetry": "Endpoint detection, identity logs, service availability monitoring, network telemetry and backup health records.",
+        "response": "Coordinate with service and safety owners, preserve evidence, limit affected connections safely, use approved continuity procedures, validate clean recovery and restore according to service priority.",
+        "question": "Which workflows must continue safely during technology outages, and when was recovery last exercised with business owners?",
+        "kpi": "Critical-service monitoring coverage, time to acknowledge an alert, recovery objective fulfillment and tested restoration rate."
+      },
+      "latest_report": "2026-12-26"
+    },
+    {
+      "id": "supre-2026-12",
+      "organization": "Supré",
+      "aliases": [
+        "Supré",
+        "Supre"
+      ],
+      "vertical": "Retail / ecommerce",
+      "first_report": "2026-12-24",
+      "last_reviewed": "2026-12-27",
+      "profile": "web-payment",
+      "evidence_level": "Media quoting organization",
+      "facts": "Media reporting quoting Supré says unauthorized activity involving an external website analytics service could have captured information entered during online checkout. Potential exposure concerns payment card data and personal information.",
+      "unknowns": "No independent forensic report is linked here. How the external service became involved, the exact scope and incident-specific technical indicators remain unverified.",
+      "sources": [
+        {
+          "date": "2026-12-25",
+          "publisher": "SBS News",
+          "type": "Secondary reporting quoting organization",
+          "url": "https://www.sbs.com.au/news/article/supre-apologises-after-possible-breach-of-tens-of-thousands-of-customer-payment-card-details/u1yz7i70v",
+          "finding": "Reported the retailer's account of third-party analytics involvement."
+        },
+        {
+          "date": "2026-12-25",
+          "publisher": "7NEWS",
+          "type": "Secondary reporting quoting organization",
+          "url": "https://7news.com.au/news/cyber-attack/more-than-30000-supr-customers-caught-up-in-card-skimming-cyberattack-c-23339727",
+          "finding": "Reported potential exposure of checkout information."
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2026-12-31",
+      "defense": {
+        "name": "Web checkout / third-party risk",
+        "boundary": "Browser checkout, approved scripts and external service dependencies",
+        "prevent": "Maintain an inventory of authorized checkout scripts and third-party providers, review necessity and permissions, apply restrictive browser security policy, and monitor integrity of payment pages.",
+        "signals": "Unapproved changes to payment-page content, unexpected external connections, unexpected script inventory changes or disruptions to integrity monitoring.",
+        "telemetry": "Web application change records, content integrity monitoring, browser security reports, egress metadata and supplier incident notifications.",
+        "response": "Coordinate safe isolation of suspect dependencies with the ecommerce owner, preserve web and change evidence, verify clean deployment and coordinate customer and payment-provider communication.",
+        "question": "Who owns checkout-page integrity, and can the customer prove that every active third-party script is authorized?",
+        "kpi": "Percentage of checkout scripts inventoried, time to detect unauthorized changes, integrity monitoring coverage, recovery test completion."
+      },
+      "latest_report": "2026-12-25"
+    },
+    {
+      "id": "sony-pictures-2014",
+      "organization": "Sony Pictures Entertainment",
+      "aliases": [
+        "Sony Pictures"
+      ],
+      "vertical": "Media / entertainment",
+      "first_report": "2014-12-19",
+      "last_reviewed": "2026-12-27",
+      "profile": "destructive",
+      "evidence_level": "Government investigation",
+      "historical": true,
+      "facts": "The FBI's December 2014 investigation update confirmed a destructive intrusion involving data theft, widespread system damage and major operational disruption. The FBI attributed the incident to North Korea.",
+      "unknowns": "The cited public update does not establish a complete initial-access sequence. The defensive lessons below are recommendations, not claims about controls Sony had or lacked.",
+      "sources": [
+        {
+          "date": "2014-12-19",
+          "publisher": "FBI",
+          "type": "Primary government investigation",
+          "url": "https://www.fbi.gov/news/press-releases/update-on-sony-investigation",
+          "finding": "Confirmed data theft, destructive malware and business disruption."
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "defense": {
+        "name": "Destructive intrusion and data loss",
+        "boundary": "Administrative trust, endpoint resilience, sensitive data and recovery systems",
+        "prevent": "Enforce privileged-access governance and segmentation, maintain isolated immutable backups, monitor critical changes, and test restoration from clean recovery environments.",
+        "signals": "Unexpected mass service or file failures, unusual privileged changes, endpoint protection disruptions, suspicious access to recovery infrastructure, and unexplained outbound transfers.",
+        "telemetry": "Endpoint, identity, backup administration, file access audit and network egress monitoring.",
+        "response": "Escalate to incident leadership, preserve forensic evidence, isolate affected environments with operations approval, maintain business communications and validate recovery independently.",
+        "question": "Can the organization recover if both production and ordinary administrative systems become untrusted?",
+        "kpi": "Verified restore coverage, privileged-access logging, mean time to contain, recovery time and integrity validation."
+      }
+    },
+    {
+      "id": "candidate-2b6c1a7465f4",
+      "organization": "Singapore healthcare data",
+      "aliases": [
+        "Singapore healthcare data"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-24",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack. [...]",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-24",
+          "publisher": "BleepingComputer",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+          "finding": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack. [...]",
+          "title": "Singapore healthcare data breach impacts 1.1 million people"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2026-12-31",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-24"
+    },
+    {
+      "id": "candidate-6512516857a0",
+      "organization": "KFC Japan warns of data",
+      "aliases": [
+        "KFC Japan warns of data"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-24",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users. [...]",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-24",
+          "publisher": "BleepingComputer",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
+          "finding": "KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users. [...]",
+          "title": "KFC Japan warns of data breach affecting up to 17.45 million customers"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2026-12-31",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-24"
+    },
+    {
+      "id": "candidate-c2639870da3f",
+      "organization": "ScyllaDB Cloud",
+      "aliases": [
+        "ScyllaDB Cloud"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-24",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. A threat actor exploited a zero-day vulnerability and gained access to ScyllaDB’s development, CI/CD, and production environments.",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-24",
+          "publisher": "SecurityWeek",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
+          "finding": "A threat actor exploited a zero-day vulnerability and gained access to ScyllaDB’s development, CI/CD, and production environments.",
+          "title": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2026-12-31",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-24"
+    }
+  ],
+  "guidance": [
+    {
+      "title": "NIST Incident Response CSF 2.0",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+  ]
+}
