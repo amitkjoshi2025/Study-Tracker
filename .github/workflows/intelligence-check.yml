@@ -1,0 +1,42 @@
+name: Validate Knowledge Intelligence
+on:
+  pull_request:
+    paths:
+      - 'latest/intelligence/**'
+      - 'latest/data/focus.json'
+      - 'scripts/**'
+      - 'tests/intelligence_smoke.py'
+      - '.github/workflows/intelligence-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m compileall -q scripts tests
+      - run: node --check latest/intelligence/intelligence.js
+      - run: python scripts/intelligence.py
+      - run: python tests/intelligence_smoke.py
+      - name: Validate narrated video generation
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng
+          python scripts/focus_video.py
+          ffprobe -v error -show_entries stream=codec_type,codec_name -of json latest/video/focus.mp4
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('latest/video')
+          meta = json.loads((p/'focus.json').read_text())
+          assert meta['seconds'] > 0 and len(meta['chapters']) > 3
+          assert (p/'focus.mp4').stat().st_size > 10000
+          assert (p/'focus.vtt').read_text().startswith('WEBVTT')
+          PY

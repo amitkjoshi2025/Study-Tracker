@@ -10,7 +10,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["scripts/**", "latest/sources.json", ".github/workflows/latest.yml"]
+    paths: ["scripts/**", "latest/sources.json", "latest/intelligence/catalog.json", ".github/workflows/latest.yml"]
 permissions:
   contents: write
   pages: write
@@ -28,12 +28,15 @@ jobs:
           python-version: "3.12"
       - run: pip install feedparser
       - run: python scripts/collect.py
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      - run: python scripts/intelligence.py
       - name: Decide whether to make videos (Sundays, when asked, or when missing)
         id: v
         env:
           ASKED: ${{ inputs.videos }}
         run: |
-          if [ "$(date -u +%u)" = 7 ] && [ "${{ github.event_name }}" = schedule ] || [ "$ASKED" = true ] || [ ! -f latest/video/sec.mp4 ]; then echo "make=1" >> "$GITHUB_OUTPUT"; fi
+          if [ "$(date -u +%u)" = 7 ] && [ "${{ github.event_name }}" = schedule ] || [ "$ASKED" = true ] || [ ! -f latest/video/sec.mp4 ] || [ ! -f latest/video/focus.mp4 ]; then echo "make=1" >> "$GITHUB_OUTPUT"; fi
       - name: Make briefing videos
         if: steps.v.outputs.make == '1'
         continue-on-error: true
@@ -46,6 +49,7 @@ jobs:
             export PIPER_VOICE="$RUNNER_TEMP/voices/en_US-ljspeech-medium.onnx"
           fi
           python scripts/video.py
+          python scripts/focus_video.py
       - name: Save and publish
         env:
           GH_TOKEN: ${{ github.token }}
