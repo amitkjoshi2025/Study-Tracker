@@ -1,0 +1,25 @@
+name: Publish Presales Academy
+on:
+  push:
+    branches: [main]
+    paths:
+      - "latest/intelligence/presales.html"
+      - "latest/intelligence/presales-resources.json"
+      - "latest/intelligence/index.html"
+      - ".github/workflows/publish-presales.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+concurrency:
+  group: publish-presales
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request GitHub Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
