@@ -65,6 +65,24 @@ try:
             page.goto(f"http://127.0.0.1:{server.server_port}/latest/intelligence/oem.html")
             expect(page.get_by_role("heading", name="Microsoft Sentinel", exact=True)).to_be_visible()
             assert not errors, errors
+            page.goto(f"http://127.0.0.1:{server.server_port}/latest/intelligence/presales.html")
+            presales = json.loads((root / "latest/intelligence/presales-resources.json").read_text())
+            expect(page.locator("#daily article")).to_have_count(len(presales["daily"]))
+            assert 5 <= len(presales["daily"]) <= 7
+            expect(page.locator("#resources article")).to_have_count(len(presales["sources"]))
+            expect(page.locator("#questions article")).to_have_count(13)
+            page.locator("#daily input").first.check()
+            expect(page.locator("#progress")).to_contain_text("1 of")
+            page.locator("#category").select_option("Job intelligence")
+            expect(page.locator("#resources article")).to_have_count(sum(s["category"]=="Job intelligence" for s in presales["sources"]))
+            page.locator("#role").select_option("Presales leader")
+            assert page.locator("#questions article").count() < 13
+            page.locator("#questions textarea").first.fill("Practice answer")
+            page.reload()
+            expect(page.locator("#daily input").first).to_be_checked()
+            expect(page.locator("#questions textarea").first).to_have_value("Practice answer")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "Presales page overflows"
+            assert not errors, errors
             page.close()
         browser.close()
 finally:
