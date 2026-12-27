@@ -18,11 +18,16 @@ try:
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.goto(f"http://127.0.0.1:{server.server_port}/latest/intelligence/")
+            expect(page.get_by_role("heading", name="Daily intelligence shortlist")).to_be_visible()
+            expect(page.locator(".daily-column")).to_have_count(3)
+            for column in page.locator(".daily-column").all():
+                assert 5 <= column.locator(".daily-item").count() <= 7
             expect(page.get_by_role("heading", name="Focus for your architecture role")).to_be_visible()
             for view, heading in [
                 ("Market & Technology", "Market radar"),
                 ("Case Studies", f"{len(catalog['cases'])} matching case studies"),
                 ("Statistics", "Published market and risk evidence"),
+                ("Presales Toolkit", "Presales, sales & marketing toolkit"),
                 ("My Library", "Saved resources"),
                 ("Source Health", "Last collection health"),
             ]:
@@ -41,8 +46,18 @@ try:
             expect(page.locator("tbody tr")).to_have_count(len(catalog["verticals"]) * len(catalog["segments"]))
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "Page overflows viewport"
             assert not errors, errors
+            page.goto(f"http://127.0.0.1:{server.server_port}/latest/intelligence/cybersecurity/")
+            expect(page.get_by_role("heading", name="Top 5 known-exploited vulnerabilities")).to_be_visible()
+            assert 1 <= page.locator(".cyber-card").count() <= 5
+            page.get_by_role("button", name="Top 10", exact=True).click()
+            assert 1 <= page.locator(".cyber-card").count() <= 10
+            page.locator(".cyber-card summary").first.click()
+            expect(page.locator(".cyber-card details").first).to_have_attribute("open", "")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "Cyber page overflows"
+            assert not errors, errors
             page.close()
         browser.close()
 finally:
     server.shutdown()
 print("Desktop and mobile portal smoke tests passed.")
+

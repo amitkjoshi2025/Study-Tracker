@@ -31,6 +31,7 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - run: python scripts/intelligence.py
+      - run: python scripts/daily_intelligence.py
       - name: Decide whether to make videos (Sundays, when asked, or when missing)
         id: v
         env:
@@ -38,7 +39,6 @@ jobs:
         run: |
           if [ "$(date -u +%u)" = 7 ] && [ "${{ github.event_name }}" = schedule ] || [ "$ASKED" = true ] || [ ! -f latest/video/sec.mp4 ] || [ ! -f latest/video/focus.mp4 ]; then echo "make=1" >> "$GITHUB_OUTPUT"; fi
       - name: Make briefing videos
-        if: steps.v.outputs.make == '1'
         continue-on-error: true
         run: |
           sudo apt-get update -qq
@@ -48,8 +48,12 @@ jobs:
           if python -m piper.download_voices en_US-ljspeech-medium --data-dir "$RUNNER_TEMP/voices"; then
             export PIPER_VOICE="$RUNNER_TEMP/voices/en_US-ljspeech-medium.onnx"
           fi
-          python scripts/video.py
-          python scripts/focus_video.py
+          # Daily security briefing first; legacy domain videos remain weekly.
+          python scripts/cyber_video.py
+          if [ "${{ steps.v.outputs.make }}" = 1 ]; then
+            python scripts/video.py
+            python scripts/focus_video.py
+          fi
       - name: Save and publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -61,3 +65,4 @@ jobs:
           git commit -qm "Update latest reading and videos"
           git pull --rebase -q && git push -q
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
