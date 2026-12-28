@@ -69,7 +69,7 @@ try:
             presales = json.loads((root / "latest/intelligence/presales-intelligence.json").read_text())
             expect(page.locator("#edition")).to_have_text(presales["reviewed"])
             for section in ("market", "rfx", "standards"):
-                expect(page.locator(f"#{section} article")).to_have_count(min(7, len(presales[section])))
+                expect(page.locator(f"#{section} article")).to_have_count(min(7, sum(not x.get('archive', False) for x in presales[section])))
             expect(page.locator("#documents article")).to_have_count(len(presales["rfx"]))
             page.locator("#type").select_option("RFP")
             expect(page.locator("#documents article")).to_have_count(sum(s["type"] == "RFP" for s in presales["rfx"]))
@@ -77,6 +77,14 @@ try:
             page.locator("#search").fill("GCP")
             expect(page.locator("#documents article")).to_have_count(1)
             page.locator("#search").fill("")
+            page.locator("#scale").select_option("Small / local IT scope")
+            expect(page.locator("#documents article")).to_have_count(sum(s.get("scale") == "Small / local IT scope" for s in presales["rfx"]))
+            page.locator("#scale").select_option("")
+            page.locator("#type").select_option("Pre-bid Q&A")
+            expect(page.locator("#documents article")).to_have_count(1)
+            page.locator("#documents summary").first.click()
+            expect(page.locator("#documents .questions")).to_be_visible()
+            page.locator("#type").select_option("")
             expect(page.locator("#matrix tr")).to_have_count(len(presales["verticals"]))
             expect(page.locator("#rfx article").first.get_by_text("Original RFx document (PDF)")).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "Presales page overflows"
