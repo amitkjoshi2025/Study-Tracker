@@ -5,7 +5,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 from video import ROOT, OUT, slide, speak
-from narration import AUDIO_FILTER, voice_info, reset_voice_usage
+from narration import AUDIO_FILTER, voice_info, reset_voice_usage, speak_dialogue
+from story import transcript
 def cue(s):
     ms=round(s*1000)
     return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02}.{ms%1000:03}'
@@ -30,9 +31,12 @@ def main():
             png,wav=tmp/f'{no:02}.png',tmp/f'{no:02}.wav'
             slide(png,'ent',title,body,foot,str(no+1))
             narration=title+'. '+body
-            secs=speak(narration,wav)
-            chapters.append({'at':round(total),'title':title})
-            captions.extend([str(no+1),cue(total)+' --> '+cue(total+secs),narration,''])
+            secs,turns=speak_dialogue('focus',title,narration,no,no==len(rows)-1,wav)
+            chapters.append({'at':round(total),'title':title,'transcript':transcript(turns)})
+            cursor=total
+            for role,sentence,duration in turns:
+                captions.extend([str(len(captions)//4+1),cue(cursor)+' --> '+cue(cursor+duration),role+': '+sentence,''])
+                cursor+=duration
             parts.append((png,wav,secs));total+=secs
         (tmp/'v.txt').write_text(''.join(f"file '{p}'\nduration {s:.3f}\n" for p,_,s in parts)+f"file '{parts[-1][0]}'\n")
         (tmp/'a.txt').write_text(''.join(f"file '{w}'\n" for _,w,_ in parts))

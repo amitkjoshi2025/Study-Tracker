@@ -9,7 +9,8 @@ OUT = ROOT / 'latest/video'
 NAMES = {'ent': 'Enterprise Infrastructure', 'sec': 'Security', 'cld': 'Cloud and Cloud Security'}
 MIN_S, MAX_S = 185, 285
 W, H = 1280, 720
-from narration import VOICE, speak, speakable, voice_info, reset_voice_usage, AUDIO_FILTER
+from narration import VOICE, speak, speakable, voice_info, reset_voice_usage, AUDIO_FILTER, speak_dialogue
+from story import transcript
 
 def font(size, bold=False):
     name = 'DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf'
@@ -64,9 +65,9 @@ def build(domain):
         nonlocal total
         png, wav = tmp / f'{n:02}.png', tmp / f'{n:02}.wav'
         slide(png, domain, **kw)
-        secs = speak(narration, wav)
+        secs, turns = speak_dialogue('weekly',label,narration,n,n==99,wav)
         parts.append((png, wav, secs))
-        chapters.append(dict(at=round(total), title=label))
+        chapters.append(dict(at=round(total), title=label, transcript=transcript(turns)))
         total += secs
         return secs
 
@@ -93,7 +94,8 @@ def build(domain):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(tmp / 'v.txt'),
                     '-f', 'concat', '-safe', '0', '-i', str(tmp / 'a.txt'), '-vf', 'fps=5,format=yuv420p',
                     '-c:v', 'libx264', '-tune', 'stillimage', '-crf', '30', '-af', AUDIO_FILTER, '-ar', '44100', '-c:a', 'aac', '-ac', '1', '-b:a', '64k',
-                    '-t', f'{total:.2f}', '-movflags', '+faststart', str(OUT / f'{domain}.mp4')], check=True)
+                    '-t', f'{total:.2f}', '-movflags', '+faststart', str(tmp / f'{domain}.mp4')], check=True)
+    shutil.copyfile(tmp / f'{domain}.mp4', OUT / f'{domain}.mp4')
     (OUT / f'{domain}.json').write_text(json.dumps(dict(made=dt.date.today().isoformat(), seconds=round(total), voice=voice_info(), chapters=chapters)))
     print(domain, f'{total:.0f}s', (OUT / f'{domain}.mp4').stat().st_size // 1024, 'KB')
     shutil.rmtree(tmp)

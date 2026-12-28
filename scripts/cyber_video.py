@@ -3,7 +3,8 @@ import json, re, subprocess, tempfile, shutil
 from pathlib import Path
 from PIL import Image, ImageDraw
 from video import ROOT, OUT, font, wrap, speak, plain
-from narration import AUDIO_FILTER, voice_info, reset_voice_usage
+from narration import AUDIO_FILTER, voice_info, reset_voice_usage, speak_dialogue
+from story import transcript
 from focus_video import cue
 
 def clip(s,n=350):
@@ -49,12 +50,15 @@ def build(data):
         # Sentence-sized captions avoid one long cue per chapter; time aligned to actual speech files.
         for n,(title,points,foot,narration) in enumerate(rows):
             png=tmp/f'{n:02}.png';visual(png,title,points,foot,n+1,len(rows))
-            chapters.append(dict(at=round(total),title=title))
-            sentences=re.split(r'(?<=[.!?])\s+(?=[A-Z])',narration)
-            for k,sentence in enumerate(sentences):
-                wav=tmp/f'{n:02}-{k:02}.wav'
-                secs=speak(sentence,wav);parts.append((png,wav,secs))
-                captions.extend([str(len(parts)),cue(total)+' --> '+cue(total+secs),sentence,'']);total+=secs
+            wav=tmp/f'{n:02}.wav'
+            seconds,turns=speak_dialogue('cyber',title,narration,n,n==len(rows)-1,wav)
+            chapters.append(dict(at=round(total),title=title,transcript=transcript(turns)))
+            parts.append((png,wav,seconds))
+            cursor=total
+            for role,sentence,secs in turns:
+                captions.extend([str(len(captions)//4+1),cue(cursor)+' --> '+cue(cursor+secs),role+': '+sentence,''])
+                cursor+=secs
+            total+=seconds
         (tmp/'v.txt').write_text(''.join(f"file '{p}'\nduration {s:.3f}\n" for p,_,s in parts)+f"file '{parts[-1][0]}'\n")
         (tmp/'a.txt').write_text(''.join(f"file '{w}'\n" for _,w,_ in parts))
         output=tmp/'cyber.mp4'

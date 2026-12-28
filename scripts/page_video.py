@@ -9,7 +9,8 @@ import textwrap
 from pathlib import Path
 from PIL import Image, ImageDraw
 from video import ROOT, OUT, VOICE, font, wrap, plain, speak
-from narration import AUDIO_FILTER, voice_info, reset_voice_usage
+from narration import AUDIO_FILTER, voice_info, reset_voice_usage, speak_dialogue
+from story import transcript
 from focus_video import cue
 
 def read(path):
@@ -124,23 +125,16 @@ def render(slug,label,rows,day,reviewed):
         tmp=Path(folder); parts=[]; chapters=[]; captions=['WEBVTT','']; total=0.0
         for n,row in enumerate(rows):
             png=tmp/f'{n:02}.png';visual(png,label,row,n+1,len(rows))
-            chapters.append(dict(at=round(total,2),title=row['title'],source=row['source'],links=row['links'],transcript=row['narration']))
-            sentences=[]
-            for sentence in re.split(r'(?<=[.!?])\s+(?=[A-Z])',row['narration']):
-                # Keep caption blocks readable; break longer sentences at a clause when possible.
-                while len(sentence)>150:
-                    choices=[m.end() for m in re.finditer(r'[,;:]\s+',sentence[:151]) if m.end()>=65]
-                    cut=choices[-1] if choices else sentence.rfind(' ',0,151)
-                    if cut<1:break
-                    sentences.append(sentence[:cut].strip());sentence=sentence[cut:].strip()
-                if sentence:sentences.append(sentence)
-            for k,sentence in enumerate(sentences):
-                wav=tmp/f'{n:02}-{k:02}.wav'
-                seconds=speak(sentence,wav)
-                if seconds <= 0: raise RuntimeError('Blank narration')
-                parts.append((png,wav,seconds))
-                captions.extend([str(len(parts)),cue(total)+' --> '+cue(total+seconds),textwrap.fill(sentence,width=76,break_long_words=False,break_on_hyphens=False),''])
-                total+=seconds
+            wav=tmp/f'{n:02}.wav'
+            section={'market-brief':'market','presales-brief':'presales','oem-brief':'oem'}[slug]
+            seconds,turns=speak_dialogue(section,row['title'],row['narration'],n,n==len(rows)-1,wav)
+            chapters.append(dict(at=round(total,2),title=row['title'],source=row['source'],links=row['links'],transcript=transcript(turns)))
+            parts.append((png,wav,seconds))
+            cursor=total
+            for role,sentence,secs in turns:
+                captions.extend([str(len(captions)//4+1),cue(cursor)+' --> '+cue(cursor+secs),textwrap.fill(role+': '+sentence,width=76,break_long_words=False,break_on_hyphens=False),''])
+                cursor+=secs
+            total+=seconds
         (tmp/'v.txt').write_text(''.join(f"file '{p}'\nduration {s:.3f}\n" for p,_,s in parts)+f"file '{parts[-1][0]}'\n")
         (tmp/'a.txt').write_text(''.join(f"file '{w}'\n" for _,w,_ in parts))
         output=tmp/'briefing.mp4'

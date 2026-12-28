@@ -4,7 +4,8 @@ One synthesized utterance per chapter. Captions subdivided proportionally, not w
 import json,re,subprocess,tempfile,shutil
 from pathlib import Path
 from video import ROOT, OUT, speak, font, wrap, plain
-from narration import AUDIO_FILTER, voice_info, reset_voice_usage
+from narration import AUDIO_FILTER, voice_info, reset_voice_usage, speak_dialogue
+from story import transcript
 from PIL import Image, ImageDraw
 from focus_video import cue
 
@@ -54,19 +55,21 @@ def build(data):
         tmp=Path(folder);parts=[];total=0
         for n,(title,points,foot,text) in enumerate(rows):
             png,wav=tmp/f'{n:02}.png',tmp/f'{n:02}.wav'
-            visual(png,title,points,foot,n+1,len(rows));secs=speak(text,wav);parts.append((png,wav,secs,title,text));total+=secs
+            visual(png,title,points,foot,n+1,len(rows))
+            secs,turns=speak_dialogue('incident',title,text,n,n==len(rows)-1,wav)
+            parts.append((png,wav,secs,title,turns));total+=secs
         # Normalize only modest rate differences to 15–20 minutes; no silence or repeated filler.
         target=min(1180,max(920,total))
         speed=max(.85,min(1.25,total/target))
         duration=total/speed
         captions=['WEBVTT',''];timeline=[];cursor=0;idx=1
-        for _,_,secs,title,body in parts:
-            timeline.append({'at':round(cursor),'title':title})
-            sentences=re.split(r'(?<=[.!?])\s+',body)
-            weights=[max(1,len(x.split())) for x in sentences];sumw=sum(weights);elapsed=0
-            for k,(sentence,w) in enumerate(zip(sentences,weights)):
-                start=cursor+secs/speed*elapsed/sumw;elapsed+=w;end=cursor+secs/speed*elapsed/sumw
-                captions.extend([str(idx),cue(start)+' --> '+cue(end),sentence,'']);idx+=1
+        for _,_,secs,title,turns in parts:
+            timeline.append({'at':round(cursor),'title':title,'transcript':transcript(turns)})
+            elapsed=0
+            for role,sentence,segment_seconds in turns:
+                start=cursor+elapsed/speed;elapsed+=segment_seconds
+                end=cursor+elapsed/speed
+                captions.extend([str(idx),cue(start)+' --> '+cue(end),role+': '+sentence,'']);idx+=1
             cursor+=secs/speed
         (tmp/'v.txt').write_text(''.join(f"file '{p}'\nduration {s/speed:.3f}\n" for p,_,s,_,_ in parts)+f"file '{parts[-1][0]}'\n")
         (tmp/'a.txt').write_text(''.join(f"file '{w}'\n" for _,w,_,_,_ in parts))
@@ -74,7 +77,7 @@ def build(data):
         subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',str(tmp/'v.txt'),'-f','concat','-safe','0','-i',str(tmp/'a.txt'),'-vf','fps=3,format=yuv420p','-af',f'atempo={speed:.6f},{AUDIO_FILTER}','-c:v','libx264','-tune','stillimage','-crf','31','-ar','44100','-c:a','aac','-ac','1','-b:a','64k','-t',f'{duration:.2f}','-movflags','+faststart',str(output)],check=True)
         shutil.copyfile(output,OUT/'incidents.mp4')
         (OUT/'incidents.vtt').write_text('\n'.join(captions))
-        (OUT/'incidents-transcript.txt').write_text('\n\n'.join(title+'\n'+body for _,_,_,title,body in parts))
-        (OUT/'incidents.json').write_text(json.dumps({'made':data['date'],'seconds':round(duration),'voice':voice_info(),'chapters':timeline,'caption_timing':'Estimated sentence timing from chapter duration'},ensure_ascii=False))
+        (OUT/'incidents-transcript.txt').write_text('\n\n'.join(title+'\n'+transcript(turns) for _,_,_,title,turns in parts))
+        (OUT/'incidents.json').write_text(json.dumps({'made':data['date'],'seconds':round(duration),'voice':voice_info(),'chapters':timeline,'caption_timing':'Actual spoken segment durations, adjusted by playback rate'},ensure_ascii=False))
         print('Incident briefing:',round(duration),'seconds,',len(parts),'chapters')
 if __name__=='__main__':build(json.loads((ROOT/'latest/data/incidents.json').read_text()))

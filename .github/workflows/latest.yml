@@ -20,7 +20,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,18 +37,28 @@ jobs:
         id: v
         env:
           ASKED: ${{ inputs.videos }}
-          UPGRADE: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Upgrade offline narration and remove ElevenLabs trial' }}
+          UPGRADE: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Deploy Kokoro storytelling with ordered offline failover' }}
         run: |
           if [ "$(date -u +%u)" = 7 ] && [ "${{ github.event_name }}" = schedule ] || [ "$ASKED" = true ] || [ "$UPGRADE" = true ] || [ ! -f latest/video/sec.mp4 ] || [ ! -f latest/video/focus.mp4 ]; then echo "make=1" >> "$GITHUB_OUTPUT"; fi
       - name: Make briefing videos
         continue-on-error: true
         env:
-          UPGRADE: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Upgrade offline narration and remove ElevenLabs trial' }}
+          UPGRADE: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Deploy Kokoro storytelling with ordered offline failover' }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng
           pip install pillow
-          mkdir -p "$RUNNER_TEMP/voices"
+          export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+          mkdir -p "$RUNNER_TEMP/kokoro" "$RUNNER_TEMP/voices"
+          # Official Apache-licensed Kokoro model; offline synthesis needs no API.
+          if pip install kokoro-onnx soundfile &&
+            curl -fL --retry 2 --max-time 180 -o "$RUNNER_TEMP/kokoro/kokoro.onnx" https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx &&
+            curl -fL --retry 2 --max-time 120 -o "$RUNNER_TEMP/kokoro/voices.bin" https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin; then
+            export KOKORO_MODEL="$RUNNER_TEMP/kokoro/kokoro.onnx"
+            export KOKORO_VOICES="$RUNNER_TEMP/kokoro/voices.bin"
+          else
+            echo "::warning::Kokoro installation or weight download failed; using offline Piper fallback"
+          fi
           if pip install piper-tts; then
             if python -c 'import piper_tts' >/dev/null 2>&1; then
               downloader=piper_tts.download_voices
@@ -63,15 +73,20 @@ jobs:
             fi
           fi
           python -m unittest discover -s tests -p 'test_narration.py'
-          python scripts/narration_preview.py
+          VIDEO_FAILURE=0
+          run_video() { if ! "$@"; then echo "::warning::Video command failed: $*"; VIDEO_FAILURE=1; fi; }
+          run_video python scripts/narration_preview.py
           # Daily security briefing first; legacy domain videos remain weekly.
           python -c 'import json, pathlib, sys; p=pathlib.Path("latest/video/incidents.json"); sys.exit(0 if p.exists() and json.loads(p.read_text())["made"] == json.loads(pathlib.Path("latest/data/incidents.json").read_text())["date"] else 1)' && SAME=1 || SAME=0
-          if [ "$SAME" = 0 ] || [ "${{ inputs.videos }}" = true ] || [ "$UPGRADE" = true ]; then python scripts/incident_video.py; fi
-          python scripts/cyber_video.py
+          if [ "$SAME" = 0 ] || [ "${{ inputs.videos }}" = true ] || [ "$UPGRADE" = true ]; then run_video python scripts/incident_video.py; fi
+          # Run cyber and executive pages independently so one failure cannot block the other.
+          run_video python -c 'import sys,json; sys.path.insert(0,"scripts"); import cyber_video as v; v.build(json.loads((v.ROOT/"latest/data/daily.json").read_text()))'
+          run_video python scripts/page_video.py
           if [ "${{ steps.v.outputs.make }}" = 1 ]; then
-            python scripts/video.py
-            python scripts/focus_video.py
+            run_video python scripts/video.py
+            run_video python scripts/focus_video.py
           fi
+          exit "$VIDEO_FAILURE"
       - name: Save and publish
         env:
           GH_TOKEN: ${{ github.token }}

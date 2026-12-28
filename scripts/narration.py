@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import unicodedata
+import tempfile
 import wave
 
 # Every clip uses a common PCM format so FFmpeg concat cannot mix sample rates.
@@ -16,6 +17,15 @@ BACKUP = os.environ.get('PIPER_VOICE_BACKUP', '')
 _engine = None
 _failed = set()
 _used = set()
+KOKORO_MODEL = os.environ.get('KOKORO_MODEL', '')
+KOKORO_VOICES = os.environ.get('KOKORO_VOICES', '')
+# User-selected priority; the first mode uses the same pair as the approved demo.
+KOKORO_ORDER = ('two-host-dialogue', 'af_heart', 'am_fenrir', 'bm_george', 'am_michael')
+HOST_PAIR = {'Host':'af_heart', 'Expert':'am_michael'}
+_kokoro = None
+_kokoro_index = 0
+_kokoro_unavailable = False
+
 
 TERMS = {
     'SD-WAN':'S D WAN', 'SD-LAN':'S D LAN', 'SD-WLAN':'S D W LAN',
@@ -108,7 +118,46 @@ def _standardize(raw, path, text):
         w.writeframes(frames + b'\x00\x00'*round(RATE*pause))
     return _validate(path)
 
-def speak(text, path):
+def _load_kokoro():
+    from kokoro_onnx import Kokoro
+    return Kokoro(KOKORO_MODEL,KOKORO_VOICES)
+
+def _render_kokoro(model, spoken, voice, path):
+    import numpy as np
+    import soundfile as sf
+    lang='en-gb' if voice.startswith('b') else 'en-us'
+    audio,sr=model.create(spoken,voice=voice,speed=1.0,lang=lang)
+    audio=np.asarray(audio,dtype=np.float32).reshape(-1)
+    if sr<=0 or len(audio)<sr//20 or not np.isfinite(audio).all() or np.max(np.abs(audio))<0.001:
+        raise ValueError('Invalid Kokoro audio')
+    sf.write(str(path),audio,sr,subtype='PCM_16')
+
+def _try_kokoro(spoken, path, raw, speaker):
+    global _kokoro, _kokoro_index, _kokoro_unavailable
+    if not (KOKORO_MODEL and KOKORO_VOICES) or _kokoro_unavailable:
+        return None
+    if _kokoro is None:
+        try:
+            _kokoro=_load_kokoro()
+        except Exception as exc:
+            _kokoro_unavailable=True
+            print('Kokoro model unavailable; all voices share its weights:',type(exc).__name__,file=sys.stderr)
+            return None
+    while _kokoro_index<len(KOKORO_ORDER):
+        mode=KOKORO_ORDER[_kokoro_index]
+        voice=HOST_PAIR.get(speaker,'am_michael') if mode=='two-host-dialogue' else mode
+        try:
+            _render_kokoro(_kokoro, spoken, voice, raw)
+            seconds=_standardize(raw,path,spoken)
+            _used.add('Kokoro '+mode+(' ('+voice+')' if mode=='two-host-dialogue' else ''))
+            return seconds
+        except Exception as exc:
+            print('Kokoro fallback:',mode,voice,type(exc).__name__,file=sys.stderr)
+            raw.unlink(missing_ok=True);path.unlink(missing_ok=True)
+            _kokoro_index+=1
+    return None
+
+def speak(text, path, speaker='Expert'):
     global _engine
     path=Path(path)
     spoken=speakable(text)
@@ -117,6 +166,8 @@ def speak(text, path):
     raw=path.with_name(path.stem+'.raw.wav')
     candidates=[x for x in dict.fromkeys((VOICE,BACKUP)) if x]
     try:
+        seconds=_try_kokoro(spoken,path,raw,speaker)
+        if seconds is not None:return seconds
         for model in candidates:
             if model in _failed: continue
             try:
@@ -138,3 +189,24 @@ def speak(text, path):
         return seconds
     finally:
         raw.unlink(missing_ok=True)
+
+
+def speak_dialogue(section,title,body,index,last,path):
+    """Return one chapter WAV and actual duration per labelled spoken segment."""
+    from story import dialogue_segments
+    path=Path(path)
+    segments=dialogue_segments(section,title,body,index,last)
+    timed=[]
+    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
+        folder=Path(folder)
+        paths=[]
+        for i,(role,text) in enumerate(segments):
+            part=folder/f'{i:03}.wav'
+            secs=speak(text,part,speaker=role)
+            timed.append((role,text,secs));paths.append(part)
+        with wave.open(str(path),'wb') as out:
+            out.setnchannels(1);out.setsampwidth(2);out.setframerate(RATE)
+            for part in paths:
+                with wave.open(str(part),'rb') as src:
+                    out.writeframes(src.readframes(src.getnframes()))
+    return _validate(path),timed
