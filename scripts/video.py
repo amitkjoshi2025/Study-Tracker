@@ -51,7 +51,18 @@ def slide(path, domain, title, body='', foot='', number=''):
 
 def speakable(text):
     text = re.sub(r'https?://\S+', '', plain(text))
-    return re.sub(r'\s+', ' ', text.replace('…', '.').replace('&', ' and ').replace('/', ' ')).strip()
+    # Speech-only glossary. Preserve spelling in slides and captions.
+    terms = {'SD-WAN':'S D WAN', 'SD-LAN':'S D LAN', 'SASE':'sassy', 'SSE':'S S E',
+             'SIEM':'seem', 'SOC':'S O C', 'SOAR':'soar', 'OEM':'O E M', 'RFx':'R F X',
+             'RFP':'R F P', 'RFI':'R F I', 'RFQ':'R F Q', 'RFC':'R F C', 'BFSI':'B F S I',
+             'BGP':'B G P', 'DDoS':'D D O S', 'CVE':'C V E', 'CISA':'sissa', 'KEV':'K E V',
+             'PoC':'proof of concept', 'TCO':'total cost of ownership', 'SLA':'S L A',
+             'DRAM':'D RAM', 'WLAN':'W LAN', 'IPsec':'I P sec', 'AI':'A I', 'GCP':'G C P',
+             'AWS':'A W S', 'HA':'H A', 'EDR':'E D R', 'XDR':'X D R', 'ZTNA':'Z T N A',
+             'HTTP':'H T T P', 'QUIC':'quick', 'Ruckus':'ruckus', 'Meraki':'meh rah kee'}
+    for word, spoken in sorted(terms.items(), key=lambda item: -len(item[0])):
+        text = re.sub(r'(?<![^\W_])' + re.escape(word) + r'(?![^\W_])', spoken, text)
+    return re.sub(r'\s+', ' ', text.replace('₹', ' Indian rupees ').replace('…', '.').replace('&', ' and ').replace('/', ' ')).strip()
 
 def speak(text, path):
     if VOICE:

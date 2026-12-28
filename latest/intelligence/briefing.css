@@ -1,0 +1,15 @@
+.executive-brief{padding:18px;margin:18px 0;background:#fff;border:1px solid #cddce8;border-radius:14px;color:#183249;box-shadow:0 5px 20px #10243c0a}
+.executive-brief h2{font-size:22px;margin:0 0 6px}
+.executive-brief [role=status]{font-size:13px;margin:0 0 14px;color:#50677a}
+.briefing-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:12px}
+.briefing-grid video{width:100%;aspect-ratio:16/9;background:#10243c;border-radius:9px;display:block}
+.briefing-chapters{max-height:365px;overflow:auto;border:1px solid #d9e5ec;border-radius:9px;padding:12px;color:#183249}
+.briefing-chapters h3{font-size:15px;margin:0 0 8px;color:#183249}
+.briefing-chapters details{padding:7px 0;margin:0;border-top:1px solid #d9e5ec}
+.briefing-chapters summary{cursor:pointer;font-weight:600;font-size:13px;color:#135c68;overflow-wrap:anywhere}
+.briefing-chapters p{font-size:13px;line-height:1.5;margin:7px 0}
+.briefing-chapters .briefing-source{color:#596b7c;font-size:12px}
+.briefing-chapters button{background:#e3f2f0;border:1px solid #accec9;color:#155d63;border-radius:6px;padding:6px 10px;margin-top:8px;cursor:pointer;font:inherit;font-size:12px}
+.briefing-links{display:flex;flex-wrap:wrap;gap:10px;font-size:12px}
+.executive-brief a{color:#075b75;text-decoration:underline;font-size:13px}
+@media(max-width:760px){.briefing-grid{grid-template-columns:1fr}.briefing-chapters{max-height:280px}}
