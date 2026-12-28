@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T07:10+00:00",
+  "updated": "2026-12-28T07:32+00:00",
   "focus": [
     {
       "title": "Infrastructure architecture: Three of the best: RPKI",
@@ -50,7 +50,7 @@
     }
   ],
   "topic_counts": {
-    "Vulnerabilities": 91,
+    "Vulnerabilities": 92,
     "AWS": 62,
     "AI & Emerging Tech": 172,
     "Service Provider": 4,

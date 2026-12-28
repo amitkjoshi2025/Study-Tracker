@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T07:10+00:00",
+  "updated": "2026-12-28T07:32+00:00",
   "date": "2026-12-28",
   "market": [
     {
@@ -632,6 +632,24 @@
         "seen": "2026-12-28"
       },
       {
+        "id": "ne8b4068bee21",
+        "url": "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/",
+        "title": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks",
+        "source": "SecurityWeek",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2026-12-28",
+        "excerpt": "PaperCut recommends disconnecting servers from the internet until patches are released on December 28.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [
+          "ent",
+          "cld"
+        ],
+        "seen": "2026-12-28"
+      },
+      {
         "id": "n7159ae83f9f0",
         "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
         "title": "Vodafone data breach exposes banking details of some UK customers",
@@ -671,22 +689,6 @@
         ],
         "related_domains": [],
         "seen": "2026-12-28"
-      },
-      {
-        "id": "neba43c028733",
-        "url": "https://siliconangle.com/2026/12/27/google-rolls-out-safeguards-to-stop-gemini-from-being-used-to-break-cryptography/",
-        "title": "Google rolls out safeguards to stop Gemini from being used to break cryptography",
-        "source": "SiliconANGLE",
-        "kind": "market",
-        "domain": "sec",
-        "date": "2026-12-27",
-        "excerpt": "Google LLC today began rolling out new safeguards designed to stop its latest Gemini artificial intelligence models from being used to break widely used cryptography.",
-        "topics": [
-          "Cryptography",
-          "AI Security"
-        ],
-        "related_domains": [],
-        "seen": "2026-12-28"
       }
     ],
     "videos": [
@@ -711,7 +713,15 @@
       "source": "CISA Exploited Vulnerabilities",
       "ok": true,
       "count": 15,
-      "error": null
+      "new_count": 0,
+      "error": null,
+      "method": "Primary CISA catalog",
+      "checked": "2026-12-28T07:32+00:00",
+      "last_success": "2026-12-28T07:32+00:00",
+      "cached_count": 51,
+      "latest_cached": "2026-12-23",
+      "state": "fresh",
+      "backup_sources": []
     }
   }
 }
