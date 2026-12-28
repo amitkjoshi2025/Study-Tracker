@@ -60,4 +60,9 @@ def build(data):
         shutil.copyfile(output,OUT/'cyber.mp4');(OUT/'cyber.vtt').write_text('\n'.join(captions))
         (OUT/'cyber.json').write_text(json.dumps(dict(made=data['date'],seconds=round(total),chapters=chapters),ensure_ascii=False))
     print('Daily cyber briefing:',round(total),'seconds')
-if __name__=='__main__':build(json.loads((ROOT/'latest/data/daily.json').read_text()))
+if __name__=='__main__':
+    build(json.loads((ROOT/'latest/data/daily.json').read_text()))
+    # This entry point already runs every day in production and smoke workflows.
+    from page_video import main as page_briefings
+    page_briefings()
+
