@@ -1,445 +1,483 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:05.201
+00:00:00.000 --> 00:00:05.505
 Host: Welcome to our pre-sales discussion. What should a senior consultant
 focus on today?
 
 2
-00:00:05.201 --> 00:00:07.727
+00:00:05.505 --> 00:00:07.869
 Expert: Welcome to presales intelligence.
 
 3
-00:00:07.727 --> 00:00:18.891
+00:00:07.869 --> 00:00:15.535
 Expert: We will turn market research, actual procurement documents and
-technical standards into customer discovery, solution qualification and
-executive communication.
+technical standards into customer discovery,
 
 4
-00:00:18.891 --> 00:00:22.869
-Expert: A source review date is not a daily procurement update.
+00:00:15.535 --> 00:00:23.200
+Expert: solution qualification and executive communication. A source review
+date is not a daily procurement update.
 
 5
-00:00:22.869 --> 00:00:28.105
+00:00:23.200 --> 00:00:28.585
 Expert: Always confirm the current status and amendments at the original
 portal.
 
 6
-00:00:28.105 --> 00:00:32.090
-Host: How would a senior pre-sales consultant qualify this opportunity?
+00:00:28.585 --> 00:00:32.066
+Host: Let’s turn to Network security spending accelerates.
 
 7
-00:00:32.090 --> 00:00:45.432
-Expert: Dell’Oro Group reports: Worldwide network security revenue grew 19%
-year on year to $8.4bn in Q3 2026, according to the analyst.
+00:00:32.066 --> 00:00:36.416
+Host: How would a senior pre-sales consultant qualify this opportunity?
 
 8
-00:00:45.432 --> 00:00:49.090
-Expert: Customer pain: Tool sprawl and refresh pressure.
+00:00:36.416 --> 00:00:45.610
+Expert: Dell’Oro Group reports: Worldwide network security revenue grew 19%
+year on year to $8.4bn in Q3 2026,
 
 9
-00:00:49.090 --> 00:00:55.892
+00:00:45.610 --> 00:00:52.280
+Expert: according to the analyst. Customer pain: Tool sprawl and refresh
+pressure.
+
+10
+00:00:52.280 --> 00:01:00.753
 Expert: Presales: Assess firewall lifecycle, policy complexity and
 throughput with inspection enabled.
 
-10
-00:00:55.892 --> 00:01:04.132
+11
+00:01:00.753 --> 00:01:08.580
 Expert: Sales: Qualify refresh dates, installed base and incumbent
 contracts; compare 3-year TCO.
 
-11
-00:01:04.132 --> 00:01:10.422
+12
+00:01:08.580 --> 00:01:16.583
 Expert: Marketing: Position consolidation and measurable risk reduction, not
 appliance replacement.
 
-12
-00:01:10.422 --> 00:01:13.574
+13
+00:01:16.583 --> 00:01:19.977
 Host: What should we understand before proposing a solution?
 
-13
-00:01:13.574 --> 00:01:26.148
+14
+00:01:19.977 --> 00:01:29.997
 Expert: Dell’Oro Group reports: Q3 SASE revenue rose 23% YoY to $3.7bn;
 SD-WAN increased 33%, per analyst.
 
-14
-00:01:26.148 --> 00:01:30.872
+15
+00:01:29.997 --> 00:01:36.336
 Expert: Customer pain: Distributed access and application performance.
 
-15
-00:01:30.872 --> 00:01:39.769
+16
+00:01:36.336 --> 00:01:46.868
 Expert: Presales: Baseline WAN paths, user experience, identity and
 inspection needs; propose phased migration.
 
-16
-00:01:39.769 --> 00:01:45.981
+17
+00:01:46.868 --> 00:01:53.086
 Expert: Sales: Identify branch counts, renewals, regional reach and
 migration budget.
 
-17
-00:01:45.981 --> 00:01:51.644
+18
+00:01:53.086 --> 00:01:59.869
 Expert: Marketing: Use application experience and branch deployment time as
 outcome metrics.
 
-18
-00:01:51.644 --> 00:01:55.991
+19
+00:01:59.869 --> 00:02:04.372
 Host: How does this information change the customer discovery conversation?
 
-19
-00:01:55.991 --> 00:02:09.099
+20
+00:02:04.372 --> 00:02:14.822
 Expert: DSCI reports: DSCI estimates a 24.8% CAGR for the Indian
 cybersecurity services sector over FY2018–25.
 
-20
-00:02:09.099 --> 00:02:13.972
+21
+00:02:14.822 --> 00:02:21.583
 Expert: Customer pain: Scarce security staff; incident response readiness.
 
-21
-00:02:13.972 --> 00:02:21.640
+22
+00:02:21.583 --> 00:02:30.906
 Expert: Presales: Compare managed SOC, co-managed SOC and in-house models
 with measurable coverage.
 
-22
-00:02:21.640 --> 00:02:28.218
+23
+00:02:30.906 --> 00:02:37.426
 Expert: Sales: Qualify SLA, local compliance, skills gap and recurring
 service budget.
 
-23
-00:02:28.218 --> 00:02:35.203
+24
+00:02:37.426 --> 00:02:45.451
 Expert: Marketing: Target Indian regulated and mid-market organizations with
 service maturity messaging.
 
-24
-00:02:35.203 --> 00:02:39.316
-Host: What is the buyer actually asking for, and what needs to be verified?
-
 25
-00:02:39.316 --> 00:02:41.117
-Expert: Procurement example.
+00:02:45.451 --> 00:02:49.048
+Host: Let’s turn to Google Cloud Platform reseller services.
 
 26
-00:02:41.117 --> 00:02:46.599
-Expert: BOBCARD, RFP, vertical BFSI, customer size Unknown.
+00:02:49.048 --> 00:02:53.644
+Host: What is the buyer actually asking for, and what needs to be verified?
 
 27
-00:02:46.599 --> 00:02:50.192
-Expert: Evidence status: Original document reviewed.
+00:02:53.644 --> 00:03:00.812
+Expert: Procurement example. BOBCARD, RFP, vertical BFSI, customer size
+Unknown.
 
 28
-00:02:50.192 --> 00:03:08.053
-Expert: 3 years and 1 day; estimated ₹7 crore incl. taxes; minimum average
-annual bidder turnover ₹28 crore over preceding 3 FY and 5 years similar
-experience; no MSE relaxation stated.
+00:03:00.812 --> 00:03:05.193
+Expert: Evidence status: Original document reviewed.
 
 29
-00:03:08.053 --> 00:03:18.246
-Expert: Here is how to approach it in pre-sales: Build compliance matrix,
-consumption assumptions, support and escalation model, commercial
-exclusions.
+00:03:05.193 --> 00:03:15.547
+Expert: 3 years and 1 day; estimated ₹7 crore incl. taxes; minimum average
+annual bidder turnover ₹28 crore over
 
 30
-00:03:18.246 --> 00:03:28.355
-Expert: From a sales qualification perspective: Bid/no-bid based on
-turnover, experience and authorization; distinguish estimate from award.
+00:03:15.547 --> 00:03:22.715
+Expert: preceding 3 FY and 5 years similar experience; no MSE relaxation
+stated.
 
 31
-00:03:28.355 --> 00:03:32.737
-Expert: Status at source review: Deadline published; recheck amendments.
+00:03:22.715 --> 00:03:27.538
+Host: Let’s make that practical. What should we consider before taking this
+to a customer?
 
 32
-00:03:32.737 --> 00:03:37.056
-Expert: Verify the deadline in the official portal before acting.
+00:03:27.538 --> 00:03:35.392
+Expert: Here is how to approach it in pre-sales: Build compliance matrix,
+consumption assumptions, support and
 
 33
-00:03:37.056 --> 00:03:41.083
+00:03:35.392 --> 00:03:38.472
+Expert: escalation model, commercial exclusions.
+
+34
+00:03:38.472 --> 00:03:46.094
+Expert: From a sales qualification perspective: Bid/no-bid based on
+turnover, experience and authorization;
+
+35
+00:03:46.094 --> 00:03:48.558
+Expert: distinguish estimate from award.
+
+36
+00:03:48.558 --> 00:03:53.393
+Expert: Status at source review: Deadline published; recheck amendments.
+
+37
+00:03:53.393 --> 00:03:57.698
+Expert: Verify the deadline in the official portal before acting.
+
+38
+00:03:57.698 --> 00:04:01.902
 Host: How would you assess the procurement requirements before deciding to
 bid?
 
-34
-00:03:41.083 --> 00:03:42.885
-Expert: Procurement example.
-
-35
-00:03:42.885 --> 00:03:48.366
-Expert: BOBCARD, RFP, vertical BFSI, customer size Unknown.
-
-36
-00:03:48.366 --> 00:03:51.533
-Expert: Evidence status: Official buyer notice.
-
-37
-00:03:51.533 --> 00:03:57.174
-Expert: Buyer listing seeks SIEM implementation, monitoring, maintenance and
-management.
-
-38
-00:03:57.174 --> 00:03:59.146
-Expert: Full terms not reviewed.
-
 39
-00:03:59.146 --> 00:04:12.510
-Expert: Here is how to approach it in pre-sales: Clarify ingestion EPS/GB,
-retention, integrations, SOC coverage, incident response SLAs and migration.
+00:04:01.902 --> 00:04:08.112
+Expert: Procurement example. BOBCARD, RFP, vertical BFSI, customer size
+Unknown.
 
 40
-00:04:12.510 --> 00:04:22.695
-Expert: From a sales qualification perspective: Request official RFP,
-calculate licence and analyst cost scenarios, check eligibility.
+00:04:08.112 --> 00:04:11.476
+Expert: Evidence status: Official buyer notice.
 
 41
-00:04:22.695 --> 00:04:27.227
-Expert: Status at source review: Verify deadline and tender document.
+00:04:11.476 --> 00:04:20.533
+Expert: Buyer listing seeks SIEM implementation, monitoring, maintenance and
+management. Full terms not reviewed.
 
 42
-00:04:27.227 --> 00:04:31.546
-Expert: Verify the deadline in the official portal before acting.
+00:04:20.533 --> 00:04:25.356
+Host: Let’s make that practical. What should we consider before taking this
+to a customer?
 
 43
-00:04:31.546 --> 00:04:35.659
+00:04:25.356 --> 00:04:34.948
+Expert: Here is how to approach it in pre-sales: Clarify ingestion EPS/GB,
+retention, integrations, SOC coverage,
+
+44
+00:04:34.948 --> 00:04:38.329
+Expert: incident response SLAs and migration.
+
+45
+00:04:38.329 --> 00:04:48.104
+Expert: From a sales qualification perspective: Request official RFP,
+calculate licence and analyst cost scenarios,
+
+46
+00:04:48.104 --> 00:04:49.749
+Expert: check eligibility.
+
+47
+00:04:49.749 --> 00:04:54.496
+Expert: Status at source review: Verify deadline and tender document.
+
+48
+00:04:54.496 --> 00:04:58.932
+Expert: Verify the deadline in the official portal before acting.
+
+49
+00:04:58.932 --> 00:05:03.200
 Host: What do we need to establish before treating this as a live
 opportunity?
 
-44
-00:04:35.659 --> 00:04:37.460
+50
+00:05:03.200 --> 00:05:04.882
 Expert: Procurement example.
 
-45
-00:04:37.460 --> 00:04:44.915
+51
+00:05:04.882 --> 00:05:12.618
 Expert: US Department of Health and Human Services, RFI, vertical
 Healthcare, customer size Unknown.
 
-46
-00:04:44.915 --> 00:04:48.081
+52
+00:05:12.618 --> 00:05:15.898
 Expert: Evidence status: Official buyer notice.
 
-47
-00:04:48.081 --> 00:04:56.472
+53
+00:05:15.898 --> 00:05:24.812
 Expert: Public request for industry feedback; original deadline reported as
 Dec 11, possible extension unverified.
 
-48
-00:04:56.472 --> 00:04:58.914
+54
+00:05:24.812 --> 00:05:26.999
 Expert: Not an award solicitation.
 
-49
-00:04:58.914 --> 00:05:10.699
-Expert: Here is how to approach it in pre-sales: Clarify APIs, identity
-trust, audit and operational availability; answer requirements as capability
-evidence.
+55
+00:05:26.999 --> 00:05:31.822
+Host: Let’s make that practical. What should we consider before taking this
+to a customer?
 
-50
-00:05:10.699 --> 00:05:19.266
+56
+00:05:31.822 --> 00:05:40.521
+Expert: Here is how to approach it in pre-sales: Clarify APIs, identity
+trust, audit and operational availability;
+
+57
+00:05:40.521 --> 00:05:44.049
+Expert: answer requirements as capability evidence.
+
+58
+00:05:44.049 --> 00:05:52.830
 Expert: From a sales qualification perspective: Map partners and standards;
 do not forecast revenue from RFI alone.
 
-51
-00:05:19.266 --> 00:05:23.518
+59
+00:05:52.830 --> 00:05:57.252
 Expert: Status at source review: Deadline conflicting; reverify.
 
-52
-00:05:23.518 --> 00:05:27.837
+60
+00:05:57.252 --> 00:06:01.753
 Expert: Verify the deadline in the official portal before acting.
 
-53
-00:05:27.837 --> 00:05:31.950
+61
+00:06:01.753 --> 00:06:05.313
+Host: Let’s turn to Firewall and log analyzer subscriptions.
+
+62
+00:06:05.313 --> 00:06:09.861
 Host: What is the buyer actually asking for, and what needs to be verified?
 
-54
-00:05:31.950 --> 00:05:33.751
+63
+00:06:09.861 --> 00:06:11.585
 Expert: Procurement example.
 
-55
-00:05:33.751 --> 00:05:42.080
+64
+00:06:11.585 --> 00:06:20.289
 Expert: Philippines Department of Labor and Employment, RFQ, vertical Public
 services, customer size Unknown.
 
-56
-00:05:42.080 --> 00:05:45.247
+65
+00:06:20.289 --> 00:06:23.650
 Expert: Evidence status: Official buyer notice.
 
-57
-00:05:45.247 --> 00:05:51.998
+66
+00:06:23.650 --> 00:06:30.200
 Expert: Official RFQ listing describes one-year firewall/log analyzer
 subscriptions.
 
-58
-00:05:51.998 --> 00:05:55.783
+67
+00:06:30.200 --> 00:06:34.596
 Expert: Exact notice deadline and full terms not confirmed.
 
-59
-00:05:55.783 --> 00:06:04.411
+68
+00:06:34.596 --> 00:06:39.418
+Host: Let’s make that practical. What should we consider before taking this
+to a customer?
+
+69
+00:06:39.418 --> 00:06:47.834
 Expert: Here is how to approach it in pre-sales: Confirm appliance models,
-entitlement dates, support scope and log capacity.
+entitlement dates, support scope and log
 
-60
-00:06:04.411 --> 00:06:13.338
+70
+00:06:47.834 --> 00:06:48.542
+Expert: capacity.
+
+71
+00:06:48.542 --> 00:06:57.115
 Expert: From a sales qualification perspective: Quote only after checking
-exact RFQ, vendor authorization and current status.
+exact RFQ, vendor authorization and current
 
-61
-00:06:13.338 --> 00:06:18.648
-Expert: Status at source review: Status unverified; historical review only.
+72
+00:06:57.115 --> 00:07:03.014
+Expert: status. Status at source review: Status unverified; historical
+review only.
 
-62
-00:06:18.648 --> 00:06:22.966
+73
+00:07:03.014 --> 00:07:07.546
 Expert: Verify the deadline in the official portal before acting.
 
-63
-00:06:22.966 --> 00:06:26.994
+74
+00:07:07.546 --> 00:07:11.750
 Host: How would you assess the procurement requirements before deciding to
 bid?
 
-64
-00:06:26.994 --> 00:06:28.795
+75
+00:07:11.750 --> 00:07:13.452
 Expert: Procurement example.
 
-65
-00:06:28.795 --> 00:06:36.388
+76
+00:07:13.452 --> 00:07:21.196
 Expert: ICMR / Department of Health Research, RFx lead, vertical Healthcare,
 customer size Unknown.
 
-66
-00:06:36.388 --> 00:06:39.896
+77
+00:07:21.196 --> 00:07:24.770
 Expert: Evidence status: Secondary discovery only.
 
-67
-00:06:39.896 --> 00:06:47.436
+78
+00:07:24.770 --> 00:07:32.854
 Expert: Secondary listing reports web application VAPT; obtain original GeM
 scope before qualification.
 
-68
-00:06:47.436 --> 00:06:56.170
-Expert: Here is how to approach it in pre-sales: Ask about authorized scope,
-reporting, retest and remediation verification.
+79
+00:07:32.854 --> 00:07:37.677
+Host: Let’s make that practical. What should we consider before taking this
+to a customer?
 
-69
-00:06:56.170 --> 00:07:03.774
+80
+00:07:37.677 --> 00:07:45.818
+Expert: Here is how to approach it in pre-sales: Ask about authorized scope,
+reporting, retest and remediation
+
+81
+00:07:45.818 --> 00:07:46.856
+Expert: verification.
+
+82
+00:07:46.856 --> 00:07:55.077
 Expert: From a sales qualification perspective: Verify official tender and
 eligibility before any bid decision.
 
-70
-00:07:03.774 --> 00:07:07.816
+83
+00:07:55.077 --> 00:07:59.148
 Expert: Status at source review: Unverified discovery lead.
 
-71
-00:07:07.816 --> 00:07:12.134
+84
+00:07:59.148 --> 00:08:03.680
 Expert: Verify the deadline in the official portal before acting.
 
-72
-00:07:12.134 --> 00:07:16.546
+85
+00:08:03.680 --> 00:08:08.246
 Host: How can we translate this standard into a measurable technical
 requirement?
 
-73
-00:07:16.546 --> 00:07:18.177
-Expert: Standards watch.
+86
+00:08:08.246 --> 00:08:17.910
+Expert: Standards watch. RFC 10085. BGP FlowSpec redirect-to-IP. Traffic
+redirection for DDoS mitigation.
 
-74
-00:07:18.177 --> 00:07:20.959
-Expert: RFC 10085.
-
-75
-00:07:20.959 --> 00:07:24.254
-Expert: BGP FlowSpec redirect-to-IP.
-
-76
-00:07:24.254 --> 00:07:27.933
-Expert: Traffic redirection for DDoS mitigation.
-
-77
-00:07:27.933 --> 00:07:37.969
+87
+00:08:17.910 --> 00:08:28.569
 Expert: In a technical proposal, Ask OEMs about supported address families,
-policy safeguards, interoperability and operational rollback.
+policy safeguards, interoperability and
 
-78
-00:07:37.969 --> 00:07:45.018
+88
+00:08:28.569 --> 00:08:30.661
+Expert: operational rollback.
+
+89
+00:08:30.661 --> 00:08:37.988
 Expert: Verify actual product support; a published standard does not prove
 implementation compatibility.
 
-79
-00:07:45.018 --> 00:07:49.365
-Host: What does this specification mean for interoperability and acceptance?
+90
+00:08:37.988 --> 00:08:45.136
+Host: Let’s turn to YANG immutable flag. What does this specification mean
+for interoperability and acceptance?
 
-80
-00:07:49.365 --> 00:07:50.996
-Expert: Standards watch.
+91
+00:08:45.136 --> 00:08:53.505
+Expert: Standards watch. RFC 10099. YANG immutable flag. Models immutable
+data nodes in network management.
 
-81
-00:07:50.996 --> 00:07:53.885
-Expert: RFC 10099.
-
-82
-00:07:53.885 --> 00:07:55.857
-Expert: YANG immutable flag.
-
-83
-00:07:55.857 --> 00:07:59.877
-Expert: Models immutable data nodes in network management.
-
-84
-00:07:59.877 --> 00:08:08.484
+92
+00:08:53.505 --> 00:09:02.720
 Expert: In a technical proposal, Validate configuration lifecycle and how
 orchestration handles immutable attributes.
 
-85
-00:08:08.484 --> 00:08:15.533
+93
+00:09:02.720 --> 00:09:10.836
 Expert: Verify actual product support; a published standard does not prove
 implementation compatibility.
 
-86
-00:08:15.533 --> 00:08:19.945
+94
+00:09:10.836 --> 00:09:15.403
 Host: How can we translate this standard into a measurable technical
 requirement?
 
-87
-00:08:19.945 --> 00:08:21.575
-Expert: Standards watch.
+95
+00:09:15.403 --> 00:09:21.634
+Expert: Standards watch. RFC 10095. Protecting credentials with HTTP APIs.
 
-88
-00:08:21.575 --> 00:08:24.486
-Expert: RFC 10095.
-
-89
-00:08:24.486 --> 00:08:28.207
-Expert: Protecting credentials with HTTP APIs.
-
-90
-00:08:28.207 --> 00:08:32.036
+96
+00:09:21.634 --> 00:09:27.015
 Expert: Best Current Practice guidance for credential protection.
 
-91
-00:08:32.036 --> 00:08:41.472
+97
+00:09:27.015 --> 00:09:37.306
 Expert: In a technical proposal, Require credential handling, API security
-review and secret exposure tests in design acceptance.
+review and secret exposure tests in design
 
-92
-00:08:41.472 --> 00:08:48.521
+98
+00:09:37.306 --> 00:09:38.345
+Expert: acceptance.
+
+99
+00:09:38.345 --> 00:09:45.671
 Expert: Verify actual product support; a published standard does not prove
 implementation compatibility.
 
-93
-00:08:48.521 --> 00:08:52.804
+100
+00:09:45.671 --> 00:09:50.110
 Host: Before we finish, what should I take into my next customer
 conversation?
 
-94
-00:08:52.804 --> 00:08:55.822
+101
+00:09:50.110 --> 00:09:53.277
 Expert: Lead with discovery, not a product pitch.
 
-95
-00:08:55.822 --> 00:09:03.359
+102
+00:09:53.277 --> 00:10:01.233
 Expert: Document business outcomes, mandatory requirements, assumptions,
 commercial exclusions and risk owners.
 
-96
-00:09:03.359 --> 00:09:06.163
+103
+00:10:01.233 --> 00:10:04.014
 Expert: Build a traceable compliance matrix.
 
-97
-00:09:06.163 --> 00:09:12.082
+104
+00:10:04.014 --> 00:10:10.116
 Expert: Recommend measurable proof of concept criteria and a realistic
 transition plan.
 
-98
-00:09:12.082 --> 00:09:18.896
+105
+00:10:10.116 --> 00:10:17.272
 Expert: In an interview, explain how you would make the decision, not merely
 which technology you would select.

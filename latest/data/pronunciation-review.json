@@ -1,0 +1,2190 @@
+{
+  "speech_forms": 587,
+  "target": 1000,
+  "note": "Curated speech forms; candidates are not verified definitions or pronunciations. No automatic promotion.",
+  "verification_starting_points": {
+    "networking": "https://www.rfc-editor.org/",
+    "security": "https://csrc.nist.gov/glossary",
+    "cloud": "https://docs.aws.amazon.com/",
+    "datacenter": "https://www.snia.org/education/online-dictionary",
+    "presales": "https://www.acquisition.gov/",
+    "ai": "https://www.nist.gov/itl/ai-risk-management-framework"
+  },
+  "candidates": [
+    {
+      "term": "SANS",
+      "occurrences": 81,
+      "examples": [
+        {
+          "context": "SANS Internet Storm Center",
+          "title": "Wireshark 5.0.1 Released, (Sun, Dec 27th)",
+          "url": "https://isc.sans.edu/diary/rss/33656"
+        },
+        {
+          "context": "Making SOC work fun | John Hubbard, SANS Senior Instructor",
+          "title": "Making SOC work fun | John Hubbard, SANS Senior Instructor",
+          "url": "https://www.youtube.com/watch?v=ZEmNPD8VUYc"
+        },
+        {
+          "context": "SANS Institute",
+          "title": "Making SOC work fun | John Hubbard, SANS Senior Instructor",
+          "url": "https://www.youtube.com/watch?v=ZEmNPD8VUYc"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "BOD",
+      "occurrences": 75,
+      "examples": [
+        {
+          "context": "accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes)",
+          "title": "Actively exploited: CVE-2026-156442, Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442"
+        },
+        {
+          "context": "“Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product i",
+          "title": "Actively exploited: CVE-2026-156442, Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442"
+        },
+        {
+          "context": "r evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+          "title": "Actively exploited: CVE-2026-156442, Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "CRN",
+      "occurrences": 58,
+      "examples": [
+        {
+          "context": "CRN",
+          "title": "The 10 Biggest Data Storage Stories Of 2026: From AI To Acquisitions And A Supply Crisis",
+          "url": "https://www.crn.com/news/storage/2026/the-10-biggest-data-storage-stories-of-2026-from-ai-to-acquisitions-and-a-supply-crisis"
+        },
+        {
+          "context": "CRN looks at the 10 biggest data storage stories of 2026 and what AI, acq",
+          "title": "The 10 Biggest Data Storage Stories Of 2026: From AI To Acquisitions And A Supply Crisis",
+          "url": "https://www.crn.com/news/storage/2026/the-10-biggest-data-storage-stories-of-2026-from-ai-to-acquisitions-and-a-supply-crisis"
+        },
+        {
+          "context": "CRN",
+          "title": "Infoblox CEO: AI-Powered Attacks Will Make Traditional Cyber Defenses ‘Less And Less Effective’",
+          "url": "https://www.crn.com/news/security/2026/infoblox-ceo-ai-powered-attacks-will-make-traditional-cyber-defenses-less-and-less-effective"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "IACR",
+      "occurrences": 58,
+      "examples": [
+        {
+          "context": "IACR ePrint",
+          "title": "Reed: Post-Quantum-Secure Byzantine Consensus via Coded Authentication",
+          "url": "https://eprint.iacr.org/2026/3640"
+        },
+        {
+          "context": "IACR ePrint",
+          "title": "Side-Channel Analysis of Exclusive-OR (Featuring CHASKEY)",
+          "url": "https://eprint.iacr.org/2026/3639"
+        },
+        {
+          "context": "IACR ePrint",
+          "title": "Lost in Translation: Bypassing Local Network Protections through NAT64",
+          "url": "https://eprint.iacr.org/2026/3638"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "GRC",
+      "occurrences": 50,
+      "examples": [
+        {
+          "context": "GRC & Compliance",
+          "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+          "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
+        },
+        {
+          "context": "GRC & Compliance",
+          "title": "The rules of the internet are made by people who show up. You should show up",
+          "url": "https://www.theregister.com/networks/2026/12/24/the-rules-of-the-internet-are-made-by-people-who-show-up-you-should-show-up/5317200"
+        },
+        {
+          "context": "GRC & Compliance",
+          "title": "HashiCorp Connects Terraform and IBM Concert to Turn Infrastructure Risk Insights into Action",
+          "url": "https://www.infoq.com/news/2026/12/hashicorp-terraform-ibm-concert/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "ARTEX",
+      "occurrences": 25,
+      "examples": [
+        {
+          "context": "o Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT system",
+          "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+          "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/"
+        },
+        {
+          "context": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+          "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+          "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/"
+        },
+        {
+          "context": "ARTEX agents posed as an Air Force colonel in attacks on US government orga",
+          "title": "ARTEX agents posed as an Air Force colonel in attacks on US government organizations",
+          "url": "https://siliconangle.com/2026/12/24/artex-agents-posed-as-an-air-force-colonel-in-attacks-on-us-government-organizations/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "CSAF",
+      "occurrences": 25,
+      "examples": [
+        {
+          "context": "View CSAF Summary Successful exploitation of this vulnerability may allow modif",
+          "title": "Inductive Automation Ignition",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03"
+        },
+        {
+          "context": "View CSAF Summary Successful exploitation of this vulnerability could allow an",
+          "title": "Lantronix Inc. EDS5000",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05"
+        },
+        {
+          "context": "View CSAF Summary Successful exploitation of these vulnerabilities could allow",
+          "title": "DPS Telecom NetGuardian832-G5",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "IIS",
+      "occurrences": 23,
+      "examples": [
+        {
+          "context": "ansomware deployment, highlighting the risks of returning compromised IIS servers to service.",
+          "title": "NemesIIS exploitation: From reconnaissance to ransomware",
+          "url": "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/"
+        },
+        {
+          "context": "Attackers exploited NemesIIS on one of Trend Micro’s IIS servers to steal partner portal usernames, passwords and contact deta",
+          "title": "Trend Micro Hacked via NemesIIS Vulnerability",
+          "url": "https://www.securityweek.com/trend-micro-hacked-via-nemesiis-vulnerability/"
+        },
+        {
+          "context": "NemesIIS Aftermath: What Attackers Ran on 6,000 IIS Servers, Seen Without an Agent",
+          "title": "NemesIIS Aftermath: What Attackers Ran on 6,000 IIS Servers, Seen Without an Agent",
+          "url": "https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "PQC",
+      "occurrences": 22,
+      "examples": [
+        {
+          "context": "Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed for PQC Readiness Tools",
+          "title": "Can You Track Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed for PQC Readiness Tools",
+          "url": "https://arxiv.org/abs/2612.35590"
+        },
+        {
+          "context": "ic inventories to track their migration to post-quantum cryptography (PQC).",
+          "title": "Can You Track Your Post-Quantum Migration? Lessons from a Ground-Truth Testbed for PQC Readiness Tools",
+          "url": "https://arxiv.org/abs/2612.35590"
+        },
+        {
+          "context": "ead of quantum threats before they arrive. Post-Quantum Cryptography (PQC) protects information against quantum computers. Cisco brings that se",
+          "title": "AI 101: Post-Quantum Cryptography: Are you ready?",
+          "url": "https://www.youtube.com/watch?v=KsQfevVJ--0"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "NET",
+      "occurrences": 21,
+      "examples": [
+        {
+          "context": "nt skill for GitHub Copilot, Claude Code, Codex, and Cursor migrates .NET applications from System.Data.SqlClient to Microsoft.Data.SqlClient,",
+          "title": "[Launched] Generally Available: SqlClient | AI Skill for SDS to MDS migration and MDS to latest MDS",
+          "url": "https://azure.microsoft.com/updates?id=583435"
+        },
+        {
+          "context": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
+          "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
+          "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+        },
+        {
+          "context": "spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers.",
+          "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
+          "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "GPT",
+      "occurrences": 19,
+      "examples": [
+        {
+          "context": "OpenAI’s new GPT-6.2 Cyber model assisted the investigation into CVE-2026-145459, a fl",
+          "title": "Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack",
+          "url": "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/"
+        },
+        {
+          "context": "OpenAI’s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code",
+          "title": "OpenAI’s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code",
+          "url": "https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/"
+        },
+        {
+          "context": "GPT-6.2 Cyber can reverse engineer compiled software and firmware to find",
+          "title": "OpenAI’s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code",
+          "url": "https://www.securityweek.com/openais-new-gpt-6-2-cyber-finds-and-patches-flaws-without-source-code/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "LLC",
+      "occurrences": 15,
+      "examples": [
+        {
+          "context": "Google LLC today began rolling out new safeguards designed to stop its latest Ge",
+          "title": "Google rolls out safeguards to stop Gemini from being used to break cryptography",
+          "url": "https://siliconangle.com/2026/12/27/google-rolls-out-safeguards-to-stop-gemini-from-being-used-to-break-cryptography/"
+        },
+        {
+          "context": "Google LLC is reportedly exploring new ways of making money from its search engi",
+          "title": "Google reportedly testing new advertising features in AI search results",
+          "url": "https://siliconangle.com/2026/12/22/google-reportedly-testing-new-advertising-features-in-ai-search-results/"
+        },
+        {
+          "context": "ata theft and extortion group allegedly tried to have a former Google LLC security researcher killed, prosecutors in the Netherlands said Monda",
+          "title": "Alleged ShinyHunters leader tried to have former Google security researcher killed, prosecutors say",
+          "url": "https://siliconangle.com/2026/12/22/alleged-shinyhunters-leader-tried-to-have-former-google-security-researcher-killed-prosecutors-say/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "NANOG",
+      "occurrences": 14,
+      "examples": [
+        {
+          "context": "NANOG",
+          "title": "One Control Plane Away: Are Cloud Providers Critical Infrastructure",
+          "url": "https://www.youtube.com/watch?v=1NiPnzC4YFk"
+        },
+        {
+          "context": "s today's Internet on a small number of cloud and CDN providers? This NANOG presentation examines cloud infrastructure concentration, Cloudflare",
+          "title": "One Control Plane Away: Are Cloud Providers Critical Infrastructure",
+          "url": "https://www.youtube.com/watch?v=1NiPnzC4YFk"
+        },
+        {
+          "context": "NANOG",
+          "title": "AI Training Parallelism, From a Network Engineer's Point of View",
+          "url": "https://www.youtube.com/watch?v=Xk2yoQhWPnI"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "ASP",
+      "occurrences": 13,
+      "examples": [
+        {
+          "context": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
+          "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
+          "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+        },
+        {
+          "context": "elf-spreading worm that exploits the newly patched critical Microsoft ASP.NET flaw to breach vulnerable servers.",
+          "title": "Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers",
+          "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+        },
+        {
+          "context": "sing self-spreading malware to scan for and exploit Microsoft IIS and ASP.NET systems vulnerable to the critical NemesIIS vulnerability tracked",
+          "title": "Hackers automate NemesIIS exploitation with self-spreading malware",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "FCC",
+      "occurrences": 13,
+      "examples": [
+        {
+          "context": "FCC opens early payout path for $835M in Dish Wireless settlements",
+          "title": "FCC opens early payout path for $835M in Dish Wireless settlements",
+          "url": "https://www.lightreading.com/regulatory-politics/fcc-opens-early-payout-path-for-835m-in-dish-wireless-settlements"
+        },
+        {
+          "context": "The FCC cleared a faster payout path for more than 900 Dish Wireless claimant",
+          "title": "FCC opens early payout path for $835M in Dish Wireless settlements",
+          "url": "https://www.lightreading.com/regulatory-politics/fcc-opens-early-payout-path-for-835m-in-dish-wireless-settlements"
+        },
+        {
+          "context": "sh Wireless claimants. Payouts will dip into a $2.4 billion trust the FCC set up as a condition of EchoStar's spectrum sales to AT&T and SpaceX",
+          "title": "FCC opens early payout path for $835M in Dish Wireless settlements",
+          "url": "https://www.lightreading.com/regulatory-politics/fcc-opens-early-payout-path-for-835m-in-dish-wireless-settlements"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "ISC",
+      "occurrences": 13,
+      "examples": [
+        {
+          "context": "ISC Stormcast For Wednesday, December 23rd, 2026 https://isc.sans.edu/pod",
+          "title": "ISC Stormcast For Wednesday, December 23rd, 2026 https://isc.sans.edu/podcastdetail/10230, (Wed, Dec 23rd)",
+          "url": "https://isc.sans.edu/diary/rss/33652"
+        },
+        {
+          "context": "ISC Stormcast For Tuesday, December 22nd, 2026 https://isc.sans.edu/podca",
+          "title": "ISC Stormcast For Tuesday, December 22nd, 2026 https://isc.sans.edu/podcastdetail/10228, (Tue, Dec 22nd)",
+          "url": "https://isc.sans.edu/diary/rss/33646"
+        },
+        {
+          "context": "[This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]",
+          "title": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)",
+          "url": "https://isc.sans.edu/diary/rss/33644"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "PBC",
+      "occurrences": 13,
+      "examples": [
+        {
+          "context": "Anthropic PBC has repeatedly cried foul at Chinese artificial intelligence firms fo",
+          "title": "Chinese podcast platform blocks Anthropic’s ‘aggressive’ web crawlers, accusing it of double standards",
+          "url": "https://siliconangle.com/2026/12/24/chinese-podcast-platform-blocks-anthropics-aggressive-web-crawlers-accusing-it-of-double-standards/"
+        },
+        {
+          "context": "OpenAI Group PBC has resumed its use of a large language model that organized a virtua",
+          "title": "OpenAI resumes use of experimental model that organized AI agent wedding",
+          "url": "https://siliconangle.com/2026/12/24/openai-resumes-use-of-experimental-model-that-organized-ai-agent-wedding/"
+        },
+        {
+          "context": "A nonprofit has released a detailed report about Anthropic PBC’s internal artificial intelligence agents and the potential risks the",
+          "title": "AI safety report reveals new details about Anthropic’s internal agent swarms",
+          "url": "https://siliconangle.com/2026/12/23/ai-safety-report-reveals-new-details-about-anthropics-internal-agent-swarms/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "NVIDIA",
+      "occurrences": 11,
+      "examples": [
+        {
+          "context": "ided Performance Engineering of Julia DMRG: GPU Performance Parity on NVIDIA and AMD, with Distributed-Memory MPI Improvements",
+          "title": "TAU-Guided Performance Engineering of Julia DMRG: GPU Performance Parity on NVIDIA and AMD, with Distributed-Memory MPI Improvements",
+          "url": "https://arxiv.org/abs/2612.35904"
+        },
+        {
+          "context": "From AI compute to AI factory: what it takes to put ASUS AI POD with NVIDIA Vera Rubin NVL72 into production",
+          "title": "From AI compute to AI factory: what it takes to put ASUS AI POD with NVIDIA Vera Rubin NVL72 into production",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/18/sponsored-from-ai-compute-to-ai-factory-what-it-takes-to-put-asus-ai-pod-with-nvidia-vera-rubin-nvl72-into-production/5316457"
+        },
+        {
+          "context": "Amazon Elastic Compute Cloud (Amazon EC2) G7 instances powered by NVIDIA RTX PRO 4500 Blackwell Server Edition GPUs are now available in AWS G",
+          "title": "Amazon EC2 G7 instances now available in AWS GovCloud (US-West) Region",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-govcloud-west/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "SAP",
+      "occurrences": 11,
+      "examples": [
+        {
+          "context": "SAP to acquire autonomous business planning startup Pigment",
+          "title": "SAP to acquire autonomous business planning startup Pigment",
+          "url": "https://siliconangle.com/2026/12/22/sap-to-acquire-autonomous-business-planning-startup-pigment/"
+        },
+        {
+          "context": "Enterprise software giant SAP SE today announced exclusive discussions to acquire business planning",
+          "title": "SAP to acquire autonomous business planning startup Pigment",
+          "url": "https://siliconangle.com/2026/12/22/sap-to-acquire-autonomous-business-planning-startup-pigment/"
+        },
+        {
+          "context": "SAP Plans To Acquire Pigment And Its AI-Native Enterprise Planning Platfo",
+          "title": "SAP Plans To Acquire Pigment And Its AI-Native Enterprise Planning Platform",
+          "url": "https://www.crn.com/news/software/2026/sap-plans-to-acquire-pigment-and-its-ai-native-enterprise-planning-platform"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "KFC",
+      "occurrences": 10,
+      "examples": [
+        {
+          "context": "KFC Japan disclosed that hackers breached a third-party cloud-based data",
+          "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+          "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/"
+        },
+        {
+          "context": "rvice used by the company, exposing personal information belonging to KFC app users. [...]",
+          "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+          "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/"
+        },
+        {
+          "context": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+          "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
+          "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "LEO",
+      "occurrences": 10,
+      "examples": [
+        {
+          "context": "Priority-Safe Control of Sparse LEO Satellite Networks with Federated Capacity Booking",
+          "title": "Priority-Safe Control of Sparse LEO Satellite Networks with Federated Capacity Booking",
+          "url": "https://arxiv.org/abs/2612.36263"
+        },
+        {
+          "context": "Sparse low-Earth-orbit (LEO) constellations can serve remote regions, but their inter-satellite t",
+          "title": "Priority-Safe Control of Sparse LEO Satellite Networks with Federated Capacity Booking",
+          "url": "https://arxiv.org/abs/2612.36263"
+        },
+        {
+          "context": "Future Low Earth Orbit (LEO) communication constellations are increasingly being studied not only",
+          "title": "FreeRide: Custody-and-Drain Earth Observation Data Transport over Residual Low Earth Orbit Services",
+          "url": "https://arxiv.org/abs/2612.32881"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "PHP",
+      "occurrences": 10,
+      "examples": [
+        {
+          "context": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bug",
+          "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
+          "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html"
+        },
+        {
+          "context": "The PHP development team has fixed 15 security flaws across all supported ver",
+          "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
+          "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html"
+        },
+        {
+          "context": "guage, five of them rated critical. Two of the five have been part of PHP's Apache module since 2003 and 2005, according to the advisories publ",
+          "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
+          "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "DSQL",
+      "occurrences": 9,
+      "examples": [
+        {
+          "context": "Amazon Aurora DSQL now supports three-active multi-Region cluster peering",
+          "title": "Amazon Aurora DSQL now supports three-active multi-Region cluster peering",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/"
+        },
+        {
+          "context": "Amazon Aurora DSQL now supports three-active multi-Region cluster peering. Each of the t",
+          "title": "Amazon Aurora DSQL now supports three-active multi-Region cluster peering",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/"
+        },
+        {
+          "context": "Amazon Aurora DSQL now supports PostgreSQL triggers",
+          "title": "Amazon Aurora DSQL now supports PostgreSQL triggers",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-triggers/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "IBM",
+      "occurrences": 9,
+      "examples": [
+        {
+          "context": "In this episode, Holly Cummins, Senior Technical Staff Member at IBM, sat down with podcast host Michael Redlich to discuss the key trends",
+          "title": "Podcast: Java Trends Report 2026 - Discussing Insights with Holly Cummins",
+          "url": "https://www.infoq.com/podcasts/java-trends-report-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "context": "HashiCorp Connects Terraform and IBM Concert to Turn Infrastructure Risk Insights into Action",
+          "title": "HashiCorp Connects Terraform and IBM Concert to Turn Infrastructure Risk Insights into Action",
+          "url": "https://www.infoq.com/news/2026/12/hashicorp-terraform-ibm-concert/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "context": "HashiCorp and IBM are looking to close a persistent gap in enterprise security: turning",
+          "title": "HashiCorp Connects Terraform and IBM Concert to Turn Infrastructure Risk Insights into Action",
+          "url": "https://www.infoq.com/news/2026/12/hashicorp-terraform-ibm-concert/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "ESG",
+      "occurrences": 8,
+      "examples": [
+        {
+          "context": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+          "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html"
+        },
+        {
+          "context": "aws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalo",
+          "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html"
+        },
+        {
+          "context": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+          "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "LWE",
+      "occurrences": 8,
+      "examples": [
+        {
+          "context": "Fully Homomorphic Encryption without Rings: Plain LWE with a Practical Error Refresh",
+          "title": "Fully Homomorphic Encryption without Rings: Plain LWE with a Practical Error Refresh",
+          "url": "https://eprint.iacr.org/2026/3618"
+        },
+        {
+          "context": "otstrapping for fully homomorphic encryption relies on ring or module LWE. Plain LWE, the assumption of FrodoKEM, is the natural fallback shoul",
+          "title": "Fully Homomorphic Encryption without Rings: Plain LWE with a Practical Error Refresh",
+          "url": "https://eprint.iacr.org/2026/3618"
+        },
+        {
+          "context": "for fully homomorphic encryption relies on ring or module LWE. Plain LWE, the assumption of FrodoKEM, is the natural fallback should that stru",
+          "title": "Fully Homomorphic Encryption without Rings: Plain LWE with a Practical Error Refresh",
+          "url": "https://eprint.iacr.org/2026/3618"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "PING",
+      "occurrences": 8,
+      "examples": [
+        {
+          "context": "In this episode of PING, which is the last for 2026 - APNIC Chief Scientist Geoff Huston and",
+          "title": "Rolling the Root Key: What happened",
+          "url": "https://www.youtube.com/watch?v=tl0OlPmKVRo"
+        },
+        {
+          "context": "APNIC Senior Internet Security Specialist Adli Wahid returns to PING to discuss what the APNIC Honeynet is seeing in 2026 and how this dat",
+          "title": "[Podcast] The APNIC Honeynet in 2026",
+          "url": "https://blog.apnic.net/2026/11/26/podcast-the-apnic-honeynet-in-2026/"
+        },
+        {
+          "context": "In this episode of PING we hear again from APNIC’s security specialist Adli Wahid about APNIC",
+          "title": "The APNIC Honeynet in 2026",
+          "url": "https://www.youtube.com/watch?v=YE8mG6WQ3To"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "FBI",
+      "occurrences": 7,
+      "examples": [
+        {
+          "context": "FBI",
+          "title": "",
+          "url": "https://www.fbi.gov/news/press-releases/update-on-sony-investigation"
+        },
+        {
+          "context": "FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billio",
+          "title": "FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist",
+          "url": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html"
+        },
+        {
+          "context": "After FBI Alert on ARTEX, CISOs Report What Worked Against AI-Run Attacks: Clou",
+          "title": "After FBI Alert on ARTEX, CISOs Report What Worked Against AI-Run Attacks: Cloud Security Alliance CISO Community Releases “The Third Wave”",
+          "url": "https://cloudsecurityalliance.org/articles/after-fbi-alert-on-artex-cloud-security-alliance-ciso-community-releases-the-third-wave"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "HPC",
+      "occurrences": 7,
+      "examples": [
+        {
+          "context": "Supercomputing gets trendy as the AI kids confront the same problems HPC boffins have been solving for decades",
+          "title": "Supercomputing gets trendy as the AI kids confront the same problems HPC boffins have been solving for decades",
+          "url": "https://www.theregister.com/hpc/2026/12/27/supercomputing-gets-trendy-as-the-ai-kids-confront-the-same-problems-hpc-boffins-have-been-solving-for-decades/5313276"
+        },
+        {
+          "context": "From Pragmas to Tensix: Compiling OpenMP and OpenACC HPC codes for Tenstorrent accelerators",
+          "title": "From Pragmas to Tensix: Compiling OpenMP and OpenACC HPC codes for Tenstorrent accelerators",
+          "url": "https://arxiv.org/abs/2612.39925"
+        },
+        {
+          "context": "efficiency for Machine Learning (ML) and High Performance Computing (HPC).",
+          "title": "From Pragmas to Tensix: Compiling OpenMP and OpenACC HPC codes for Tenstorrent accelerators",
+          "url": "https://arxiv.org/abs/2612.39925"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "ABAP",
+      "occurrences": 6,
+      "examples": [
+        {
+          "context": "atched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis.",
+          "title": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html"
+        },
+        {
+          "context": "aximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis.",
+          "title": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html"
+        },
+        {
+          "context": "Actively exploited: CVE-2026-120017, SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vu",
+          "title": "Actively exploited: CVE-2026-120017, SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "AWV",
+      "occurrences": 6,
+      "examples": [
+        {
+          "context": "d credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an unauthenticated remote attacker to gai",
+          "title": "Actively exploited: CVE-2026-146879, Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879"
+        },
+        {
+          "context": "and injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with adm",
+          "title": "Actively exploited: CVE-2026-146859, Mitel MiCollab OS Command Injection Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146859"
+        },
+        {
+          "context": "SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with adm",
+          "title": "Actively exploited: CVE-2026-146857, Mitel MiCollab SQL Injection Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "BIG-IP",
+      "occurrences": 6,
+      "examples": [
+        {
+          "context": "Actively exploited: CVE-2026-41225, F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+          "title": "Actively exploited: CVE-2026-41225, F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41225"
+        },
+        {
+          "context": "F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iContro",
+          "title": "Actively exploited: CVE-2026-41225, F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41225"
+        },
+        {
+          "context": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
+          "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "FTC",
+      "occurrences": 6,
+      "examples": [
+        {
+          "context": "Google Agrees to Record $1 Billion FTC Settlement Over Gemini's Child Privacy Violations",
+          "title": "Google Agrees to Record $1 Billion FTC Settlement Over Gemini's Child Privacy Violations",
+          "url": "https://thehackernews.com/2026/12/google-agrees-to-record-1-billion-ftc.html"
+        },
+        {
+          "context": "d to pay $1 billion to settle with the U.S. Federal Trade Commission (FTC) and allow parents and schools to use its online search engine withou",
+          "title": "Google Agrees to Record $1 Billion FTC Settlement Over Gemini's Child Privacy Violations",
+          "url": "https://thehackernews.com/2026/12/google-agrees-to-record-1-billion-ftc.html"
+        },
+        {
+          "context": "FTC seeks $1 billion Google settlement over children’s Gemini privacy",
+          "title": "FTC seeks $1 billion Google settlement over children’s Gemini privacy",
+          "url": "https://www.bleepingcomputer.com/news/security/ftc-seeks-1-billion-google-settlement-over-childrens-gemini-privacy/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "SPONSORED",
+      "occurrences": 6,
+      "examples": [
+        {
+          "context": "SPONSORED FEATURE: The era of all-in-one suites and ‘cloud-first’ mandates is p",
+          "title": "Why longer lifecycles, not bigger budgets, are the answer to rising infrastructure hardware costs",
+          "url": "https://www.theregister.com/storage/2026/12/21/sponsored-why-longer-lifecycles-not-bigger-budgets-are-the-answer-to-rising-infrastructure-hardware-costs/5317236"
+        },
+        {
+          "context": "SPONSORED EXPLAINER: Closing the dual exposure window",
+          "title": "How AI Enables Proactive Prevention: Introducing 'Frontier Virtual Patching'",
+          "url": "https://www.theregister.com/security/2026/12/18/sponsored-how-ai-enables-proactive-prevention-introducing-frontier-virtual-patching/5317061"
+        },
+        {
+          "context": "SPONSORED FEATURE: Organizations shouldn't have to treat complex whole-rack AI",
+          "title": "From AI compute to AI factory: what it takes to put ASUS AI POD with NVIDIA Vera Rubin NVL72 into production",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/18/sponsored-from-ai-compute-to-ai-factory-what-it-takes-to-put-asus-ai-pod-with-nvidia-vera-rubin-nvl72-into-production/5316457"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "APM",
+      "occurrences": 5,
+      "examples": [
+        {
+          "context": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
+          "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/"
+        },
+        {
+          "context": "F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day",
+          "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/"
+        },
+        {
+          "context": "Actively exploited: CVE-2026-145717, F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code (",
+          "title": "Actively exploited: CVE-2026-145717, F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "ASA",
+      "occurrences": 5,
+      "examples": [
+        {
+          "context": "31524 allows remote attackers to execute code with root privileges on ASA and FTD firewall appliances.",
+          "title": "Code Execution Flaw in Cisco Firewalls Exploited in Attacks",
+          "url": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/"
+        },
+        {
+          "context": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+          "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+          "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+        },
+        {
+          "context": "A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterd",
+          "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+          "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "CDC",
+      "occurrences": 5,
+      "examples": [
+        {
+          "context": "[In preview] Public Preview: Change Data Capture (CDC) for Azure Database for PostgreSQL elastic clusters",
+          "title": "[In preview] Public Preview: Change Data Capture (CDC) for Azure Database for PostgreSQL elastic clusters",
+          "url": "https://azure.microsoft.com/updates?id=571509"
+        },
+        {
+          "context": "CDC is now available in public preview for elastic clusters in Azure Data",
+          "title": "[In preview] Public Preview: Change Data Capture (CDC) for Azure Database for PostgreSQL elastic clusters",
+          "url": "https://azure.microsoft.com/updates?id=571509"
+        },
+        {
+          "context": "Amazon Aurora DSQL now supports AWS CloudFormation for CDC streams",
+          "title": "Amazon Aurora DSQL now supports AWS CloudFormation for CDC streams",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-cloudformation-cdc-streams/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "EMEA",
+      "occurrences": 5,
+      "examples": [
+        {
+          "context": "Ask an analytics agent for last quarter’s net revenue in EMEA, and watch what happens before it answers. It finds",
+          "title": "AI agents can write the query. They still don’t know what “revenue” means.",
+          "url": "https://thenewstack.io/agentic-analytics-business-ontology/"
+        },
+        {
+          "context": "Also in today's EMEA regional roundup: Telefónica Spain reorganizes itself; Zain, Ooredoo",
+          "title": "Eurobites: VodafoneThree hooks up with Cognizant for small-business AI",
+          "url": "https://www.lightreading.com/ai-machine-learning/eurobites-vodafonethree-hooks-up-with-cognizant-for-small-business-ai"
+        },
+        {
+          "context": "Also in today's EMEA regional roundup: Shareholders launch bid for towerco Inwit; KPN goes",
+          "title": "Eurobites: UK government greenlights BT's takeover of TalkTalk",
+          "url": "https://www.lightreading.com/regulatory-politics/eurobites-uk-government-greenlights-bt-s-takeover-of-talktalk"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "FTD",
+      "occurrences": 5,
+      "examples": [
+        {
+          "context": "lows remote attackers to execute code with root privileges on ASA and FTD firewall appliances.",
+          "title": "Code Execution Flaw in Cisco Firewalls Exploited in Attacks",
+          "url": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/"
+        },
+        {
+          "context": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+          "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+          "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+        },
+        {
+          "context": "A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterday. Trac",
+          "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+          "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "HCP",
+      "occurrences": 5,
+      "examples": [
+        {
+          "context": "HashiCorp Suspends HCP Terraform After CI Credential Theft",
+          "title": "HashiCorp Suspends HCP Terraform After CI Credential Theft",
+          "url": "https://www.infoq.com/news/2026/12/hashicorp-ci-credential-theft/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "context": "The HCP Terraform security incident highlights the risks of cloud environment",
+          "title": "Cloud security: Credentials can be rotated, but trust can't",
+          "url": "https://www.bleepingcomputer.com/news/security/cloud-security-credentials-can-be-rotated-but-trust-cant/"
+        },
+        {
+          "context": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline",
+          "title": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline",
+          "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "KEM",
+      "occurrences": 5,
+      "examples": [
+        {
+          "context": "following the publication of ML-DSA for JOSE (RFC 9964) and hybrid ML-KEM key agreement for TLS 1.3 (RFC 10024).",
+          "title": "Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows",
+          "url": "https://arxiv.org/abs/2612.40065"
+        },
+        {
+          "context": "Moving a fleet from ML-KEM to its code-based backup, HQC, can push its TLS gateways into metasta",
+          "title": "Failing Over to HQC Without Collapsing the Gateway: Deadline Analysis, a Terminator Check and Prepared Secrets",
+          "url": "https://arxiv.org/abs/2612.37141"
+        },
+        {
+          "context": "Can LLMs Write Correct, Constant-Time Cryptography? Evidence from ML-KEM and Ascon",
+          "title": "CryptoCTBench: Can LLMs Write Correct, Constant-Time Cryptography? Evidence from ML-KEM and Ascon",
+          "url": "https://eprint.iacr.org/2026/3486"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "KSK",
+      "occurrences": 5,
+      "examples": [
+        {
+          "context": "Geoff Huston discusses what actually happened in the October KSK roll, as seen by the APNIC Labs measurement system.",
+          "title": "[Podcast] Rolling the root key: What happened",
+          "url": "https://blog.apnic.net/2026/12/10/podcast-rolling-the-root-key-what-happened/"
+        },
+        {
+          "context": "uss the recent change of the DNSSEC top key, the \"Key Signing Key\" or KSK. Replacing a key in a cryptographic system like this is called \"Rolli",
+          "title": "Rolling the Root Key: What happened",
+          "url": "https://www.youtube.com/watch?v=tl0OlPmKVRo"
+        },
+        {
+          "context": "The October 2026 Root KSK roll",
+          "title": "The October 2026 Root KSK roll",
+          "url": "https://www.youtube.com/watch?v=pFSBDkRL7h8"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "NOC",
+      "occurrences": 5,
+      "examples": [
+        {
+          "context": "of tech debt, AI-driven cyber threats, and the shift from traditional NOC/SOCs to Resilient Operation Centers (ROCs).",
+          "title": "Talking Legacy Debt, Agentic SOCs, and Diversity of Thought with Jacqui Guichelaar",
+          "url": "https://www.youtube.com/watch?v=B2cZ3a1eDKo"
+        },
+        {
+          "context": "Tales from the NOC: Behind the Mic",
+          "title": "Tales from the NOC: Behind the Mic",
+          "url": "https://www.youtube.com/watch?v=4J6sZrAL23w"
+        },
+        {
+          "context": "After decades of running the Black Hat NOC, you'd think recording a podcast introduction would be easy. As Tales",
+          "title": "Tales from the NOC: Behind the Mic",
+          "url": "https://www.youtube.com/watch?v=4J6sZrAL23w"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "NSPM-19",
+      "occurrences": 5,
+      "examples": [
+        {
+          "context": "the White House issued National Security Presidential Memorandum 19 (NSPM-19), which directs federal civilian agencies to inventory their internet",
+          "title": "Managing vulnerabilities across the software lifecycle on AWS",
+          "url": "https://aws.amazon.com/blogs/security/managing-vulnerabilities-across-the-software-lifecycle-on-aws/"
+        },
+        {
+          "context": "NSPM-19: Accelerating Cybersecurity in the Era of Super Intelligence",
+          "title": "NSPM-19: Accelerating Cybersecurity in the Era of Super Intelligence",
+          "url": "https://cloudsecurityalliance.org/articles/nspm-19-accelerating-cybersecurity-in-the-era-of-super-intelligence"
+        },
+        {
+          "context": "the White House issued National Security Presidential Memorandum 19 (NSPM-19), Strengthening American Cybersecurity in the Era of Super Intelligen",
+          "title": "NSPM-19: Accelerating Cybersecurity in the Era of Super Intelligence",
+          "url": "https://cloudsecurityalliance.org/articles/nspm-19-accelerating-cybersecurity-in-the-era-of-super-intelligence"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "ONLYOFFICE",
+      "occurrences": 5,
+      "examples": [
+        {
+          "context": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
+          "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html"
+        },
+        {
+          "context": "uesday added two critical security flaws impacting VMware vCenter and ONLYOFFICE Workspace to its Known Exploited Vulnerabilities (KEV) catalog, citin",
+          "title": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html"
+        },
+        {
+          "context": "exploiting two critical vulnerabilities in VMware vCenter Server and ONLYOFFICE Workspace to gain unauthenticated access and execute arbitrary comman",
+          "title": "CISA warns of critical VMware vCenter Server flaw exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "WHM",
+      "occurrences": 5,
+      "examples": [
+        {
+          "context": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log co",
+          "title": "Actively exploited: CVE-2026-152070, Acronis Backup Improper Authorization Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070"
+        },
+        {
+          "context": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local",
+          "title": "Actively exploited: CVE-2026-152079, Acronis Backup OS Command Injection Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079"
+        },
+        {
+          "context": "rs have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protecti",
+          "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "CORE",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "IETF interim: Constrained RESTful Environments (CORE) 2026-12-16 15:00",
+          "title": "IETF interim: Constrained RESTful Environments (CORE) 2026-12-16 15:00",
+          "url": "https://www.youtube.com/watch?v=HFXlfod-TuA"
+        },
+        {
+          "context": "Constrained RESTful Environments (CORE) interim meeting session 2026-12-16 15:00 https://datatracker.ietf.or",
+          "title": "IETF interim: Constrained RESTful Environments (CORE) 2026-12-16 15:00",
+          "url": "https://www.youtube.com/watch?v=HFXlfod-TuA"
+        },
+        {
+          "context": "IETF interim: Constrained RESTful Environments (CORE) 2026-12-02 15:00",
+          "title": "IETF interim: Constrained RESTful Environments (CORE) 2026-12-02 15:00",
+          "url": "https://www.youtube.com/watch?v=P6Tx7jMuuYk"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "DDH",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "Two-Scalar Signatures from DDH in the Standard Model",
+          "title": "Two-Scalar Signatures from DDH in the Standard Model",
+          "url": "https://eprint.iacr.org/2026/3636"
+        },
+        {
+          "context": "consist of only two scalars, based on the Decisional Diffie--Hellman (DDH) assumption and without bilinear pairings or random oracles.",
+          "title": "Two-Scalar Signatures from DDH in the Standard Model",
+          "url": "https://eprint.iacr.org/2026/3636"
+        },
+        {
+          "context": "One-Way Equivocable Encodings: Shorter Standard-Model Signatures from DDH and LWE without Lattice Trapdoors",
+          "title": "One-Way Equivocable Encodings: Shorter Standard-Model Signatures from DDH and LWE without Lattice Trapdoors",
+          "url": "https://eprint.iacr.org/2026/3551"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "DKIM",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "IETF interim: Domain Keys Identified Mail (DKIM) 2026-12-16 21:00",
+          "title": "IETF interim: Domain Keys Identified Mail (DKIM) 2026-12-16 21:00",
+          "url": "https://www.youtube.com/watch?v=D3_h4wiSVSI"
+        },
+        {
+          "context": "Domain Keys Identified Mail (DKIM) interim meeting session 2026-12-16 21:00 https://datatracker.ietf.or",
+          "title": "IETF interim: Domain Keys Identified Mail (DKIM) 2026-12-16 21:00",
+          "url": "https://www.youtube.com/watch?v=D3_h4wiSVSI"
+        },
+        {
+          "context": "Why SPF or DKIM can pass while DMARC fails",
+          "title": "Why SPF or DKIM can pass while DMARC fails",
+          "url": "https://blog.apnic.net/2026/12/04/why-spf-or-dkim-can-pass-while-dmarc-fails/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "DSA",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "arameter selection of lattice-based Fiat–Shamir signatures—such as ML-DSA (Dilithium), HAETAE, Gärtner's schemes, and Shuttle—security analyses",
+          "title": "A Linear-Loss Reduction from Self-Target Problems to MLWE and better parameter condition",
+          "url": "https://eprint.iacr.org/2026/3637"
+        },
+        {
+          "context": "Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows",
+          "title": "Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows",
+          "url": "https://arxiv.org/abs/2612.40065"
+        },
+        {
+          "context": "post-quantum (PQ) migration in 2026, following the publication of ML-DSA for JOSE (RFC 9964) and hybrid ML-KEM key agreement for TLS 1.3 (RFC",
+          "title": "Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows",
+          "url": "https://arxiv.org/abs/2612.40065"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "DXP",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "Actively exploited: CVE-2025-4576, Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+          "title": "Actively exploited: CVE-2025-4576, Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4576"
+        },
+        {
+          "context": "Liferay Portal and Liferay DXP contain a reflected cross-site scripting vulnerability in the blogs c",
+          "title": "Actively exploited: CVE-2025-4576, Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4576"
+        },
+        {
+          "context": "Actively exploited: CVE-2025-4388, Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+          "title": "Actively exploited: CVE-2025-4388, Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4388"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "EUROCRYPT",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "r round-reduced SHA-256 reached 38 steps (Mendel, Nad, and Schlaffer, EUROCRYPT 2013), 39 steps (Li, Liu, and Wang, EUROCRYPT 2024), and 40 steps (AI",
+          "title": "A Semi-Free-Start Collision for 42-Round SHA-256",
+          "url": "https://arxiv.org/abs/2612.35824"
+        },
+        {
+          "context": "el, Nad, and Schlaffer, EUROCRYPT 2013), 39 steps (Li, Liu, and Wang, EUROCRYPT 2024), and 40 steps (AIMind, 16 December 2026).",
+          "title": "A Semi-Free-Start Collision for 42-Round SHA-256",
+          "url": "https://arxiv.org/abs/2612.35824"
+        },
+        {
+          "context": "scheme was given only recently, by Catalano, Frasca and Giunta (CFG, EUROCRYPT 2026), from DDH.",
+          "title": "One-Way Equivocable Encodings: Shorter Standard-Model Signatures from DDH and LWE without Lattice Trapdoors",
+          "url": "https://eprint.iacr.org/2026/3551"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "FEATURE",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "SPONSORED FEATURE: The era of all-in-one suites and ‘cloud-first’ mandates is passing.",
+          "title": "Why longer lifecycles, not bigger budgets, are the answer to rising infrastructure hardware costs",
+          "url": "https://www.theregister.com/storage/2026/12/21/sponsored-why-longer-lifecycles-not-bigger-budgets-are-the-answer-to-rising-infrastructure-hardware-costs/5317236"
+        },
+        {
+          "context": "SPONSORED FEATURE: Organizations shouldn't have to treat complex whole-rack AI as a ser",
+          "title": "From AI compute to AI factory: what it takes to put ASUS AI POD with NVIDIA Vera Rubin NVL72 into production",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/18/sponsored-from-ai-compute-to-ai-factory-what-it-takes-to-put-asus-ai-pod-with-nvidia-vera-rubin-nvl72-into-production/5316457"
+        },
+        {
+          "context": "SPONSORED FEATURE: Agentic AI sprawl is the new threa",
+          "title": "There’s a swarm of agents at work in your enterprise — who they are and what are they doing?",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/14/sponsored-theres-a-swarm-of-agents-at-work-in-your-enterprise-who-they-are-and-what-are-they-doing/5315796"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "GDR",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "Amazon RDS now supports the latest Cumulative Update and GDR updates for Microsoft SQL Server",
+          "title": "Amazon RDS now supports the latest Cumulative Update and GDR updates for Microsoft SQL Server",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-supports-latest-cumulative-update-gdr-microsoft-sql-server/"
+        },
+        {
+          "context": "the latest Cumulative Updates (CU) and General Distribution Release (GDR) updates for Microsoft SQL Server.",
+          "title": "Amazon RDS now supports the latest Cumulative Update and GDR updates for Microsoft SQL Server",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-supports-latest-cumulative-update-gdr-microsoft-sql-server/"
+        },
+        {
+          "context": "Amazon RDS Custom now supports the latest Cumulative Update and GDR updates for Microsoft SQL Server",
+          "title": "Amazon RDS Custom now supports the latest Cumulative Update and GDR updates for Microsoft SQL Server",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-custom-supports-latest-cumulative-update-gdr-microsoft-sql-server/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "LCMI",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "HW095: Parallel Reality Architecture: Wi-Fi Design Beyond LCMI",
+          "title": "HW095: Parallel Reality Architecture: Wi-Fi Design Beyond LCMI",
+          "url": "https://packetpushers.net/podcasts/heavy-wireless/hw095-parallel-reality-architecture-wi-fi-design-beyond-lcmi/"
+        },
+        {
+          "context": "any Wi-Fi designs have centered on the Least Capable, Most Important (LCMI) client device.",
+          "title": "HW095: Parallel Reality Architecture: Wi-Fi Design Beyond LCMI",
+          "url": "https://packetpushers.net/podcasts/heavy-wireless/hw095-parallel-reality-architecture-wi-fi-design-beyond-lcmi/"
+        },
+        {
+          "context": "HW095: Parallel Reality Architecture: Wi-Fi Design Beyond LCMI",
+          "title": "HW095: Parallel Reality Architecture: Wi-Fi Design Beyond LCMI",
+          "url": "https://www.youtube.com/watch?v=y3dvhZZGkUE"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "MOQ",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "IETF interim: Media Over QUIC (MOQ) 2026-12-14 17:30",
+          "title": "IETF interim: Media Over QUIC (MOQ) 2026-12-14 17:30",
+          "url": "https://www.youtube.com/watch?v=4ZhL_fJNL5E"
+        },
+        {
+          "context": "Media Over QUIC (MOQ) interim meeting session 2026-12-14 17:30 https://datatracker.ietf.or",
+          "title": "IETF interim: Media Over QUIC (MOQ) 2026-12-14 17:30",
+          "url": "https://www.youtube.com/watch?v=4ZhL_fJNL5E"
+        },
+        {
+          "context": "IETF interim: Media Over QUIC (MOQ) 2026-11-30 17:30",
+          "title": "IETF interim: Media Over QUIC (MOQ) 2026-11-30 17:30",
+          "url": "https://www.youtube.com/watch?v=aYLY6oachD4"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "NSA",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "Discussion regarding the recent NSA advisory on post-quantum cryptography and its implications for Istio.",
+          "title": "Istio PQC Update",
+          "url": "https://www.cncf.io/blog/2026/12/18/istio-pqc-update/"
+        },
+        {
+          "context": "Oversight Committee would like to acknowledge and discuss the recent NSA...",
+          "title": "Istio PQC Update",
+          "url": "https://www.cncf.io/blog/2026/12/18/istio-pqc-update/"
+        },
+        {
+          "context": "In case you haven’t heard, on December 2nd the NSA told national security system owners (and basically everyone else) to",
+          "title": "PP139: How to Plan Your PQC Migration",
+          "url": "https://packetpushers.net/podcasts/packet-protector/pp139-how-to-plan-your-pqc-migration/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "PII",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "Pushdown Is Not Free: A Small-Scale Measurement of Storage-Side PII Redaction in Text-Cleaning Pipelines",
+          "title": "Pushdown Is Not Free: A Small-Scale Measurement of Storage-Side PII Redaction in Text-Cleaning Pipelines",
+          "url": "https://arxiv.org/abs/2612.22970"
+        },
+        {
+          "context": "eaning pipelines for LLMs increasingly face a compliance requirement: PII must be redacted before raw documents leave storage. The cheapest pla",
+          "title": "Pushdown Is Not Free: A Small-Scale Measurement of Storage-Side PII Redaction in Text-Cleaning Pipelines",
+          "url": "https://arxiv.org/abs/2612.22970"
+        },
+        {
+          "context": "The Istanbul Bridge Pattern: AWS Local Zones as a PII firewall for generative AI",
+          "title": "The Istanbul Bridge Pattern: AWS Local Zones as a PII firewall for generative AI",
+          "url": "https://aws.amazon.com/blogs/architecture/the-istanbul-bridge-pattern-aws-local-zones-as-a-pii-firewall-for-generative-ai/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "RAD",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "Arctic Wolf to buy RAD Security for AI agent control",
+          "title": "Arctic Wolf to buy RAD Security for AI agent control",
+          "url": "https://dealroom.co/news/183832-arctic-wolf-to-buy-rad-security-to-lock-down-enterprise-ai-agents/"
+        },
+        {
+          "context": "Wolf signed a deal, price undisclosed and not yet closed, to acquire RAD Security, which tracks which AI tools and agents staff use and what t",
+          "title": "Arctic Wolf to buy RAD Security for AI agent control",
+          "url": "https://dealroom.co/news/183832-arctic-wolf-to-buy-rad-security-to-lock-down-enterprise-ai-agents/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "RSI",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "Is RSI 'recursive self-improvement' or 'repeated self-serving incitement'?",
+          "title": "The AI-pilled are freaking out about recursive self-improvement, but you shouldn't",
+          "url": "https://www.theregister.com/ai-and-ml/2026/12/24/what-is-recursive-self-improvement-rsi/5317844"
+        },
+        {
+          "context": "Report: Anthropic expects to develop RSI as early as next summer",
+          "title": "Report: Anthropic expects to develop RSI as early as next summer",
+          "url": "https://siliconangle.com/2026/12/22/report-anthropic-expects-to-develop-rsi-as-early-as-next-summer/"
+        },
+        {
+          "context": "opic PBC reportedly expects to develop recursive self-improvement, or RSI, technology next year. The Financial Times revealed the company’s eng",
+          "title": "Report: Anthropic expects to develop RSI as early as next summer",
+          "url": "https://siliconangle.com/2026/12/22/report-anthropic-expects-to-develop-rsi-as-early-as-next-summer/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "SEATTLE",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "nce cybersecurity preparedness and address emerging risks posed by AI SEATTLE - Dec.",
+          "title": "CSAI Foundation Announces New Executive Steering Committee for AI Resilience Center of Excellence",
+          "url": "https://cloudsecurityalliance.org/articles/csai-foundation-announces-new-executive-steering-committee-for-ai-resilience-center-of-excellence"
+        },
+        {
+          "context": "n how enterprise security programs should be re-oriented to secure AI SEATTLE, Dec.",
+          "title": "CSO Awards Names Cloud Security Alliance’s AI Security Maturity Model (AISMM) as 2027 Winner",
+          "url": "https://cloudsecurityalliance.org/articles/cso-awards-names-cloud-security-alliance-ai-security-maturity-model-as-2027-winner"
+        },
+        {
+          "context": "technology providers to give customers a migration plan they can use SEATTLE - December 4, 2026 – The Cloud Security Alliance (CSA), the world’s l",
+          "title": "Cybersecurity Community Calls for Faster Transition to Post-Quantum Cryptography",
+          "url": "https://cloudsecurityalliance.org/articles/cybersecurity-community-calls-for-faster-transition-to-post-quantum-cryptography"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "SES",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "Amazon SES now supports automatic domain verification with Domain Connect",
+          "title": "Amazon SES now supports automatic domain verification with Domain Connect",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-domain-connect/"
+        },
+        {
+          "context": "Amazon Simple Email Service (SES) now supports domain verification using Domain Connect, an open proto",
+          "title": "Amazon SES now supports automatic domain verification with Domain Connect",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-domain-connect/"
+        },
+        {
+          "context": "Amazon SES Mail Manager now logs SMTP relay rejections",
+          "title": "Amazon SES Mail Manager now logs SMTP relay rejections",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ses-mail-manager-smtp-relay-logs/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "SIS",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
+          "title": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
+          "url": "https://eprint.iacr.org/2026/3348"
+        },
+        {
+          "context": "We study $\\ell_\\infty$ short integer solution (SIS) problem $\\mathrm{SIS}^\\infty_{n,m,q,\\beta}$. Recently, there has bee",
+          "title": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
+          "url": "https://eprint.iacr.org/2026/3348"
+        },
+        {
+          "context": "We study $\\ell_\\infty$ short integer solution (SIS) problem $\\mathrm{SIS}^\\infty_{n,m,q,\\beta}$. Recently, there has been a sequence of progre",
+          "title": "Efficient SIS$^\\infty$ Algorithms with Fewer Columns",
+          "url": "https://eprint.iacr.org/2026/3348"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "SMA",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+          "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+          "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+        },
+        {
+          "context": "released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation",
+          "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+          "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+        },
+        {
+          "context": "SonicWall Fixes SMA 1000 Flaw After Suspected Attacks",
+          "title": "SonicWall Fixes SMA 1000 Flaw After Suspected Attacks",
+          "url": "https://www.securityweek.com/sonicwall-fixes-sma-1000-flaw-after-suspected-attacks/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "TSN",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "Routing and Scheduling Framework for Asynchronous Traffic Shaping in TSN",
+          "title": "An Efficient Routing and Scheduling Framework for Asynchronous Traffic Shaping in TSN",
+          "url": "https://arxiv.org/abs/2612.38120"
+        },
+        {
+          "context": "ation, making it attractive for industrial Time-Sensitive Networking (TSN).",
+          "title": "An Efficient Routing and Scheduling Framework for Asynchronous Traffic Shaping in TSN",
+          "url": "https://arxiv.org/abs/2612.38120"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "USA",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "Black Hat USA 2026 | Turning Enterprise Update Servers Into Backdoor Factories (0_o",
+          "title": "Black Hat USA 2026 | Turning Enterprise Update Servers Into Backdoor Factories (0_o)",
+          "url": "https://www.youtube.com/watch?v=blajkSyrXfE"
+        },
+        {
+          "context": "Black Hat USA 2026 | GitHub Can Tell You're Being Hacked",
+          "title": "Black Hat USA 2026 | GitHub Can Tell You're Being Hacked",
+          "url": "https://www.youtube.com/watch?v=i4FQmo2AN18"
+        },
+        {
+          "context": "Black Hat USA 2026 | Bye Bye AI: How We Hacked the AI Shopping Assistant of a Top 3",
+          "title": "Black Hat USA 2026 | Bye Bye AI: How We Hacked the AI Shopping Assistant of a Top 3 US Retailer",
+          "url": "https://www.youtube.com/watch?v=36eLVsqES1c"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "V2X",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "-World Deployment and Evaluation of Roadside Infrastructure-Enabled C-V2X Hazard Warning and Speed Advisory System on Rural Roadways: A Case St",
+          "title": "Real-World Deployment and Evaluation of Roadside Infrastructure-Enabled C-V2X Hazard Warning and Speed Advisory System on Rural Roadways: A Case Study",
+          "url": "https://arxiv.org/abs/2612.25487"
+        },
+        {
+          "context": "Safety-Message Freshness and Security Under DSRC-Like and C-V2X-Like Impairments",
+          "title": "Safety-Message Freshness and Security Under DSRC-Like and C-V2X-Like Impairments",
+          "url": "https://arxiv.org/abs/2612.30617"
+        },
+        {
+          "context": "Vehicle-to-everything (V2X) communication supports cooperative awareness by distributing periodi",
+          "title": "Safety-Message Freshness and Security Under DSRC-Like and C-V2X-Like Impairments",
+          "url": "https://arxiv.org/abs/2612.30617"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "VRRP",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "10096: A YANG Data Model for the Virtual Router Redundancy Protocol (VRRP)",
+          "title": "RFC 10096: A YANG Data Model for the Virtual Router Redundancy Protocol (VRRP)",
+          "url": "https://www.rfc-editor.org/info/rfc10096/"
+        },
+        {
+          "context": "ecifies a YANG data model for the Virtual Router Redundancy Protocol (VRRP). Both versions 2 and 3 of VRRP are covered. The VRRP terminology has",
+          "title": "RFC 10096: A YANG Data Model for the Virtual Router Redundancy Protocol (VRRP)",
+          "url": "https://www.rfc-editor.org/info/rfc10096/"
+        },
+        {
+          "context": "e Virtual Router Redundancy Protocol (VRRP). Both versions 2 and 3 of VRRP are covered. The VRRP terminology has been updated to conform to incl",
+          "title": "RFC 10096: A YANG Data Model for the Virtual Router Redundancy Protocol (VRRP)",
+          "url": "https://www.rfc-editor.org/info/rfc10096/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "W3C",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "W3C resets all account passwords after hackers breach its systems",
+          "title": "W3C resets all account passwords after hackers breach its systems",
+          "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
+        },
+        {
+          "context": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, intern",
+          "title": "W3C resets all account passwords after hackers breach its systems",
+          "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
+        },
+        {
+          "context": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+          "title": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes",
+          "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "AFT",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls",
+          "title": "AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/"
+        },
+        {
+          "context": "AWS Control Tower Account Factory for Terraform (AFT) is now available in the AWS European Sovereign Cloud. AFT is an AWS",
+          "title": "AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/"
+        },
+        {
+          "context": "Terraform (AFT) is now available in the AWS European Sovereign Cloud. AFT is an AWS solution that automates account provisioning and customizat",
+          "title": "AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "AIS",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "DID for Secure AIS Messages and Data Delivery for Maritime Vessels",
+          "title": "DID for Secure AIS Messages and Data Delivery for Maritime Vessels",
+          "url": "https://arxiv.org/abs/2612.35866"
+        },
+        {
+          "context": "GNSS and AIS messages are prone to spoofing, man-in-the-middle, or replay attacks.",
+          "title": "DID for Secure AIS Messages and Data Delivery for Maritime Vessels",
+          "url": "https://arxiv.org/abs/2612.35866"
+        },
+        {
+          "context": "-middle, or replay attacks. Protection against rogue vessels flooding AIS messages remains a challenge. Furthermore, vessels currently lack an",
+          "title": "DID for Secure AIS Messages and Data Delivery for Maritime Vessels",
+          "url": "https://arxiv.org/abs/2612.35866"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "AMD",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "mance Engineering of Julia DMRG: GPU Performance Parity on NVIDIA and AMD, with Distributed-Memory MPI Improvements",
+          "title": "TAU-Guided Performance Engineering of Julia DMRG: GPU Performance Parity on NVIDIA and AMD, with Distributed-Memory MPI Improvements",
+          "url": "https://arxiv.org/abs/2612.35904"
+        },
+        {
+          "context": "See how to deploy an open model on dedicated AMD Instinct™ MI300X GPUs using Managed Compute in Microsoft Foundry, wit",
+          "title": "Demo the new Managed Compute in Microsoft Foundry",
+          "url": "https://www.youtube.com/watch?v=7vcNgYtLtZg"
+        },
+        {
+          "context": "Amazon Connect now offers Answering Machine Detection (AMD) for agent-initiated outbound calls and agent-first callbacks.",
+          "title": "Amazon Connect expands Answering Machine Detection to all outbound calls",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-answering-machine-detection/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "AMT",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "The asynchronous many-task (AMT) runtime HPX routes every collective operation of its flat communicat",
+          "title": "Rethinking Communication in HPX: Hierarchical Collectives at Scale",
+          "url": "https://arxiv.org/abs/2612.29707"
+        },
+        {
+          "context": "RFC 10083: A YANG Data Model for Automatic Multicast Tunneling (AMT)",
+          "title": "RFC 10083: A YANG Data Model for Automatic Multicast Tunneling (AMT)",
+          "url": "https://www.rfc-editor.org/info/rfc10083/"
+        },
+        {
+          "context": "YANG data model for the management of Automatic Multicast Tunneling (AMT) protocol operations.",
+          "title": "RFC 10083: A YANG Data Model for Automatic Multicast Tunneling (AMT)",
+          "url": "https://www.rfc-editor.org/info/rfc10083/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "ARC",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "Vobis ARC Brings Anthropic Claude To Security Operations With New Offering: CEO",
+          "title": "Vobis ARC Brings Anthropic Claude To Security Operations With New Offering: CEO",
+          "url": "https://www.crn.com/news/security/2026/vobis-arc-brings-anthropic-claude-to-security-operations-with-new-offering-ceo"
+        },
+        {
+          "context": "isory, consulting and transformation business and rebranding to Vobis ARC, the service provider is making a major push into AI-powered security",
+          "title": "Vobis ARC Brings Anthropic Claude To Security Operations With New Offering: CEO",
+          "url": "https://www.crn.com/news/security/2026/vobis-arc-brings-anthropic-claude-to-security-operations-with-new-offering-ceo"
+        },
+        {
+          "context": "wered security operations through a partnership with Anthropic, Vobis ARC CEO Anup Kumar tells CRN.",
+          "title": "Vobis ARC Brings Anthropic Claude To Security Operations With New Offering: CEO",
+          "url": "https://www.crn.com/news/security/2026/vobis-arc-brings-anthropic-claude-to-security-operations-with-new-offering-ceo"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "CATS",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "AWS Artifact and to introduce the Controls Acceptance Testing Suite (CATS).",
+          "title": "Introducing the Landing Zone Accelerator on AWS Universal Configuration and LZA Compliance Workbook",
+          "url": "https://aws.amazon.com/blogs/security/introducing-the-landing-zone-accelerator-on-aws-universal-configuration-and-lza-compliance-workbook/"
+        },
+        {
+          "context": "IETF interim: Computing-Aware Traffic Steering (CATS) 2026-12-10 14:00",
+          "title": "IETF interim: Computing-Aware Traffic Steering (CATS) 2026-12-10 14:00",
+          "url": "https://www.youtube.com/watch?v=6AR2Y0QEtOE"
+        },
+        {
+          "context": "Computing-Aware Traffic Steering (CATS) interim meeting session 2026-12-10 14:00 https://datatracker.ietf.or",
+          "title": "IETF interim: Computing-Aware Traffic Steering (CATS) 2026-12-10 14:00",
+          "url": "https://www.youtube.com/watch?v=6AR2Y0QEtOE"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "COTS",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "Experimental Evaluation of AoA and ToF Estimation from 5G SRS Using a COTS Smartphone and an O-RU",
+          "title": "Experimental Evaluation of AoA and ToF Estimation from 5G SRS Using a COTS Smartphone and an O-RU",
+          "url": "https://arxiv.org/abs/2612.36860"
+        },
+        {
+          "context": "extracting propagation parameters from uplink SRS-derived CSI using a COTS smartphone and a COTS O-RU in an O-RAN Split 7.2 testbed running the",
+          "title": "Experimental Evaluation of AoA and ToF Estimation from 5G SRS Using a COTS Smartphone and an O-RU",
+          "url": "https://arxiv.org/abs/2612.36860"
+        },
+        {
+          "context": "parameters from uplink SRS-derived CSI using a COTS smartphone and a COTS O-RU in an O-RAN Split 7.2 testbed running the srsRAN Project at a 4.",
+          "title": "Experimental Evaluation of AoA and ToF Estimation from 5G SRS Using a COTS Smartphone and an O-RU",
+          "url": "https://arxiv.org/abs/2612.36860"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "CSA",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "2026 ISO and CSA STAR certificates now available with two additional services",
+          "title": "2026 ISO and CSA STAR certificates now available with two additional services",
+          "url": "https://aws.amazon.com/blogs/security/2026-iso-and-csa-star-certificates-now-available-with-two-additional-services/"
+        },
+        {
+          "context": "7701:2019, 20000-1:2018, and 22301:2019, and Cloud Security Alliance (CSA) STAR Cloud Controls Matrix (CCM) v4.0.",
+          "title": "2026 ISO and CSA STAR certificates now available with two additional services",
+          "url": "https://aws.amazon.com/blogs/security/2026-iso-and-csa-star-certificates-now-available-with-two-additional-services/"
+        },
+        {
+          "context": "hey can use SEATTLE - December 4, 2026 – The Cloud Security Alliance (CSA), the world’s leading not-for-profit organization…",
+          "title": "Cybersecurity Community Calls for Faster Transition to Post-Quantum Cryptography",
+          "url": "https://cloudsecurityalliance.org/articles/cybersecurity-community-calls-for-faster-transition-to-post-quantum-cryptography"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "CSAI",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "CSAI Foundation Announces New Executive Steering Committee for AI Resilien",
+          "title": "CSAI Foundation Announces New Executive Steering Committee for AI Resilience Center of Excellence",
+          "url": "https://cloudsecurityalliance.org/articles/csai-foundation-announces-new-executive-steering-committee-for-ai-resilience-center-of-excellence"
+        },
+        {
+          "context": "Preparing for the Fourth Wave: The CSAI Foundation’s 2027 Agenda",
+          "title": "Preparing for the Fourth Wave: The CSAI Foundation’s 2027 Agenda",
+          "url": "https://cloudsecurityalliance.org/articles/preparing-for-the-fourth-wave-the-csai-foundation-s-2027-agenda-csa"
+        },
+        {
+          "context": "CSAI Foundation Announces Availability of RiskRubric to Help Enterprises E",
+          "title": "CSAI Foundation Announces Availability of RiskRubric to Help Enterprises Evaluate AI Risk",
+          "url": "https://cloudsecurityalliance.org/articles/csai-foundation-announces-availability-of-riskrubric-to-help-enterprises-evaluate-ai-risk"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "CSF",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "NIST Incident Response CSF 2.0",
+          "title": "NIST Incident Response CSF 2.0",
+          "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+        },
+        {
+          "context": "Storybook Releases Version 11 with Agent Skills, CSF 4 Factories and a Headless CLI",
+          "title": "Storybook Releases Version 11 with Agent Skills, CSF 4 Factories and a Headless CLI",
+          "url": "https://www.infoq.com/news/2026/12/storybook-11-agent-skills/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        },
+        {
+          "context": "coding agents. It includes four agent skills, a headless CLI, stable CSF 4 type-safe stories, and improved docgen across major frameworks.",
+          "title": "Storybook Releases Version 11 with Agent Skills, CSF 4 Factories and a Headless CLI",
+          "url": "https://www.infoq.com/news/2026/12/storybook-11-agent-skills/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "CUDA",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "Let them eat CUDA",
+          "title": "China can have our AI chip hand-me-downs when we've outgrown them, says Uncle Sam's bean counter",
+          "url": "https://www.theregister.com/public-sector/2026/12/17/china-can-have-our-ai-chip-hand-me-downs-when-weve-outgrown-them-says-uncle-sams-bean-counter/5317454"
+        },
+        {
+          "context": "LegoMPS: Transparent Multi-Tenant GPU Sharing with CUDA-Error Isolation and Elastic Resource Reallocation",
+          "title": "LegoMPS: Transparent Multi-Tenant GPU Sharing with CUDA-Error Isolation and Elastic Resource Reallocation",
+          "url": "https://arxiv.org/abs/2612.19616"
+        },
+        {
+          "context": "SM capacity adjusts to demand spikes within seconds and one tenant's CUDA faults never disrupt peers.",
+          "title": "LegoMPS: Transparent Multi-Tenant GPU Sharing with CUDA-Error Isolation and Elastic Resource Reallocation",
+          "url": "https://arxiv.org/abs/2612.19616"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "DOJ",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "The Department of Justice (DOJ) today unsealed an indictment against two French nationals wanted for",
+          "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+          "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/"
+        },
+        {
+          "context": "Hackers reportedly exploited NemesIIS to breach a DOJ crisis communications system and steal backups of eight of its databa",
+          "title": "US Justice Department Reportedly Hacked via NemesIIS Vulnerability",
+          "url": "https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/"
+        },
+        {
+          "context": "The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergen",
+          "title": "US Justice Department confirms cyberattack amid AI hacking wave",
+          "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "EVS",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "Amazon EVS now supports i7ie.metal-24xl instances and introduces the Amazon EVS",
+          "title": "Amazon EVS now supports i7ie.metal-24xl instances and introduces the Amazon EVS Sizer",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-evs-i7ie-metal-24xl-sizer/"
+        },
+        {
+          "context": "EVS now supports i7ie.metal-24xl instances and introduces the Amazon EVS Sizer",
+          "title": "Amazon EVS now supports i7ie.metal-24xl instances and introduces the Amazon EVS Sizer",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-evs-i7ie-metal-24xl-sizer/"
+        },
+        {
+          "context": "Today, we're announcing that Amazon Elastic VMware Service (Amazon EVS) now supports the i7ie.metal-24xl Amazon Elastic Compute Cloud (Amazo",
+          "title": "Amazon EVS now supports i7ie.metal-24xl instances and introduces the Amazon EVS Sizer",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-evs-i7ie-metal-24xl-sizer/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "GSA",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "19 insights from the GSA Awards Celebration 2026: AI turns chipmaking into a systems race",
+          "title": "19 insights from the GSA Awards Celebration 2026: AI turns chipmaking into a systems race",
+          "url": "https://siliconangle.com/2026/12/15/gsa-awards-celebration-2026-ai-makes-chipmaking-systems-race-gsaawardscelebration/"
+        },
+        {
+          "context": "The semiconductor industry arrived at the GSA Awards Celebration 2026 with record results from a year of relentless",
+          "title": "19 insights from the GSA Awards Celebration 2026: AI turns chipmaking into a systems race",
+          "url": "https://siliconangle.com/2026/12/15/gsa-awards-celebration-2026-ai-makes-chipmaking-systems-race-gsaawardscelebration/"
+        },
+        {
+          "context": "From unsung engineers to AI powerhouses: GSA’s Jodi Shelton tells the stories behind the chips",
+          "title": "From unsung engineers to AI powerhouses: GSA’s Jodi Shelton tells the stories behind the chips",
+          "url": "https://siliconangle.com/2026/12/14/gsa-semiconductor-aifactoriesdatacenters/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "IAB",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "IETF 127: IAB Open Session",
+          "title": "IETF 127: IAB Open Session",
+          "url": "https://www.youtube.com/watch?v=2WPFbXvwTNc"
+        },
+        {
+          "context": "The Internet Architecture Board (IAB) will hold an open meeting at 22:00-23:30 UTC on 20 November 2026, pr",
+          "title": "IETF 127: IAB Open Session",
+          "url": "https://www.youtube.com/watch?v=2WPFbXvwTNc"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "ICANN",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "ICANN seeks candidates for nine leadership positions in 2027",
+          "title": "ICANN seeks candidates for nine leadership positions in 2027",
+          "url": "https://blog.apnic.net/2026/12/18/icann-seeks-candidates-for-nine-leadership-positions-in-2027/"
+        },
+        {
+          "context": "ICANN's Nominating Committee has opened applications for nine leadership po",
+          "title": "ICANN seeks candidates for nine leadership positions in 2027",
+          "url": "https://blog.apnic.net/2026/12/18/icann-seeks-candidates-for-nine-leadership-positions-in-2027/"
+        },
+        {
+          "context": "ICANN officer points out that European courts are weakening DNS resilience",
+          "title": "Cisco says Belgian copyright law is offside, will pull OpenDNS on Dec 17",
+          "url": "https://www.theregister.com/networks/2026/12/14/cisco-says-belgian-copyright-law-is-offside-will-pull-opendns-on-dec-17/5316299"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "IOS",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "Redistributing OSPFv3 External Routes into RIPng on Cisco IOS",
+          "title": "Redistributing OSPFv3 External Routes into RIPng on Cisco IOS",
+          "url": "https://blog.ipspace.net/2026/12/cisco-ios-xe-ripng-ospf-externals/?utm_source=atom_feed"
+        },
+        {
+          "context": "e known about in retrospect) inevitably trips me up. This time, Cisco IOS failed to redistribute OSPFv3 external routes into RIPng.",
+          "title": "Redistributing OSPFv3 External Routes into RIPng on Cisco IOS",
+          "url": "https://blog.ipspace.net/2026/12/cisco-ios-xe-ripng-ospf-externals/?utm_source=atom_feed"
+        },
+        {
+          "context": "Why Is EVPN-over-EBGP Slow to Converge on Cisco IOS/XE?",
+          "title": "Why Is EVPN-over-EBGP Slow to Converge on Cisco IOS/XE?",
+          "url": "https://blog.ipspace.net/2026/12/cisco-ios-xe-evpn-ebgp/?utm_source=atom_feed"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "LDAP",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "AWS Storage Gateway now supports LDAP over TLS (LDAPS) between Amazon S3 File Gateway and Microsoft Active",
+          "title": "AWS Storage Gateway now supports LDAPS for Active Directory on S3 File Gateway",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/storage-gateway-ldaps-s3-file-gateway/"
+        },
+        {
+          "context": "TLM is disabled so we use Kerberos, then run RustHound-CE and NetExec LDAP enumeration 06:45 - BloodHound…",
+          "title": "HackTheBox - PingPong",
+          "url": "https://www.youtube.com/watch?v=w2A52-dhO9E"
+        },
+        {
+          "context": "creds and checking SMB shares with NetExec 04:46 - Dumping users over LDAP…",
+          "title": "HackTheBox - Garfield",
+          "url": "https://www.youtube.com/watch?v=cN4Uez-PZmM"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "MAESTRO",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "MAESTRO Is Now the De Facto Industry Standard for Agentic AI Threat Modeling",
+          "title": "MAESTRO Is Now the De Facto Industry Standard for Agentic AI Threat Modeling",
+          "url": "https://cloudsecurityalliance.org/articles/maestro-is-now-the-de-facto-industry-standard-for-agentic-ai-threat-modeling"
+        },
+        {
+          "context": "Verified MAESTRO adoption through SANS training; IriusRisk implementation; and AWS, Mi",
+          "title": "MAESTRO Is Now the De Facto Industry Standard for Agentic AI Threat Modeling",
+          "url": "https://cloudsecurityalliance.org/articles/maestro-is-now-the-de-facto-industry-standard-for-agentic-ai-threat-modeling"
+        },
+        {
+          "context": "ng; IriusRisk implementation; and AWS, Microsoft, and Cisco guidance. MAESTRO is now the de facto industry standard for agentic AI threat modeling.",
+          "title": "MAESTRO Is Now the De Facto Industry Standard for Agentic AI Threat Modeling",
+          "url": "https://cloudsecurityalliance.org/articles/maestro-is-now-the-de-facto-industry-standard-for-agentic-ai-threat-modeling"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "MDS",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "[Launched] Generally Available: SqlClient | AI Skill for SDS to MDS migration and MDS to latest MDS",
+          "title": "[Launched] Generally Available: SqlClient | AI Skill for SDS to MDS migration and MDS to latest MDS",
+          "url": "https://azure.microsoft.com/updates?id=583435"
+        },
+        {
+          "context": "enerally Available: SqlClient | AI Skill for SDS to MDS migration and MDS to latest MDS",
+          "title": "[Launched] Generally Available: SqlClient | AI Skill for SDS to MDS migration and MDS to latest MDS",
+          "url": "https://azure.microsoft.com/updates?id=583435"
+        },
+        {
+          "context": "able: SqlClient | AI Skill for SDS to MDS migration and MDS to latest MDS",
+          "title": "[Launched] Generally Available: SqlClient | AI Skill for SDS to MDS migration and MDS to latest MDS",
+          "url": "https://azure.microsoft.com/updates?id=583435"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "METR",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "pable of exploiting these vulnerabilities undetected,” researchers at METR wrote",
+          "title": "Anthropic’s AI safeguards blocked just 15% of 861 simulated attacks in an independent security test",
+          "url": "https://thenewstack.io/metr-anthropic-agent-monitoring/"
+        },
+        {
+          "context": "nal artificial intelligence agents and the potential risks they pose. METR is a Berkeley, California-based research institute focused on AI safe",
+          "title": "AI safety report reveals new details about Anthropic’s internal agent swarms",
+          "url": "https://siliconangle.com/2026/12/23/ai-safety-report-reveals-new-details-about-anthropics-internal-agent-swarms/"
+        },
+        {
+          "context": "The tests passed. Would you merge the code? When METR asked four open source maintainers to review 296 AI-generated pull",
+          "title": "How to choose the best coding LLM for your team",
+          "url": "https://thenewstack.io/choose-best-coding-llm/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "MIMO",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "MIMO and Beamforming in 5G NR: A Systems-Level Tutorial on 3GPP Procedures",
+          "title": "MIMO and Beamforming in 5G NR: A Systems-Level Tutorial on 3GPP Procedures, O-RAN Interfaces, and DU/RU Design",
+          "url": "https://arxiv.org/abs/2612.31445"
+        },
+        {
+          "context": "The MIMO literature describes beamforming through a channel matrix H, a precod",
+          "title": "MIMO and Beamforming in 5G NR: A Systems-Level Tutorial on 3GPP Procedures, O-RAN Interfaces, and DU/RU Design",
+          "url": "https://arxiv.org/abs/2612.31445"
+        },
+        {
+          "context": "Multi-AP Cooperative Distance Bounding in Cell-Free Massive MIMO Networks",
+          "title": "Multi-AP Cooperative Distance Bounding in Cell-Free Massive MIMO Networks",
+          "url": "https://arxiv.org/abs/2612.25185"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "MWAA",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "Amazon MWAA Provisioned environments now available in AWS GovCloud (US)",
+          "title": "Amazon MWAA Provisioned environments now available in AWS GovCloud (US)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-mwaa-provisioned-aws-govcloud/"
+        },
+        {
+          "context": "Amazon Managed Workflows for Apache Airflow (Amazon MWAA) Provisioned environments are now available in AWS GovCloud (US-East)",
+          "title": "Amazon MWAA Provisioned environments now available in AWS GovCloud (US)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-mwaa-provisioned-aws-govcloud/"
+        },
+        {
+          "context": "in AWS GovCloud (US-East) and AWS GovCloud (US-West), joining Amazon MWAA Serverless, which is already available in both Regions.",
+          "title": "Amazon MWAA Provisioned environments now available in AWS GovCloud (US)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-mwaa-provisioned-aws-govcloud/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "NHG",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 millio",
+          "title": "Singapore healthcare data breach impacts 1.1 million people",
+          "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "NTN",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "Learn How 5G NTN Architecture, Mobility, and Testing Shape 6G",
+          "title": "Learn How 5G NTN Architecture, Mobility, and Testing Shape 6G",
+          "url": "https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/"
+        },
+        {
+          "context": "PP standards from Release 15 to Release 19 built the foundation of NR-NTN, and why NTN extends 5G coverage to oceans, rural regions, and disast",
+          "title": "Learn How 5G NTN Architecture, Mobility, and Testing Shape 6G",
+          "url": "https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/"
+        },
+        {
+          "context": "from Release 15 to Release 19 built the foundation of NR-NTN, and why NTN extends 5G coverage to oceans, rural regions, and disaster zones.",
+          "title": "Learn How 5G NTN Architecture, Mobility, and Testing Shape 6G",
+          "url": "https://content.knowledgehub.wiley.com/5g-ntn-takes-flight-a-deep-dive-into-nr-ntn-technology-and-testing-aspects/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "ORF",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "FC 10101: Virtual Private Network (VPN) Prefix Outbound Route Filter (ORF) for BGP-4",
+          "title": "RFC 10101: Virtual Private Network (VPN) Prefix Outbound Route Filter (ORF) for BGP-4",
+          "url": "https://www.rfc-editor.org/info/rfc10101/"
+        },
+        {
+          "context": "n experimental specification for a new type of Outbound Route Filter (ORF), known as the Virtual Private Network (VPN) Prefix ORF.",
+          "title": "RFC 10101: Virtual Private Network (VPN) Prefix Outbound Route Filter (ORF) for BGP-4",
+          "url": "https://www.rfc-editor.org/info/rfc10101/"
+        },
+        {
+          "context": "Route Filter (ORF), known as the Virtual Private Network (VPN) Prefix ORF.",
+          "title": "RFC 10101: Virtual Private Network (VPN) Prefix Outbound Route Filter (ORF) for BGP-4",
+          "url": "https://www.rfc-editor.org/info/rfc10101/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "PSC",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "PSC Unscripted: What Does Full-Cycle SC Even Mean Now?",
+          "title": "PSC Unscripted: What Does Full-Cycle SC Even Mean Now?",
+          "url": "https://www.youtube.com/watch?v=UdAS3sPiuvU"
+        },
+        {
+          "context": "PSC Unscripted: Stop Prompting, Start Operating",
+          "title": "PSC Unscripted: Stop Prompting, Start Operating",
+          "url": "https://www.youtube.com/watch?v=jOxHepdZV0I"
+        },
+        {
+          "context": "PSC Unscripted: Who Develops the SE Leader?",
+          "title": "PSC Unscripted: Who Develops the SE Leader?",
+          "url": "https://www.youtube.com/watch?v=5Fy2pTvmr5M"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "RCS",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages",
+          "title": "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages",
+          "url": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html"
+        },
+        {
+          "context": "d let an attacker run code inside the app on an Android phone through RCS messages, without the phone's owner tapping or opening anything, secu",
+          "title": "Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages",
+          "url": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html"
+        },
+        {
+          "context": "unced a partnership that will bring a new experience via iMessage and RCS text to United States customers for shopping. The online shopping lan",
+          "title": "Amazon and AI agent provider Instinct partner to simplify online shopping",
+          "url": "https://siliconangle.com/2026/12/21/amazon-and-ai-agent-provider-instinct-partner-to-simplify-online-shopping/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "RIPE",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an",
+          "title": "Observing BGP during an RPKI outage",
+          "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/"
+        },
+        {
+          "context": "Inferring Starlink Latency Structure from Public RIPE Atlas Measurements",
+          "title": "Inferring Starlink Latency Structure from Public RIPE Atlas Measurements",
+          "url": "https://arxiv.org/abs/2612.19042"
+        },
+        {
+          "context": "produce. We ask how much Starlink latency can be inferred from public RIPE Atlas built-in pings alone, and where this falls short.",
+          "title": "Inferring Starlink Latency Structure from Public RIPE Atlas Measurements",
+          "url": "https://arxiv.org/abs/2612.19042"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "RZR",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "RZR’s Radar Suite puts a dollar figure on app customers about to drift aw",
+          "title": "RZR’s Radar Suite puts a dollar figure on app customers about to drift away",
+          "url": "https://siliconangle.com/2026/12/15/rzrs-radar-suite-puts-a-dollar-figure-on-app-customers-about-to-drift-away/"
+        },
+        {
+          "context": "Mobile advertising technology company RZR Global Inc. today launched RZR Radar Suite, a set of retargeting prod",
+          "title": "RZR’s Radar Suite puts a dollar figure on app customers about to drift away",
+          "url": "https://siliconangle.com/2026/12/15/rzrs-radar-suite-puts-a-dollar-figure-on-app-customers-about-to-drift-away/"
+        },
+        {
+          "context": "Mobile advertising technology company RZR Global Inc. today launched RZR Radar Suite, a set of retargeting products that puts a dollar figure",
+          "title": "RZR’s Radar Suite puts a dollar figure on app customers about to drift away",
+          "url": "https://siliconangle.com/2026/12/15/rzrs-radar-suite-puts-a-dollar-figure-on-app-customers-about-to-drift-away/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "SAVEPOINT",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "Amazon Aurora DSQL now supports savepoints with the PostgreSQL SAVEPOINT, RELEASE SAVEPOINT, and ROLLBACK TO SAVEPOINT commands. You can undo",
+          "title": "Amazon Aurora DSQL now supports savepoints",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-savepoints/"
+        },
+        {
+          "context": "a DSQL now supports savepoints with the PostgreSQL SAVEPOINT, RELEASE SAVEPOINT, and ROLLBACK TO SAVEPOINT commands. You can undo part of a transacti",
+          "title": "Amazon Aurora DSQL now supports savepoints",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-savepoints/"
+        },
+        {
+          "context": "nts with the PostgreSQL SAVEPOINT, RELEASE SAVEPOINT, and ROLLBACK TO SAVEPOINT commands. You can undo part of a transaction, or recover from an erro",
+          "title": "Amazon Aurora DSQL now supports savepoints",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-savepoints/"
+        }
+      ],
+      "status": "needs human verification"
+    }
+  ]
+}
