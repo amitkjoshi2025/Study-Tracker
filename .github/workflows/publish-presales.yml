@@ -1,10 +1,10 @@
-name: Publish Presales Academy
+name: Publish Presales Intelligence
 on:
   push:
     branches: [main]
     paths:
       - "latest/intelligence/presales.html"
-      - "latest/intelligence/presales-resources.json"
+      - "latest/intelligence/presales-intelligence.json"
       - "latest/intelligence/index.html"
       - ".github/workflows/publish-presales.yml"
   workflow_dispatch:
