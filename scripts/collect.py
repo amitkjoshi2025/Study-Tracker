@@ -1,6 +1,6 @@
 """Collects new reading and video items from the feeds in latest/sources.json.
 Writes latest/data/news.json. A source that fails keeps its earlier items."""
-import json, re, html, hashlib, time, calendar, datetime as dt, urllib.request, urllib.parse, os
+import json, re, html, hashlib, time, calendar, datetime as dt, urllib.request, urllib.parse, urllib.error, os, random
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import feedparser
@@ -12,19 +12,37 @@ NOW = dt.datetime.now(dt.timezone.utc)
 KEEP_DAYS = 45
 UA = 'Mozilla/5.0 (compatible; StudyTrackerFeeds/1.0; +https://github.com/amitkjoshi2025/Study-Tracker)'
 
-def fetch(url, tries=2):
-    # the source list is edited automatically, so never open anything but web addresses
+def fetch(url, tries=3):
     if not url.startswith(('https://', 'http://')):
         raise ValueError('not a web address')
     for n in range(tries):
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': '*/*', 'Cookie': 'CONSENT=YES+1', 'Accept-Language': 'en-US,en'})
-            with urllib.request.urlopen(req, timeout=30) as r:
+            req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': '*/*', 'Accept-Language': 'en-US,en'})
+            with urllib.request.urlopen(req, timeout=20) as r:
                 return r.read(8_000_000)
-        except Exception:
-            if n == tries - 1:
-                raise
-            time.sleep(3)
+        except (urllib.error.URLError, TimeoutError) as ex:
+            if isinstance(ex, urllib.error.HTTPError):
+                if ex.code not in (408, 429, 500, 502, 503, 504):
+                    raise
+                retry = ex.headers.get('Retry-After', '') if ex.headers else ''
+                if retry:
+                    try: delay = int(retry)
+                    except ValueError:
+                        # Date-valued Retry-After: avoid an early retry.
+                        raise
+                    if delay > 20: raise
+                else: delay = 2 ** (n+1)
+            else: delay = 2 ** (n+1)
+            if n == tries-1: raise
+            time.sleep(max(0, delay) + random.uniform(0.1, 1.0))
+
+def error_text(ex):
+    # Do not publish URLs, credentials, request bodies or API keys.
+    if isinstance(ex, urllib.error.HTTPError):
+        return f'HTTP {ex.code}'
+    if isinstance(ex, urllib.error.URLError):
+        return 'Network connection error'
+    return type(ex).__name__
 
 def clean(s):
     s = re.sub(r'(?is)<(script|style|figure).*?</\1>', ' ', s or '')
@@ -95,22 +113,29 @@ def read_feed(f):
                 found.append(make(link, title, f['name'], f['kind'], f['domain'],
                                   entry_date(e), body, f.get('fallback', 'ent')))
             found.sort(key=lambda i: i['date'] or '', reverse=True)
-            return f['name'], found[:f.get('max', 15)], None
+            return f['name'], found[:f.get('max', 15)], None, 'Primary feed' if url == f['url'] else 'Alternate feed'
         except Exception as ex:
-            err = f'{type(ex).__name__}: {ex}'[:160]
-    return f['name'], [], err
+            err = error_text(ex)
+    return f['name'], [], err, 'Unavailable'
 
 def read_kev():
-    try:
-        data = json.loads(fetch(CFG['kev']))
-        found = [make(f"https://nvd.nist.gov/vuln/detail/{v['cveID']}", f"Actively exploited: {v['cveID']}, {v['vulnerabilityName']}",
-                      'CISA Exploited Vulnerabilities', 'advisory', 'sec', v['dateAdded'], v.get('shortDescription', ''),
-                      vendor=v.get('vendorProject',''), product=v.get('product',''), required_action=v.get('requiredAction',''), due_date=v.get('dueDate',''), ransomware=v.get('knownRansomwareCampaignUse','Unknown'))
-                 for v in data['vulnerabilities']]
-        found.sort(key=lambda i: i['date'], reverse=True)
-        return 'CISA Exploited Vulnerabilities', found[:15], None
-    except Exception as ex:
-        return 'CISA Exploited Vulnerabilities', [], f'{type(ex).__name__}: {ex}'[:160]
+    name='CISA Exploited Vulnerabilities'
+    last='Catalog unavailable'
+    for url in [CFG['kev']] + CFG.get('kev_alt', []):
+        try:
+            data=json.loads(fetch(url))
+            vulnerabilities=data['vulnerabilities']
+            if not isinstance(vulnerabilities,list) or not vulnerabilities or (data.get('count') is not None and int(data['count']) != len(vulnerabilities)):
+                raise ValueError('Invalid catalog')
+            found = [make(f"https://nvd.nist.gov/vuln/detail/{v['cveID']}", f"Actively exploited: {v['cveID']}, {v['vulnerabilityName']}",
+                          name, 'advisory', 'sec', v['dateAdded'], v.get('shortDescription', ''),
+                          vendor=v.get('vendorProject',''), product=v.get('product',''), required_action=v.get('requiredAction',''), due_date=v.get('dueDate',''), ransomware=v.get('knownRansomwareCampaignUse','Unknown'))
+                     for v in vulnerabilities]
+            found.sort(key=lambda i: i['date'], reverse=True)
+            return name,found[:15],None,'Primary CISA catalog' if url == CFG['kev'] else 'Official CISA mirror'
+        except Exception as ex:
+            last=error_text(ex)
+    return name,[],last,'Unavailable'
 
 def channel_id(handle):
     page = fetch('https://www.youtube.com/' + handle).decode('utf-8', 'replace')
@@ -122,66 +147,75 @@ def channel_id(handle):
     raise ValueError('channel id not found')
 
 def youtube_api(c, cid):
-    key=os.environ.get('YOUTUBE_API_KEY','')
+    key=os.environ.get('YOUTUBE_API_KEY','').strip()
     if not key: return None
-    if not cid and c.get('handle','').startswith('@'):
-        params=urllib.parse.urlencode({'part':'id','forHandle':c['handle'],'key':key})
-        payload=json.loads(fetch('https://www.googleapis.com/youtube/v3/channels?'+params,1))
-        cid=next((x['id'] for x in payload.get('items',[])),None)
-    if not cid: return None
-    params=urllib.parse.urlencode({'part':'snippet','playlistId':'UU'+cid[2:],'maxResults':12,'key':key})
-    payload=json.loads(fetch('https://www.googleapis.com/youtube/v3/playlistItems?'+params,1))
+    params={'part':'contentDetails','key':key}
+    if cid: params['id']=cid
+    elif c.get('handle','').startswith('@'): params['forHandle']=c['handle']
+    elif c.get('handle','').startswith('user/'): params['forUsername']=c['handle'][5:]
+    else: return None
+    payload=json.loads(fetch('https://www.googleapis.com/youtube/v3/channels?'+urllib.parse.urlencode(params),2))
+    channels=payload.get('items',[])
+    if not channels: raise ValueError('Channel not found')
+    playlist=channels[0]['contentDetails']['relatedPlaylists']['uploads']
+    params=urllib.parse.urlencode({'part':'snippet,contentDetails,status','playlistId':playlist,'maxResults':20,'key':key})
+    payload=json.loads(fetch('https://www.googleapis.com/youtube/v3/playlistItems?'+params,2))
+    if not isinstance(payload.get('items'),list): raise ValueError('Invalid playlist response')
     found=[]
-    for entry in payload.get('items',[]):
+    for entry in payload['items']:
         sn=entry['snippet']; vid=sn.get('resourceId',{}).get('videoId')
-        if not vid or '#shorts' in sn.get('title','').lower(): continue
-        found.append(make('https://www.youtube.com/watch?v='+vid,sn['title'],c['name'],'video',c['domain'],sn.get('publishedAt','')[:10] or None,sn.get('description',''),video=vid))
-    return found[:8] if found else None
+        published=entry.get('contentDetails',{}).get('videoPublishedAt','')[:10]
+        if not vid or not published or entry.get('status',{}).get('privacyStatus') in ('private','unlisted') or '#shorts' in sn.get('title','').lower(): continue
+        found.append(make('https://www.youtube.com/watch?v='+vid,sn['title'],c['name'],'video',c['domain'],published,sn.get('description',''),video=vid))
+    return found[:8]
 
 def read_channel(c, known):
-    name = c['name'] + ' (YouTube)'
-    try:
-        key = c.get('handle') or c['feed']
-        cid = c.get('id') or known.get(key)
-        for h in ([] if cid or c.get('feed') else [c['handle']] + c.get('alt', [])):
-            try:
-                cid = channel_id(h)
-                break
-            except Exception as ex:
-                problem = ex
-        if not c.get('feed'):
-            if not cid:
-                raise problem
-            known[key] = cid
-        last = None
-        # the channel feed fails at times, so try the uploads playlist as well
-        for url in ([c['feed']] if c.get('feed') else
-                    [f'https://www.youtube.com/feeds/videos.xml?channel_id={cid}',
-                     f'https://www.youtube.com/feeds/videos.xml?playlist_id=UU{cid[2:]}']):
-            try:
-                parsed = feedparser.parse(fetch(url, 3))
-                if parsed.entries:
-                    break
-            except Exception as ex:
-                last = ex
-        else:
-            raise last or ValueError('no videos in the feed')
-        found = []
-        for e in parsed.entries:
-            vid = e.get('yt_videoid')
-            if not vid or '/shorts/' in e.get('link', '') or '#shorts' in e.get('title', '').lower():
-                continue
-            found.append(make(f'https://www.youtube.com/watch?v={vid}', e.get('title', ''), c['name'], 'video',
-                              c['domain'], entry_date(e), e.get('summary', ''), video=vid))
-        return name, found[:8], None
-    except Exception as ex:
+    name=c['name']+' (YouTube)'
+    cache_key=c.get('handle') or c.get('feed')
+    cid=c.get('id') or known.get(cache_key)
+    errors=[]
+    # Use the official API first when the repository's optional secret is set.
+    # No unofficial proxies, access-control bypasses or invented upload dates.
+    if not c.get('feed') and os.environ.get('YOUTUBE_API_KEY','').strip():
         try:
-            found=youtube_api(c,c.get('id') or known.get(c.get('handle') or c.get('feed')))
-            if found: return name,found,None
-        except Exception:
-            # Never expose API key or URL in an error message.
-            return name, [], 'YouTube RSS and API fallback failed'
-        return name, [], f'{type(ex).__name__}: {ex}'[:160]
+            found=youtube_api(c,cid)
+            if found is not None: return name,found,None,'YouTube Data API'
+        except Exception as ex: errors.append('API: '+error_text(ex))
+    if not cid and not c.get('feed'):
+        for handle in [c['handle']]+c.get('alt',[]):
+            try:
+                cid=channel_id(handle)
+                known[cache_key]=cid
+                break
+            except Exception as ex: errors.append('Channel: '+error_text(ex))
+    if not c.get('feed') and not cid:
+        return name,[],'; '.join(errors) or 'Channel ID unavailable','Unavailable'
+    urls=[(c['feed'],'Publisher video feed')] if c.get('feed') else [
+        (f'https://www.youtube.com/feeds/videos.xml?channel_id={cid}','YouTube channel RSS'),
+        (f'https://www.youtube.com/feeds/videos.xml?playlist_id=UU{cid[2:]}','YouTube uploads RSS')]
+    for url,method in urls:
+        try:
+            parsed=feedparser.parse(fetch(url,3))
+            if not parsed.entries: raise ValueError('No feed entries')
+            found=[]
+            for e in parsed.entries:
+                vid=e.get('yt_videoid')
+                # Publisher RSS may provide a normal watch link rather than yt:videoId.
+                link=e.get('link','')
+                if not vid:
+                    u=urllib.parse.urlparse(link)
+                    if u.hostname in ('youtube.com','www.youtube.com','m.youtube.com'):
+                        vid=urllib.parse.parse_qs(u.query).get('v',[None])[0]
+                    elif u.hostname=='youtu.be': vid=u.path.strip('/')
+                date=entry_date(e)
+                if not vid or not re.fullmatch(r'[A-Za-z0-9_-]{11}',vid) or not date or '/shorts/' in link or '#shorts' in e.get('title','').lower(): continue
+                found.append(make(f'https://www.youtube.com/watch?v={vid}',e.get('title',''),c['name'],'video',c['domain'],date,e.get('summary',''),video=vid))
+            if found: return name,found[:8],None,method
+            raise ValueError('No dated videos')
+        except Exception as ex: errors.append(method+': '+error_text(ex))
+    if not c.get('feed') and not os.environ.get('YOUTUBE_API_KEY','').strip():
+        errors.append('Data API key not configured')
+    return name,[],'; '.join(errors),'Unavailable'
 
 def age(i):
     return (NOW.date() - dt.date.fromisoformat(i['date'])).days
@@ -207,35 +241,64 @@ def pick(items, domain, days=10, limit=12):
             break
     return out
 
-def main():
-    old = json.loads(OUT.read_text()) if OUT.exists() else {}
-    before = {i['id']: i for i in old.get('items', [])}
-    known = old.get('channels', {})
-    with ThreadPoolExecutor(8) as ex:
-        results = list(ex.map(read_feed, CFG['feeds']))
-    results.append(read_kev())
-    with ThreadPoolExecutor(4) as ex:
-        results += list(ex.map(lambda c: read_channel(c, known), CFG['channels']))
+def source_key(name):
+    return name[:-10] if name.endswith(' (YouTube)') else name
 
-    merged = dict(before)
-    status = []
-    for name, found, err in results:
-        status.append(dict(source=name, ok=err is None, count=len(found), error=err))
+def merge_collection(old, results, known):
+    before={i['id']:i for i in old.get('items',[])}
+    merged=dict(before)
+    old_status={s['source']:s for s in old.get('status',[])}
+    checked=NOW.isoformat(timespec='minutes')
+    status=[]
+    for name,found,err,method in results:
+        previous=old_status.get(name,{})
+        last=checked if err is None else previous.get('last_success') or (old.get('updated') if previous.get('ok') else None)
+        status.append(dict(source=name,ok=err is None,count=len(found),new_count=sum(i['id'] not in before for i in found),error=err,method=method,checked=checked,last_success=last))
         for i in found:
-            prev = before.get(i['id'])
-            i['date'] = i['date'] or (prev or {}).get('date') or NOW.strftime('%Y-%m-%d')
-            i['seen'] = (prev or {}).get('seen') or NOW.strftime('%Y-%m-%d')
-            merged[i['id']] = i
-    items = sorted((i for i in merged.values() if age(i) <= (90 if i['kind'] == 'video' else KEEP_DAYS)),
-                   key=lambda i: (i['date'], i['seen']), reverse=True)
-    picks = {d: [i['id'] for i in pick(items, d)] for d in ('ent', 'sec', 'cld')}
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(dict(updated=NOW.isoformat(timespec='minutes'), items=items, picks=picks,
-                                   status=status, channels=known), ensure_ascii=False, separators=(',', ':')))
+            prev=before.get(i['id'])
+            i['date']=i['date'] or (prev or {}).get('date') or NOW.strftime('%Y-%m-%d')
+            i['seen']=(prev or {}).get('seen') or NOW.strftime('%Y-%m-%d')
+            merged[i['id']]=i
+    # Keep the last verified records of an unavailable source, even when its
+    # normal history window expires. Preserve original dates; never mark as new.
+    retain=set()
     for s in status:
-        print(('ok  ' if s['ok'] else 'FAIL'), s['count'], s['source'], s['error'] or '')
-    print(len(items), 'items kept')
+        if s['ok']: continue
+        cached=sorted((i for i in before.values() if i['source']==source_key(s['source'])),key=lambda i:i['date'],reverse=True)
+        retain.update(i['id'] for i in cached[:15])
+    items=sorted((i for i in merged.values() if i['id'] in retain or age(i)<=(90 if i['kind']=='video' else KEEP_DAYS)),key=lambda i:(i['date'],i['seen']),reverse=True)
+    lookup={s['source']:s for s in status}
+    channels={c['name']+' (YouTube)':c for c in CFG['channels']}
+    for s in status:
+        cached=[i for i in items if i['source']==source_key(s['source'])]
+        s['cached_count']=len(cached)
+        s['latest_cached']=max((i['date'] for i in cached),default=None)
+        s['state']='fresh' if s['ok'] else 'cached' if cached else 'unavailable'
+        c=channels.get(s['source'],{})
+        if c.get('backup_url'): s['backup_url']=c['backup_url']
+        s['backup_sources']=[dict(source=name,available=bool(lookup.get(name,{}).get('ok')),count=lookup.get(name,{}).get('count',0)) for name in c.get('backup_sources',[])]
+    picks={d:[i['id'] for i in pick(items,d)] for d in ('ent','sec','cld')}
+    return dict(updated=checked,items=items,picks=picks,status=status,channels=known)
+
+def main():
+    old=json.loads(OUT.read_text()) if OUT.exists() else {}
+    known=old.get('channels',{})
+    with ThreadPoolExecutor(8) as ex:
+        results=list(ex.map(read_feed,CFG['feeds']))
+    results.append(read_kev())
+    # Limit simultaneous requests to the same provider to reduce throttling.
+    with ThreadPoolExecutor(2) as ex:
+        results+=list(ex.map(lambda c:read_channel(c,known),CFG['channels']))
+    data=merge_collection(old,results,known)
+    OUT.parent.mkdir(parents=True,exist_ok=True)
+    temporary=OUT.with_suffix('.tmp')
+    temporary.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')))
+    temporary.replace(OUT)
+    for s in data['status']:
+        print(s['state'],s['count'],s['source'],s['method'],s['error'] or '', 'retained:',s['cached_count'])
+    print(len(data['items']),'items kept')
 
 if __name__ == '__main__':
     main()
+
 
