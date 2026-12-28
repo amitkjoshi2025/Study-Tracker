@@ -88,7 +88,8 @@
       "sales": "Bid/no-bid based on turnover, experience and authorization; distinguish estimate from award.",
       "marketing": "Cloud cost governance, operational accountability and service continuity.",
       "fit": "Enterprise / Global",
-      "size": "Unknown"
+      "size": "Unknown",
+      "scale": "Scope not classified"
     },
     {
       "title": "SIEM implementation and managed SOC",
@@ -109,7 +110,8 @@
       "sales": "Request official RFP, calculate licence and analyst cost scenarios, check eligibility.",
       "marketing": "Managed detection and measurable response outcomes.",
       "fit": "Medium / Enterprise / Global",
-      "size": "Unknown"
+      "size": "Unknown",
+      "scale": "Scope not classified"
     },
     {
       "title": "TEFCA health information exchange",
@@ -130,7 +132,8 @@
       "sales": "Map partners and standards; do not forecast revenue from RFI alone.",
       "marketing": "Interoperability, privacy and trusted exchange.",
       "fit": "Enterprise / Global",
-      "size": "Unknown"
+      "size": "Unknown",
+      "scale": "Scope not classified"
     },
     {
       "title": "Firewall and log analyzer subscriptions",
@@ -151,7 +154,8 @@
       "sales": "Quote only after checking exact RFQ, vendor authorization and current status.",
       "marketing": "Continuity and renewal assurance.",
       "fit": "Small / Medium / Enterprise",
-      "size": "Unknown"
+      "size": "Unknown",
+      "scale": "Scope not classified"
     },
     {
       "title": "Vulnerability assessment and penetration testing",
@@ -172,7 +176,8 @@
       "sales": "Verify official tender and eligibility before any bid decision.",
       "marketing": "Evidence-based remediation and risk assurance.",
       "fit": "Small / Medium / Enterprise",
-      "size": "Unknown"
+      "size": "Unknown",
+      "scale": "Scope not classified"
     },
     {
       "title": "Network switches and transceivers",
@@ -193,7 +198,8 @@
       "sales": "Check approved makes, OEM authorizations and total landed cost.",
       "marketing": "Reliable campus and research connectivity.",
       "fit": "Small / Medium / Enterprise",
-      "size": "Unknown"
+      "size": "Unknown",
+      "scale": "Scope not classified"
     },
     {
       "title": "Identity-based secure network edge",
@@ -214,7 +220,370 @@
       "sales": "Historical benchmarking only; no live bid assumption.",
       "marketing": "Campus security modernization.",
       "fit": "Enterprise / Global",
-      "size": "Unknown"
+      "size": "Unknown",
+      "scale": "Scope not classified"
+    },
+    {
+      "title": "Managed IT and cybersecurity for 11 workstations",
+      "issuer": "Town of Kingsbury",
+      "type": "RFP",
+      "id": "2026-3",
+      "vertical": "Public services",
+      "region": "USA",
+      "published": "2026",
+      "size": "Unknown",
+      "scale": "Small / local IT scope",
+      "source": "https://www.kingsburyny.gov/pdfs/rfp/RFP%202026-3%20IT%20SERVICES.pdf",
+      "document": "https://www.kingsburyny.gov/pdfs/rfp/RFP%202026-3%20IT%20SERVICES.pdf",
+      "summary": "Buyer describes approximately 11 workstations, Microsoft 365 and end-of-life firewall replacement; requirements include helpdesk, endpoint security, MFA, backup and recovery testing.",
+      "questions": [
+        "What standard and emergency support hours are included?",
+        "What backup retention and recovery tests are proposed?",
+        "How will firewall licensing, monitoring and ongoing maintenance be handled?"
+      ],
+      "presales": "Design a compact MSP bundle and plan firewall migration with minimum interruption.",
+      "sales": "Quote monthly service plus one-time hardware, identify exclusions and escalation coverage.",
+      "fit": "Small / local",
+      "confidence": "Original document reviewed",
+      "status": "Historical reference / current bidding status not verified",
+      "deadline": "",
+      "pain": "Inferred discovery area — Design a compact MSP bundle and plan firewall migration with minimum interruption.",
+      "marketing": "Position around verified outcomes and scope; avoid assuming budget or current opportunity.",
+      "archive": true
+    },
+    {
+      "title": "Managed IT for a small organization without internal IT",
+      "issuer": "City of Sultan",
+      "type": "RFP",
+      "id": "IT Managed Services",
+      "vertical": "Public services",
+      "region": "USA",
+      "published": "2025 (source listing)",
+      "size": "Small",
+      "scale": "Small / local IT scope",
+      "source": "https://sultanwa.gov/DocumentCenter/View/7533/RFP---IT-Managed-Services",
+      "document": "https://sultanwa.gov/DocumentCenter/View/7533/RFP---IT-Managed-Services",
+      "summary": "Buyer describes itself as a small organization with no in-house IT, approximately 40 computers/networked devices, and seeks managed helpdesk, network management, asset inventory and backups.",
+      "questions": [
+        "What response and resolution timeframes apply to critical and routine issues?",
+        "How are local and cloud backup restores tested?",
+        "How will the MSP maintain and report the IT asset register?"
+      ],
+      "presales": "Specify ticket prioritization, LAN/WAN stewardship and backup responsibility.",
+      "sales": "Offer transparent fixed monthly pricing; qualify onsite travel and project work separately.",
+      "fit": "Small / local",
+      "confidence": "Original document reviewed",
+      "status": "Historical reference / current bidding status not verified",
+      "deadline": "",
+      "pain": "Inferred discovery area — Specify ticket prioritization, LAN/WAN stewardship and backup responsibility.",
+      "marketing": "Position around verified outcomes and scope; avoid assuming budget or current opportunity.",
+      "archive": true
+    },
+    {
+      "title": "IT managed services across 16 departments",
+      "issuer": "City of Burkburnett",
+      "type": "RFP",
+      "id": "IT MSP services",
+      "vertical": "Public services",
+      "region": "USA",
+      "published": "2025 (source listing)",
+      "size": "Unknown",
+      "scale": "Small / local IT scope",
+      "source": "https://www.burkburnett.org/DocumentCenter/View/1015/RFP-for-IT-Services-PDF",
+      "document": "https://www.burkburnett.org/DocumentCenter/View/1015/RFP-for-IT-Services-PDF",
+      "summary": "Buyer reports 87 workstations, 11 servers and 90 positions across 16 departments, with no internal IT department.",
+      "questions": [
+        "How will remote and onsite helpdesk support be delivered?",
+        "What coverage does the support window include?",
+        "What network monitoring and maintenance services are included?"
+      ],
+      "presales": "Build a service inventory and support model for multiple departments.",
+      "sales": "Separate fixed recurring fees from onsite time and hardware refresh costs.",
+      "fit": "Small / local",
+      "confidence": "Original document reviewed",
+      "status": "Historical reference / current bidding status not verified",
+      "deadline": "",
+      "pain": "Inferred discovery area — Build a service inventory and support model for multiple departments.",
+      "marketing": "Position around verified outcomes and scope; avoid assuming budget or current opportunity.",
+      "archive": true
+    },
+    {
+      "title": "Desktop virtualization for 200 users, scalable to 300",
+      "issuer": "NPCI",
+      "type": "RFP",
+      "id": "DVS RFP",
+      "vertical": "BFSI",
+      "region": "India",
+      "published": "2019 (document archive path)",
+      "size": "Unknown",
+      "scale": "Medium / multi-site IT scope",
+      "source": "https://www.npci.org.in/PDF/npci/tenders-notices/2019/RFP_DVS1.pdf",
+      "document": "https://www.npci.org.in/PDF/npci/tenders-notices/2019/RFP_DVS1.pdf",
+      "summary": "Scope covers 200 users across Mumbai and Chennai, expandable to 300, with redundant storage/connectivity and support options. Medium describes this project scope, not institutional size.",
+      "questions": [
+        "How will hardware be sized for initial and future concurrent users?",
+        "How will the two sites provide high availability and storage replication?",
+        "What hardware support pricing applies after the initial three years?"
+      ],
+      "presales": "Compare compute/storage sizing, network dependencies and recovery validation.",
+      "sales": "Separate base licences, growth, support and migration costs.",
+      "fit": "Medium / regional",
+      "confidence": "Original document reviewed",
+      "status": "Historical reference / current bidding status not verified",
+      "deadline": "",
+      "pain": "Inferred discovery area — Compare compute/storage sizing, network dependencies and recovery validation.",
+      "marketing": "Position around verified outcomes and scope; avoid assuming budget or current opportunity.",
+      "archive": true
+    },
+    {
+      "title": "Network connectivity with managed services",
+      "issuer": "Bombay Mercantile Co-operative Bank",
+      "type": "RFP",
+      "id": "Network & Connectivity RFP",
+      "vertical": "BFSI",
+      "region": "India",
+      "published": "2025 (source listing)",
+      "size": "Unknown",
+      "scale": "Multi-site enterprise IT scope",
+      "source": "https://bmcbankltd.com/updates/FINAL%20RFP-Network%20and%20Connectivity.pdf",
+      "document": "https://bmcbankltd.com/updates/FINAL%20RFP-Network%20and%20Connectivity.pdf",
+      "summary": "Published network services requirements include 99.90% monthly availability, 24/7 monitoring, performance portal access and compliance.",
+      "questions": [
+        "How will 99.90% availability be delivered and evidenced?",
+        "What reporting and 24-hour network monitoring are offered?",
+        "How does the design address security, audit and resilience?"
+      ],
+      "presales": "Develop alternative connectivity architectures and an SLA measurement model.",
+      "sales": "Define SLA coverage, diverse carriers and service cost assumptions.",
+      "fit": "Medium / Enterprise",
+      "confidence": "Original document reviewed",
+      "status": "Historical reference / current bidding status not verified",
+      "deadline": "",
+      "pain": "Inferred discovery area — Develop alternative connectivity architectures and an SLA measurement model.",
+      "marketing": "Position around verified outcomes and scope; avoid assuming budget or current opportunity.",
+      "archive": true
+    },
+    {
+      "title": "Campus switching for clinical engineering services",
+      "issuer": "University Hospital Sharjah",
+      "type": "RFP",
+      "id": "UHS/IT-ENG/TENDER/0001/2021",
+      "vertical": "Healthcare",
+      "region": "UAE",
+      "published": "2021 (tender reference)",
+      "size": "Unknown",
+      "scale": "Campus / multi-system IT scope",
+      "source": "https://www.uhs.ae/sites/default/files/tender/UHS_SWITCHES_RFP_v1.2.pdf",
+      "document": "https://www.uhs.ae/sites/default/files/tender/UHS_SWITCHES_RFP_v1.2.pdf",
+      "summary": "Planned campus switches support engineering systems including nurse call, CCTV, IPTV, building management and access control; hardware, support and implementation are included.",
+      "questions": [
+        "How will the switching design accommodate distinct clinical-engineering systems?",
+        "What deployment, training and ongoing support experience can the vendor demonstrate?",
+        "Which hardware, software and implementation services are included?"
+      ],
+      "presales": "Clarify segmentation, PoE and availability per connected service before selecting switches.",
+      "sales": "Separate switch, optics, installation and training costs.",
+      "fit": "Medium / Enterprise",
+      "confidence": "Original document reviewed",
+      "status": "Historical reference / current bidding status not verified",
+      "deadline": "",
+      "pain": "Inferred discovery area — Clarify segmentation, PoE and availability per connected service before selecting switches.",
+      "marketing": "Position around verified outcomes and scope; avoid assuming budget or current opportunity.",
+      "archive": true
+    },
+    {
+      "title": "Network equipment rate contract across more than 20 locations",
+      "issuer": "BHEL",
+      "type": "Tender",
+      "id": "Network items rate contract",
+      "vertical": "Manufacturing",
+      "region": "India",
+      "published": "2024 (document file date)",
+      "size": "Unknown",
+      "scale": "Large / multi-site IT scope",
+      "source": "https://tenders.bhel.com/sites/default/files/06-NITFINAL-2024-04-13-01%3A25%3A34.pdf",
+      "document": "https://tenders.bhel.com/sites/default/files/06-NITFINAL-2024-04-13-01%3A25%3A34.pdf",
+      "summary": "Five-year financial lease purchase contract for supply, installation and maintenance of network equipment across more than 20 Indian locations.",
+      "questions": [
+        "What complete cost covers supply, installation and five years of maintenance?",
+        "How will onsite failures and spare replacement be handled across all locations?",
+        "What deployment and contract commencement assumptions apply?"
+      ],
+      "presales": "Standardize site types, inventory, deployment sequencing and support coverage.",
+      "sales": "Compare lifecycle lease costs, nationwide resources and service obligations.",
+      "fit": "Enterprise / large",
+      "confidence": "Original document reviewed",
+      "status": "Historical reference / current bidding status not verified",
+      "deadline": "",
+      "pain": "Inferred discovery area — Standardize site types, inventory, deployment sequencing and support coverage.",
+      "marketing": "Position around verified outcomes and scope; avoid assuming budget or current opportunity.",
+      "archive": true
+    },
+    {
+      "title": "OT network antivirus and security technical specification",
+      "issuer": "Tata Power",
+      "type": "RFx",
+      "id": "4100057146",
+      "vertical": "Energy & utilities",
+      "region": "India",
+      "published": "2025-10-15 (specification date)",
+      "size": "Unknown",
+      "scale": "Industrial / enterprise IT scope",
+      "source": "https://www.tatapower.com/tenders/tender-listing/tender-document/Antivirus_OT_Network1.pdf",
+      "document": "https://www.tatapower.com/tenders/tender-listing/tender-document/Antivirus_OT_Network1.pdf",
+      "summary": "OT security specification requires architecture, functional design, BoM, licences, reliability, integration documentation and FAT/SAT evidence.",
+      "questions": [
+        "What architecture and functional design will be submitted?",
+        "How will the vendor demonstrate factory and site acceptance?",
+        "Which licences, guaranteed parameters and as-built records are included?"
+      ],
+      "presales": "Design OT-compatible endpoint assurance with change approval and non-disruptive acceptance testing.",
+      "sales": "Estimate engineering documentation, testing, licences and support.",
+      "fit": "Enterprise / large",
+      "confidence": "Original document reviewed",
+      "status": "Historical reference / current bidding status not verified",
+      "deadline": "",
+      "pain": "Inferred discovery area — Design OT-compatible endpoint assurance with change approval and non-disruptive acceptance testing.",
+      "marketing": "Position around verified outcomes and scope; avoid assuming budget or current opportunity.",
+      "archive": true
+    },
+    {
+      "title": "SD-WAN technology partner and transfer of technology",
+      "issuer": "ITI Limited",
+      "type": "RFI",
+      "id": "ITI/COR/P&T/RFI/SDWAN/01",
+      "vertical": "Service providers",
+      "region": "India",
+      "published": "2024-05-27",
+      "size": "Unknown",
+      "scale": "National / enterprise scope",
+      "source": "https://tenders.itiltd.in/assets_admin/dist/img/tendor/20406980Request%20for%20information%20for%20SDWAN%20Solution.pdf",
+      "document": "https://tenders.itiltd.in/assets_admin/dist/img/tendor/20406980Request%20for%20information%20for%20SDWAN%20Solution.pdf",
+      "summary": "RFI gathers market information on SD-WAN solutions and technology transfer; eventual RFP mentioned, not a current award.",
+      "questions": [
+        "What SD-WAN capability and relevant certifications does the market offer?",
+        "Can technology transfer and partnership support the buyer's product strategy?"
+      ],
+      "presales": "Evaluate solution capabilities, IP/licensing and interoperability as partnership discovery.",
+      "sales": "Treat RFI as early market engagement, not committed revenue.",
+      "fit": "Enterprise / large",
+      "confidence": "Original document reviewed",
+      "status": "Historical reference / current bidding status not verified",
+      "deadline": "",
+      "pain": "Inferred discovery area — Evaluate solution capabilities, IP/licensing and interoperability as partnership discovery.",
+      "marketing": "Position around verified outcomes and scope; avoid assuming budget or current opportunity.",
+      "archive": true
+    },
+    {
+      "title": "Network switches and technical compliance annexure",
+      "issuer": "ECIL",
+      "type": "RFQ",
+      "id": "HSS/P/2156/3379",
+      "vertical": "Manufacturing",
+      "region": "India",
+      "published": "2024-09-24",
+      "size": "Unknown",
+      "scale": "Equipment / defined project scope",
+      "source": "https://etenders.ecil.co.in/web/eps/pdfdocs/DIV01-ISD/TEN-HSS-P-2156-3379/NITUploads/RFQ-2156-3379.pdf",
+      "document": "https://etenders.ecil.co.in/web/eps/pdfdocs/DIV01-ISD/TEN-HSS-P-2156-3379/NITUploads/RFQ-2156-3379.pdf",
+      "summary": "Two-part technical and financial bid specification: switching interfaces, IPv6, transceivers, redundancy and stacking.",
+      "questions": [
+        "Which switch model meets the port and optics requirements?",
+        "Does the proposed equipment include redundant power and stacking capability?",
+        "How will technical compliance be evidenced separately from price?"
+      ],
+      "presales": "Build line-by-line compliance using OEM datasheets and licence requirements.",
+      "sales": "Quote exact approved BoM and commercial terms without hiding deviations.",
+      "fit": "Small / Medium / Enterprise",
+      "confidence": "Original document reviewed",
+      "status": "Historical reference / current bidding status not verified",
+      "deadline": "",
+      "pain": "Inferred discovery area — Build line-by-line compliance using OEM datasheets and licence requirements.",
+      "marketing": "Position around verified outcomes and scope; avoid assuming budget or current opportunity.",
+      "archive": true
+    },
+    {
+      "title": "Desktop and laptop equipment quotation",
+      "issuer": "Maharashtra SMART Project, Sindhudurg DIU",
+      "type": "RFQ",
+      "id": "SMART/DIU SINDHUDURG/IT Hardware/79/22-2023",
+      "vertical": "Public services",
+      "region": "India",
+      "published": "2023-03-13",
+      "size": "Unknown",
+      "scale": "Small / local IT scope",
+      "source": "https://smart-ms-grievanceapi.smart-mh.org/CMSAttachments/Revised%20E-Tendering%20Procurement%20Computer%20%26%20etc_135323115346.pdf",
+      "document": "https://smart-ms-grievanceapi.smart-mh.org/CMSAttachments/Revised%20E-Tendering%20Procurement%20Computer%20%26%20etc_135323115346.pdf",
+      "summary": "District-level procurement of desktops, laptops, antivirus, UPS and peripherals.",
+      "questions": [
+        "What equipment and security software are included in the quotation?",
+        "How are requested specifications, delivery and support matched?"
+      ],
+      "presales": "Map each item to a specific configuration and warranty.",
+      "sales": "Submit item-level quote with taxes and delivery rather than speculative architecture.",
+      "fit": "Small / local",
+      "confidence": "Original document reviewed",
+      "status": "Historical reference / current bidding status not verified",
+      "deadline": "",
+      "pain": "Inferred discovery area — Map each item to a specific configuration and warranty.",
+      "marketing": "Position around verified outcomes and scope; avoid assuming budget or current opportunity.",
+      "archive": true
+    },
+    {
+      "title": "NAC implementation, monitoring and management pre-bid clarifications",
+      "issuer": "Bank of Maharashtra",
+      "type": "Pre-bid Q&A",
+      "id": "45/2023-24",
+      "vertical": "BFSI",
+      "region": "India",
+      "published": "2024-03-30 (meeting)",
+      "size": "Unknown",
+      "scale": "Enterprise IT scope",
+      "source": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/a7d00569-bc35-4918-a29b-762a3936c8eb.pdf",
+      "document": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/a7d00569-bc35-4918-a29b-762a3936c8eb.pdf",
+      "summary": "Published clarification includes bidder queries about network device quantities, payment milestones, UAT, DR drill and deployment staffing; buyer retains certain requirements.",
+      "questions": [
+        "Bidder asked for quantities of network devices to scope NAC; buyer said details would be provided to the successful bidder.",
+        "Bidder requested changes to hardware and software payment milestones; bank retained the clause.",
+        "Bidder sought implementation resource assumptions."
+      ],
+      "presales": "Prepare sizing ranges and contractual dependencies when the inventory is unavailable.",
+      "sales": "Model cashflow by milestone and avoid assuming exceptions were accepted.",
+      "fit": "Enterprise / large",
+      "confidence": "Original document reviewed",
+      "status": "Historical reference / current bidding status not verified",
+      "deadline": "",
+      "pain": "Inferred discovery area — Prepare sizing ranges and contractual dependencies when the inventory is unavailable.",
+      "marketing": "Position around verified outcomes and scope; avoid assuming budget or current opportunity.",
+      "archive": true
+    },
+    {
+      "title": "Security controls and software assurance bidding document",
+      "issuer": "Indian Bank",
+      "type": "RFP",
+      "id": "GEM/2026/B/8243991",
+      "vertical": "BFSI",
+      "region": "India",
+      "published": "2026-11-05",
+      "size": "Unknown",
+      "scale": "Enterprise IT scope",
+      "source": "https://indianbank.bank.in/documents/20117/518589/RFB_BCB_2026_11_05_12_58_28.pdf/b8fed87c-4d14-d6eb-caee-67026f020854",
+      "document": "https://indianbank.bank.in/documents/20117/518589/RFB_BCB_2026_11_05_12_58_28.pdf/b8fed87c-4d14-d6eb-caee-67026f020854",
+      "summary": "Security requirements describe software composition and SBOM evidence, secure APIs, patch management, network segmentation and encryption.",
+      "questions": [
+        "Can the vendor provide SBOM and software composition assurance?",
+        "How will the solution meet secure configuration and encryption requirements?",
+        "How will patching, segment isolation and API controls be evidenced?"
+      ],
+      "presales": "Build an application security and network isolation evidence matrix.",
+      "sales": "Confirm engineering assurance deliverables, compliance costs and dependencies.",
+      "fit": "Enterprise / large",
+      "confidence": "Original document reviewed",
+      "status": "Historical reference / current bidding status not verified",
+      "deadline": "",
+      "pain": "Inferred discovery area — Build an application security and network isolation evidence matrix.",
+      "marketing": "Position around verified outcomes and scope; avoid assuming budget or current opportunity.",
+      "archive": true
     }
   ],
   "standards": [
@@ -305,6 +674,42 @@
     [
       "RFC Editor",
       "https://www.rfc-editor.org/"
+    ],
+    [
+      "Indian Bank tenders · BFSI",
+      "https://indianbank.bank.in/en/tender"
+    ],
+    [
+      "BOBCARD tenders · BFSI",
+      "https://www.bobcard.co.in/tender"
+    ],
+    [
+      "Bank of Maharashtra procurement · BFSI",
+      "https://bankofmaharashtra.in/tender-details"
+    ],
+    [
+      "BHEL tenders · Manufacturing",
+      "https://tenders.bhel.com/tenders?field_tender_types_value=Purchase"
+    ],
+    [
+      "Tata Power tenders · Utilities",
+      "https://www.tatapower.com/tender"
+    ],
+    [
+      "ITI tender portal · Telecom / manufacturing",
+      "https://tenders.itiltd.in/"
+    ],
+    [
+      "AIIMS tender website · Healthcare",
+      "https://tenders.aiims.edu/index.php/en"
+    ],
+    [
+      "UK Contracts Finder · local & smaller procurement",
+      "https://www.gov.uk/contracts-finder"
+    ],
+    [
+      "World Bank business opportunities",
+      "https://projects.worldbank.org/en/projects-operations/opportunities"
     ]
   ],
   "verticals": [
