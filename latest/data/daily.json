@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T07:32+00:00",
+  "updated": "2026-12-28T08:21+00:00",
   "date": "2026-12-28",
   "market": [
     {
@@ -693,18 +693,23 @@
     ],
     "videos": [
       {
-        "id": "n94d96dd618ac",
-        "url": "https://www.youtube.com/watch?v=ipwxobkLiEA",
-        "title": "HackTheBox - Enigma",
-        "source": "IppSec",
+        "id": "nc27bb08bcd9a",
+        "url": "https://www.youtube.com/watch?v=ZEmNPD8VUYc",
+        "title": "Making SOC work fun | John Hubbard, SANS Senior Instructor",
+        "source": "SANS Institute",
         "kind": "video",
         "domain": "sec",
-        "date": "2026-12-19",
-        "excerpt": "00:00 - Introduction 00:46 - Start of nmap, seeing mail (POP3/IMAP), HTTP, and rpcbind with NFS on 2049 02:21 - Starting with file servers, showmount shows the onboarding export but we go the unintended route first with NetExec's NFS module 03:05 - NetExec shows root escape is…",
-        "topics": [],
-        "related_domains": [],
-        "video": "ipwxobkLiEA",
-        "seen": "2026-12-20"
+        "date": "2026-12-23",
+        "excerpt": "In his courses, SANS Senior Instructor John Hubbard’s says mission is to help create sustainable SOCs that analysts want to work in. He wants analysts to enjoy their jobs.",
+        "topics": [
+          "Market & Presales"
+        ],
+        "related_domains": [
+          "ent",
+          "cld"
+        ],
+        "video": "ZEmNPD8VUYc",
+        "seen": "2026-12-28"
       }
     ],
     "kev_source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
@@ -716,8 +721,8 @@
       "new_count": 0,
       "error": null,
       "method": "Primary CISA catalog",
-      "checked": "2026-12-28T07:32+00:00",
-      "last_success": "2026-12-28T07:32+00:00",
+      "checked": "2026-12-28T08:21+00:00",
+      "last_success": "2026-12-28T08:21+00:00",
       "cached_count": 51,
       "latest_cached": "2026-12-23",
       "state": "fresh",

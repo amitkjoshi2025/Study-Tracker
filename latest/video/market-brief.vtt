@@ -1,393 +1,393 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:00.580
+00:00:00.000 --> 00:00:00.569
 Welcome.
 
 2
-00:00:00.580 --> 00:00:08.208
+00:00:00.569 --> 00:00:08.173
 Today we will connect market developments, customer needs and emerging
 technology to a senior solution architect conversation.
 
 3
-00:00:08.208 --> 00:00:13.978
+00:00:08.173 --> 00:00:13.955
 Separate reported facts from discovery hypotheses, and prioritize business
 outcomes.
 
 4
-00:00:13.978 --> 00:00:14.977
+00:00:13.955 --> 00:00:15.000
 Market radar.
 
 5
-00:00:14.977 --> 00:00:22.570
+00:00:15.000 --> 00:00:22.326
 InfoQ reported: Check the Unprovable: AI and the Lean Theorem Prover Are
 Transforming Critical Code Verification.
 
 6
-00:00:22.570 --> 00:00:30.906
+00:00:22.326 --> 00:00:30.627
 Levent Alpöge reports using Anthropic's Claude to produce a Lean-verified
 proof of the Riemann Hypothesis and its generalised form,
 
 7
-00:00:30.906 --> 00:00:34.273
+00:00:30.627 --> 00:00:33.634
 and released only the machine-checkable formalisation.
 
 8
-00:00:34.273 --> 00:00:35.596
+00:00:33.634 --> 00:00:34.900
 The case shows how….
 
 9
-00:00:35.596 --> 00:00:42.330
+00:00:34.900 --> 00:00:41.854
 Ask which business outcome is affected, who owns the budget and what
 measurable benefit would justify a change.
 
 10
-00:00:42.330 --> 00:00:43.340
+00:00:41.854 --> 00:00:42.864
 Market radar.
 
 11
-00:00:43.340 --> 00:00:50.352
+00:00:42.864 --> 00:00:49.900
 SiliconANGLE reported: More than 50 Chinese payment firms targeted by
 hackers using AI tools.
 
 12
-00:00:50.352 --> 00:01:00.209
+00:00:49.900 --> 00:00:59.048
 Hackers using artificial intelligence tools have targeted settlement
 accounts linked to more than 50 third-party payment firms in China in a
 series of
 
 13
-00:01:00.209 --> 00:01:03.750
+00:00:59.048 --> 00:01:02.438
 attacks that have seen at least one company lose several….
 
 14
-00:01:03.750 --> 00:01:10.612
+00:01:02.438 --> 00:01:09.346
 Ask which business outcome is affected, who owns the budget and what
 measurable benefit would justify a change.
 
 15
-00:01:10.612 --> 00:01:11.587
+00:01:09.346 --> 00:01:10.368
 Market radar.
 
 16
-00:01:11.587 --> 00:01:18.867
+00:01:10.368 --> 00:01:17.485
 SiliconANGLE reported: Google rolls out safeguards to stop Gemini from being
 used to break cryptography.
 
 17
-00:01:18.867 --> 00:01:28.735
+00:01:17.485 --> 00:01:27.435
 Google LLC today began rolling out new safeguards designed to stop its
 latest Gemini artificial intelligence models from being used to break widely
 
 18
-00:01:28.735 --> 00:01:30.012
+00:01:27.435 --> 00:01:28.770
 used cryptography..
 
 19
-00:01:30.012 --> 00:01:37.048
+00:01:28.770 --> 00:01:35.689
 Ask which business outcome is affected, who owns the budget and what
 measurable benefit would justify a change.
 
 20
-00:01:37.048 --> 00:01:38.058
+00:01:35.689 --> 00:01:36.700
 Market radar.
 
 21
-00:01:38.058 --> 00:01:44.200
+00:01:36.700 --> 00:01:42.830
 The Register reported: Former Microsoft tester recalls the bugs that kept
 Windows printing on hold.
 
 22
-00:01:44.200 --> 00:01:52.083
+00:01:42.830 --> 00:01:50.515
 Alan Morris on overflowing printer labs, disappearing test teams, and
 waiting nearly 50 days for something to go wrong.
 
 23
-00:01:52.083 --> 00:01:58.793
+00:01:50.515 --> 00:01:57.412
 Ask which business outcome is affected, who owns the budget and what
 measurable benefit would justify a change.
 
 24
-00:01:58.793 --> 00:02:09.649
+00:01:57.412 --> 00:02:08.708
 Market radar. www.delloro.com reported: Dell'Oro sees 6G RAN revenue nearing
 $30B by 2035. .
 
 25
-00:02:09.649 --> 00:02:16.684
+00:02:08.708 --> 00:02:15.535
 Ask which business outcome is affected, who owns the budget and what
 measurable benefit would justify a change.
 
 26
-00:02:16.684 --> 00:02:20.516
+00:02:15.535 --> 00:02:19.401
 Reviewed customer example, not necessarily new today.
 
 27
-00:02:20.516 --> 00:02:25.589
+00:02:19.401 --> 00:02:24.138
 Conduit Power, Energy & Utilities, Unknown size, Unknown scope.
 
 28
-00:02:25.589 --> 00:02:32.091
+00:02:24.138 --> 00:02:30.883
 The published pain point: On-premises SCADA was judged too expensive and
 operationally burdensome.
 
 29
-00:02:32.091 --> 00:02:37.768
+00:02:30.883 --> 00:02:36.537
 Requirement: Flexible, resilient supervisory control with manageable
 operations.
 
 30
-00:02:37.768 --> 00:02:42.400
+00:02:36.537 --> 00:02:41.228
 The publisher describes Hitachi Energy SCADA solution on AWS.
 
 31
-00:02:42.400 --> 00:02:48.066
+00:02:41.228 --> 00:02:46.336
 Reported outcome: Vendor reports deployment reduced from 18 to 6 months.
 
 32
-00:02:48.066 --> 00:02:56.054
+00:02:46.336 --> 00:02:54.231
 Discovery: Validate OT safety, connectivity redundancy, control latency,
 support coverage and rollback.
 
 33
-00:02:56.054 --> 00:02:59.757
+00:02:54.231 --> 00:02:58.074
 Reviewed customer example, not necessarily new today.
 
 34
-00:02:59.757 --> 00:03:05.620
+00:02:58.074 --> 00:03:03.612
 Verizon, Service Provider & ISP, Enterprise size, Regional scope.
 
 35
-00:03:05.620 --> 00:03:12.261
+00:03:03.612 --> 00:03:10.171
 The published pain point: Latency-sensitive applications need compute close
 to mobile devices.
 
 36
-00:03:12.261 --> 00:03:18.252
+00:03:10.171 --> 00:03:16.139
 Requirement: Support low-latency edge applications on a software-defined
 mobile network.
 
 37
-00:03:18.252 --> 00:03:23.593
+00:03:16.139 --> 00:03:21.398
 The publisher describes 5G network with AWS Wavelength Zones.
 
 38
-00:03:23.593 --> 00:03:32.033
+00:03:21.398 --> 00:03:29.734
 Reported outcome: Publisher describes edge support for traffic and emergency
 applications; no comparative latency figure given.
 
 39
-00:03:32.033 --> 00:03:38.709
+00:03:29.734 --> 00:03:36.596
 Discovery: Map service-level targets and edge placement, failover,
 connectivity and commercial model.
 
 40
-00:03:38.709 --> 00:03:42.563
+00:03:36.596 --> 00:03:40.439
 Reviewed customer example, not necessarily new today.
 
 41
-00:03:42.563 --> 00:03:46.929
+00:03:40.439 --> 00:03:44.700
 PropertyGuru, Real Estate, Unknown size, Regional scope.
 
 42
-00:03:46.929 --> 00:03:53.465
+00:03:44.700 --> 00:03:51.306
 The published pain point: Malicious bots, listing scraping and attacks on
 online property services.
 
 43
-00:03:53.465 --> 00:03:59.502
+00:03:51.306 --> 00:03:57.366
 Requirement: Protect listings and customer experience without excessive
 operational complexity.
 
 44
-00:03:59.502 --> 00:04:04.448
+00:03:57.366 --> 00:04:01.940
 The publisher describes Cloudflare WAF, Bot Management and Workers.
 
 45
-00:04:04.448 --> 00:04:12.703
+00:04:01.940 --> 00:04:10.253
 Reported outcome: Vendor reports about 23 million threats blocked monthly at
 the Singapore site; vendor-defined count.
 
 46
-00:04:12.703 --> 00:04:19.866
+00:04:10.253 --> 00:04:17.184
 Discovery: Measure legitimate traffic, false positives, latency and
 bot-related business impact.
 
 47
-00:04:19.866 --> 00:04:23.674
+00:04:17.184 --> 00:04:21.016
 Reviewed customer example, not necessarily new today.
 
 48
-00:04:23.674 --> 00:04:27.807
+00:04:21.016 --> 00:04:25.439
 Carrier Global, Manufacturing, Enterprise size, Global scope.
 
 49
-00:04:27.807 --> 00:04:34.402
+00:04:25.439 --> 00:04:32.196
 The published pain point: Growing cloud account footprint created network
 complexity and limited visibility.
 
 50
-00:04:34.402 --> 00:04:38.581
+00:04:32.196 --> 00:04:36.248
 Requirement: Automated and consistent global cloud networking.
 
 51
-00:04:38.581 --> 00:04:45.408
+00:04:36.248 --> 00:04:43.109
 The publisher describes AWS Cloud WAN, VPC IPAM and Gateway Load Balancer.
 
 52
-00:04:45.408 --> 00:04:54.220
+00:04:43.109 --> 00:04:51.968
 Reported outcome: Publisher reports enhanced visibility and early progress
 on software-defined networking; no savings figure stated.
 
 53
-00:04:54.220 --> 00:05:02.591
+00:04:51.968 --> 00:05:00.199
 Discovery: Compare hub, cloud WAN and inspection designs; establish
 provisioning time and policy KPIs.
 
 54
-00:05:02.591 --> 00:05:11.298
+00:05:00.199 --> 00:05:08.930
 Research candidate, not a verified customer implementation. arXiv Networking
 published: Toward Wireless Foundation Models: Architecture,
 
 55
-00:05:11.298 --> 00:05:13.725
+00:05:08.930 --> 00:05:11.298
 Training Pipeline, and Case Study.
 
 56
-00:05:13.725 --> 00:05:23.454
+00:05:11.298 --> 00:05:20.981
 Driven by the intelligentization of 6G networks, Wireless Foundation Models
 (WFMs) have become a new paradigm of future networks by establishing
 
 57
-00:05:23.454 --> 00:05:25.404
+00:05:20.981 --> 00:05:22.839
 unified representations….
 
 58
-00:05:25.404 --> 00:05:31.024
+00:05:22.839 --> 00:05:28.469
 Review the evidence before attributing a business requirement, named
 customer, size or outcome.
 
 59
-00:05:31.024 --> 00:05:32.243
+00:05:28.469 --> 00:05:29.665
 Technology signal.
 
 60
-00:05:32.243 --> 00:05:36.132
+00:05:29.665 --> 00:05:33.299
 Three of the best: RPKI, from APNIC Blog.
 
 61
-00:05:36.132 --> 00:05:40.300
+00:05:33.299 --> 00:05:37.514
 RPKI is now old enough to be examined rather than promoted.
 
 62
-00:05:40.300 --> 00:05:47.870
+00:05:37.514 --> 00:05:45.234
 These three posts look at what it does to the routing system, who keeps it
 running, and what happens when the weak link is a person rather….
 
 63
-00:05:47.870 --> 00:05:57.425
+00:05:45.234 --> 00:05:54.499
 Establish the maturity, interoperability, operational skills and evidence
 required for a proof of concept before making a customer recommendation.
 
 64
-00:05:57.425 --> 00:05:58.644
+00:05:54.499 --> 00:05:55.695
 Technology signal.
 
 65
-00:05:58.644 --> 00:06:05.761
+00:05:55.695 --> 00:06:02.823
 Wireshark 5.0.1 Released, (Sun, Dec 27th), from SANS Internet Storm Center.
 
 66
-00:06:05.761 --> 00:06:11.914
+00:06:02.823 --> 00:06:08.988
 Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs..
 
 67
-00:06:11.914 --> 00:06:21.341
+00:06:08.988 --> 00:06:18.265
 Establish the maturity, interoperability, operational skills and evidence
 required for a proof of concept before making a customer recommendation.
 
 68
-00:06:21.341 --> 00:06:22.572
+00:06:18.265 --> 00:06:19.507
 Technology signal.
 
 69
-00:06:22.572 --> 00:06:29.306
+00:06:19.507 --> 00:06:26.136
 Reed: Post-Quantum-Secure Byzantine Consensus via Coded Authentication, from
 IACR ePrint.
 
 70
-00:06:29.306 --> 00:06:33.927
+00:06:26.136 --> 00:06:30.943
 Post-quantum signatures can make quorum certificates expensive to transmit..
 
 71
-00:06:33.927 --> 00:06:43.284
+00:06:30.943 --> 00:06:40.300
 Establish the maturity, interoperability, operational skills and evidence
 required for a proof of concept before making a customer recommendation.
 
 72
-00:06:43.284 --> 00:06:44.526
+00:06:40.300 --> 00:06:41.566
 Technology signal.
 
 73
-00:06:44.526 --> 00:06:48.975
+00:06:41.566 --> 00:06:46.061
 When can you retire a signing algorithm?, from CNCF Blog.
 
 74
-00:06:48.975 --> 00:06:57.253
+00:06:46.061 --> 00:06:54.234
 A path to cryptoagility with SPIRE If you maintain a software library, you
 probably know when you last shipped a security fix.
 
 75
-00:06:57.253 --> 00:07:01.525
+00:06:54.234 --> 00:06:58.518
 It’s usually harder to say when the last application that depends on….
 
 76
-00:07:01.525 --> 00:07:10.534
+00:06:58.518 --> 00:07:07.713
 Establish the maturity, interoperability, operational skills and evidence
 required for a proof of concept before making a customer recommendation.
 
 77
-00:07:10.534 --> 00:07:11.765
+00:07:07.713 --> 00:07:08.921
 Technology signal.
 
 78
-00:07:11.765 --> 00:07:16.804
+00:07:08.921 --> 00:07:14.041
 DNSSEC with ECDSA P-384, from APNIC Blog.
 
 79
-00:07:16.804 --> 00:07:27.241
+00:07:14.041 --> 00:07:24.025
 We conducted tests in parallel of end-user support of DNSSEC using ECDSA
 P-256 and P-384.
 
 80
-00:07:27.241 --> 00:07:36.494
+00:07:24.025 --> 00:07:33.348
 The pool of users who use DNS infrastructure that can validate digital
 signatures signed using ECDSA P-384 is….
 
 81
-00:07:36.494 --> 00:07:46.026
+00:07:33.348 --> 00:07:42.508
 Establish the maturity, interoperability, operational skills and evidence
 required for a proof of concept before making a customer recommendation.
 
 82
-00:07:46.026 --> 00:07:47.930
+00:07:42.508 --> 00:07:44.459
 Start with business impact.
 
 83
-00:07:47.930 --> 00:07:53.457
+00:07:44.459 --> 00:07:49.707
 For small customers, focus on limited operational capacity and predictable
 costs.
 
 84
-00:07:53.457 --> 00:07:59.981
+00:07:49.707 --> 00:07:56.092
 For medium or regional customers, establish integration, repeatable support
 and growth requirements.
 
 85
-00:07:59.981 --> 00:08:06.820
+00:07:56.092 --> 00:08:03.093
 For large global enterprises, quantify resilience, governance,
 interoperability and migration risk.
 
 86
-00:08:06.820 --> 00:08:16.119
+00:08:03.093 --> 00:08:12.462
 Translate existing advisory consulting experience into a clear discovery
 question, an architectural decision and a measurable acceptance criterion.
