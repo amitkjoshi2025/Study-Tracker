@@ -1,0 +1,80 @@
+name: ElevenLabs free voice trial
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/elevenlabs-trial.yml"]
+
+permissions:
+  contents: read
+concurrency:
+  group: elevenlabs-free-trial
+  cancel-in-progress: false
+
+jobs:
+  trial:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Add one-time ElevenLabs free voice trial'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Generate one short private voice sample
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request, urllib.error
+          from pathlib import Path
+          key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+          if not key:
+              sys.exit("Missing ELEVENLABS_API_KEY repository secret. No request made.")
+          script = (
+              "Welcome to the Study Tracker intelligence briefing. "
+              "Today, let's connect technology decisions with business outcomes. "
+              "For a regional healthcare provider, uninterrupted access to clinical systems is a priority. "
+              "A solution architect should first establish recovery objectives, network dependencies, and the cost of downtime. "
+              "For a global manufacturer, the focus shifts to resilient operations and separation of industrial and corporate networks. "
+              "In pre-sales, clarify the R F P requirements, validate S D WAN and SASE design assumptions, and agree on measurable proof of value. "
+              "From a cybersecurity perspective, prioritize identity protection, network segmentation, and early detection. "
+              "The key takeaway: lead with customer outcomes, validate the architecture, and quantify the business value before recommending a product."
+          )
+          if len(script) > 1000:
+              sys.exit("Trial character budget exceeded. No request made.")
+          payload = {"text": script, "model_id": "eleven_multilingual_v2",
+                     "voice_settings": {"stability": 0.65, "similarity_boost": 0.75}}
+          path = Path(os.environ["RUNNER_TEMP"]) / "elevenlabs-trial.mp3"
+          url = "https://api.elevenlabs.io/v1/text-to-speech/JBFqnCBsd6RMkjVDRZzb?output_format=mp3_44100_128&enable_logging=true"
+          req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={
+              "xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"
+          }, method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=90) as response:
+                  if not response.headers.get("Content-Type", "").startswith("audio/"):
+                      sys.exit("ElevenLabs did not return audio.")
+                  data = response.read(10_000_001)
+                  if not 1000 <= len(data) <= 10_000_000:
+                      sys.exit("Unexpected audio size.")
+          except urllib.error.HTTPError as exc:
+              sys.exit(f"ElevenLabs returned HTTP {exc.code}; check key permissions, quota or voice access. No automatic retry.")
+          except urllib.error.URLError:
+              sys.exit("ElevenLabs connection failed. No automatic retry.")
+          path.write_bytes(data)
+          print(f"Voice sample generated; {len(script)} input characters, {len(data)} audio bytes.")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write(f"## ElevenLabs free voice trial\n- Input: {len(script)} characters\n- Audio response: {len(data)} bytes\n- Review the voice sample in your ElevenLabs generation history.\n- Generated with ElevenLabs; evaluation only. No media published.\n")
+          PY
+      - name: Validate MP4 rendering without publishing media
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          fi
+          audio="$RUNNER_TEMP/elevenlabs-trial.mp3"
+          video="$RUNNER_TEMP/elevenlabs-trial.mp4"
+          trap 'rm -f "$audio" "$video"' EXIT
+          ffmpeg -hide_banner -loglevel error -y -f lavfi -i "color=c=0x10233b:s=1280x720:r=25" -i "$audio" -vf "drawtext=fontcolor=white:fontsize=42:text='Study Tracker Intelligence':x=80:y=145,drawtext=fontcolor=0x72D4F0:fontsize=30:text='Customer outcomes | Technical architecture | Business value':x=80:y=245,drawtext=fontcolor=white:fontsize=24:text='Voice generated with ElevenLabs - private evaluation':x=80:y=620" -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -b:a 128k -shortest "$video"
+          ffprobe -v error -show_entries stream=codec_type,codec_name -show_entries format=duration -of json "$video"
+          duration="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$video")"
+          printf '\n- MP4 encoding verified: %s seconds.\n- Test media was not uploaded as an artifact or published to GitHub Pages.\n' "$duration" >> "$GITHUB_STEP_SUMMARY"
