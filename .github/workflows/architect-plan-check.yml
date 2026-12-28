@@ -6,7 +6,10 @@ on:
       - 'tracker.js'
       - 'tracker.css'
       - 'architect-plan.*'
+      - 'technology-catalog*'
+      - 'technology-resource-catalog.csv'
       - 'tests/architect_plan_test.*'
+      - 'tests/technology_catalog_test.*'
       - '.github/workflows/architect-plan-check.yml'
   workflow_dispatch:
 permissions:
@@ -25,7 +28,11 @@ jobs:
           python-version: '3.12'
       - run: node --check tracker.js
       - run: node --check architect-plan.js
+      - run: node --check technology-catalog-data.js
+      - run: node --check technology-catalog.js
       - run: node tests/architect_plan_test.js
+      - run: node tests/technology_catalog_test.js
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python tests/architect_plan_test.py
+      - run: python tests/technology_catalog_test.py
