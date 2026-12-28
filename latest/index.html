@@ -65,7 +65,7 @@ td,th{border:1px solid var(--line);padding:6px 9px;text-align:left}
 const TABS={"ent": [["basic", "Basics & Management"], ["tcpip", "TCP/IP & System Design"], ["routing", "Routing"], ["switching", "Switching"], ["mpls", "MPLS"], ["wireless", "Wireless & 5G"], ["sdx", "SD-X, SD-WAN & SASE"], ["server", "Servers & OS"], ["virt", "Virtualization"], ["storage", "Storage"], ["database", "Database"], ["voice", "UC & Voice"], ["dc", "Data Center"], ["sp", "Service Provider"]], "sec": [["netsec", "Network Security"], ["cyber", "Cyber Security"], ["infosec", "Information Security"]], "cld": [["cloud", "Cloud (Vendor Neutral)"], ["awsb", "AWS Basic"], ["azb", "Azure Basic"], ["gcpb", "GCP Basic"], ["awsa", "AWS Advanced"], ["aza", "Azure Advanced"], ["gcpa", "GCP Advanced"], ["awss", "AWS Security"], ["cnapp", "CNAPP, CSPM, CWPP"], ["azs", "Azure Security"], ["ccsp", "Cloud Security (CCSP)"]]};
 const DOMAINS={ent:['Enterprise Infrastructure','aj-study-v1'],sec:['Security','aj-security-v1'],cld:['Cloud and Cloud Security','aj-cloud-v1']};
 const VIEWS={read:'Read',watch:'Watch',summary:'Summary',market:'Market & trends',sources:'Sources'};
-const KINDS={'':'All types',news:'News',blog:'Blogs',rfc:'RFCs',research:'Research papers',advisory:'Advisories',market:'Market news'};
+const KINDS={'':'All types',news:'News',blog:'Blogs',rfc:'RFCs',research:'Research papers',advisory:'Advisories',market:'Market news',podcast:'Podcasts'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
@@ -79,8 +79,9 @@ const addBtn=i=>added(i)?'<span class="note">In your tracker</span>':`<button da
 const card=i=>`<article><h3><a href="${link(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3>
 <div class="note">${esc(i.source)}, ${day(i.date)}${i.topics.length?', '+esc(i.topics.join(', ')):''}</div>
 ${i.excerpt?`<p>${esc(i.excerpt)}</p>`:''}<div class="foot"><a href="${link(i.url)}" target="_blank" rel="noopener">Read the original</a><a href="../tasks/#new=news:${esc(i.id)}">Add task</a>${addBtn(i)}</div></article>`;
+const sourceCached=i=>data?.status?.some(s=>!s.ok&&s.source===i.source+' (YouTube)');
 const vcard=i=>`<article><button class="thumb" data-play="${esc(i.video)}" aria-label="Play ${esc(i.title)}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(i.video)}/mqdefault.jpg"><span>▶</span></button>
-<div class="body"><h3><a href="${link(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3><div class="note">${esc(i.source)}, ${day(i.date)}</div><div class="foot"><a href="../tasks/#new=news:${esc(i.id)}">Add task</a>${addBtn(i)}</div></div></article>`;
+<div class="body"><h3><a href="${link(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3><div class="note">${esc(i.source)}, ${day(i.date)}${sourceCached(i)?' · Cached (feed unavailable)':''}</div><div class="foot"><a href="../tasks/#new=news:${esc(i.id)}">Add task</a>${addBtn(i)}</div></div></article>`;
 function list(){
  const q=st.q.toLowerCase(),watch=st.view==='watch';
  return data.items.filter(i=>i.domain===st.domain&&(i.kind==='video')===watch&&(watch||!st.kind||i.kind===st.kind)&&(!st.topic||i.topics.includes(st.topic))&&(!q||(i.title+' '+i.source+' '+i.excerpt).toLowerCase().includes(q)));
@@ -100,7 +101,8 @@ function results(){
  if(!data)return;
  const when=`<p class="note">Last collected ${new Date(data.updated).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}. New items arrive every morning.</p>`;
  if(st.view==='sources'){
-  out.innerHTML=when+`<table><tr><th>Source</th><th>Last run</th></tr>${data.status.map(s=>`<tr><td>${esc(s.source)}</td><td>${s.ok?s.count+' items':'Could not be read'}</td></tr>`).join('')}</table>`;return;
+  const cached=s=>s.cached_count??data.items.filter(i=>i.source===s.source.replace(/ \(YouTube\)$/,'')).length;
+  out.innerHTML=when+'<p class="note">Cache-only records retain their original publication dates; backup coverage is not a successful video fetch.</p><div style="overflow-x:auto"><table><tr><th>Source</th><th>Status</th><th>Fetched / new</th><th>Retained</th><th>Last success / detail</th><th>Alternate coverage</th></tr>'+data.status.map(s=>`<tr><td>${esc(s.source)}</td><td>${s.ok?'Reachable':cached(s)?'Cache only':'Unavailable'}</td><td>${Number(s.count||0)} / ${s.new_count==null?'—':Number(s.new_count)}</td><td>${cached(s)}</td><td>${esc(s.last_success||'Not recorded')} · ${esc(s.method||'Previous collection')} ${esc(s.error||'')}</td><td>${(s.backup_sources||[]).map(b=>esc(b.source)+' — '+(b.available?Number(b.count)+' fetched':'Unavailable')).join('<br>')}${s.backup_url?`<p><a href="${link(s.backup_url)}" target="_blank" rel="noopener">Publisher resource</a></p>`:''}</td></tr>`).join('')+'</table></div>';return;
  }
  if(st.view==='summary')return summary(when);
  if(st.view==='market')return market(when);
@@ -161,3 +163,4 @@ fetch('data/news.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}
 </script>
 </body>
 </html>
+
