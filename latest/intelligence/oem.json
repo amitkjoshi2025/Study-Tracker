@@ -1,15 +1,521 @@
 {
-  "reviewed":"2026-12-27",
-  "scope":"Security operations platform shortlist; no ranking or pricing inferred.",
-  "products":[
-    {"vendor":"Microsoft","product":"Microsoft Sentinel","documented":"Cloud-native SIEM; collects multi-environment telemetry, detection, hunting, investigation, response and automation.","source":"https://learn.microsoft.com/en-us/azure/sentinel/overview/","fit":"Evaluate when Microsoft identity, security or Azure services are already prominent; test non-Microsoft sources.","validate":"Connector support, data residency, retention, ingestion costs, detection coverage, response permissions and licensing."},
-    {"vendor":"Cisco / Splunk","product":"Splunk Enterprise Security","documented":"SIEM with detection, investigation, response, SOAR and behavior analytics across security data; features depend on edition.","source":"https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions/overview-of-splunk-enterprise-security-editions","fit":"Evaluate where varied on-premises and cloud log sources, existing Splunk skills or custom analytics matter.","validate":"Edition features, ingestion or workload pricing, data onboarding effort, retention, deployment operations and analyst workflow."},
-    {"vendor":"Palo Alto Networks","product":"Cortex XSIAM","documented":"Unified SOC platform with analytics, centralized telemetry, threat intelligence, incident management and automation.","source":"https://www.paloaltonetworks.com/cortex/cortex-xsiam","fit":"Evaluate where customer wants integrated endpoint and SOC workflows and consolidation of security tooling.","validate":"Supported third-party sources, migration scope, endpoints and integrations, approval controls, licensing and operational readiness."}
+  "reviewed": "2026-12-28",
+  "scope": "Cross-portfolio enterprise infrastructure and security intelligence. Release-specific limitations and reported experiences; no universal rankings or invented prices.",
+  "products": [
+    {
+      "vendor": "Cisco",
+      "product": "Catalyst SD-WAN",
+      "category": "WAN / SD-WAN",
+      "scale": [
+        "Medium",
+        "Enterprise",
+        "Global"
+      ],
+      "version": "26.2.x; per-packet load balancing",
+      "documented": "Centralized WAN policy, application steering and encrypted overlay; 26.2.1 introduces further resilience and telemetry capabilities.",
+      "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/release/notes/26-x/sdwan-release-26-2-x.html",
+      "advantages": "Centralized policy and diverse transport can simplify multi-site operations.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "26.2.x; per-packet load balancing",
+          "detail": "PPL is hardware/DRAM dependent; a receiver supports up to 256 senders, and PPL policy is limited to from-service direction. Restrictions apply to this feature, not all SD-WAN.",
+          "source": "https://www.cisco.com/c/en/us/td/docs/routers/sdwan/26x-later/network/network-configuration-guide/ppl-sd-wan/ppl.html"
+        }
+      ],
+      "tradeoffs": "Controller design, skill depth, feature compatibility and migration sequencing add complexity.",
+      "commercial": "Cisco WAN Essentials/Advantage tiers; validate add-on threat protection, support, hardware and platform classes.",
+      "commercialSource": "https://www.cisco.com/c/en/us/solutions/collateral/enterprise-networks/sd-wan/nb-06-sd-wan-ds-cte-en.html",
+      "fit": "Regional/global branches; manufacturing, BFSI, retail.",
+      "validate": "Measure convergence, failover, application SLA, encrypted throughput and legacy routing interoperability.",
+      "cases": [
+        {
+          "type": "OEM / partner case",
+          "title": "Katalyst managed SD-WAN",
+          "detail": "Cisco blog describes partner use of central management and managed service to reduce in-house deployment complexity; not independently verified.",
+          "source": "https://blogs.cisco.com/networking/the-sd-wan-factor-partnering-for-success"
+        }
+      ],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "vendor": "Cisco",
+      "product": "Meraki MX / vMX",
+      "category": "WAN / SD-WAN",
+      "scale": [
+        "Small",
+        "Medium",
+        "Enterprise",
+        "Global"
+      ],
+      "version": "vMX comparison; MX 19.1+ features vary",
+      "documented": "Cloud-managed branch security and Auto VPN; vMX provides virtual headend connectivity.",
+      "source": "https://documentation.meraki.com/SASE_and_SD-WAN/MX/Install_and_Get_Started/Installation_Guides/vMX_Comparison_Datasheet",
+      "advantages": "Reduced branch operational burden; centralized visibility and repeatable rollout.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "vMX comparison; MX 19.1+ features vary",
+          "detail": "vMX-S/M/L have documented site-to-site tunnel limits of 50/250/1,000 and VPN throughput of 250/500/1,000 Mbps; vMX does not support native HA or dual WAN; DC-to-DC failover is recommended. Physical MX differs.",
+          "source": "https://documentation.meraki.com/SASE_and_SD-WAN/MX/Install_and_Get_Started/Installation_Guides/vMX_Comparison_Datasheet"
+        }
+      ],
+      "tradeoffs": "Centralized convenience versus cloud management dependency and limits on advanced/custom design.",
+      "commercial": "Co-termination and licensing models differ. MX model-specific licenses are not interchangeable, and tier consistency applies to vMX under specified licensing. Obtain actual quote.",
+      "commercialSource": "https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Co-Termination_Licensing/Meraki_MX%2F%2FZ_Security_and_SD-WAN_Licensing",
+      "fit": "Retail branches, small IT teams, multi-site organizations; validate hub capacity.",
+      "validate": "Test hub fan-in, failover, voice jitter, application inspection throughput and licensing before expanding.",
+      "cases": [
+        {
+          "type": "Independent historical customer report",
+          "title": "Aaron's retail rollout (2019)",
+          "detail": "TechTarget reported VPN instability during a 2,100-store rollout, followed by selection of another SD-WAN solution. Historical experience, not proof current releases share the issue.",
+          "source": "https://www.techtarget.com/it-infrastructure/feature/Aarons-deploys-CloudGenix-SD-WAN-after-issues-with-Meraki"
+        }
+      ],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "vendor": "Cisco",
+      "product": "Catalyst 9300",
+      "category": "LAN / switching",
+      "scale": [
+        "Medium",
+        "Enterprise",
+        "Global"
+      ],
+      "version": "IOS XE 17.18.x",
+      "documented": "Enterprise campus access switching with stacking; software feature availability is release/model specific.",
+      "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/release_notes/ol-17-18-9300.pdf",
+      "advantages": "Stacking and common IOS XE operations can help campus standardization.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "IOS XE 17.18.x",
+          "detail": "C9300-24UB, C9300-24UXB and C9300-48UB stack only with each other; automatic new-member upgrade requires install mode.",
+          "source": "https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/release_notes/ol-17-18-9300.pdf"
+        }
+      ],
+      "tradeoffs": "Mixed hardware refresh and software compatibility can complicate staged change.",
+      "commercial": "Confirm network feature license, subscription entitlement, optics, stack cables, power supplies, support and renewal with SKU quote.",
+      "commercialSource": "",
+      "fit": "Campus networks in healthcare, manufacturing and education.",
+      "validate": "Test actual stack models, PoE load, redundancy, upgrade rollback and segmentation.",
+      "cases": [],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "vendor": "Cisco",
+      "product": "Identity Services Engine (ISE)",
+      "category": "NAC / identity",
+      "scale": [
+        "Medium",
+        "Enterprise",
+        "Global"
+      ],
+      "version": "ISE 3.4",
+      "documented": "Central network access policy and identity services.",
+      "source": "https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/release_notes/cisco-identity-services-engine-release-notes-34.html",
+      "advantages": "Consistent access policies across supported infrastructure.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "ISE 3.4",
+          "detail": "Legacy IPsec ESR is unsupported in 3.4; migrate legacy tunnels before upgrading. Transport Gateway smart-licensing configuration requires change before upgrade.",
+          "source": "https://www.cisco.com/c/en/us/td/docs/security/ise/3-4/release_notes/cisco-identity-services-engine-release-notes-34.html"
+        }
+      ],
+      "tradeoffs": "Certificate lifecycle, endpoint profiling, legacy devices and non-Cisco interoperability increase rollout effort.",
+      "commercial": "Confirm endpoint count and license tier; include PSN sizing, support, certificate infrastructure and migration effort.",
+      "commercialSource": "",
+      "fit": "BFSI, campuses, regulated or multi-vendor environments.",
+      "validate": "Validate RADIUS/TACACS interoperability, guest/BYOD, non-802.1X devices, HA and staged enforcement.",
+      "cases": [],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "vendor": "RUCKUS Networks",
+      "product": "SmartZone / virtual SmartZone",
+      "category": "Wireless / WLAN",
+      "scale": [
+        "Medium",
+        "Enterprise",
+        "Global"
+      ],
+      "version": "SmartZone 7.3.0 upgrade guide",
+      "documented": "Centralized controller-based AP management with physical/virtual deployment.",
+      "source": "https://docs.ruckusnetworks.com/prod/ruckus-docs/RUCKUS%20SmartZone%20%28ST-GA%29%20Upgrade%20Guide%2C%207.3.0_v1_GUID-195D2566-1000-44B7-A06D-02BF56D443F0/Before%20upgrading%3DGUID-EB3F1B2E-6AA7-4749-869A-F7FECA20E7E5%3D6%3Den-US%3D.xml/%24/UpgradeConsiderationsGUID-689F7793-D197-4722-A8AA-B957AD8861518en-US",
+      "advantages": "Central management and deployment options for dense campus wireless.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "SmartZone 7.3.0 upgrade guide",
+          "detail": "vSZ originally installed before 5.2.1 cannot upgrade directly from 7.2 to 7.3 because of root filesystem sizing. SZ300 is unsupported from 7.2.0. Verify controller and AP compatibility.",
+          "source": "https://docs.ruckusnetworks.com/prod/ruckus-docs/RUCKUS%20SmartZone%20%28ST-GA%29%20Upgrade%20Guide%2C%207.3.0_v1_GUID-195D2566-1000-44B7-A06D-02BF56D443F0/Before%20upgrading%3DGUID-EB3F1B2E-6AA7-4749-869A-F7FECA20E7E5%3D6%3Den-US%3D.xml/%24/UpgradeConsiderationsGUID-689F7793-D197-4722-A8AA-B957AD8861518en-US"
+        }
+      ],
+      "tradeoffs": "Controller topology, AP compatibility, roaming and upgrade windows must be planned.",
+      "commercial": "Controller RTU + AP capacity licenses; active support coverage required for all allocated licenses to remain compliant and receive support/patches.",
+      "commercialSource": "https://support.ruckuswireless.com/articles/000015281",
+      "fit": "Hospitals, education, hospitality and large campus.",
+      "validate": "Survey RF density, roaming/voice, AP admission, controller outage in bridged vs tunnel mode, upgrade compatibility.",
+      "cases": [
+        {
+          "type": "OEM-reported customer case",
+          "title": "Artemis Hospital, India",
+          "detail": "RUCKUS case reports ICX switching with an 80 Gb backbone between core/distribution for two buildings and improved wireless coverage/capacity; vendor-reported, not independent benchmark.",
+          "source": "https://mea.ruckusnetworks.com/resources/case-studies/artemis-hospital/"
+        },
+        {
+          "type": "Community discussion; unverified deployment",
+          "title": "SmartZone maintenance at 100+ AP site",
+          "detail": "Operator asked about controller maintenance; community response distinguished bridged/tunneled SSIDs. Test actual topology and release; no confirmed outage or named customer.",
+          "source": "https://community.ruckuswireless.com/discussion/comment/22334"
+        }
+      ],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "vendor": "HPE Networking",
+      "product": "Aruba Central on-premises",
+      "category": "Wireless / WLAN",
+      "scale": [
+        "Medium",
+        "Enterprise",
+        "Global"
+      ],
+      "version": "2.5.4.3 on-premises guide",
+      "documented": "Management of supported Aruba APs, switches and controllers.",
+      "source": "https://www.arubanetworks.com/techdocs/Aruba-Central-on-premises/2.5.4/Aruba-Central-on-premises-2.5.4.3-User-Guide.pdf",
+      "advantages": "Unified visibility and on-premises management where needed.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "2.5.4.3 on-premises guide",
+          "detail": "Single-node limit is topology dependent: 2,000 APs or 1,000 switches; mixed limit is 1,600 APs and 400 switches. Applies to specified on-prem release, not cloud Central.",
+          "source": "https://www.arubanetworks.com/techdocs/Aruba-Central-on-premises/2.5.4/Aruba-Central-on-premises-2.5.4.3-User-Guide.pdf"
+        }
+      ],
+      "tradeoffs": "Management cluster sizing, platform compatibility and feature parity across deployment modes.",
+      "commercial": "Device/model-specific Foundation/Advanced license entitlements: check applicable licensing guide for chosen deployment, not assume cloud tiers apply.",
+      "commercialSource": "https://www.arubanetworks.com/techdocs/central/pdfs/2.5.7/licensing-guide.pdf",
+      "fit": "Campus, healthcare, education and regulated networks.",
+      "validate": "Validate nodes, capacity, supported device versions, upgrade orchestration, retention and operations.",
+      "cases": [],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "vendor": "HPE / Juniper",
+      "product": "Mist Wired Assurance",
+      "category": "LAN / switching",
+      "scale": [
+        "Medium",
+        "Enterprise",
+        "Global"
+      ],
+      "version": "September 9, 2026 update",
+      "documented": "Cloud-managed switching operations and service-level experience telemetry; update adds selected AOS-CX devices.",
+      "source": "https://www.juniper.net/documentation/us/en/software/mist/product-updates/2026/september-9th-2026-updates.html",
+      "advantages": "Central experience monitoring and assurance workflows.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "September 9, 2026 update",
+          "detail": "Selected AOS-CX models support only a subset of Mist features in this release; Marvis Actions access requires active Wired Marvis subscription.",
+          "source": "https://www.juniper.net/documentation/us/en/software/mist/product-updates/2026/september-9th-2026-updates.html"
+        }
+      ],
+      "tradeoffs": "Mixed-vendor feature parity and cloud reachability need validation.",
+      "commercial": "Check Wired Assurance/Marvis entitlements, supported device subscriptions, hardware/support and migration quotation.",
+      "commercialSource": "",
+      "fit": "Multi-site enterprise campus and mixed-vendor network.",
+      "validate": "Build model-by-feature matrix, measure experience telemetry coverage and controller/cloud loss behavior.",
+      "cases": [],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "vendor": "Fortinet",
+      "product": "FortiGate / FortiOS",
+      "category": "NGFW / security",
+      "scale": [
+        "Small",
+        "Medium",
+        "Enterprise",
+        "Global"
+      ],
+      "version": "FortiOS 7.6.7",
+      "documented": "Integrated firewall, security inspection and FortiGuard services.",
+      "source": "https://www.fortinet.com/support/support-services/fortiguard-security-subscriptions/fortigate-security-bundles",
+      "advantages": "Consolidated network security and security subscription options.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "FortiOS 7.6.7",
+          "detail": "OEM 7.6.7 release notes report that upgrading from 7.6.6 may lose certain global configuration settings; verify exact affected paths/current fixes.",
+          "source": "https://docs.fortinet.com/document/fortigate/7.6.7/fortios-release-notes/236526/known-issues"
+        }
+      ],
+      "tradeoffs": "Sizing must reflect inspected traffic, concurrent sessions, logging, feature mix and HA.",
+      "commercial": "FortiGuard subscription bundles, hardware and support; quote exact appliance, subscriptions, central management/log retention and renewals.",
+      "commercialSource": "https://www.fortinet.com/support/support-services/fortiguard-security-subscriptions/fortigate-security-bundles",
+      "fit": "Branch through large distributed enterprise; assess complexity.",
+      "validate": "Back up and compare configurations, test major version upgrade, HA failover, feature-enabled throughput and rollback.",
+      "cases": [
+        {
+          "type": "OEM support report",
+          "title": "FortiOS 7.6.4 intermittent configuration loss",
+          "detail": "Fortinet staff described partial interface configuration loss after reboot in some managed deployments, fixed in 7.6.7 and 8.0.0. Separate issue from the 7.6.7 known issue.",
+          "source": "https://community.fortinet.com/fortigate-3/partial-interface-configuration-loss-after-upgrading-fortigate-to-fortios-7-6-4-227678"
+        }
+      ],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "vendor": "Palo Alto Networks",
+      "product": "NGFW / PAN-OS",
+      "category": "NGFW / security",
+      "scale": [
+        "Medium",
+        "Enterprise",
+        "Global"
+      ],
+      "version": "PAN-OS 12.1.5+ PA-7500 / 12.1.7+ PA-5500",
+      "documented": "Application-aware NGFW with optional cloud-delivered security subscriptions.",
+      "source": "https://docs.paloaltonetworks.com/ngfw/getting-started/ngfw-compatible-subscriptions",
+      "advantages": "Granular application/security policy and optional threat services.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "PAN-OS 12.1.5+ PA-7500 / 12.1.7+ PA-5500",
+          "detail": "Specified PA-7500/PA-5500 versions cannot simultaneously operate in FIPS-CC and active/passive HA; OEM identifies alternatives for both requirements.",
+          "source": "https://docs.paloaltonetworks.com/ngfw/release-notes/12-1/limitations/limitations-in-pan-os-12-1"
+        }
+      ],
+      "tradeoffs": "Compliance and HA requirements may constrain SKU choice; inspection and policy migration require sizing.",
+      "commercial": "Threat prevention, URL filtering, WildFire and other services depend on activated subscriptions. Validate bundle/SKU and renewal.",
+      "commercialSource": "https://docs.paloaltonetworks.com/ngfw/getting-started/ngfw-compatible-subscriptions",
+      "fit": "Regulated industries and large security transformation.",
+      "validate": "Verify cryptography/compliance requirements, HA, migration policy parity and inspection performance.",
+      "cases": [],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "vendor": "Zscaler",
+      "product": "Zscaler Internet Access (ZIA)",
+      "category": "SSE / SASE",
+      "scale": [
+        "Medium",
+        "Enterprise",
+        "Global"
+      ],
+      "version": "SSL inspection deployment guide",
+      "documented": "Cloud security service edge supporting internet access security and inspection.",
+      "source": "https://help.zscaler.com/pdf/com/en/1417371.pdf",
+      "advantages": "Central policy for distributed users and cloud access.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "SSL inspection deployment guide",
+          "detail": "Certificate-pinned applications can fail TLS inspection and may need carefully scoped policy exemptions; OS/application certificate trust behavior differs.",
+          "source": "https://help.zscaler.com/pdf/com/en/1417371.pdf"
+        }
+      ],
+      "tradeoffs": "Exemptions may reduce inspection visibility; user experience depends on routing, TLS and service location.",
+      "commercial": "Quote edition, user count, optional capabilities and non-user-based charges where applicable; government datasheet is not commercial quote.",
+      "commercialSource": "https://www.zscaler.com/resources/data-sheets/zscaler-internet-access-gov.pdf",
+      "fit": "Distributed workforce and internet security transformation.",
+      "validate": "Test critical thick clients, pinning, TLS inspection coverage, latency and exception governance.",
+      "cases": [],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "vendor": "Microsoft",
+      "product": "Microsoft Sentinel",
+      "category": "SIEM / SOC",
+      "scale": [
+        "Medium",
+        "Enterprise",
+        "Global"
+      ],
+      "version": "Published service limits (reviewed Dec 2026)",
+      "documented": "Cloud-native SIEM; collects multi-environment telemetry, detection, hunting, investigation, response and automation.",
+      "source": "https://learn.microsoft.com/en-us/azure/sentinel/overview/",
+      "advantages": "Cloud-native multi-source detection and investigation; attractive with existing Microsoft estate.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "Published service limits (reviewed Dec 2026)",
+          "detail": "Default scheduled analytics rule limit is 512 enabled / 1,024 total; dedicated clusters have different limits. Incident list API returns up to 1,000 per request.",
+          "source": "https://learn.microsoft.com/azure/sentinel/sentinel-service-limits"
+        }
+      ],
+      "tradeoffs": "Ingestion, analytics and retention economics vary with telemetry and use case.",
+      "commercial": "Pay-as-you-go / commitment tier; model analytics vs data lake, retention, auxiliary services and region-specific charges.",
+      "commercialSource": "https://www.microsoft.com/en-in/security/pricing/microsoft-sentinel",
+      "fit": "Evaluate when Microsoft identity, security or Azure services are already prominent; test non-Microsoft sources.",
+      "validate": "Connector support, data residency, retention, ingestion costs, detection coverage, response permissions and licensing.",
+      "cases": [],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "vendor": "Cisco / Splunk",
+      "product": "Splunk Enterprise Security",
+      "category": "SIEM / SOC",
+      "scale": [
+        "Medium",
+        "Enterprise",
+        "Global"
+      ],
+      "version": "ES 8.3 limitations; 8.x",
+      "documented": "SIEM with investigation and detection workflows; capabilities depend on edition.",
+      "source": "https://help.splunk.com/en/splunk-enterprise-security-8/enterprise-security-editions/overview-of-splunk-enterprise-security-editions",
+      "advantages": "Flexible search and varied data sources; established custom analytics options.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "ES 8.3 limitations; 8.x",
+          "detail": "ES 8.x search head clustering is Linux-only; investigation data from ES 7.3.2 or earlier does not migrate to new investigations; listed SLA and role-based incident type filtering limitations.",
+          "source": "https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.3/splunk-enterprise-security-release-notes/limitations"
+        }
+      ],
+      "tradeoffs": "Data normalization, skill requirements, migration and retention can increase project cost.",
+      "commercial": "Base Splunk Enterprise/Cloud plus ES premium app, indexing volume or vCPU license; obtain workload-specific pricing.",
+      "commercialSource": "https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.6/introduction/licensing-for-splunk-enterprise-security",
+      "fit": "Evaluate where varied on-premises and cloud log sources, existing Splunk skills or custom analytics matter.",
+      "validate": "Edition features, ingestion or workload pricing, data onboarding effort, retention, deployment operations and analyst workflow.",
+      "cases": [
+        {
+          "type": "OEM community office hours",
+          "title": "ES 7.3 to 8.x migration",
+          "detail": "Splunk office hours describe functional changes, heavily qualified restore support and validation requirements; not independent customer failure.",
+          "source": "https://community.splunk.com/t5/Community-Office-Hours/Splunk-Enterprise-Security-the-AI-Powered-SecOps-Platform/ec-p/755802"
+        }
+      ],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "vendor": "Palo Alto Networks",
+      "product": "Cortex XSIAM",
+      "category": "SIEM / SOC",
+      "scale": [
+        "Enterprise",
+        "Global"
+      ],
+      "version": "January 2026 integration note",
+      "documented": "Unified SOC platform with analytics, centralized telemetry, threat intelligence, incident management and automation.",
+      "source": "https://www.paloaltonetworks.com/cortex/cortex-xsiam",
+      "advantages": "Unified SOC workflows and integrations may reduce operator handoffs.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "January 2026 integration note",
+          "detail": "Behavior Threats integration via HTTP log collector is not retroactive; setup and appropriate data security licensing required. Applies to this integration, not all XSIAM data.",
+          "source": "https://docs.paloaltonetworks.com/strata-logging-service/new-features/by-date/strata-logging-service/january-2026"
+        }
+      ],
+      "tradeoffs": "Consolidation may require connector redevelopment, workflow changes and parallel operation.",
+      "commercial": "Request SKU, ingestion and retention terms, endpoint/third-party integration and implementation quote. Specific integration requires eligible Data Security license.",
+      "commercialSource": "https://docs.paloaltonetworks.com/saas-security/behavior-threats/integrate-bt-xsiam",
+      "fit": "Evaluate where customer wants integrated endpoint and SOC workflows and consolidation of security tooling.",
+      "validate": "Supported third-party sources, migration scope, endpoints and integrations, approval controls, licensing and operational readiness.",
+      "cases": [],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "vendor": "F5",
+      "product": "BIG-IP AFM",
+      "category": "ADC / application security",
+      "scale": [
+        "Enterprise",
+        "Global"
+      ],
+      "version": "AFM KB K000164084; Dec 1 2026 update",
+      "documented": "BIG-IP network firewall functionality within application delivery/security portfolio.",
+      "source": "https://www.f5.com/products/get-f5?ls=meta",
+      "advantages": "Policy integration with existing BIG-IP installations and multiple deployment/licensing options.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "AFM KB K000164084; Dec 1 2026 update",
+          "detail": "OEM KB documents default policy enforcement regression after specified software upgrades; verify current affected/fixed release with support before changing production.",
+          "source": "https://my.f5.com/manage/s/article/K000164084"
+        }
+      ],
+      "tradeoffs": "Operational regression testing and configuration migration are critical for application-path equipment.",
+      "commercial": "Hardware/software, perpetual/service or subscription and flexible consumption options exist; quote instances/modules, support and renewal.",
+      "commercialSource": "https://www.f5.com/products/get-f5?ls=meta",
+      "fit": "Data centers and regulated application delivery.",
+      "validate": "Validate default-deny policy, failover, configuration sync and post-upgrade regression in controlled lab.",
+      "cases": [],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "vendor": "AWS",
+      "product": "Transit Gateway",
+      "category": "Cloud networking",
+      "scale": [
+        "Medium",
+        "Enterprise",
+        "Global"
+      ],
+      "version": "Current quota documentation",
+      "documented": "Managed transit hub connecting VPCs and other supported network attachments.",
+      "source": "https://aws.amazon.com/transit-gateway/pricing/",
+      "advantages": "Hub-and-spoke connectivity and shared route policy simplify larger estates.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "Current quota documentation",
+          "detail": "Combined routes across route tables per TGW quota is 10,000; Connect peer advertised routes are limited to 5,000 and not adjustable.",
+          "source": "https://docs.aws.amazon.com/vpc/latest/tgw/transit-gateway-quotas.html"
+        }
+      ],
+      "tradeoffs": "Route scale and attachment/data processing costs grow with design and traffic patterns.",
+      "commercial": "Hourly attachments and data processed; VPN charges may be additional. Use region-specific AWS pricing and traffic estimates.",
+      "commercialSource": "https://aws.amazon.com/transit-gateway/pricing/",
+      "fit": "Hybrid and multi-account VPC architectures.",
+      "validate": "Model route growth, segmentation, throughput, MTU, failure domains and data processing cost.",
+      "cases": [],
+      "reviewed": "2026-12-28"
+    },
+    {
+      "vendor": "Rocky Linux",
+      "product": "Rocky Linux 8 / 9 / 10",
+      "category": "Linux / compute",
+      "scale": [
+        "Small",
+        "Medium",
+        "Enterprise",
+        "Global"
+      ],
+      "version": "Published release lifecycle",
+      "documented": "Community enterprise Linux distribution with documented major/minor lifecycle.",
+      "source": "https://docs.rockylinux.org/releases/",
+      "advantages": "Open-source deployment flexibility and predictable published major release lifecycle.",
+      "limitations": [
+        {
+          "type": "OEM-documented",
+          "version": "Published release lifecycle",
+          "detail": "Only the newest minor release within each major version is supported; Rocky 8 active support ended May 2024, EOL May 2029. Check application/OEM certification separately.",
+          "source": "https://docs.rockylinux.org/releases/"
+        }
+      ],
+      "tradeoffs": "Application certification and commercial support may differ from other Linux distributions; change testing required.",
+      "commercial": "No commercial price assumed. Obtain quote for third-party enterprise support, management, maintenance, migration and application certification as needed.",
+      "commercialSource": "",
+      "fit": "Server workloads where certification and support requirements are compatible.",
+      "validate": "Verify hardware, ISV certification, kernel/driver compatibility, patch lifecycle and SLA ownership.",
+      "cases": [],
+      "reviewed": "2026-12-28"
+    }
   ],
-  "poc":[
+  "poc": [
     "Use identical, authorized synthetic test events and business use cases across products.",
     "Measure log freshness, collection completeness, incident triage time and false-positive handling.",
     "Test human approval and auditability for response actions; verify least privilege.",
-    "Compare deployment, ongoing support, integration, retention, training, and exit costs using actual quotations."
+    "Compare deployment, ongoing support, integration, retention, training, and exit costs using actual quotations.",
+    "Check exact SKU, software release, hardware resources and support lifecycle before design freeze.",
+    "Test migration, loss of controller/WAN, rollback, interoperability, scale, and license renewal scenarios; use agreed acceptance criteria.",
+    "Compare 3–5 year TCO using actual quotes, hardware, subscription, support, implementation, migration, cloud consumption, tax, renewal and exit costs."
   ]
 }

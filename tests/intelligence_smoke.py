@@ -64,6 +64,16 @@ try:
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "Incident page overflows"
             page.goto(f"http://127.0.0.1:{server.server_port}/latest/intelligence/oem.html")
             expect(page.get_by_role("heading", name="Microsoft Sentinel", exact=True)).to_be_visible()
+            oem = json.loads((root / "latest/intelligence/oem.json").read_text())
+            expect(page.locator("#products article")).to_have_count(len(oem["products"]))
+            page.locator("#vendor").select_option("RUCKUS Networks")
+            expect(page.locator("#products article")).to_have_count(sum(x["vendor"] == "RUCKUS Networks" for x in oem["products"]))
+            expect(page.locator("#products .limit").first).to_be_visible()
+            page.locator("#products summary").first.click()
+            expect(page.get_by_text("Artemis Hospital, India", exact=True)).to_be_visible()
+            page.locator("#vendor").select_option("")
+            expect(page.locator("#comparison table")).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "OEM page overflows"
             assert not errors, errors
             page.goto(f"http://127.0.0.1:{server.server_port}/latest/intelligence/presales.html")
             presales = json.loads((root / "latest/intelligence/presales-intelligence.json").read_text())
