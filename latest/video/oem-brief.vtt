@@ -1,300 +1,300 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:02.125
+00:00:00.000 --> 00:00:02.711
 Welcome to the OEM briefing.
 
 2
-00:00:02.125 --> 00:00:08.104
+00:00:02.711 --> 00:00:09.009
 We will compare product capabilities, documented restrictions and commercial
 implications.
 
 3
-00:00:08.104 --> 00:00:13.839
+00:00:09.009 --> 00:00:15.389
 This is a rotating review of the existing source library, not five new
 product announcements.
 
 4
-00:00:13.839 --> 00:00:17.194
+00:00:15.389 --> 00:00:18.924
 A restriction belongs to the cited release or feature.
 
 5
-00:00:17.194 --> 00:00:19.981
+00:00:18.924 --> 00:00:21.902
 A vendor case is not an independent benchmark.
 
 6
-00:00:19.981 --> 00:00:22.814
+00:00:21.902 --> 00:00:23.905
 Cisco Catalyst 9300.
 
 7
-00:00:22.814 --> 00:00:30.372
+00:00:23.905 --> 00:00:31.539
 Enterprise campus access switching with stacking; software feature
 availability is release/model specific.
 
 8
-00:00:30.372 --> 00:00:36.490
+00:00:31.539 --> 00:00:37.210
 Advantage: Stacking and common IOS XE operations can help campus
 standardization.
 
 9
-00:00:36.490 --> 00:00:51.815
+00:00:37.210 --> 00:00:47.250
 Documented limitation for IOS XE 17.18.x: C9300-24UB, C9300-24UXB and
 C9300-48UB stack only with each other;
 
 10
-00:00:51.815 --> 00:00:54.985
+00:00:47.250 --> 00:00:50.843
 automatic new-member upgrade requires install mode..
 
 11
-00:00:54.985 --> 00:01:02.206
+00:00:50.843 --> 00:00:57.467
 Implementation tradeoff: Mixed hardware refresh and software compatibility
 can complicate staged change.
 
 12
-00:01:02.206 --> 00:01:11.076
+00:00:57.467 --> 00:01:05.904
 Commercial considerations: Confirm network feature license, subscription
 entitlement, optics, stack cables, power supplies,
 
 13
-00:01:11.076 --> 00:01:13.387
+00:01:05.904 --> 00:01:08.511
 support and renewal with SKU quote.
 
 14
-00:01:13.387 --> 00:01:19.052
+00:01:08.511 --> 00:01:14.171
 Customer fit: Campus networks in healthcare, manufacturing and education.
 
 15
-00:01:19.052 --> 00:01:22.013
+00:01:14.171 --> 00:01:17.509
 No reviewed customer experience in this chapter.
 
 16
-00:01:22.013 --> 00:01:29.548
+00:01:17.509 --> 00:01:25.317
 Validate: Test actual stack models, PoE load, redundancy, upgrade rollback
 and segmentation.
 
 17
-00:01:29.548 --> 00:01:32.404
+00:01:25.317 --> 00:01:28.527
 Cisco Identity Services Engine (ISE).
 
 18
-00:01:32.404 --> 00:01:36.154
+00:01:28.527 --> 00:01:32.840
 Central network access policy and identity services.
 
 19
-00:01:36.154 --> 00:01:40.949
+00:01:32.840 --> 00:01:37.432
 Advantage: Consistent access policies across supported infrastructure.
 
 20
-00:01:40.949 --> 00:01:51.804
+00:01:37.432 --> 00:01:46.691
 Documented limitation for ISE 3.4: Legacy IPsec ESR is unsupported in 3.4;
 migrate legacy tunnels before upgrading.
 
 21
-00:01:51.804 --> 00:01:56.669
+00:01:46.691 --> 00:01:52.235
 Transport Gateway smart-licensing configuration requires change before
 upgrade..
 
 22
-00:01:56.669 --> 00:02:06.096
+00:01:52.235 --> 00:02:02.434
 Implementation tradeoff: Certificate lifecycle, endpoint profiling, legacy
 devices and non-Cisco interoperability increase rollout effort.
 
 23
-00:02:06.096 --> 00:02:16.150
+00:02:02.434 --> 00:02:13.121
 Commercial considerations: Confirm endpoint count and license tier; include
 PSN sizing, support, certificate infrastructure and migration effort.
 
 24
-00:02:16.150 --> 00:02:23.023
+00:02:13.121 --> 00:02:19.524
 Customer fit: BFSI, campuses, regulated or multi-vendor environments.
 
 25
-00:02:23.023 --> 00:02:25.961
+00:02:19.524 --> 00:02:23.094
 No reviewed customer experience in this chapter.
 
 26
-00:02:25.961 --> 00:02:36.247
+00:02:23.094 --> 00:02:33.769
 Validate: Validate RADIUS/TACACS interoperability, guest/BYOD, non-802.1X
 devices, HA and staged enforcement.
 
 27
-00:02:36.247 --> 00:02:39.800
+00:02:33.769 --> 00:02:38.117
 RUCKUS Networks SmartZone / virtual SmartZone.
 
 28
-00:02:39.800 --> 00:02:44.769
+00:02:38.117 --> 00:02:43.394
 Centralized controller-based AP management with physical/virtual deployment.
 
 29
-00:02:44.769 --> 00:02:49.970
+00:02:43.394 --> 00:02:48.578
 Advantage: Central management and deployment options for dense campus
 wireless.
 
 30
-00:02:49.970 --> 00:03:03.635
+00:02:48.578 --> 00:03:02.879
 Documented limitation for SmartZone 7.3.0 upgrade guide: vSZ originally
 installed before 5.2.1 cannot upgrade directly from 7.2 to 7.3 because of
 root
 
 31
-00:03:03.635 --> 00:03:05.040
+00:03:02.879 --> 00:03:04.591
 filesystem sizing.
 
 32
-00:03:05.040 --> 00:03:08.732
+00:03:04.591 --> 00:03:08.045
 SZ300 is unsupported from 7.2.0.
 
 33
-00:03:08.732 --> 00:03:11.460
+00:03:08.045 --> 00:03:11.255
 Verify controller and AP compatibility..
 
 34
-00:03:11.460 --> 00:03:19.227
+00:03:11.255 --> 00:03:19.133
 Implementation tradeoff: Controller topology, AP compatibility, roaming and
 upgrade windows must be planned.
 
 35
-00:03:19.227 --> 00:03:24.719
+00:03:19.133 --> 00:03:24.262
 Commercial considerations: Controller RTU + AP capacity licenses;
 
 36
-00:03:24.719 --> 00:03:31.511
+00:03:24.262 --> 00:03:32.185
 active support coverage required for all allocated licenses to remain
 compliant and receive support/patches.
 
 37
-00:03:31.511 --> 00:03:37.246
+00:03:32.185 --> 00:03:36.858
 Customer fit: Hospitals, education, hospitality and large campus.
 
 38
-00:03:37.246 --> 00:03:46.766
+00:03:36.858 --> 00:03:46.329
 Published experience: RUCKUS case reports ICX switching with an 80 Gb
 backbone between core/distribution for two buildings and improved wireless
 
 39
-00:03:46.766 --> 00:03:51.306
+00:03:46.329 --> 00:03:51.769
 coverage/capacity; vendor-reported, not independent benchmark.
 
 40
-00:03:51.306 --> 00:04:00.443
+00:03:51.769 --> 00:04:01.527
 Validate: Survey RF density, roaming/voice, AP admission, controller outage
 in bridged vs tunnel mode, upgrade compatibility.
 
 41
-00:04:00.443 --> 00:04:03.717
+00:04:01.527 --> 00:04:05.318
 HPE Networking Aruba Central on-premises.
 
 42
-00:04:03.717 --> 00:04:07.838
+00:04:05.318 --> 00:04:10.083
 Management of supported Aruba APs, switches and controllers.
 
 43
-00:04:07.838 --> 00:04:12.714
+00:04:10.083 --> 00:04:14.919
 Advantage: Unified visibility and on-premises management where needed.
 
 44
-00:04:12.714 --> 00:04:23.930
+00:04:14.919 --> 00:04:23.879
 Documented limitation for 2.5.4.3 on-premises guide: Single-node limit is
 topology dependent: 2,000 APs or 1,000 switches;
 
 45
-00:04:23.930 --> 00:04:28.225
+00:04:23.879 --> 00:04:27.728
 mixed limit is 1,600 APs and 400 switches.
 
 46
-00:04:28.225 --> 00:04:32.266
+00:04:27.728 --> 00:04:32.273
 Applies to specified on-prem release, not cloud Central..
 
 47
-00:04:32.266 --> 00:04:40.764
+00:04:32.273 --> 00:04:40.789
 Implementation tradeoff: Management cluster sizing, platform compatibility
 and feature parity across deployment modes.
 
 48
-00:04:40.764 --> 00:04:50.075
+00:04:40.789 --> 00:04:51.433
 Commercial considerations: Device/model-specific Foundation/Advanced license
 entitlements: check applicable licensing guide for chosen deployment,
 
 49
-00:04:50.075 --> 00:04:52.177
+00:04:51.433 --> 00:04:53.586
 not assume cloud tiers apply.
 
 50
-00:04:52.177 --> 00:04:57.540
+00:04:53.586 --> 00:04:58.747
 Customer fit: Campus, healthcare, education and regulated networks.
 
 51
-00:04:57.540 --> 00:05:00.489
+00:04:58.747 --> 00:05:02.236
 No reviewed customer experience in this chapter.
 
 52
-00:05:00.489 --> 00:05:09.081
+00:05:02.236 --> 00:05:11.773
 Validate: Validate nodes, capacity, supported device versions, upgrade
 orchestration, retention and operations.
 
 53
-00:05:09.081 --> 00:05:12.169
+00:05:11.773 --> 00:05:15.065
 HPE / Juniper Mist Wired Assurance.
 
 54
-00:05:12.169 --> 00:05:20.319
+00:05:15.065 --> 00:05:23.140
 Cloud-managed switching operations and service-level experience telemetry;
 update adds selected AOS-CX devices.
 
 55
-00:05:20.319 --> 00:05:24.487
+00:05:23.140 --> 00:05:27.801
 Advantage: Central experience monitoring and assurance workflows.
 
 56
-00:05:24.487 --> 00:05:35.203
+00:05:27.801 --> 00:05:37.864
 Documented limitation for September 9, 2026 update: Selected AOS-CX models
 support only a subset of Mist features in this release;
 
 57
-00:05:35.203 --> 00:05:39.766
+00:05:37.864 --> 00:05:43.083
 Marvis Actions access requires active Wired Marvis subscription..
 
 58
-00:05:39.766 --> 00:05:46.024
+00:05:43.083 --> 00:05:49.416
 Implementation tradeoff: Mixed-vendor feature parity and cloud reachability
 need validation.
 
 59
-00:05:46.024 --> 00:05:55.602
+00:05:49.416 --> 00:05:59.917
 Commercial considerations: Check Wired Assurance/Marvis entitlements,
 supported device subscriptions, hardware/support and migration quotation.
 
 60
-00:05:55.602 --> 00:06:00.269
+00:05:59.917 --> 00:06:06.344
 Customer fit: Multi-site enterprise campus and mixed-vendor network.
 
 61
-00:06:00.269 --> 00:06:03.148
+00:06:06.344 --> 00:06:09.995
 No reviewed customer experience in this chapter.
 
 62
-00:06:03.148 --> 00:06:10.532
+00:06:09.995 --> 00:06:18.732
 Validate: Build model-by-feature matrix, measure experience telemetry
 coverage and controller/cloud loss behavior.
 
 63
-00:06:10.532 --> 00:06:14.689
+00:06:18.732 --> 00:06:22.894
 Compare equivalent products using the same business use cases.
 
 64
-00:06:14.689 --> 00:06:23.443
+00:06:22.894 --> 00:06:31.645
 Verify throughput with required features enabled, supported topology, high
 availability behavior, operational integrations,
 
 65
-00:06:23.443 --> 00:06:26.032
+00:06:31.645 --> 00:06:34.681
 release lifecycle and migration rollback.
 
 66
-00:06:26.032 --> 00:06:30.641
+00:06:34.681 --> 00:06:39.493
 Obtain a current commercial quote and validate all licensing assumptions.
 
 67
-00:06:30.641 --> 00:06:37.201
+00:06:39.493 --> 00:06:47.115
 A strong architect can explain where a product fits, where it does not, and
 what evidence would change the recommendation.
