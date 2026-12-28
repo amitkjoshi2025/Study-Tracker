@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "updated": "2026-12-28T09:12+00:00",
+  "updated": "2026-12-28T12:26+00:00",
   "editorial_reviewed": "2026-12-27",
   "daily_ids": [
     "orlando-health-2026-12",
@@ -418,6 +418,158 @@
         "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
       },
       "latest_report": "2026-12-27"
+    },
+    {
+      "id": "candidate-738af8094e9d",
+      "organization": "Academic publishing giant Springer Nature",
+      "aliases": [
+        "Academic publishing giant Springer Nature"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-28",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. Academic publishing giant Springer Nature has taken some systems and digital platforms offline while investigating a cyberattack detected on Christmas Eve. [...]",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-28",
+          "publisher": "BleepingComputer",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+          "finding": "Academic publishing giant Springer Nature has taken some systems and digital platforms offline while investigating a cyberattack detected on Christmas Eve. [...]",
+          "title": "Academic publishing giant Springer Nature hit by cyberattack"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-04",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-28"
+    },
+    {
+      "id": "candidate-6559fde9c43e",
+      "organization": "Mistral AI Discloses Security",
+      "aliases": [
+        "Mistral AI Discloses Security"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-28",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. An intruder accessed some Vibe sandboxes in early November, potentially exposing customer source code, files and session histories.",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-28",
+          "publisher": "SecurityWeek",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+          "finding": "An intruder accessed some Vibe sandboxes in early November, potentially exposing customer source code, files and session histories.",
+          "title": "Mistral AI Discloses Security Breach Affecting Vibe Users"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-04",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-28"
+    },
+    {
+      "id": "candidate-16592ff39815",
+      "organization": "UK Telecommunications Company Vodafone",
+      "aliases": [
+        "UK Telecommunications Company Vodafone"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-28",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. The company said “limited information” about some customers was accessed and that affected users were told by email.",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-28",
+          "publisher": "SecurityWeek",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/",
+          "finding": "The company said “limited information” about some customers was accessed and that affected users were told by email.",
+          "title": "UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-04",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-28"
+    },
+    {
+      "id": "candidate-8a3e781acec1",
+      "organization": "Blackboard",
+      "aliases": [
+        "Blackboard"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-28",
+      "last_reviewed": null,
+      "profile": "availability",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. The outage hit customers in the Americas, Europe, the Middle East, Africa, and Asia Pacific, and also affected the company’s US government cloud.",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-28",
+          "publisher": "SecurityWeek",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/",
+          "finding": "The outage hit customers in the Americas, Europe, the Middle East, Africa, and Asia Pacific, and also affected the company’s US government cloud.",
+          "title": "Blackboard Breach Triggers Global Learning Platform Outage"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-04",
+      "defense": {
+        "name": "Critical service disruption",
+        "boundary": "Clinical or critical application availability, trust boundaries and recovery readiness",
+        "prevent": "Segment critical workloads, require strong access controls, maintain tested isolated backups, use risk-based patching and exercise service-specific downtime procedures.",
+        "signals": "Unusual service failures, unexpected identity or endpoint alerts, loss of monitoring visibility and abnormal privileged changes affecting critical services.",
+        "telemetry": "Endpoint detection, identity logs, service availability monitoring, network telemetry and backup health records.",
+        "response": "Coordinate with service and safety owners, preserve evidence, limit affected connections safely, use approved continuity procedures, validate clean recovery and restore according to service priority.",
+        "question": "Which workflows must continue safely during technology outages, and when was recovery last exercised with business owners?",
+        "kpi": "Critical-service monitoring coverage, time to acknowledge an alert, recovery objective fulfillment and tested restoration rate."
+      },
+      "latest_report": "2026-12-28"
     }
   ],
   "guidance": [

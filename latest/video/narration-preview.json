@@ -1,7 +1,7 @@
 {
-  "profile": "offline-anchor-v1",
-  "voice": "Piper en_US-john-medium",
-  "seconds": 38.06,
-  "transcript": "Welcome to your Study Tracker intelligence briefing. Today, we connect customer needs with technical decisions. A regional healthcare organization needs resilient clinical systems. A global manufacturer needs secure, reliable operational technology. For pre-sales, confirm the RFP requirements, validate the SD-WAN and SASE design, and agree on measurable proof of concept criteria. For cyber intelligence, prioritize early detection, identity protection, and recovery. The key takeaway: lead with business outcomes.",
-  "source": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/john/medium/MODEL_CARD"
+  "profile": "kokoro-dialogue-v2",
+  "voice": "Kokoro two-host-dialogue (af_heart) + Kokoro two-host-dialogue (am_michael)",
+  "seconds": 31.02,
+  "transcript": "Host: Imagine a CIO says, we need SD-WAN across all our factories. What would you ask first?\nExpert: I would start with the business problem. Are outages affecting production? Which applications are critical? The technology decision comes later.\nHost: And how would you explain the value to a CFO?\nExpert: Show the cost of downtime, compare the architecture options, and agree on measurable proof of concept outcomes. That turns a technical proposal into business advice.",
+  "source": "https://huggingface.co/hexgrad/Kokoro-82M"
 }
