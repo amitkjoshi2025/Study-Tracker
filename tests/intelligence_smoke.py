@@ -66,23 +66,19 @@ try:
             expect(page.get_by_role("heading", name="Microsoft Sentinel", exact=True)).to_be_visible()
             assert not errors, errors
             page.goto(f"http://127.0.0.1:{server.server_port}/latest/intelligence/presales.html")
-            expect(page.locator("#advanced h2")).to_have_text("Advanced 12-week track · experienced consulting professionals")
-            expect(page.locator("#advanced tbody tr")).to_have_count(12)
-            presales = json.loads((root / "latest/intelligence/presales-resources.json").read_text())
-            expect(page.locator("#daily article")).to_have_count(len(presales["daily"]))
-            assert 5 <= len(presales["daily"]) <= 7
-            expect(page.locator("#resources article")).to_have_count(len(presales["sources"]))
-            expect(page.locator("#questions article")).to_have_count(13)
-            page.locator("#daily input").first.check()
-            expect(page.locator("#progress")).to_contain_text("1 of")
-            page.locator("#category").select_option("Job intelligence")
-            expect(page.locator("#resources article")).to_have_count(sum(s["category"]=="Job intelligence" for s in presales["sources"]))
-            page.locator("#role").select_option("Presales leader")
-            assert page.locator("#questions article").count() < 13
-            page.locator("#questions textarea").first.fill("Practice answer")
-            page.reload()
-            expect(page.locator("#daily input").first).to_be_checked()
-            expect(page.locator("#questions textarea").first).to_have_value("Practice answer")
+            presales = json.loads((root / "latest/intelligence/presales-intelligence.json").read_text())
+            expect(page.locator("#edition")).to_have_text(presales["reviewed"])
+            for section in ("market", "rfx", "standards"):
+                expect(page.locator(f"#{section} article")).to_have_count(min(7, len(presales[section])))
+            expect(page.locator("#documents article")).to_have_count(len(presales["rfx"]))
+            page.locator("#type").select_option("RFP")
+            expect(page.locator("#documents article")).to_have_count(sum(s["type"] == "RFP" for s in presales["rfx"]))
+            page.locator("#type").select_option("")
+            page.locator("#search").fill("GCP")
+            expect(page.locator("#documents article")).to_have_count(1)
+            page.locator("#search").fill("")
+            expect(page.locator("#matrix tr")).to_have_count(len(presales["verticals"]))
+            expect(page.locator("#rfx article").first.get_by_text("Original RFx document (PDF)")).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), "Presales page overflows"
             assert not errors, errors
             page.close()
