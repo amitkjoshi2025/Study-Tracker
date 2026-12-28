@@ -12,7 +12,7 @@
     if(!response.ok)throw Error('not published');
     const data=await response.json();
     if(!data.made||!Array.isArray(data.chapters)||!data.chapters.length)throw Error('invalid metadata');
-    const version='?edition='+encodeURIComponent(data.made);
+    const version='?edition='+encodeURIComponent(data.made+"-"+(data.narration_profile||"v2"));
     status.textContent='Video edition: '+data.made+' · Source collection/review: '+data.reviewed+' · '+Math.floor(data.seconds/60)+'m '+data.seconds%60+'s · '+data.voice;
     const grid=el('div',null,'briefing-grid');
     const video=el('video');

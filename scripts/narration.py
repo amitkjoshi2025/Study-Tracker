@@ -8,6 +8,7 @@ import sys
 import unicodedata
 import tempfile
 import wave
+from pronunciation import normalize as technical_normalize
 
 # Every clip uses a common PCM format so FFmpeg concat cannot mix sample rates.
 RATE = 22050
@@ -72,17 +73,30 @@ def speakable(text):
     t = re.sub(r'\b802\.1[Xx]\b','eight oh two dot one X',t)
     t = re.sub(r'\b802\.11([a-z]+)?\b',lambda m:'eight oh two dot eleven'+(' '+ ' '.join(m[1].upper()) if m[1] else ''),t,flags=re.I)
     t = re.sub(r'(?<=\d)(?=(?:Gbps|Mbps|Tbps|GB|TB|ms)\b)', ' ', t)
+    t = re.sub(r'\b(HTTP|TLS)\s*/?\s*(\d+(?:\.\d+)?)\b',lambda m:m[1]+' version '+m[2],t)
+    t = technical_normalize(t)
     t = _PATTERN.sub(lambda m:TERMS[m[0]],t)
     t = re.sub(r'(?<=\d)\s*%', ' percent',t)
+    # Speak protocol prefixes and model/version identifiers clearly. Do not change
+    # numeric identifiers in written captions.
+    t = re.sub(r'(?<![\w.])(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?:/(\d{1,2}))?(?![\w.])',
+        lambda m:' dot '.join(m.group(i) for i in range(1,5))+(' slash '+m[5] if m[5] else ''),t)
+
     t = t.replace('/', ' slash ')
     t = re.sub(r'\s+', ' ', t).strip()
     return t
 
 def reset_voice_usage():
     _used.clear()
+    _pronunciation_engines.clear()
+
+PROFILE='kokoro-consultant-v3'
 
 def voice_info():
     return ' + '.join(sorted(_used)) if _used else 'No narration generated'
+
+def profile_info():
+    return {'narration_profile':PROFILE,'pronunciation_engine':', '.join(sorted(_pronunciation_engines)) or 'Offline text normalization'}
 
 def _load_model(path):
     try:
@@ -110,7 +124,7 @@ def _standardize(raw, path, text):
         os.replace(raw,path)
     _validate(path)
     # Short rhetorical rests are included in the actual caption and slide timing.
-    pause=.23 if text.endswith('?') else .18 if text.endswith(('.', '!')) else .09
+    pause=.30 if text.endswith('?') else .18 if text.endswith(('.', '!')) else .07
     with wave.open(str(path),'rb') as w:
         frames=w.readframes(w.getnframes())
     with wave.open(str(path),'wb') as w:
@@ -122,11 +136,53 @@ def _load_kokoro():
     from kokoro_onnx import Kokoro
     return Kokoro(KOKORO_MODEL,KOKORO_VOICES)
 
+_g2p_cache={}
+_g2p_failed=set()
+_pronunciation_engines=set()
+
+def delivery_speed(spoken,voice):
+    # Expert voices read identifiers and dense material more deliberately.
+    dense=len(re.findall(r'\b[A-Z](?=\s+[A-Z]\b)|\d+',spoken))
+    base=.955 if voice.startswith(('af_','bf_')) else .935
+    return max(.90,base-(.025 if dense>=6 else .01 if dense>=3 else 0))
+
+def phonetic_input(spoken,lang):
+    # Misaki is designed for Kokoro. The original ONNX tokenizer remains
+    # available if optional phonetic processing is unavailable.
+    if lang in _g2p_failed:return None
+    try:
+        if lang not in _g2p_cache:
+            from misaki import en, espeak
+            british=lang=='en-gb'
+            _g2p_cache[lang]=en.G2P(trf=False,british=british,fallback=espeak.EspeakFallback(british=british))
+        phonemes,_=_g2p_cache[lang](spoken)
+        if not phonemes or '❓' in phonemes or '�' in phonemes:return None
+        return phonemes
+    except Exception as exc:
+        _g2p_failed.add(lang)
+        print('Misaki unavailable; using Kokoro tokenizer:',type(exc).__name__,file=sys.stderr)
+        return None
+
 def _render_kokoro(model, spoken, voice, path):
     import numpy as np
     import soundfile as sf
     lang='en-gb' if voice.startswith('b') else 'en-us'
-    audio,sr=model.create(spoken,voice=voice,speed=1.0,lang=lang)
+    speed=delivery_speed(spoken,voice)
+    phonemes=phonetic_input(spoken,lang)
+    if phonemes:
+        try:
+            vocab=getattr(getattr(model,'tokenizer',None),'vocab',None)
+            if vocab and any(c not in vocab and not c.isspace() for c in phonemes):
+                raise ValueError('Phoneme outside model vocabulary')
+            audio,sr=model.create(phonemes,voice=voice,speed=speed,lang=lang,is_phonemes=True)
+            _pronunciation_engines.add('Misaki')
+        except Exception as exc:
+            print('Phonetic input fallback:',type(exc).__name__,file=sys.stderr)
+            audio,sr=model.create(spoken,voice=voice,speed=speed,lang=lang)
+            _pronunciation_engines.add('Kokoro tokenizer')
+    else:
+        audio,sr=model.create(spoken,voice=voice,speed=speed,lang=lang)
+        _pronunciation_engines.add('Kokoro tokenizer')
     audio=np.asarray(audio,dtype=np.float32).reshape(-1)
     if sr<=0 or len(audio)<sr//20 or not np.isfinite(audio).all() or np.max(np.abs(audio))<0.001:
         raise ValueError('Invalid Kokoro audio')

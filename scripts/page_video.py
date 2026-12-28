@@ -9,8 +9,8 @@ import textwrap
 from pathlib import Path
 from PIL import Image, ImageDraw
 from video import ROOT, OUT, VOICE, font, wrap, plain, speak
-from narration import AUDIO_FILTER, voice_info, reset_voice_usage, speak_dialogue
-from story import transcript
+from narration import profile_info, AUDIO_FILTER, voice_info, reset_voice_usage, speak_dialogue
+from story import transcript, caption_segments
 from focus_video import cue
 
 def read(path):
@@ -131,7 +131,7 @@ def render(slug,label,rows,day,reviewed):
             chapters.append(dict(at=round(total,2),title=row['title'],source=row['source'],links=row['links'],transcript=transcript(turns)))
             parts.append((png,wav,seconds))
             cursor=total
-            for role,sentence,secs in turns:
+            for role,sentence,secs in caption_segments(turns):
                 captions.extend([str(len(captions)//4+1),cue(cursor)+' --> '+cue(cursor+secs),textwrap.fill(role+': '+sentence,width=76,break_long_words=False,break_on_hyphens=False),''])
                 cursor+=secs
             total+=seconds
@@ -144,7 +144,7 @@ def render(slug,label,rows,day,reviewed):
         assert abs(float(probe['format']['duration'])-total)<1 and len(chapters)>2
         shutil.copyfile(output,OUT/f'{slug}.mp4')
         (OUT/f'{slug}.vtt').write_text('\n'.join(captions),encoding='utf-8')
-        (OUT/f'{slug}.json').write_text(json.dumps(dict(made=day,reviewed=reviewed,seconds=round(total),voice=voice_info(),chapters=chapters),ensure_ascii=False),encoding='utf-8')
+        (OUT/f'{slug}.json').write_text(json.dumps(dict(made=day,reviewed=reviewed,seconds=round(total),voice=voice_info(),**profile_info(),chapters=chapters),ensure_ascii=False),encoding='utf-8')
     print(label,round(total),'seconds')
 
 def main():

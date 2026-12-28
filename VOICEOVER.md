@@ -17,3 +17,11 @@ All daily and weekly briefings share `scripts/narration.py` and `scripts/story.p
 The sample is available at `latest/video/narration-preview.mp3`, with transcript and engine metadata in `latest/video/narration-preview.json`. The 07:00 IST daily start and weekly domain-video schedule remain unchanged; the longer neural synthesis may delay publication and the runner has a 75-minute job timeout. Existing videos are retained if regeneration fails.
 
 Run tests with `python -m unittest discover -s tests -p test_narration.py`. No ElevenLabs key is used; the repository owner can delete or revoke any unused test key.
+
+## V3 professional consultant delivery
+
+V3 maintains the approved fallback order and introduces a curated technical speech lexicon (`scripts/pronunciation.py`), optional Misaki phonetic input with tokenizer fallback, technical-density-dependent pace, longer speech units, and context-led host follow-ups. No new factual claims are inserted into the expert text. The measured audio unit boundaries remain exact; shorter visual captions use estimated internal timing. The model weights are unchanged.
+
+The daily `scripts/vocabulary_watch.py` produces `latest/data/pronunciation-review.json` with evidence-linked unfamiliar terms. They are candidates, not verified new dictionary entries. Review their meaning and pronunciation against authoritative references before promoting them. The goal is 1,000 reviewed forms; the initial curated lexicon does not claim independent verification of every pronunciation.
+
+The **Voice preview** at `latest/intelligence/voice-lab.html` provides the 3–5 minute target consultant demo, shared-script male auditions (Michael, Fenrir, George), and the vocabulary review queue. Auditions are comparisons only, not changes to production priority. Actual pronunciation engine and narration profile appear in metadata. Subjective listening and technical pronunciation require human validation.
