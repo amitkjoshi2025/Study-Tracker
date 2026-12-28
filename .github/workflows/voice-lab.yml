@@ -1,0 +1,198 @@
+name: Free voice storytelling lab
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/voice-lab.yml"]
+
+permissions:
+  contents: read
+concurrency:
+  group: free-voice-lab
+  cancel-in-progress: false
+
+env:
+  STORY: >-
+    Imagine you are meeting the CIO of a global manufacturing company.
+    Their factories depend on reliable connections, but network outages are disrupting production.
+    Now, here is the interesting part. The customer is not asking for S D WAN because it is fashionable.
+    They want their production lines to keep moving and their teams to spend less time troubleshooting.
+    So, before we recommend a particular OEM, what should we ask?
+    First, quantify the cost of downtime. Next, understand application dependencies, network diversity, and security requirements.
+    Then compare two realistic architecture options, and agree on proof of concept success criteria.
+    That is the difference between selling a product and advising a business.
+    In a senior pre-sales interview, explain the customer problem first, the architecture second, and the measurable value last.
+  OMP_NUM_THREADS: "4"
+  MKL_NUM_THREADS: "4"
+
+jobs:
+  kokoro:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Add free storytelling voice comparison'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free local Kokoro engine and weights
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq espeak-ng ffmpeg
+          python -m pip install kokoro-onnx soundfile
+          mkdir -p models samples
+          curl -fL --retry 2 --max-time 180 -o models/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
+          curl -fL --retry 2 --max-time 120 -o models/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
+      - name: Compare four voices and a two-host discussion
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, subprocess, time
+          import numpy as np
+          import soundfile as sf
+          from kokoro_onnx import Kokoro
+          out=pathlib.Path("samples")
+          story=os.environ["STORY"]
+          start=time.perf_counter()
+          model=Kokoro("models/kokoro.onnx","models/voices.bin")
+          print("Model load seconds:",round(time.perf_counter()-start,2))
+          results=[]
+          def synth(text,voice,lang):
+              audio,sr=model.create(text,voice=voice,speed=1.0,lang=lang)
+              audio=np.asarray(audio,dtype=np.float32).reshape(-1)
+              if len(audio)<sr or not np.isfinite(audio).all() or np.max(np.abs(audio))<0.001:
+                  raise RuntimeError("Invalid audio from "+voice)
+              return audio,sr
+          def save(name,audio,sr,elapsed):
+              path=out/(name+".wav")
+              sf.write(path,audio,sr,subtype="PCM_16")
+              target=out/(name+".mp3")
+              subprocess.run(["ffmpeg","-y","-loglevel","error","-i",str(path),"-af","loudnorm=I=-16:TP=-1.5:LRA=11","-ac","1","-ar","44100","-b:a","96k",str(target)],check=True)
+              path.unlink()
+              row={"voice":name,"audio_seconds":round(len(audio)/sr,2),"synthesis_seconds":round(elapsed,2),"realtime_factor":round(elapsed/(len(audio)/sr),3)}
+              results.append(row);print(json.dumps(row))
+          for voice,lang in [("am_michael","en-us"),("bm_george","en-gb"),("am_fenrir","en-us"),("af_heart","en-us")]:
+              start=time.perf_counter()
+              audio,sr=synth(story,voice,lang)
+              save(voice,audio,sr,time.perf_counter()-start)
+          dialogue=[
+              ("af_heart","Imagine a CIO says, we need S D WAN across all our factories. What would you ask first?"),
+              ("am_michael","I would start with the business problem. Are outages affecting production? Which applications are critical? The technology decision comes later."),
+              ("af_heart","And how would you explain the value to a CFO?"),
+              ("am_michael","Show the cost of downtime, compare the architecture options, and agree on measurable proof of concept outcomes. That turns a technical proposal into business advice.")
+          ]
+          start=time.perf_counter();parts=[]
+          for voice,line in dialogue:
+              a,sr=synth(line,voice,"en-us")
+              parts.extend([a,np.zeros(round(sr*0.32),dtype=np.float32)])
+          save("two-host-dialogue",np.concatenate(parts),sr,time.perf_counter()-start)
+          (out/"report.json").write_text(json.dumps({"engine":"Kokoro ONNX","transcript":story,"dialogue":dialogue,"results":results},indent=2))
+          html=["<!doctype html><meta charset='utf-8'><title>Study Tracker Voice Lab</title><style>body{font-family:system-ui;max-width:800px;margin:40px auto;padding:20px;color:#15283c}audio{width:100%}section{margin:24px 0;border-bottom:1px solid #ddd;padding-bottom:18px}</style><h1>Free voice comparison</h1><p>Download and extract this ZIP, then open this file. Each single voice reads the same original story.</p>"]
+          for row in results:
+              name=row["voice"];html.append(f"<section><h2>{name}</h2><audio controls preload='metadata' src='{name}.mp3'></audio><p>{row['audio_seconds']} seconds; generated in {row['synthesis_seconds']} seconds</p></section>")
+          html.append("<h2>Scenario transcript</h2><p>"+story+"</p>")
+          (out/"index.html").write_text("".join(html))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## Kokoro storytelling samples\n\n|Voice|Duration (s)|Synthesis (s)|RTF|\n|---|---:|---:|---:|\n")
+              for r in results:f.write(f"|{r['voice']}|{r['audio_seconds']}|{r['synthesis_seconds']}|{r['realtime_factor']}|\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kokoro-voice-comparison
+          path: samples/
+          retention-days: 14
+          if-no-files-found: error
+
+  pocket:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Add free storytelling voice comparison'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pocket TTS CPU
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install pocket-tts scipy
+      - name: Generate a sample with built-in Marius voice
+        run: |
+          mkdir -p samples
+          timeout 420 python - <<'PY'
+          import json, os, time, subprocess
+          import scipy.io.wavfile as wavfile
+          import torch
+          from pocket_tts import TTSModel
+          torch.set_num_threads(4)
+          start=time.perf_counter()
+          model=TTSModel.load_model()
+          voice=model.get_state_for_audio_prompt("marius")
+          print("Model and voice load seconds:",round(time.perf_counter()-start,2))
+          start=time.perf_counter()
+          audio=model.generate_audio(voice,os.environ["STORY"]).detach().cpu().numpy().reshape(-1)
+          elapsed=time.perf_counter()-start
+          if len(audio)<model.sample_rate: raise RuntimeError("Empty sample")
+          wavfile.write("samples/pocket-marius.wav", model.sample_rate,audio)
+          subprocess.run(["ffmpeg","-y","-loglevel","error","-i","samples/pocket-marius.wav","-af","loudnorm=I=-16:TP=-1.5:LRA=11","-ac","1","-ar","44100","-b:a","96k","samples/pocket-marius.mp3"],check=True)
+          os.unlink("samples/pocket-marius.wav")
+          report={"engine":"Pocket TTS","voice":"marius","audio_seconds":round(len(audio)/model.sample_rate,2),"synthesis_seconds":round(elapsed,2),"transcript":os.environ["STORY"]}
+          print(json.dumps(report))
+          with open("samples/report.json","w") as f:json.dump(report,f,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocket-voice-comparison
+          path: samples/
+          retention-days: 14
+          if-no-files-found: error
+
+  chatterbox:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Add free storytelling voice comparison'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Chatterbox English CPU
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install chatterbox-tts
+      - name: Benchmark built-in voice without voice cloning
+        run: |
+          mkdir -p samples
+          timeout 540 python - <<'PY'
+          import json, os, time, subprocess
+          import torch,torchaudio
+          from chatterbox.tts import ChatterboxTTS
+          torch.set_num_threads(4)
+          start=time.perf_counter()
+          model=ChatterboxTTS.from_pretrained(device="cpu")
+          print("Model load seconds:",round(time.perf_counter()-start,2))
+          start=time.perf_counter()
+          # Split at sentence boundaries to reduce long-text instability.
+          import re
+          story=os.environ["STORY"]
+          sentences=re.split(r"(?<=[.!?])\s+",story)
+          audio=[]
+          for i in range(0,len(sentences),2):
+              part=model.generate(" ".join(sentences[i:i+2]))
+              audio.extend([part,torch.zeros((part.shape[0],round(model.sr*.15)))])
+          wav=torch.cat(audio,dim=-1)
+          elapsed=time.perf_counter()-start
+          if wav.shape[-1]<model.sr:raise RuntimeError("Empty sample")
+          torchaudio.save("samples/chatterbox.wav",wav,model.sr)
+          subprocess.run(["ffmpeg","-y","-loglevel","error","-i","samples/chatterbox.wav","-af","loudnorm=I=-16:TP=-1.5:LRA=11","-ac","1","-ar","44100","-b:a","96k","samples/chatterbox.mp3"],check=True)
+          os.unlink("samples/chatterbox.wav")
+          report={"engine":"Chatterbox English","voice":"built-in","audio_seconds":round(wav.shape[-1]/model.sr,2),"synthesis_seconds":round(elapsed,2),"transcript":story}
+          print(json.dumps(report))
+          with open("samples/report.json","w") as f:json.dump(report,f,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chatterbox-voice-comparison
+          path: samples/
+          retention-days: 14
+          if-no-files-found: error
