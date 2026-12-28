@@ -1,0 +1,68 @@
+name: Pocket TTS standalone voice retry
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/pocket-voice-retry.yml"]
+permissions:
+  contents: read
+jobs:
+  pocket:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Retry Pocket voice lab with official standalone CPU release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      STORY: >-
+        Imagine you are meeting the CIO of a global manufacturing company.
+        Their factories depend on reliable connections, but network outages are disrupting production.
+        Now, here is the interesting part. The customer is not asking for S D WAN because it is fashionable.
+        They want their production lines to keep moving and their teams to spend less time troubleshooting.
+        So, before we recommend a particular OEM, what should we ask?
+        First, quantify the cost of downtime. Next, understand application dependencies, network diversity, and security requirements.
+        Then compare two realistic architecture options, and agree on proof of concept success criteria.
+        That is the difference between selling a product and advising a business.
+        In a senior pre-sales interview, explain the customer problem first, the architecture second, and the measurable value last.
+    steps:
+      - name: Fetch official Pocket TTS standalone Linux binary
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          mkdir -p bin samples
+          python3 - <<'PY'
+          import json,urllib.request
+          url="https://api.github.com/repos/kyutai-labs/pocket-tts/releases/latest"
+          with urllib.request.urlopen(url,timeout=30) as r: release=json.load(r)
+          assets=[x for x in release["assets"] if x["name"].endswith("-x86_64-unknown-linux-gnu.tar.gz")]
+          if len(assets)!=1:raise RuntimeError("Official compatible release artifact not found")
+          asset=assets[0];url=asset["browser_download_url"]
+          if not url.startswith("https://github.com/kyutai-labs/pocket-tts/releases/download/"):raise RuntimeError("Unexpected download location")
+          print("Official release",release["tag_name"],asset["name"])
+          with urllib.request.urlopen(url,timeout=120) as r,open("pocket.tar.gz","wb") as f:
+              import shutil
+              shutil.copyfileobj(r,f)
+          PY
+          tar -xzf pocket.tar.gz -C bin --no-same-owner
+          path="$(find bin -type f -name pocket-tts -print -quit)"
+          test -n "$path"
+          chmod +x "$path"
+          echo "POCKET_BINARY=$PWD/$path" >> "$GITHUB_ENV"
+      - name: Benchmark the same story with Marius
+        run: |
+          start="$(date +%s)"
+          timeout 420 "$POCKET_BINARY" generate --text "$STORY" --voice marius --output-path samples/pocket-marius.wav
+          elapsed="$(( $(date +%s)-start ))"
+          duration="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 samples/pocket-marius.wav)"
+          ffmpeg -y -loglevel error -i samples/pocket-marius.wav -af loudnorm=I=-16:TP=-1.5:LRA=11 -ac 1 -ar 44100 -b:a 96k samples/pocket-marius.mp3
+          rm samples/pocket-marius.wav
+          DURATION="$duration" ELAPSED="$elapsed" python3 - <<'PY'
+          import json,os
+          data={"engine":"Pocket standalone CPU","voice":"marius","audio_seconds":float(os.environ["DURATION"]),"generation_seconds_including_model_loading":int(os.environ["ELAPSED"]),"transcript":os.environ["STORY"]}
+          print(json.dumps(data))
+          with open("samples/report.json","w") as f:json.dump(data,f,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocket-standalone-comparison
+          path: samples/
+          retention-days: 14
+          if-no-files-found: error
