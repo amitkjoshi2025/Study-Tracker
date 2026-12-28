@@ -1,0 +1,375 @@
+{
+  "reviewed": "2026-12-28",
+  "market": [
+    {
+      "title": "Network security spending accelerates",
+      "issuer": "Dell’Oro Group",
+      "published": "2026-12-08",
+      "source": "https://www.delloro.com/newsroom/network-security-market-3q-2026/",
+      "summary": "Worldwide network security revenue grew 19% year on year to $8.4bn in Q3 2026, according to the analyst.",
+      "pain": "Tool sprawl and refresh pressure",
+      "presales": "Assess firewall lifecycle, policy complexity and throughput with inspection enabled.",
+      "sales": "Qualify refresh dates, installed base and incumbent contracts; compare 3-year TCO.",
+      "marketing": "Position consolidation and measurable risk reduction, not appliance replacement."
+    },
+    {
+      "title": "SASE and SD-WAN growth",
+      "issuer": "Dell’Oro Group",
+      "published": "2026-12-10",
+      "source": "https://www.delloro.com/newsroom/sase-market-growth-3q-2026/",
+      "summary": "Q3 SASE revenue rose 23% YoY to $3.7bn; SD-WAN increased 33%, per analyst.",
+      "pain": "Distributed access and application performance",
+      "presales": "Baseline WAN paths, user experience, identity and inspection needs; propose phased migration.",
+      "sales": "Identify branch counts, renewals, regional reach and migration budget.",
+      "marketing": "Use application experience and branch deployment time as outcome metrics."
+    },
+    {
+      "title": "India cybersecurity services opportunity",
+      "issuer": "DSCI",
+      "published": "2026-12-10",
+      "source": "https://www.dsci.in/files/content/press-release/2026/slr.pdf",
+      "summary": "DSCI estimates a 24.8% CAGR for the Indian cybersecurity services sector over FY2018–25.",
+      "pain": "Scarce security staff; incident response readiness",
+      "presales": "Compare managed SOC, co-managed SOC and in-house models with measurable coverage.",
+      "sales": "Qualify SLA, local compliance, skills gap and recurring service budget.",
+      "marketing": "Target Indian regulated and mid-market organizations with service maturity messaging."
+    },
+    {
+      "title": "AI systems security emerging market",
+      "issuer": "Dell’Oro Group",
+      "published": "2026-12-18",
+      "source": "https://www.delloro.com/newsroom/ai-systems-security-market-growth/",
+      "summary": "Analyst forecasts AI systems security market above $1bn in 2027; forecast, not realized sales.",
+      "pain": "AI asset discovery and governance uncertainty",
+      "presales": "Inventory model endpoints, data access and audit boundaries; define security acceptance criteria.",
+      "sales": "Start with a scoped assessment and identify AI platform owner.",
+      "marketing": "Frame governance and visibility rather than promising complete AI protection."
+    },
+    {
+      "title": "Agentic SOC enters security plans",
+      "issuer": "451 Alliance",
+      "published": "2026-12-15",
+      "source": "https://blog.451alliance.com/agentic-soc-tops-near-term-information-security-technology-plans/",
+      "summary": "Research highlights agentic SOC in near-term information security technology plans.",
+      "pain": "Analyst workload and alert fatigue",
+      "presales": "Scope human approval, auditability, evidence quality and rollback; test false positives.",
+      "sales": "Establish baseline analyst time and automation scope before ROI claims.",
+      "marketing": "Lead with analyst augmentation and accountable automation."
+    },
+    {
+      "title": "Cyber resilience gap in US executive survey",
+      "issuer": "KPMG",
+      "published": "2026-12",
+      "source": "https://kpmg.com/us/en/articles/cyber-technology-risk-survey.html",
+      "summary": "Survey of 300 US C-suite executives: 65% reported increased attacks; 14% prepared for prolonged disruption.",
+      "pain": "Recovery and continuity confidence",
+      "presales": "Map critical services, recovery objectives, dependencies and resilience testing.",
+      "sales": "Engage CIO, CISO, business continuity and CFO; value downtime scenarios.",
+      "marketing": "Use resilience and continuity messages; survey is US-specific."
+    }
+  ],
+  "rfx": [
+    {
+      "title": "Google Cloud Platform reseller services",
+      "issuer": "BOBCARD",
+      "type": "RFP",
+      "id": "GEM/2026/B/8395293",
+      "vertical": "BFSI",
+      "region": "India",
+      "published": "2026-12-15",
+      "deadline": "2027-01-05 14:00 IST",
+      "status": "Deadline published; recheck amendments",
+      "confidence": "Original document reviewed",
+      "source": "https://www.bobcard.co.in/tender",
+      "document": "https://media.bobcard.co.in/media/ufaltybj/rfp-for-gcp-re-seller.pdf",
+      "summary": "3 years and 1 day; estimated ₹7 crore incl. taxes; minimum average annual bidder turnover ₹28 crore over preceding 3 FY and 5 years similar experience; no MSE relaxation stated.",
+      "pain": "Cloud billing governance and operational support",
+      "presales": "Build compliance matrix, consumption assumptions, support and escalation model, commercial exclusions.",
+      "sales": "Bid/no-bid based on turnover, experience and authorization; distinguish estimate from award.",
+      "marketing": "Cloud cost governance, operational accountability and service continuity.",
+      "fit": "Enterprise / Global",
+      "size": "Unknown"
+    },
+    {
+      "title": "SIEM implementation and managed SOC",
+      "issuer": "BOBCARD",
+      "type": "RFP",
+      "id": "GEM/2026/B/8428039",
+      "vertical": "BFSI",
+      "region": "India",
+      "published": "2026-12-22 (reported)",
+      "deadline": "",
+      "status": "Verify deadline and tender document",
+      "confidence": "Official buyer notice",
+      "source": "https://www.bobcard.co.in/tender",
+      "document": "",
+      "summary": "Buyer listing seeks SIEM implementation, monitoring, maintenance and management. Full terms not reviewed.",
+      "pain": "Detection coverage and SOC staffing",
+      "presales": "Clarify ingestion EPS/GB, retention, integrations, SOC coverage, incident response SLAs and migration.",
+      "sales": "Request official RFP, calculate licence and analyst cost scenarios, check eligibility.",
+      "marketing": "Managed detection and measurable response outcomes.",
+      "fit": "Medium / Enterprise / Global",
+      "size": "Unknown"
+    },
+    {
+      "title": "TEFCA health information exchange",
+      "issuer": "US Department of Health and Human Services",
+      "type": "RFI",
+      "id": "SAM notice 141b88c4",
+      "vertical": "Healthcare",
+      "region": "USA",
+      "published": "2026-11-13",
+      "deadline": "",
+      "status": "Deadline conflicting; reverify",
+      "confidence": "Official buyer notice",
+      "source": "https://sam.gov/opp/141b88c4a55948de9dc7f0babfa95b32/view",
+      "document": "",
+      "summary": "Public request for industry feedback; original deadline reported as Dec 11, possible extension unverified. Not an award solicitation.",
+      "pain": "Interoperability, governance and secure exchange",
+      "presales": "Clarify APIs, identity trust, audit and operational availability; answer requirements as capability evidence.",
+      "sales": "Map partners and standards; do not forecast revenue from RFI alone.",
+      "marketing": "Interoperability, privacy and trusted exchange.",
+      "fit": "Enterprise / Global",
+      "size": "Unknown"
+    },
+    {
+      "title": "Firewall and log analyzer subscriptions",
+      "issuer": "Philippines Department of Labor and Employment",
+      "type": "RFQ",
+      "id": "DOLE RFQ listing 2026",
+      "vertical": "Public services",
+      "region": "Philippines",
+      "published": "2026",
+      "deadline": "",
+      "status": "Status unverified; historical review only",
+      "confidence": "Official buyer notice",
+      "source": "https://dole.gov.ph/request-for-quotation-rfq/",
+      "document": "",
+      "summary": "Official RFQ listing describes one-year firewall/log analyzer subscriptions. Exact notice deadline and full terms not confirmed.",
+      "pain": "Renewal continuity and visibility",
+      "presales": "Confirm appliance models, entitlement dates, support scope and log capacity.",
+      "sales": "Quote only after checking exact RFQ, vendor authorization and current status.",
+      "marketing": "Continuity and renewal assurance.",
+      "fit": "Small / Medium / Enterprise",
+      "size": "Unknown"
+    },
+    {
+      "title": "Vulnerability assessment and penetration testing",
+      "issuer": "ICMR / Department of Health Research",
+      "type": "RFx lead",
+      "id": "GEM/2026/B/8383847",
+      "vertical": "Healthcare",
+      "region": "India",
+      "published": "2026-12-18 (reported)",
+      "deadline": "2027-01-01 15:00 IST (reported)",
+      "status": "Unverified discovery lead",
+      "confidence": "Secondary discovery only",
+      "source": "https://freetender.net/tender/vulnerability-and-penetration-testing-web-application-in-10292604",
+      "document": "",
+      "summary": "Secondary listing reports web application VAPT; obtain original GeM scope before qualification.",
+      "pain": "Application exposure and assurance",
+      "presales": "Ask about authorized scope, reporting, retest and remediation verification.",
+      "sales": "Verify official tender and eligibility before any bid decision.",
+      "marketing": "Evidence-based remediation and risk assurance.",
+      "fit": "Small / Medium / Enterprise",
+      "size": "Unknown"
+    },
+    {
+      "title": "Network switches and transceivers",
+      "issuer": "NCRA–TIFR",
+      "type": "RFx lead",
+      "id": "2026_DAE_936533_1",
+      "vertical": "Education & research",
+      "region": "India",
+      "published": "2026-12 (reported)",
+      "deadline": "2026-12-30 (reported)",
+      "status": "Unverified discovery lead",
+      "confidence": "Secondary discovery only",
+      "source": "https://freetender.net/tender/procurement-of-hpe-make-networking-switch-and-trancievers-at-ncra-tifr-savitribai-phule-un-2026_dae_936533_1",
+      "document": "",
+      "summary": "Secondary listing reports procurement of HPE networking switches and transceivers; original tender not reviewed.",
+      "pain": "Capacity and compatibility",
+      "presales": "Validate ports, optics, compatibility, redundancy and lifecycle requirements.",
+      "sales": "Check approved makes, OEM authorizations and total landed cost.",
+      "marketing": "Reliable campus and research connectivity.",
+      "fit": "Small / Medium / Enterprise",
+      "size": "Unknown"
+    },
+    {
+      "title": "Identity-based secure network edge",
+      "issuer": "IIT Kharagpur",
+      "type": "Tender",
+      "id": "Secure network edge notice",
+      "vertical": "Education & research",
+      "region": "India",
+      "published": "2026-10 (corrigendum)",
+      "deadline": "",
+      "status": "Archive; document download expired",
+      "confidence": "Official buyer notice",
+      "source": "https://eprocure.gov.in/epublish/app?component=%24DirectLink_0&page=Home&service=direct&sp=S5GhAasK1E9wyPapoyebBjw%3D%3D",
+      "document": "",
+      "summary": "Official archived notice, estimated ₹20 crore; original download no longer available.",
+      "pain": "Identity-driven network access",
+      "presales": "Explore identity integration, segmentation and migration sequencing.",
+      "sales": "Historical benchmarking only; no live bid assumption.",
+      "marketing": "Campus security modernization.",
+      "fit": "Enterprise / Global",
+      "size": "Unknown"
+    }
+  ],
+  "standards": [
+    {
+      "id": "10085",
+      "title": "BGP FlowSpec redirect-to-IP",
+      "issuer": "RFC Editor",
+      "published": "2026-12",
+      "source": "https://www.rfc-editor.org/info/rfc10085/",
+      "summary": "Traffic redirection for DDoS mitigation.",
+      "presales": "Ask OEMs about supported address families, policy safeguards, interoperability and operational rollback."
+    },
+    {
+      "id": "10099",
+      "title": "YANG immutable flag",
+      "issuer": "RFC Editor",
+      "published": "2026-12",
+      "source": "https://www.rfc-editor.org/info/rfc10099/",
+      "summary": "Models immutable data nodes in network management.",
+      "presales": "Validate configuration lifecycle and how orchestration handles immutable attributes."
+    },
+    {
+      "id": "10095",
+      "title": "Protecting credentials with HTTP APIs",
+      "issuer": "RFC Editor",
+      "published": "2026-12",
+      "source": "https://www.rfc-editor.org/info/rfc10095/",
+      "summary": "Best Current Practice guidance for credential protection.",
+      "presales": "Require credential handling, API security review and secret exposure tests in design acceptance."
+    },
+    {
+      "id": "10092",
+      "title": "OAuth identity and authorization chaining across domains",
+      "issuer": "RFC Editor",
+      "published": "2026-12",
+      "source": "https://www.rfc-editor.org/info/rfc10092/",
+      "summary": "Cross-domain identity and authorization.",
+      "presales": "Clarify trust boundaries, token exchange, federation interoperability and audit evidence."
+    },
+    {
+      "id": "10096",
+      "title": "YANG model for VRRP",
+      "issuer": "RFC Editor",
+      "published": "2026-12",
+      "source": "https://www.rfc-editor.org/info/rfc10096/",
+      "summary": "Standardized management model for virtual router redundancy.",
+      "presales": "Verify model support, HA telemetry and configuration automation with shortlisted OEMs."
+    },
+    {
+      "id": "10101",
+      "title": "VPN prefix ORF for BGP-4",
+      "issuer": "RFC Editor",
+      "published": "2026-12",
+      "source": "https://www.rfc-editor.org/info/rfc10101/",
+      "summary": "Experimental specification; not a universal mandatory requirement.",
+      "presales": "Evaluate only where relevant, including vendor implementation and interoperability maturity."
+    }
+  ],
+  "portals": [
+    [
+      "GeM India",
+      "https://bidplus.gem.gov.in/all-bids"
+    ],
+    [
+      "India CPPP",
+      "https://eprocure.gov.in/eprocure/app"
+    ],
+    [
+      "US SAM.gov",
+      "https://sam.gov/"
+    ],
+    [
+      "UK Find a Tender",
+      "https://www.find-tender.service.gov.uk/"
+    ],
+    [
+      "EU TED",
+      "https://ted.europa.eu/"
+    ],
+    [
+      "UN Global Marketplace",
+      "https://www.ungm.org/Public/Notice"
+    ],
+    [
+      "World Bank procurement",
+      "https://projects.worldbank.org/en/projects-operations/procurement"
+    ],
+    [
+      "RFC Editor",
+      "https://www.rfc-editor.org/"
+    ]
+  ],
+  "verticals": [
+    [
+      "Healthcare",
+      "Clinic uptime, Wi-Fi, patient data",
+      "Multi-site access, backup, endpoint security",
+      "Clinical continuity, segmentation, interoperability",
+      "Cross-border governance and resilient platforms"
+    ],
+    [
+      "Manufacturing",
+      "Reliable plant connectivity, remote support",
+      "IT/OT segmentation and production visibility",
+      "Multi-plant OT resilience, secure vendor access",
+      "Global plant standards and supply-chain risk"
+    ],
+    [
+      "BFSI",
+      "Affordable secure access and backup",
+      "Branch SASE, audit and SOC services",
+      "Regulatory resilience, identity, fraud visibility",
+      "Multi-region resilience and oversight"
+    ],
+    [
+      "Retail & logistics",
+      "POS uptime and secure Wi-Fi",
+      "Branch WAN, inventory visibility and PCI scope",
+      "Omnichannel resilience, centralized telemetry",
+      "Global connectivity, privacy and supplier risk"
+    ],
+    [
+      "IT & ITeS",
+      "Cloud cost and endpoint protection",
+      "Cloud network, secure remote access",
+      "Hybrid cloud, observability, service assurance",
+      "Multi-cloud governance, global SLAs"
+    ],
+    [
+      "Energy & utilities",
+      "Remote asset monitoring",
+      "Secure telemetry and segmentation",
+      "Critical infrastructure reliability and recovery",
+      "Cross-region operational resilience"
+    ],
+    [
+      "Education & research",
+      "Campus Wi-Fi and security",
+      "Identity, guest access and network upgrades",
+      "Research capacity, segmentation and data governance",
+      "International research collaboration and federation"
+    ],
+    [
+      "Public services",
+      "Affordable availability and support",
+      "Regional connectivity and audit",
+      "Citizen service continuity, data sovereignty",
+      "Interagency trust and international exchange"
+    ],
+    [
+      "Service providers",
+      "Edge capacity and support",
+      "Metro and regional service performance",
+      "Automation, DDoS defense and service assurance",
+      "Global backbone, peering and SLA assurance"
+    ]
+  ]
+}
