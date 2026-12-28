@@ -4,6 +4,7 @@ One synthesized utterance per chapter. Captions subdivided proportionally, not w
 import json,re,subprocess,tempfile,shutil
 from pathlib import Path
 from video import ROOT, OUT, speak, font, wrap, plain
+from narration import AUDIO_FILTER, voice_info, reset_voice_usage
 from PIL import Image, ImageDraw
 from focus_video import cue
 
@@ -47,6 +48,7 @@ def chapters(data):
     add(rows,'Follow-up | Evidence before conclusions',[('Day 7','Recheck the organization, regulator or incident responder.'),('Days 14 / 30 / 60','Record confirmed updates and unresolved evidence.'),('Presales deliverable','Risk statement • control map • test criteria • business value.')],'Source register + NIST SP 800-61 Rev. 3',"""Before you close today's briefing, choose one of the incidents and write a short investigation record. Include the organization, sector, first public report date, the most recent source, what is documented, what is still unknown and the consequences for business continuity or information protection. Then list preventive hypotheses and early-warning opportunities separately from verified incident indicators. A week later, look for the organization's latest statement or a relevant public investigative report. Follow again at fourteen, thirty and sixty days where appropriate. A related headline about the same organization is a lead; it might concern another matter, so verify linkage before adding it as a confirmed update. Your record should preserve the date of review and original source link. If no further information is available, say so. For your own skill development, use a separate historical investigation such as Sony Pictures to study resilience and data protection without treating it as fresh news. Finally, prepare a two-minute customer-facing explanation: what happened at a high level, why the business should care, which controls are worth evaluating and how to measure success. That is how an architect translates threat intelligence into responsible customer value. Thank you for joining today's incident investigation.""")
     return rows
 def build(data):
+    reset_voice_usage()
     rows=chapters(data);OUT.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
         tmp=Path(folder);parts=[];total=0
@@ -69,10 +71,10 @@ def build(data):
         (tmp/'v.txt').write_text(''.join(f"file '{p}'\nduration {s/speed:.3f}\n" for p,_,s,_,_ in parts)+f"file '{parts[-1][0]}'\n")
         (tmp/'a.txt').write_text(''.join(f"file '{w}'\n" for _,w,_,_,_ in parts))
         output=tmp/'incidents.mp4'
-        subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',str(tmp/'v.txt'),'-f','concat','-safe','0','-i',str(tmp/'a.txt'),'-vf','fps=3,format=yuv420p','-af',f'atempo={speed:.6f}','-c:v','libx264','-tune','stillimage','-crf','31','-c:a','aac','-ac','1','-b:a','48k','-t',f'{duration:.2f}','-movflags','+faststart',str(output)],check=True)
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',str(tmp/'v.txt'),'-f','concat','-safe','0','-i',str(tmp/'a.txt'),'-vf','fps=3,format=yuv420p','-af',f'atempo={speed:.6f},{AUDIO_FILTER}','-c:v','libx264','-tune','stillimage','-crf','31','-ar','44100','-c:a','aac','-ac','1','-b:a','64k','-t',f'{duration:.2f}','-movflags','+faststart',str(output)],check=True)
         shutil.copyfile(output,OUT/'incidents.mp4')
         (OUT/'incidents.vtt').write_text('\n'.join(captions))
         (OUT/'incidents-transcript.txt').write_text('\n\n'.join(title+'\n'+body for _,_,_,title,body in parts))
-        (OUT/'incidents.json').write_text(json.dumps({'made':data['date'],'seconds':round(duration),'chapters':timeline,'caption_timing':'Estimated sentence timing from chapter duration'},ensure_ascii=False))
+        (OUT/'incidents.json').write_text(json.dumps({'made':data['date'],'seconds':round(duration),'voice':voice_info(),'chapters':timeline,'caption_timing':'Estimated sentence timing from chapter duration'},ensure_ascii=False))
         print('Incident briefing:',round(duration),'seconds,',len(parts),'chapters')
 if __name__=='__main__':build(json.loads((ROOT/'latest/data/incidents.json').read_text()))

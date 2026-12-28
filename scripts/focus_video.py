@@ -5,10 +5,12 @@ import subprocess
 import tempfile
 from pathlib import Path
 from video import ROOT, OUT, slide, speak
+from narration import AUDIO_FILTER, voice_info, reset_voice_usage
 def cue(s):
     ms=round(s*1000)
     return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02}.{ms%1000:03}'
 def main():
+    reset_voice_usage()
     brief=json.loads((ROOT/'latest/data/focus.json').read_text())
     cat=json.loads((ROOT/'latest/intelligence/catalog.json').read_text())
     if not brief['focus']: raise RuntimeError('No current focus material')
@@ -35,10 +37,10 @@ def main():
         (tmp/'v.txt').write_text(''.join(f"file '{p}'\nduration {s:.3f}\n" for p,_,s in parts)+f"file '{parts[-1][0]}'\n")
         (tmp/'a.txt').write_text(''.join(f"file '{w}'\n" for _,w,_ in parts))
         output=tmp/'focus.mp4'
-        subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',str(tmp/'v.txt'),'-f','concat','-safe','0','-i',str(tmp/'a.txt'),'-vf','fps=5,format=yuv420p','-c:v','libx264','-tune','stillimage','-crf','30','-c:a','aac','-ac','1','-b:a','40k','-t',f'{total:.2f}','-movflags','+faststart',str(output)],check=True)
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',str(tmp/'v.txt'),'-f','concat','-safe','0','-i',str(tmp/'a.txt'),'-vf','fps=5,format=yuv420p','-c:v','libx264','-tune','stillimage','-crf','30','-af',AUDIO_FILTER,'-ar','44100','-c:a','aac','-ac','1','-b:a','64k','-t',f'{total:.2f}','-movflags','+faststart',str(output)],check=True)
         (OUT/'focus.vtt').write_text('\n'.join(captions))
         import shutil
         shutil.copyfile(output,OUT/'focus.mp4')
-        (OUT/'focus.json').write_text(json.dumps(dict(made=brief['updated'][:10],seconds=round(total),chapters=chapters),ensure_ascii=False))
+        (OUT/'focus.json').write_text(json.dumps(dict(made=brief['updated'][:10],seconds=round(total),voice=voice_info(),chapters=chapters),ensure_ascii=False))
     print('Focus briefing generated:',round(total),'seconds')
 if __name__=='__main__':main()

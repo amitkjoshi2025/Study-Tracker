@@ -37,21 +37,36 @@ jobs:
         id: v
         env:
           ASKED: ${{ inputs.videos }}
+          UPGRADE: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Upgrade offline narration and remove ElevenLabs trial' }}
         run: |
-          if [ "$(date -u +%u)" = 7 ] && [ "${{ github.event_name }}" = schedule ] || [ "$ASKED" = true ] || [ ! -f latest/video/sec.mp4 ] || [ ! -f latest/video/focus.mp4 ]; then echo "make=1" >> "$GITHUB_OUTPUT"; fi
+          if [ "$(date -u +%u)" = 7 ] && [ "${{ github.event_name }}" = schedule ] || [ "$ASKED" = true ] || [ "$UPGRADE" = true ] || [ ! -f latest/video/sec.mp4 ] || [ ! -f latest/video/focus.mp4 ]; then echo "make=1" >> "$GITHUB_OUTPUT"; fi
       - name: Make briefing videos
         continue-on-error: true
+        env:
+          UPGRADE: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Upgrade offline narration and remove ElevenLabs trial' }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng
-          pip install pillow piper-tts
+          pip install pillow
           mkdir -p "$RUNNER_TEMP/voices"
-          if python -m piper.download_voices en_US-ljspeech-medium --data-dir "$RUNNER_TEMP/voices"; then
-            export PIPER_VOICE="$RUNNER_TEMP/voices/en_US-ljspeech-medium.onnx"
+          if pip install piper-tts; then
+            if python -c 'import piper_tts' >/dev/null 2>&1; then
+              downloader=piper_tts.download_voices
+            else
+              downloader=piper.download_voices
+            fi
+            if timeout 150 python -m "$downloader" en_US-john-medium --data-dir "$RUNNER_TEMP/voices"; then
+              export PIPER_VOICE="$RUNNER_TEMP/voices/en_US-john-medium.onnx"
+            fi
+            if timeout 150 python -m "$downloader" en_US-ljspeech-medium --data-dir "$RUNNER_TEMP/voices"; then
+              export PIPER_VOICE_BACKUP="$RUNNER_TEMP/voices/en_US-ljspeech-medium.onnx"
+            fi
           fi
+          python -m unittest discover -s tests -p 'test_narration.py'
+          python scripts/narration_preview.py
           # Daily security briefing first; legacy domain videos remain weekly.
           python -c 'import json, pathlib, sys; p=pathlib.Path("latest/video/incidents.json"); sys.exit(0 if p.exists() and json.loads(p.read_text())["made"] == json.loads(pathlib.Path("latest/data/incidents.json").read_text())["date"] else 1)' && SAME=1 || SAME=0
-          if [ "$SAME" = 0 ] || [ "${{ inputs.videos }}" = true ]; then python scripts/incident_video.py; fi
+          if [ "$SAME" = 0 ] || [ "${{ inputs.videos }}" = true ] || [ "$UPGRADE" = true ]; then python scripts/incident_video.py; fi
           python scripts/cyber_video.py
           if [ "${{ steps.v.outputs.make }}" = 1 ]; then
             python scripts/video.py

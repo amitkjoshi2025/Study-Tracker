@@ -9,6 +9,7 @@ import textwrap
 from pathlib import Path
 from PIL import Image, ImageDraw
 from video import ROOT, OUT, VOICE, font, wrap, plain, speak
+from narration import AUDIO_FILTER, voice_info, reset_voice_usage
 from focus_video import cue
 
 def read(path):
@@ -117,6 +118,7 @@ def visual(path, label, row, n, count):
     im.save(path)
 
 def render(slug,label,rows,day,reviewed):
+    reset_voice_usage()
     OUT.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as folder:
         tmp=Path(folder); parts=[]; chapters=[]; captions=['WEBVTT','']; total=0.0
@@ -142,13 +144,13 @@ def render(slug,label,rows,day,reviewed):
         (tmp/'v.txt').write_text(''.join(f"file '{p}'\nduration {s:.3f}\n" for p,_,s in parts)+f"file '{parts[-1][0]}'\n")
         (tmp/'a.txt').write_text(''.join(f"file '{w}'\n" for _,w,_ in parts))
         output=tmp/'briefing.mp4'
-        subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',str(tmp/'v.txt'),'-f','concat','-safe','0','-i',str(tmp/'a.txt'),'-vf','fps=5,format=yuv420p','-c:v','libx264','-tune','stillimage','-crf','29','-af','loudnorm=I=-16:TP=-1.5:LRA=11','-ar','44100','-c:a','aac','-ac','1','-b:a','64k','-t',f'{total:.2f}','-movflags','+faststart',str(output)],check=True)
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',str(tmp/'v.txt'),'-f','concat','-safe','0','-i',str(tmp/'a.txt'),'-vf','fps=5,format=yuv420p','-c:v','libx264','-tune','stillimage','-crf','29','-af',AUDIO_FILTER,'-ar','44100','-c:a','aac','-ac','1','-b:a','64k','-t',f'{total:.2f}','-movflags','+faststart',str(output)],check=True)
         probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','stream=codec_type:format=duration','-of','json',str(output)]))
         assert {'audio','video'} <= {s['codec_type'] for s in probe['streams']}
         assert abs(float(probe['format']['duration'])-total)<1 and len(chapters)>2
         shutil.copyfile(output,OUT/f'{slug}.mp4')
         (OUT/f'{slug}.vtt').write_text('\n'.join(captions),encoding='utf-8')
-        (OUT/f'{slug}.json').write_text(json.dumps(dict(made=day,reviewed=reviewed,seconds=round(total),voice='Piper neural' if VOICE else 'eSpeak fallback',chapters=chapters),ensure_ascii=False),encoding='utf-8')
+        (OUT/f'{slug}.json').write_text(json.dumps(dict(made=day,reviewed=reviewed,seconds=round(total),voice=voice_info(),chapters=chapters),ensure_ascii=False),encoding='utf-8')
     print(label,round(total),'seconds')
 
 def main():

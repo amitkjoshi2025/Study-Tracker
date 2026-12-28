@@ -3,6 +3,7 @@ import json, re, subprocess, tempfile, shutil
 from pathlib import Path
 from PIL import Image, ImageDraw
 from video import ROOT, OUT, font, wrap, speak, plain
+from narration import AUDIO_FILTER, voice_info, reset_voice_usage
 from focus_video import cue
 
 def clip(s,n=350):
@@ -29,6 +30,7 @@ def visual(path,title,points,foot,number,total):
     d.text((60,670),clip(plain(foot),75),font=font(20),fill='#9ab4c6')
     im.save(path)
 def build(data):
+    reset_voice_usage()
     c=data['cyber']; rows=[]
     rows.append(('Security briefing | '+data['date'],[('Today’s agenda','Known exploited vulnerabilities, selected headlines and the customer conversation.')], 'Daily source collection', 'Welcome to your cybersecurity briefing. I am your virtual security analyst. Today we will separate confirmed exploitation from potential impact, walk through the security control failures and close with customer discovery questions.'))
     for i,v in enumerate(c['vulnerabilities'][:5],1):
@@ -56,9 +58,9 @@ def build(data):
         (tmp/'v.txt').write_text(''.join(f"file '{p}'\nduration {s:.3f}\n" for p,_,s in parts)+f"file '{parts[-1][0]}'\n")
         (tmp/'a.txt').write_text(''.join(f"file '{w}'\n" for _,w,_ in parts))
         output=tmp/'cyber.mp4'
-        subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',str(tmp/'v.txt'),'-f','concat','-safe','0','-i',str(tmp/'a.txt'),'-vf','fps=5,format=yuv420p','-c:v','libx264','-tune','stillimage','-crf','30','-c:a','aac','-ac','1','-b:a','48k','-t',f'{total:.2f}','-movflags','+faststart',str(output)],check=True)
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',str(tmp/'v.txt'),'-f','concat','-safe','0','-i',str(tmp/'a.txt'),'-vf','fps=5,format=yuv420p','-c:v','libx264','-tune','stillimage','-crf','30','-af',AUDIO_FILTER,'-ar','44100','-c:a','aac','-ac','1','-b:a','64k','-t',f'{total:.2f}','-movflags','+faststart',str(output)],check=True)
         shutil.copyfile(output,OUT/'cyber.mp4');(OUT/'cyber.vtt').write_text('\n'.join(captions))
-        (OUT/'cyber.json').write_text(json.dumps(dict(made=data['date'],seconds=round(total),chapters=chapters),ensure_ascii=False))
+        (OUT/'cyber.json').write_text(json.dumps(dict(made=data['date'],seconds=round(total),voice=voice_info(),chapters=chapters),ensure_ascii=False))
     print('Daily cyber briefing:',round(total),'seconds')
 if __name__=='__main__':
     build(json.loads((ROOT/'latest/data/daily.json').read_text()))

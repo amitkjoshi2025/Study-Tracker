@@ -9,7 +9,7 @@ OUT = ROOT / 'latest/video'
 NAMES = {'ent': 'Enterprise Infrastructure', 'sec': 'Security', 'cld': 'Cloud and Cloud Security'}
 MIN_S, MAX_S = 185, 285
 W, H = 1280, 720
-VOICE = os.environ.get('PIPER_VOICE', '')
+from narration import VOICE, speak, speakable, voice_info, reset_voice_usage, AUDIO_FILTER
 
 def font(size, bold=False):
     name = 'DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf'
@@ -49,31 +49,8 @@ def slide(path, domain, title, body='', foot='', number=''):
     d.text((64, H - 56), foot, font=font(24), fill='#5b3fe0')
     im.save(path)
 
-def speakable(text):
-    text = re.sub(r'https?://\S+', '', plain(text))
-    # Speech-only glossary. Preserve spelling in slides and captions.
-    terms = {'SD-WAN':'S D WAN', 'SD-LAN':'S D LAN', 'SASE':'sassy', 'SSE':'S S E',
-             'SIEM':'seem', 'SOC':'S O C', 'SOAR':'soar', 'OEM':'O E M', 'RFx':'R F X',
-             'RFP':'R F P', 'RFI':'R F I', 'RFQ':'R F Q', 'RFC':'R F C', 'BFSI':'B F S I',
-             'BGP':'B G P', 'DDoS':'D D O S', 'CVE':'C V E', 'CISA':'sissa', 'KEV':'K E V',
-             'PoC':'proof of concept', 'TCO':'total cost of ownership', 'SLA':'S L A',
-             'DRAM':'D RAM', 'WLAN':'W LAN', 'IPsec':'I P sec', 'AI':'A I', 'GCP':'G C P',
-             'AWS':'A W S', 'HA':'H A', 'EDR':'E D R', 'XDR':'X D R', 'ZTNA':'Z T N A',
-             'HTTP':'H T T P', 'QUIC':'quick', 'Ruckus':'ruckus', 'Meraki':'meh rah kee'}
-    for word, spoken in sorted(terms.items(), key=lambda item: -len(item[0])):
-        text = re.sub(r'(?<![^\W_])' + re.escape(word) + r'(?![^\W_])', spoken, text)
-    return re.sub(r'\s+', ' ', text.replace('₹', ' Indian rupees ').replace('…', '.').replace('&', ' and ').replace('/', ' ')).strip()
-
-def speak(text, path):
-    if VOICE:
-        subprocess.run([sys.executable, '-m', 'piper', '-m', VOICE, '-f', str(path), '--sentence-silence', '0.35'],
-                       input=speakable(text).encode(), check=True, capture_output=True)
-    else:
-        subprocess.run(['espeak-ng', '-s', '160', '-w', str(path), speakable(text)], check=True)
-    with wave.open(str(path)) as w:
-        return w.getnframes() / w.getframerate()
-
 def build(domain):
+    reset_voice_usage()
     by_id = {i['id']: i for i in DATA['items']}
     picks = [by_id[x] for x in DATA['picks'][domain] if x in by_id]
     if len(picks) < 3:
@@ -115,9 +92,9 @@ def build(domain):
     OUT.mkdir(parents=True, exist_ok=True)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', str(tmp / 'v.txt'),
                     '-f', 'concat', '-safe', '0', '-i', str(tmp / 'a.txt'), '-vf', 'fps=5,format=yuv420p',
-                    '-c:v', 'libx264', '-tune', 'stillimage', '-crf', '30', '-c:a', 'aac', '-ac', '1', '-b:a', '40k',
+                    '-c:v', 'libx264', '-tune', 'stillimage', '-crf', '30', '-af', AUDIO_FILTER, '-ar', '44100', '-c:a', 'aac', '-ac', '1', '-b:a', '64k',
                     '-t', f'{total:.2f}', '-movflags', '+faststart', str(OUT / f'{domain}.mp4')], check=True)
-    (OUT / f'{domain}.json').write_text(json.dumps(dict(made=dt.date.today().isoformat(), seconds=round(total), voice='piper' if VOICE else 'espeak', chapters=chapters)))
+    (OUT / f'{domain}.json').write_text(json.dumps(dict(made=dt.date.today().isoformat(), seconds=round(total), voice=voice_info(), chapters=chapters)))
     print(domain, f'{total:.0f}s', (OUT / f'{domain}.mp4').stat().st_size // 1024, 'KB')
     shutil.rmtree(tmp)
 
