@@ -1,79 +1,73 @@
 {
-  "updated": "2026-12-27T07:26+00:00",
-  "date": "2026-12-27",
+  "updated": "2026-12-28T07:10+00:00",
+  "date": "2026-12-28",
   "market": [
     {
-      "id": "n494cf5a88c84",
-      "url": "https://thenewstack.io/perplexity-agents-faster-sessions/",
-      "title": "Perplexity’s AI agents audit its code every morning — session switching is now 37% faster",
-      "source": "The New Stack",
-      "kind": "market",
-      "domain": "ent",
-      "date": "2026-12-26",
-      "excerpt": "While investigating the reason why Perplexity’s web app was running slower in Safari, one of the company’s coding agents exposed",
-      "topics": [
-        "AI & Emerging Tech"
-      ],
-      "related_domains": [
-        "sec",
-        "cld"
-      ],
-      "seen": "2026-12-27"
-    },
-    {
-      "id": "nfa671f17446a",
-      "url": "https://siliconangle.com/2026/12/26/your-security-budget-shouldnt-be-set-by-the-people-who-feel-safest/",
-      "title": "Your security budget shouldn’t be set by the people who feel safest",
-      "source": "SiliconANGLE",
-      "kind": "market",
-      "domain": "sec",
-      "date": "2026-12-26",
-      "excerpt": "Threat actors are launching artificial intelligence-enabled cyberattacks faster and more broadly than ever, and shadow AI is proliferating across the enterprise, but one of the most overlooked cybersecurity gaps lies between executives and cybersecurity practitioners.",
-      "topics": [
-        "Threat Intelligence",
-        "AI Security"
-      ],
-      "related_domains": [
-        "ent",
-        "cld"
-      ],
-      "seen": "2026-12-27"
-    },
-    {
-      "id": "ndd2e5da15af4",
-      "url": "https://siliconangle.com/2026/12/26/dont-suppress-the-jevons-paradox-in-the-ai-era-own-it-instead/",
-      "title": "Don’t suppress the Jevons paradox. In the AI era, own it instead",
-      "source": "SiliconANGLE",
-      "kind": "market",
-      "domain": "ent",
-      "date": "2026-12-26",
-      "excerpt": "The Jevons paradox dictates that the more efficient a resource’s usage becomes, the more the demand for it grows. Economist William Stanley Jevons observed this in 1865, when steam engines became more efficient and Britain’s coal consumption surged as a result.",
-      "topics": [
-        "AI & Emerging Tech"
-      ],
-      "related_domains": [
-        "sec",
-        "cld"
-      ],
-      "seen": "2026-12-27"
-    },
-    {
-      "id": "n55e68a699c93",
-      "url": "https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-      "title": "Netflix at QCon AI NY 2026: One Infrastructure, Every Model",
+      "id": "ne061f0d1aea1",
+      "url": "https://www.infoq.com/news/2026/12/lean-code-verification/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "title": "Check the Unprovable: AI and the Lean Theorem Prover Are Transforming Critical Code Verification",
       "source": "InfoQ",
       "kind": "market",
       "domain": "cld",
-      "date": "2026-12-26",
-      "excerpt": "At QCon AI New York 2026, Netflix's Rajat Shah and Fan Yang described five years of consolidating ML inference onto one platform that serves about one million requests per second across more than 300 models.",
+      "date": "2026-12-28",
+      "excerpt": "Levent Alpöge reports using Anthropic's Claude to produce a Lean-verified proof of the Riemann Hypothesis and its generalised form, and released only the machine-checkable formalisation. The case shows how formal verification can check complex AI-assisted work, as in AWS's Cedar.",
       "topics": [
-        "Kubernetes & Containers",
+        "AWS",
         "AI & Emerging Tech"
       ],
       "related_domains": [
         "ent"
       ],
-      "seen": "2026-12-27"
+      "seen": "2026-12-28"
+    },
+    {
+      "id": "nf34440c41999",
+      "url": "https://siliconangle.com/2026/12/27/more-than-50-chinese-payment-firms-targeted-by-hackers-using-ai-tools/",
+      "title": "More than 50 Chinese payment firms targeted by hackers using AI tools",
+      "source": "SiliconANGLE",
+      "kind": "market",
+      "domain": "ent",
+      "date": "2026-12-27",
+      "excerpt": "Hackers using artificial intelligence tools have targeted settlement accounts linked to more than 50 third-party payment firms in China in a series of attacks that have seen at least one company lose several million yuan.",
+      "topics": [
+        "AI & Emerging Tech"
+      ],
+      "related_domains": [
+        "sec",
+        "cld"
+      ],
+      "seen": "2026-12-28"
+    },
+    {
+      "id": "neba43c028733",
+      "url": "https://siliconangle.com/2026/12/27/google-rolls-out-safeguards-to-stop-gemini-from-being-used-to-break-cryptography/",
+      "title": "Google rolls out safeguards to stop Gemini from being used to break cryptography",
+      "source": "SiliconANGLE",
+      "kind": "market",
+      "domain": "sec",
+      "date": "2026-12-27",
+      "excerpt": "Google LLC today began rolling out new safeguards designed to stop its latest Gemini artificial intelligence models from being used to break widely used cryptography.",
+      "topics": [
+        "Cryptography",
+        "AI Security"
+      ],
+      "related_domains": [],
+      "seen": "2026-12-28"
+    },
+    {
+      "id": "nffb71331a181",
+      "url": "https://www.theregister.com/software/2026/12/27/former-microsoft-tester-recalls-the-bugs-that-kept-windows-printing-on-hold/5309834",
+      "title": "Former Microsoft tester recalls the bugs that kept Windows printing on hold",
+      "source": "The Register",
+      "kind": "market",
+      "domain": "cld",
+      "date": "2026-12-27",
+      "excerpt": "Alan Morris on overflowing printer labs, disappearing test teams, and waiting nearly 50 days for something to go wrong",
+      "topics": [
+        "Azure"
+      ],
+      "related_domains": [],
+      "seen": "2026-12-28"
     },
     {
       "date": "2026-12-22",
@@ -152,18 +146,6 @@
       "evidence": "Candidate • title/excerpt match, not a verified customer case"
     },
     {
-      "title": "Siemens Energy",
-      "url": "https://cloud.google.com/customers/siemens-energy",
-      "source": "Google Cloud",
-      "excerpt": "Complex SAP estate needed reliability and cost efficiency without disrupting core energy and factory operations. Publisher reports 16 application landscapes and 274 servers migrated in 18 months; application-level savings not quantified.",
-      "evidence": "Reviewed library • not new today",
-      "case_id": "siemens-energy",
-      "vertical": "Energy & Utilities",
-      "size": "Enterprise",
-      "scope": "Global",
-      "date": null
-    },
-    {
       "title": "Conduit Power",
       "url": "https://aws.amazon.com/solutions/case-studies/conduit-power-hitachi-energy-scada/",
       "source": "AWS",
@@ -198,9 +180,51 @@
       "size": "Unknown",
       "scope": "Regional",
       "date": null
+    },
+    {
+      "title": "Carrier Global",
+      "url": "https://aws.amazon.com/solutions/case-studies/carrier-global-case-study/",
+      "source": "AWS",
+      "excerpt": "Growing cloud account footprint created network complexity and limited visibility. Publisher reports enhanced visibility and early progress on software-defined networking; no savings figure stated.",
+      "evidence": "Reviewed library • not new today",
+      "case_id": "carrier",
+      "vertical": "Manufacturing",
+      "size": "Enterprise",
+      "scope": "Global",
+      "date": null
     }
   ],
   "technology": [
+    {
+      "id": "n82425b1883fd",
+      "url": "https://blog.apnic.net/2026/12/28/three-of-the-best-rpki-7/",
+      "title": "Three of the best: RPKI",
+      "source": "APNIC Blog",
+      "kind": "blog",
+      "domain": "ent",
+      "date": "2026-12-27",
+      "excerpt": "RPKI is now old enough to be examined rather than promoted. These three posts look at what it does to the routing system, who keeps it running, and what happens when the weak link is a person rather than a protocol.",
+      "topics": [
+        "Service Provider"
+      ],
+      "related_domains": [],
+      "seen": "2026-12-28"
+    },
+    {
+      "id": "n4e6c566bfdcc",
+      "url": "https://isc.sans.edu/diary/rss/33656",
+      "title": "Wireshark 5.0.1 Released, (Sun, Dec 27th)",
+      "source": "SANS Internet Storm Center",
+      "kind": "blog",
+      "domain": "sec",
+      "date": "2026-12-27",
+      "excerpt": "Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs.",
+      "topics": [
+        "Vulnerabilities"
+      ],
+      "related_domains": [],
+      "seen": "2026-12-28"
+    },
     {
       "id": "n56ef6f2fcd2b",
       "url": "https://eprint.iacr.org/2026/3640",
@@ -266,24 +290,6 @@
       "seen": "2026-12-24"
     },
     {
-      "id": "na6dd26e2925d",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
-      "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
-      "source": "Microsoft Security Blog",
-      "kind": "blog",
-      "domain": "sec",
-      "date": "2026-12-23",
-      "excerpt": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes.",
-      "topics": [
-        "AI Security"
-      ],
-      "related_domains": [
-        "ent",
-        "cld"
-      ],
-      "seen": "2026-12-24"
-    },
-    {
       "id": "n2eadd52acd10",
       "url": "https://www.rfc-editor.org/info/rfc10103/",
       "title": "RFC 10103: Supply Chain Integrity, Transparency, and Trust (SCITT) Reference APIs",
@@ -297,21 +303,6 @@
       ],
       "related_domains": [],
       "seen": "2026-12-24"
-    },
-    {
-      "id": "n12cf3ba514d6",
-      "url": "https://blog.ipspace.net/2026/12/netconf-videos/?utm_source=atom_feed",
-      "title": "Public Videos: NETCONF",
-      "source": "ipSpace.net",
-      "kind": "blog",
-      "domain": "ent",
-      "date": "2026-12-22",
-      "excerpt": "Santa dropped by a few days early (aka: Ivan is disappearing until January) and brought a weird gift: NETCONF videos are public. I’ll leave it up to you to decide whether that’s a lovely gift or a lump of coal 😇😁. Explore the videos",
-      "topics": [
-        "Automation"
-      ],
-      "related_domains": [],
-      "seen": "2026-12-22"
     }
   ],
   "cyber": {
@@ -599,114 +590,103 @@
     ],
     "news": [
       {
-        "id": "nb9394972bca7",
-        "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
-        "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+        "id": "nebbd21dbb85f",
+        "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+        "title": "Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups",
         "source": "The Hacker News",
         "kind": "news",
         "domain": "sec",
-        "date": "2026-12-26",
-        "excerpt": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a \"limited number\" of customers.",
+        "date": "2026-12-28",
+        "excerpt": "A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found. The bypass works only where nginx hands requests to PHP-FPM without first checking that the requested file exists.",
         "topics": [],
         "related_domains": [],
-        "seen": "2026-12-27"
+        "seen": "2026-12-28"
       },
       {
-        "id": "nada30f1d438a",
-        "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-        "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-        "source": "BleepingComputer",
+        "id": "nb8ecf05da1d9",
+        "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+        "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+        "source": "The Hacker News",
         "kind": "news",
         "domain": "sec",
-        "date": "2026-12-26",
-        "excerpt": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. [...]",
+        "date": "2026-12-28",
+        "excerpt": "An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers in an email last week. The sandboxes are temporary cloud workspaces where its Vibe assistant runs coding and office tasks.",
         "topics": [],
         "related_domains": [
           "ent",
           "cld"
         ],
-        "seen": "2026-12-27"
+        "seen": "2026-12-28"
       },
       {
-        "id": "n17a9de14ad22",
-        "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-        "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
-        "source": "BleepingComputer",
-        "kind": "news",
-        "domain": "sec",
-        "date": "2026-12-26",
-        "excerpt": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals. [...]",
-        "topics": [
-          "Vulnerabilities",
-          "Threat Intelligence"
-        ],
-        "related_domains": [],
-        "seen": "2026-12-27"
-      },
-      {
-        "id": "nfa671f17446a",
-        "url": "https://siliconangle.com/2026/12/26/your-security-budget-shouldnt-be-set-by-the-people-who-feel-safest/",
-        "title": "Your security budget shouldn’t be set by the people who feel safest",
-        "source": "SiliconANGLE",
-        "kind": "market",
-        "domain": "sec",
-        "date": "2026-12-26",
-        "excerpt": "Threat actors are launching artificial intelligence-enabled cyberattacks faster and more broadly than ever, and shadow AI is proliferating across the enterprise, but one of the most overlooked cybersecurity gaps lies between executives and cybersecurity practitioners.",
-        "topics": [
-          "Threat Intelligence",
-          "AI Security"
-        ],
-        "related_domains": [
-          "ent",
-          "cld"
-        ],
-        "seen": "2026-12-27"
-      },
-      {
-        "id": "n90da9cebf1c7",
-        "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
-        "title": "WebRTC Skimmer May Have Stolen 32,000+ Supré Customers’ Credit Card Data",
-        "source": "The Hacker News",
-        "kind": "news",
-        "domain": "sec",
-        "date": "2026-12-26",
-        "excerpt": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light.",
-        "topics": [
-          "Threat Intelligence"
-        ],
-        "related_domains": [],
-        "seen": "2026-12-26"
-      },
-      {
-        "id": "ncde9df20e81e",
-        "url": "https://isc.sans.edu/diary/rss/33654",
-        "title": "Wireshark's Distribution Feature, (Fri, Dec 25th)",
-        "source": "SANS Internet Storm Center",
-        "kind": "blog",
-        "domain": "sec",
-        "date": "2026-12-25",
-        "excerpt": "Wireshark has a new, nifty feature: distribution statistics.",
-        "topics": [],
-        "related_domains": [],
-        "seen": "2026-12-26"
-      },
-      {
-        "id": "nd40cf565d754",
-        "url": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
-        "title": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
+        "id": "n92107bb764cf",
+        "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
+        "title": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026",
         "source": "SecurityWeek",
         "kind": "news",
         "domain": "sec",
-        "date": "2026-12-25",
-        "excerpt": "Other noteworthy stories that might have slipped under the radar: USPS cyber incident, Chinese espionage targets The Intercept, MOTT.ADB botnet targets Android devices.",
+        "date": "2026-12-28",
+        "excerpt": "Hackers gained access to an internal Rogers system that stores data on some internet and TV customers in three Canadian provinces.",
+        "topics": [],
+        "related_domains": [],
+        "seen": "2026-12-28"
+      },
+      {
+        "id": "n7159ae83f9f0",
+        "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+        "title": "Vodafone data breach exposes banking details of some UK customers",
+        "source": "BleepingComputer",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2026-12-27",
+        "excerpt": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]",
+        "topics": [],
+        "related_domains": [],
+        "seen": "2026-12-28"
+      },
+      {
+        "id": "n5b681e89c940",
+        "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+        "title": "Rogers warns of data breach impacting internet and TV customers",
+        "source": "BleepingComputer",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2026-12-27",
+        "excerpt": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]",
+        "topics": [],
+        "related_domains": [],
+        "seen": "2026-12-28"
+      },
+      {
+        "id": "n4e6c566bfdcc",
+        "url": "https://isc.sans.edu/diary/rss/33656",
+        "title": "Wireshark 5.0.1 Released, (Sun, Dec 27th)",
+        "source": "SANS Internet Storm Center",
+        "kind": "blog",
+        "domain": "sec",
+        "date": "2026-12-27",
+        "excerpt": "Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs.",
         "topics": [
-          "Ransomware & Malware"
+          "Vulnerabilities"
         ],
-        "related_domains": [
-          "ent",
-          "cld"
+        "related_domains": [],
+        "seen": "2026-12-28"
+      },
+      {
+        "id": "neba43c028733",
+        "url": "https://siliconangle.com/2026/12/27/google-rolls-out-safeguards-to-stop-gemini-from-being-used-to-break-cryptography/",
+        "title": "Google rolls out safeguards to stop Gemini from being used to break cryptography",
+        "source": "SiliconANGLE",
+        "kind": "market",
+        "domain": "sec",
+        "date": "2026-12-27",
+        "excerpt": "Google LLC today began rolling out new safeguards designed to stop its latest Gemini artificial intelligence models from being used to break widely used cryptography.",
+        "topics": [
+          "Cryptography",
+          "AI Security"
         ],
-        "seen": "2026-12-26"
+        "related_domains": [],
+        "seen": "2026-12-28"
       }
     ],
     "videos": [

@@ -1,13 +1,15 @@
 {
-  "date": "2026-12-27",
-  "updated": "2026-12-27T07:26+00:00",
+  "date": "2026-12-28",
+  "updated": "2026-12-28T07:10+00:00",
   "editorial_reviewed": "2026-12-27",
   "daily_ids": [
     "orlando-health-2026-12",
     "nexi-2026-12",
     "supre-2026-12"
   ],
-  "followup_ids": [],
+  "followup_ids": [
+    "nexi-2026-12"
+  ],
   "records": [
     {
       "id": "nexi-2026-12",
@@ -41,8 +43,15 @@
           "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs"
         }
       ],
-      "reviews": [],
-      "next_check": "2026-12-28",
+      "reviews": [
+        {
+          "day": 7,
+          "checked": "2026-12-28",
+          "status": "Awaiting source verification",
+          "note": "Matching reports are leads, not confirmed updates. No new matched source does not establish that no new evidence exists."
+        }
+      ],
+      "next_check": "2027-01-04",
       "defense": {
         "name": "Payment data exposure",
         "boundary": "Transaction processing, privileged access and payment-data storage",
@@ -295,6 +304,120 @@
         "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
       },
       "latest_report": "2026-12-24"
+    },
+    {
+      "id": "candidate-facbbdf9c696",
+      "organization": "Canadian Telecom Giant Rogers Discloses Second",
+      "aliases": [
+        "Canadian Telecom Giant Rogers Discloses Second"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-28",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. Hackers gained access to an internal Rogers system that stores data on some internet and TV customers in three Canadian provinces.",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-28",
+          "publisher": "SecurityWeek",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
+          "finding": "Hackers gained access to an internal Rogers system that stores data on some internet and TV customers in three Canadian provinces.",
+          "title": "Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-04",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-28"
+    },
+    {
+      "id": "candidate-dfaac0130434",
+      "organization": "Vodafone data",
+      "aliases": [
+        "Vodafone data"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-27",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-27",
+          "publisher": "BleepingComputer",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+          "finding": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]",
+          "title": "Vodafone data breach exposes banking details of some UK customers"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-03",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-27"
+    },
+    {
+      "id": "candidate-9c296e9719e6",
+      "organization": "Rogers warns of data",
+      "aliases": [
+        "Rogers warns of data"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-27",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-27",
+          "publisher": "BleepingComputer",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+          "finding": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]",
+          "title": "Rogers warns of data breach impacting internet and TV customers"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-03",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-27"
     }
   ],
   "guidance": [
