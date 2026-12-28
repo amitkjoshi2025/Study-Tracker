@@ -1,0 +1,48 @@
+/* Run with node tests/architect_plan_test.js. No browser or network required. */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.resolve(__dirname,'..');
+const html = fs.readFileSync(path.join(root,'index.html'),'utf8');
+const seed = JSON.parse(html.match(/^const SEED = (.*);$/m)[1]);
+const items = new Map(seed.items.map(i=>[i.id,i]));
+assert.equal(items.size, seed.items.length);
+const docs = {};
+const main = {innerHTML:'',querySelectorAll:()=>[]};
+let toastText='';
+const form = {elements:{evidence:{value:'Lab capture <script>test</script>'}}};
+const ctx = vm.createContext({docs, getItem:id=>items.get(id), esc:s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),syncLine:()=>'',status:i=>i.status||'idle',STATUS:{idle:'Not started',completed:'Completed'},$:(s)=>s==='main'?main:s==='#archForm'?form:null,put:(k,d)=>docs[k]=d,storageOK:true,toast:s=>{toastText=s}});
+vm.runInContext(fs.readFileSync(path.join(root,'architect-plan.js'),'utf8'),ctx);
+const weeks = JSON.parse(vm.runInContext('JSON.stringify(ARCH_WEEKS)',ctx));
+assert.equal(weeks.length,24);
+const domains = new Set(seed.tabs.map(t=>t[0]));
+assert.deepEqual(new Set(weeks.map(w=>w.tab)),domains);
+for (const [n,w] of weeks.entries()){
+  assert.equal(w.week,n+1);
+  assert(w.focus&&w.lab&&w.test&&w.artifact&&w.presales);
+  assert(w.resources.every(id=>items.has(id)));
+  const lab = items.get(w.id);
+  assert.equal(lab.planWeek,w.week);
+  assert.equal(lab.tab,w.tab);
+  assert.equal(lab.type,'handson');
+  assert.equal(lab.total,1);
+}
+const keys = JSON.parse(vm.runInContext('JSON.stringify(ARCH_GATES.map(g=>g[0]))',ctx));
+for (const key of keys)form.elements[key]={checked:true};
+vm.runInContext('renderArchitectPlan()',ctx);
+assert(main.innerHTML.includes('0/24'));
+assert.equal((main.innerHTML.match(/class="arch-resource"/g)||[]).length, weeks[0].resources.length+1);
+form.onsubmit({preventDefault(){}});
+assert.equal(toastText,'Checkpoint saved');
+assert.equal(docs.meta_archplan_v1_01.evidence,form.elements.evidence.value);
+assert(main.innerHTML.includes('&lt;script&gt;test&lt;/script&gt;'));
+assert(main.innerHTML.includes('0/24'));
+items.get(weeks[0].id).status='completed';
+vm.runInContext('renderArchitectPlan()',ctx);
+assert(main.innerHTML.includes('1/24'));
+form.elements.design.checked=false;
+form.onsubmit({preventDefault(){}});
+assert(main.innerHTML.includes('0/24'));
+assert.equal(vm.runInContext("archReady({status:'completed'},{evidence:'   ',gates:Object.fromEntries(ARCH_GATES.map(g=>[g[0],true]))})",ctx),false);
+console.log('PASS: seed integrity, 14-domain coverage, existing reference IDs, evidence escaping, save and readiness gates.');

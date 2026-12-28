@@ -63,7 +63,7 @@ function logUnits(i,n){
 let view=location.hash.slice(1)||'overview';
 let flt={type:'all',done:false,q:'',pri:'',group:''};
 const tabName=Object.fromEntries(SEED.tabs);
-const views=[['overview','Overview'],...SEED.tabs,['notes','Notes'],['settings','Backup & sync']];
+const views=[['overview','Overview'],...(APP.slug==='study'&&typeof renderArchitectPlan==='function'?[['architect','Architect study plan']]:[]),...SEED.tabs,['notes','Notes'],['settings','Backup & sync']];
 function go(v){view=v;flt={type:'all',done:false,q:'',pri:'',group:''};try{history.replaceState(null,'','#'+v)}catch(e){}render();scrollTo(0,0)}
 addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'overview';if(v!==view)go(v)});
 function renderNav(){
@@ -81,6 +81,7 @@ function setSync(t){syncText=t;const e=$('#sync');if(e)e.textContent=t}
 function render(){
  if(!views.some(v=>v[0]===view))view='overview';
  renderNav();
+ if(view==='architect'&&APP.slug==='study'&&typeof renderArchitectPlan==='function')return renderArchitectPlan();
  ({overview:renderOverview,notes:renderNotes,settings:renderSettings}[view]||renderTab)();
 }
 const ports=a=>`<div class="ports">${a.map(i=>`<button class="port ${status(i)}" data-port="${esc(i.id)}" title="${esc(i.title)} (${STATUS[status(i)]})" aria-label="${esc(i.title)}, ${STATUS[status(i)]}"></button>`).join('')}</div>`;
@@ -93,6 +94,7 @@ function renderOverview(){
  const active=a.filter(i=>status(i)==='progress');
  $('main').innerHTML=`<div class="head"><h1>Where your study stands</h1>${syncLine()}</div>
  <div class="stats"><div><b>${a.filter(i=>status(i)==='completed').length}</b>completed of ${a.length}</div><div><b>${active.length}</b>in progress</div><div><b>${pagesToday}</b>pages read today</div><div><b>${streak}</b>day streak</div></div>
+ ${APP.slug==='study'&&typeof renderArchitectPlan==='function'?'<section class="panel arch-cta"><div><h2>Study with a plan</h2><p>24 weekly outcomes, labs and portfolio evidence.</p></div><a href="#architect" data-go="architect">Open architect study plan</a></section>':''}
  <section class="panel rack">${SEED.tabs.map(([k,n])=>{const x=a.filter(i=>i.tab===k);return `<div class="rackrow"><a href="#${k}" data-go="${k}">${esc(n)}</a>${ports(x)}<span>${x.length?Math.round(x.filter(i=>status(i)==='completed').length/x.length*100):0}%</span></div>`}).join('')}${legend}</section>
  <h2 class="group">In progress now</h2>
  <div id="list">${active.length?active.map(i=>card(i)).join(''):'<div class="empty">Nothing is in progress. Open a technology tab and log your first pages to start the clock.</div>'}</div>`;
@@ -160,6 +162,7 @@ function card(i,at){
  <div class="top">${at?`<div class="ord"><button data-move="-1" aria-label="Move up" title="Move up" ${at.n===1?'disabled':''}>▲</button><input type="number" inputmode="numeric" data-pos min="1" max="${at.of}" value="${at.n}" aria-label="Position in list"><button data-move="1" aria-label="Move down" title="Move down" ${at.n===at.of?'disabled':''}>▼</button></div>`:''}<div class="what"><div class="title">${esc(i.title)}</div>
   <div class="tags"><b>${T.name}</b>, ${esc(i.source)}${i.group?', '+esc(i.group):''}${i.priority?', '+i.priority+(i.type==='watching'?' watch':' read'):''}${view==='overview'?', '+esc(tabName[i.tab]):''}${i.hasNotes?', you have notes':''}${/^https?:\/\//i.test(i.url||'')?` <a href="${esc(i.url)}" target="_blank" rel="noopener">Open</a>`:''}</div></div>
   <select class="status ${status(i)}" data-f="status" aria-label="Status">${Object.entries(STATUS).map(([k,n])=>`<option value="${k}" ${status(i)===k?'selected':''}>${n}</option>`).join('')}</select></div>
+ ${i.planWeek&&APP.slug==='study'&&typeof renderArchitectPlan==='function'?`<p class="tags">Architect roadmap • Week ${Number(i.planWeek)||0} · <a href="#architect" data-go="architect" data-arch-return="${Number(i.planWeek)||0}">View plan and evidence criteria</a></p>`:''}
  <div class="cols">
   <label>Source<select data-f="source">${opt(sourcesFor(i.type,i.source),i.source)}<option value="__new">Add a new name…</option></select></label>
   <label>${T.total}<input type="number" min="0" inputmode="numeric" data-f="total" value="${i.total??''}"></label>
@@ -361,7 +364,7 @@ function renderSettings(){
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,a[data-go]');if(!t||dlg.contains(t))return;
- if(t.dataset.go){e.preventDefault();const g=t.dataset.grp;if(g===undefined)return go(t.dataset.go);flt.group=g;renderNav();return renderTab()}
+ if(t.dataset.go){e.preventDefault();if(t.dataset.archReturn&&APP.slug==='study'&&typeof renderArchitectPlan==='function')archWeek=Number(t.dataset.archReturn);const g=t.dataset.grp;if(g===undefined)return go(t.dataset.go);flt.group=g;renderNav();return renderTab()}
  if(t.dataset.grp!==undefined){flt.group=t.dataset.grp;renderNav();return renderTab()}
  if(t.dataset.port){const i=getItem(t.dataset.port);if(view!==i.tab)go(i.tab);flt.done=status(i)==='completed';flt.q=i.title;return renderTab()}
  if(t.dataset.type){flt.type=t.dataset.type;return renderTab()}
