@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   trial:
-    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Use Roger for the ElevenLabs voice trial'
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Test Darian Infinity voice with limited credits'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -28,22 +28,13 @@ jobs:
           key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
           if not key:
               sys.exit("Missing ELEVENLABS_API_KEY repository secret. No request made.")
-          script = (
-              "Welcome to the Study Tracker intelligence briefing. "
-              "Today, let's connect technology decisions with business outcomes. "
-              "For a regional healthcare provider, uninterrupted access to clinical systems is a priority. "
-              "A solution architect should first establish recovery objectives, network dependencies, and the cost of downtime. "
-              "For a global manufacturer, the focus shifts to resilient operations and separation of industrial and corporate networks. "
-              "In pre-sales, clarify the R F P requirements, validate S D WAN and SASE design assumptions, and agree on measurable proof of value. "
-              "From a cybersecurity perspective, prioritize identity protection, network segmentation, and early detection. "
-              "The key takeaway: lead with customer outcomes, validate the architecture, and quantify the business value before recommending a product."
-          )
-          if len(script) > 1000:
+          script = "Welcome to the Study Tracker intelligence briefing. For a regional healthcare provider, uninterrupted access to clinical systems is a priority. In pre-sales, clarify the R F P requirements, validate S D WAN and SASE design assumptions, and agree on measurable proof of value."
+          if len(script) > 300:
               sys.exit("Trial character budget exceeded. No request made.")
           payload = {"text": script, "model_id": "eleven_multilingual_v2",
                      "voice_settings": {"stability": 0.65, "similarity_boost": 0.75}}
           path = Path(os.environ["RUNNER_TEMP"]) / "elevenlabs-trial.mp3"
-          url = "https://api.elevenlabs.io/v1/text-to-speech/CwhRBWXzGAHq8TQ4Fs17?output_format=mp3_44100_128&enable_logging=true"
+          url = "https://api.elevenlabs.io/v1/text-to-speech/gOupLcAkjEnguROwi4oS?output_format=mp3_44100_128&enable_logging=true"
           req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={
               "xi-api-key": key, "Content-Type": "application/json", "Accept": "audio/mpeg"
           }, method="POST")
@@ -61,7 +52,7 @@ jobs:
           path.write_bytes(data)
           print(f"Voice sample generated; {len(script)} input characters, {len(data)} audio bytes.")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-              summary.write(f"## ElevenLabs free voice trial: Roger\n- Input: {len(script)} characters\n- Audio response: {len(data)} bytes\n- Review the voice sample in your ElevenLabs generation history.\n- Generated with ElevenLabs; evaluation only. No media published.\n")
+              summary.write(f"## ElevenLabs free voice trial: Darian\n- Input: {len(script)} characters\n- Audio response: {len(data)} bytes\n- Review the voice sample in your ElevenLabs generation history.\n- Generated with ElevenLabs; evaluation only. No media published.\n")
           PY
       - name: Validate MP4 rendering without publishing media
         shell: bash
