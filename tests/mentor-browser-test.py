@@ -1,4 +1,4 @@
-"""Local Chromium test with synthetic public source data. No actual cloud calls."""
+"""Local Chromium test with synthetic public source data. No AI calls; Claude handoff only."""
 import tempfile,shutil,threading,http.server,functools,json,os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as tmp:
     const item=(title,excerpt,id)=>({title,excerpt,id,url:'https://example.org/'+id,source:'Test source',date:'2026-12-29'});
     daily={date:'2026-12-29',market:[item('Market example','Actual market excerpt.','market')],cases:[item('Customer example','Actual customer excerpt.','case')],technology:[item('Technology example','Actual technology excerpt.','tech')]};document.querySelector('main').innerHTML=dailyHome();
     </script><script src="../../hub/mentor.js" defer></script></body></html>""")
-    (intel/'presales.html').write_text("""<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main><section id='rfx'><h2>Customer RFx opportunities</h2><article><h3>RFx reseller opportunity</h3><div class="meta">Test customer</div><p>Actual RFx requirements.</p><div class="links"><a href="https://example.org/rfx">Official notice</a></div></article></section><section><h2>Study resources</h2><article class="cat-resource"><h3>Routing design book</h3><div class="cat-chip">Book</div><div class="cat-focus"><p>Routing architecture topics.</p></div><div class="cat-actions"><a href="https://example.org/book">Publisher</a><button type="button" data-ajm-resource="catalog">Ask mentor</button></div></article><article><button class="thumb" data-play="abc">Play</button><h3>External course</h3><div class="note">Course provider</div><a href="https://example.org/video">Watch</a></article></section></main><script src="../../hub/mentor.js?edition=context-3" defer></script></body></html>""")
+    (intel/'presales.html').write_text("""<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main><section id='rfx'><h2>Customer RFx opportunities</h2><article><h3>RFx reseller opportunity</h3><div class="meta">Test customer</div><p>Actual RFx requirements.</p><div class="links"><a href="https://example.org/rfx">Official notice</a></div></article></section><section><h2>Study resources</h2><article class="cat-resource"><h3>Routing design book</h3><div class="cat-chip">Book</div><div class="cat-focus"><p>Routing architecture topics.</p></div><div class="cat-actions"><a href="https://example.org/book">Publisher</a><button type="button" data-ajm-resource="catalog">Ask mentor</button></div></article><article><button class="thumb" data-play="abc">Play</button><h3>External course</h3><div class="note">Course provider</div><a href="https://example.org/video">Watch</a></article></section></main><script src="../../hub/mentor.js?edition=claude-4" defer></script></body></html>""")
     data=root/'latest/data';data.mkdir(parents=True)
     (data/'daily.json').write_text(json.dumps({'updated':'test edition','market':[{'title':'BGP deployment','excerpt':'BGP exchanges routing reachability.','url':'https://example.org/bgp'}]}))
     handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=tmp)
@@ -47,12 +47,19 @@ with tempfile.TemporaryDirectory() as tmp:
             assert size.input_value()=='maximized'
             size.select_option('wide')
             page.get_by_role('textbox',name='Question',exact=True).fill('What is BGP?')
-            page.get_by_role('button',name='Ask',exact=True).click()
-            page.get_by_text('Reference search • not generative AI').wait_for()
+            page.get_by_role('button',name='Prepare prompt',exact=True).click()
+            prompt=page.get_by_role('textbox',name='Prepared Claude prompt').input_value()
+            assert 'What is BGP?' in prompt and 'senior, vendor-neutral' in prompt
+            assert page.get_by_role('button',name='Copy & open Claude').count()==1
+            assert page.get_by_role('combobox',name='Engine',exact=True).count()==0
+            page.get_by_text('Paste Claude’s answer here for listening or saving',exact=True).click()
+            page.get_by_role('textbox',name='Claude answer').fill('BGP is Border Gateway Protocol (test response).')
+            page.get_by_role('button',name='Add Claude answer').click()
+            page.get_by_text('Claude Pro • pasted by you',exact=True).wait_for()
             assert page.get_by_text('Border Gateway Protocol',exact=False).count()>0
             assert page.get_by_role('dialog').evaluate('(e)=>e.scrollWidth<=e.clientWidth')
             page.get_by_role('button',name='Mentor settings').click()
-            page.get_by_text('AI engine',exact=True).wait_for()
+            page.get_by_text('AI engine: Claude Pro only',exact=True).wait_for()
             page.get_by_role('button',name='Back to mentor').click()
             page.get_by_role('button',name='Close mentor').click()
             page.get_by_role('dialog').wait_for(state='hidden')
@@ -72,6 +79,11 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert 'Resource: '+['Market example','Customer example','Technology example'][i] in attached
                 assert 'Page:' in attached and 'Evidence coverage:' in attached
                 assert all(other not in attached for other in ['Actual market excerpt.','Actual customer excerpt.','Actual technology excerpt.'] if other!=excerpt)
+                page.get_by_role('textbox',name='Question',exact=True).fill('Explain this selected article.')
+                page.get_by_role('button',name='Prepare prompt',exact=True).click()
+                prompt=page.get_by_role('textbox',name='Prepared Claude prompt').input_value()
+                assert excerpt in prompt and 'Explain this selected article.' in prompt
+                assert all(other not in prompt for other in ['Actual market excerpt.','Actual customer excerpt.','Actual technology excerpt.'] if other!=excerpt)
                 page.get_by_role('button',name='Close mentor').click()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.goto(f'http://127.0.0.1:{server.server_port}/Study-Tracker/latest/intelligence/presales.html')
@@ -108,4 +120,4 @@ with tempfile.TemporaryDirectory() as tmp:
             page.close()
         browser.close()
     server.shutdown()
-print('Desktop, mobile and tablet responsive Mentor/browser reference path passed')
+print('Desktop, mobile and tablet responsive Claude-only Mentor handoff passed')

@@ -1,0 +1,20 @@
+name: Claude MCP checks
+on:
+  push:
+    paths:
+      - 'mentor-cloud/claude-mcp.mjs'
+      - 'tests/claude-mcp-test.mjs'
+      - '.github/workflows/claude-mcp-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check mentor-cloud/claude-mcp.mjs
+      - run: node tests/claude-mcp-test.mjs
