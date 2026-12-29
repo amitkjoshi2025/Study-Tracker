@@ -1,0 +1,22 @@
+name: Research intelligence checks
+on:
+  pull_request:
+    paths: ['latest/intelligence/oem.*','latest/intelligence/research-resources.json','latest/index.html','tests/research-intelligence-test.py','.github/workflows/research-intelligence-check.yml']
+  push:
+    branches: [main]
+    paths: ['latest/intelligence/oem.*','latest/intelligence/research-resources.json','latest/index.html','tests/research-intelligence-test.py','.github/workflows/research-intelligence-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/research-intelligence-test.py
