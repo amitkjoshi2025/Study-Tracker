@@ -65,7 +65,7 @@ async function getEvidence(){
  if(dataPromise&&Date.now()-dataFetchedAt<900000)return dataPromise;
  dataFetchedAt=Date.now();
  dataPromise=(async()=>{const C=await ensureCore();const inputs=[['latest/data/daily.json','Daily intelligence',['market','cases','technology','cyber']],['latest/data/news.json','Collected article/video',['items']],['latest/data/incidents.json','Incident report',['records']],['latest/data/focus.json','Weekly focus',['focus','market_signals','cases']],['latest/intelligence/oem.json','OEM documentation',['products']],['latest/intelligence/presales-intelligence.json','Pre-sales evidence',['market','rfx','standards']],['latest/intelligence/catalog.json','Published case',['cases']],['technology-catalog-reference.json','Reviewed study resource',['resources']]];
- const results=await Promise.allSettled(inputs.map(async([path,kind,fields])=>{const d=await json(new URL(path,root));return fields.flatMap(f=>(Array.isArray(d[f])?d[f]:[]).map(x=>C.documentRow(x,kind,new URL(path,root).href)))}));const docs=C.dedupe(results.flatMap(r=>r.status==='fulfilled'?r.value:[]));if(!docs.length)dataPromise=null;return docs})();return dataPromise;
+ const results=await Promise.allSettled(inputs.map(async([path,kind,fields])=>{const d=await json(new URL(path,root));return fields.flatMap(f=>(Array.isArray(d[f])?d[f]:f==='cyber'&&d[f]?['vulnerabilities','news','videos'].flatMap(k=>Array.isArray(d[f][k])?d[f][k]:[]):[]).map(x=>C.documentRow(x,kind,new URL(path,root).href)))}));const docs=C.dedupe(results.flatMap(r=>r.status==='fulfilled'?r.value:[]));if(!docs.length)dataPromise=null;return docs})();return dataPromise;
 }
 async function getGlossary(){if(!glossaryPromise)glossaryPromise=json(new URL('glossary.json',hub)).catch(()=>({}));return glossaryPromise}
 function renderMessage(m){const box=el('article',undefined,'msg '+(m.role==='user'?'user':'assistant'));box.append(el('strong',m.role==='user'?'You':m.engine||'Reference mode'));box.append(el('p',m.text,'answer'));
@@ -146,4 +146,3 @@ $('#clear-chat',sh).addEventListener('click',()=>{if(!confirm('Clear saved conve
 window.addEventListener('storage',e=>{if(e.key===HISTORY){history=read(HISTORY,[]);if(dialog.open)renderHistory()}});
 if('serviceWorker'in navigator&&root.origin===location.origin)navigator.serviceWorker.register(new URL('study-hub-sw.js',root),{scope:root.pathname}).catch(()=>{});
 })();
-
