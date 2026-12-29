@@ -97,8 +97,12 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert btn.evaluate('(e)=>e.getBoundingClientRect().width>75 && e.getBoundingClientRect().height<55')
                 assert btn.evaluate('(e)=>{const b=e.getBoundingClientRect(),p=e.closest(".daily-item").getBoundingClientRect();return b.left>=p.left+26 && b.right<=p.right+1}')
                 btn.click()
-                attached=page.get_by_role('textbox',name='Context to explain').input_value()
+                attached=page.get_by_role('textbox',name='Context to explain',include_hidden=True).input_value()
                 assert excerpt in attached
+                drawer=page.locator('.context-drawer')
+                if not drawer.evaluate('(e)=>e.open'):
+                    drawer.locator('summary').click()
+                assert page.get_by_role('textbox',name='Context to explain').is_visible()
                 assert 'Section: '+['Market radar','Potential customer case studies','Technology signals'][i] in attached
                 assert 'Resource: '+['Market example','Customer example','Technology example'][i] in attached
                 assert 'Page:' in attached and 'Evidence coverage:' in attached
@@ -113,7 +117,7 @@ with tempfile.TemporaryDirectory() as tmp:
             page.goto(f'http://127.0.0.1:{server.server_port}/Study-Tracker/latest/intelligence/presales.html')
             page.locator('.links').get_by_role('button',name='Ask mentor',exact=True).click()
             size=page.get_by_role('combobox',name='Mentor window size')
-            attached=page.get_by_role('textbox',name='Context to explain').input_value()
+            attached=page.get_by_role('textbox',name='Context to explain',include_hidden=True).input_value()
             assert 'Actual RFx requirements.' in attached
             assert 'Section: Customer RFx opportunities' in attached and 'Resource type: RFx / procurement' in attached
             assert page.get_by_role('button',name='Summarize buyer requirements and pain areas.').count()==1
@@ -133,12 +137,12 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert page.get_by_role('combobox',name='Mentor window size').input_value()=='custom'
             page.get_by_role('button',name='Close mentor').click()
             page.locator('.cat-resource').get_by_role('button',name='Ask mentor',exact=True).click()
-            attached=page.get_by_role('textbox',name='Context to explain').input_value()
+            attached=page.get_by_role('textbox',name='Context to explain',include_hidden=True).input_value()
             assert 'Resource type: Book' in attached and 'Routing architecture topics.' in attached
             assert 'Actual RFx requirements.' not in attached
             page.get_by_role('button',name='Close mentor').click()
             page.locator('article').filter(has_text='External course').get_by_role('button',name='Ask mentor',exact=True).click()
-            attached=page.get_by_role('textbox',name='Context to explain').input_value()
+            attached=page.get_by_role('textbox',name='Context to explain',include_hidden=True).input_value()
             assert 'Resource type: Video / course' in attached and 'full source not read' in attached
             assert 'Routing architecture topics.' not in attached
             page.close()
