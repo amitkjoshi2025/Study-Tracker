@@ -16,7 +16,7 @@ header{background:var(--top);color:#fff;padding:14px 20px;display:flex;flex-wrap
 header b{font-size:19px}
 header a{color:#d9d3ff;text-decoration:none;font-size:14px}
 header .links{margin-left:auto;display:flex;flex-wrap:wrap;gap:14px}
-main{max-width:920px;margin:0 auto;padding:18px 16px 60px}
+main{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
 button,select,input{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:7px 12px;min-width:0}
 button{cursor:pointer}
 button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
@@ -48,7 +48,7 @@ dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);bor
 dialog label{display:block;margin:10px 0 4px;font-size:13.5px}
 dialog select{width:100%}
 table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--panel)}
-td,th{border:1px solid var(--line);padding:6px 9px;text-align:left}
+.research-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0}.research-stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}.research-stat b{display:block;font-size:26px;color:var(--accent)}.research-stat span{font-size:13px;color:var(--mute)}.research-card{--c:var(--accent)}.research-card p{max-width:none}.research-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px}.research-tag{font-weight:600;font-size:12px;background:var(--field);padding:3px 8px;border-radius:5px}.research-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:10px 0;color:var(--mute)}.research-card details{margin:9px 0}.research-card summary{cursor:pointer;font-weight:600;color:var(--accent)}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left}
 </style>
 <link rel="manifest" href="../hub/manifest.webmanifest"><link rel="apple-touch-icon" href="../hub/icon-192.png"></head>
 <body>
@@ -64,14 +64,15 @@ td,th{border:1px solid var(--line);padding:6px 9px;text-align:left}
 <script>
 const TABS={"ent": [["basic", "Basics & Management"], ["tcpip", "TCP/IP & System Design"], ["routing", "Routing"], ["switching", "Switching"], ["mpls", "MPLS"], ["wireless", "Wireless & 5G"], ["sdx", "SD-X, SD-WAN & SASE"], ["server", "Servers & OS"], ["virt", "Virtualization"], ["storage", "Storage"], ["database", "Database"], ["voice", "UC & Voice"], ["dc", "Data Center"], ["sp", "Service Provider"]], "sec": [["netsec", "Network Security"], ["cyber", "Cyber Security"], ["infosec", "Information Security"]], "cld": [["cloud", "Cloud (Vendor Neutral)"], ["awsb", "AWS Basic"], ["azb", "Azure Basic"], ["gcpb", "GCP Basic"], ["awsa", "AWS Advanced"], ["aza", "Azure Advanced"], ["gcpa", "GCP Advanced"], ["awss", "AWS Security"], ["cnapp", "CNAPP, CSPM, CWPP"], ["azs", "Azure Security"], ["ccsp", "Cloud Security (CCSP)"]]};
 const DOMAINS={ent:['Enterprise Infrastructure','aj-study-v1'],sec:['Security','aj-security-v1'],cld:['Cloud and Cloud Security','aj-cloud-v1']};
-const VIEWS={read:'Read',watch:'Watch',summary:'Summary',market:'Market & trends',sources:'Sources'};
+const VIEWS={read:'Read',watch:'Watch',summary:'Summary',market:'Market & trends',research:'Verified resources',sources:'Sources'};
 const KINDS={'':'All types',news:'News',blog:'Blogs',rfc:'RFCs',research:'Research papers',advisory:'Advisories',market:'Market news',podcast:'Podcasts'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const link=u=>/^https?:\/\//i.test(u)?esc(u):'#';
-let st={view:'read',domain:'ent',kind:'',topic:'',q:'',n:30},data=null;
+let st={view:'read',domain:'ent',kind:'',topic:'',q:'',n:30,researchKind:'',scope:''},data=null,research=null,researchError=false;
 try{Object.assign(st,JSON.parse(localStorage.getItem('aj-latest-view'))||{},{q:'',n:30})}catch(e){}
+if(location.hash==='#research')st.view='research';
 const save=()=>{try{localStorage.setItem('aj-latest-view',JSON.stringify(st))}catch(e){}};
 const cacheOf=d=>{try{return JSON.parse(localStorage.getItem(DOMAINS[d][1]))||{}}catch(e){return{}}};
 const added=i=>{const d=cacheOf(i.domain)['item_'+i.id];return d&&!d.deleted};
@@ -90,7 +91,11 @@ function chrome(){
  $('#views').innerHTML=Object.entries(VIEWS).map(([k,n])=>`<button data-view="${k}" aria-pressed="${st.view===k}">${n}</button>`).join('');
  $('#domains').hidden=st.view==='sources';
  $('#domains').innerHTML=Object.entries(DOMAINS).map(([k,v])=>`<button data-domain="${k}" aria-pressed="${st.domain===k}">${v[0]}</button>`).join('');
- const show=data&&(st.view==='read'||st.view==='watch'),f=$('#filters');f.hidden=!show;
+ const f=$('#filters');
+ if(st.view==='research'){
+  f.hidden=false;f.innerHTML='<select id="researchKind" aria-label="Resource type"><option value="">All resource types</option>'+['Book','Video / course','Reference'].map(k=>'<option '+(st.researchKind===k?'selected':'')+'>'+k+'</option>').join('')+'</select><select id="scope" aria-label="Vendor focus"><option value="">All vendor focus</option>'+['Neutral','OEM'].map(k=>'<option '+(st.scope===k?'selected':'')+'>'+k+'</option>').join('')+'</select><input id="q" type="search" placeholder="Search titles, technology, provider" aria-label="Search resources" value="'+esc(st.q)+'">';return;
+ }
+ const show=data&&(st.view==='read'||st.view==='watch');f.hidden=!show;
  if(!show)return;
  const topics=[...new Set(data.items.filter(i=>i.domain===st.domain).flatMap(i=>i.topics))].sort();
  f.innerHTML=(st.view==='read'?`<select id="kind" aria-label="Type">${Object.entries(KINDS).map(([k,n])=>`<option value="${k}" ${st.kind===k?'selected':''}>${n}</option>`).join('')}</select>`:'')+
@@ -98,7 +103,8 @@ function chrome(){
 }
 function results(){
  const out=$('#out');
- if(!data)return;
+ if(st.view==='research')return renderResearch();
+ if(!data){out.innerHTML='<p class="note">News collection unavailable or still loading. Verified resources are available separately.</p>';return;}
  const when=`<p class="note">Last collected ${new Date(data.updated).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}. New items arrive every morning.</p>`;
  if(st.view==='sources'){
   const cached=s=>s.cached_count??data.items.filter(i=>i.source===s.source.replace(/ \(YouTube\)$/,'')).length;
@@ -109,6 +115,18 @@ function results(){
  const all=list(),a=all.slice(0,st.n);
  out.innerHTML=when+(a.length?(st.view==='watch'?`<div class="grid">${a.map(vcard).join('')}</div>`:a.map(card).join('')):`<p>No ${st.view==='watch'?'videos':'articles'} match. Choose “All topics” or clear the search.</p>`)+
   (all.length>a.length?`<button id="more">Show more (${all.length-a.length} left)</button>`:'');
+}
+function renderResearch(){
+ const out=$('#out');
+ if(!research){out.innerHTML='<p role="status" class="note">'+(researchError?'Verified-resource data could not be loaded. Please reload.':'Loading verified resources…')+'</p>';return}
+ const all=research.resources,q=st.q.toLowerCase();
+ let a=all.filter(x=>x.domain===st.domain&&(!st.researchKind||x.kind===st.researchKind)&&(!st.scope||x.scope===st.scope)&&(!q||JSON.stringify(x).toLowerCase().includes(q))).sort((a,b)=>b.discovered.localeCompare(a.discovered)||a.title.localeCompare(b.title));
+ const neutral=all.filter(x=>x.scope==='Neutral').length,books=all.filter(x=>x.kind==='Book').length,videos=all.filter(x=>x.kind==='Video / course').length;
+ const stats=[['Verified entries',all.length],['Technology-first',neutral],['OEM-specific',all.length-neutral],['Books / courses',books+' / '+videos]];
+ const last=research.reviewLog?.[research.reviewLog.length-1];
+ const unknown=v=>v==null?'Not verified':esc(v);
+ const row=x=>'<article class="research-card"><div class="research-tags">'+[x.kind,x.scope==='Neutral'?'Vendor-neutral / technology-first':'OEM / implementation',x.priority,x.topic].map(t=>'<span class="research-tag">'+esc(t)+'</span>').join('')+'</div><h3><a href="'+link(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a></h3><p class="note">'+esc(x.provider)+' · '+unknown(x.creator)+'</p><div class="research-meta"><span><b>Published:</b> '+unknown(x.published)+'</span><span><b>Provider updated:</b> '+unknown(x.updated)+'</span>'+(x.kind==='Book'?'<span><b>Pages:</b> '+unknown(x.pages)+'</span><span><b>ISBN:</b> '+unknown(x.isbn)+'</span>':x.kind==='Video / course'?'<span><b>Videos:</b> '+unknown(x.videos)+'</span><span><b>Duration:</b> '+unknown(x.duration)+'</span>':'')+'<span><b>Checked:</b> '+esc(x.reviewed)+'</span></div><p><b>Study:</b> '+esc(x.study)+'</p><details><summary>Defer / metadata and evidence</summary><p><b>Defer:</b> '+esc(x.defer)+'</p><p class="note">'+esc(x.dateNote)+' '+esc(x.evidence)+'</p><div>'+x.metadataSources.map((u,i)=>'<a href="'+link(u)+'" target="_blank" rel="noopener noreferrer">Source '+(i+1)+'</a>').join(' · ')+'</div></details><div class="foot"><a href="'+link(x.url)+'" target="_blank" rel="noopener noreferrer">Publisher / provider</a>'+addBtn(x)+'</div></article>';
+ out.innerHTML='<h2>Verified study resources</h2><p class="note">Editorial discovery scan every 3 days (scheduled target). Last completed review: '+esc(research.lastReviewed)+'. Publication and provider update dates are distinct. No page/lesson ranges or missing metadata are guessed.</p><div class="research-stats">'+stats.map(([k,v])=>'<div class="research-stat"><b>'+esc(v)+'</b><span>'+k+'</span></div>').join('')+'</div>'+(last?'<p class="note">Latest review: '+esc(last.date)+' · '+esc(last.added)+' added · '+esc(last.updated)+' revised. '+esc(last.note)+'</p>':'')+'<p class="note">'+a.length+' matching entries in '+esc(DOMAINS[st.domain][0])+'. These are additions to the curated core catalog; adding to your tracker is optional.</p>'+(a.map(row).join('')||'<p>No matching resources. Try another domain or filter.</p>');
 }
 async function summary(when){
  const d=st.domain,out=$('#out'),byId=Object.fromEntries(data.items.map(i=>[i.id,i]));
@@ -136,30 +154,34 @@ function render(){chrome();results();save()}
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  const d=t.dataset;
- if(d.view){st.view=d.view;st.n=30;return render()}
+ if(d.view){st.view=d.view;st.n=30;st.q='';if(location.hash==='#research'&&d.view!=='research')history.replaceState(null,'',location.pathname+location.search);return render()}
  if(d.domain){st.domain=d.domain;st.topic='';st.n=30;return render()}
  if(t.id==='more'){st.n+=30;return results()}
  if(d.play){const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(d.play)}?autoplay=1`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='YouTube video';return t.replaceWith(f)}
  if(d.seek!==undefined){const v=$('video');v.currentTime=+d.seek;return v.play()}
- if(d.add)add(data.items.find(i=>i.id===d.add));
+ if(d.add){const i=data?.items?.find(i=>i.id===d.add)||research?.resources?.find(i=>i.id===d.add);if(i)add(i)}
 });
 let adding=null;
 function add(i){
  adding=i;$('#dtitle').textContent=i.title;
  $('#dtab').innerHTML=TABS[i.domain].map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');
+ if(i.tab&&TABS[i.domain].some(([k])=>k===i.tab))$('#dtab').value=i.tab;
  $('#dlg').returnValue='';$('#dlg').showModal();
 }
 $('#dlg').addEventListener('close',()=>{
  if($('#dlg').returnValue!=='yes'||!adding)return;
  const i=adding,docs=cacheOf(i.domain);
- const source=i.kind==='video'?'YouTube':i.kind==='rfc'?'RFC':i.kind==='blog'?'Blog':i.source.startsWith('IEEE')?'IEEE paper':'Article';
- docs['item_'+i.id]={id:i.id,tab:$('#dtab').value,type:i.kind==='video'?'watching':'reading',title:i.title,source,group:'',url:i.url,updatedAt:Date.now()};
+ if(docs['item_'+i.id]&&!docs['item_'+i.id].deleted){results();return;}
+ const isResearch=i.id.startsWith('research-'),isVideo=i.kind==='video'||i.kind==='Video / course';
+ const source=isResearch?(i.kind==='Book'?'Book':isVideo?'Video course':'Reference'):i.kind==='video'?'YouTube':i.kind==='rfc'?'RFC':i.kind==='blog'?'Blog':i.source.startsWith('IEEE')?'IEEE paper':'Article';
+ docs['item_'+i.id]={id:i.id,tab:$('#dtab').value,type:isVideo?'watching':'reading',title:i.title,source,group:isResearch?i.topic:'',url:i.url,...(isResearch?{priority:i.priority==='Core'?'Must':'Should',total:(isVideo?i.videos:i.pages)??null,done:0,status:'idle'}:{}),updatedAt:Date.now()};
  try{localStorage.setItem(DOMAINS[i.domain][1],JSON.stringify(docs));results()}catch(e){alert('This browser is not allowing saved data, so the item was not added.')}
 });
-document.addEventListener('change',e=>{if(e.target.id==='kind'||e.target.id==='topic'){st[e.target.id]=e.target.value;st.n=30;results();save()}});
+document.addEventListener('change',e=>{if(['kind','topic','researchKind','scope'].includes(e.target.id)){st[e.target.id]=e.target.value;st.n=30;results();save()}});
 document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;results()}});
 chrome();
-fetch('data/news.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{data=d;render()}).catch(()=>{$('#out').innerHTML='<p>The first collection has not finished yet. Reload this page in a few minutes.</p>'});
+fetch('intelligence/research-resources.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{research=d;if(st.view==='research')render()}).catch(()=>{researchError=true;if(st.view==='research')renderResearch()});
+fetch('data/news.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{data=d;render()}).catch(()=>{if(st.view!=='research')results()});
 </script>
 <script src="../hub/mentor.js?edition=1" defer></script></body>
 </html>
