@@ -50,7 +50,7 @@ dialog select{width:100%}
 table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--panel)}
 td,th{border:1px solid var(--line);padding:6px 9px;text-align:left}
 </style>
-</head>
+<link rel="manifest" href="../hub/manifest.webmanifest"><link rel="apple-touch-icon" href="../hub/icon-192.png"></head>
 <body>
 <header><b>Latest</b><span class="links"><a href="intelligence/" style="font-weight:700;color:#fff">Knowledge Intelligence</a><a href="../tasks/">Task planner</a><a href="../">Infrastructure tracker</a><a href="../security/">Security tracker</a><a href="../cloud/">Cloud tracker</a></span></header>
 <main>
@@ -161,6 +161,6 @@ document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;
 chrome();
 fetch('data/news.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{data=d;render()}).catch(()=>{$('#out').innerHTML='<p>The first collection has not finished yet. Reload this page in a few minutes.</p>'});
 </script>
-</body>
+<script src="../hub/mentor.js?edition=1" defer></script></body>
 </html>
 
