@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-28",
-  "updated": "2026-12-28T13:19+00:00",
+  "date": "2026-12-29",
+  "updated": "2026-12-29T04:34+00:00",
   "editorial_reviewed": "2026-12-27",
   "daily_ids": [
     "orlando-health-2026-12",
     "nexi-2026-12",
-    "supre-2026-12"
+    "candidate-2d65621e8c18"
   ],
   "followup_ids": [
     "nexi-2026-12"
@@ -556,7 +556,16 @@
           "title": "Blackboard Breach Triggers Global Learning Platform Outage"
         }
       ],
-      "related_reports": [],
+      "related_reports": [
+        {
+          "date": "2026-12-28",
+          "publisher": "BleepingComputer",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+          "finding": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments. [...]",
+          "title": "Blackboard confirms security breach behind global LMS outage"
+        }
+      ],
       "reviews": [],
       "next_check": "2027-01-04",
       "defense": {
@@ -568,6 +577,129 @@
         "response": "Coordinate with service and safety owners, preserve evidence, limit affected connections safely, use approved continuity procedures, validate clean recovery and restore according to service priority.",
         "question": "Which workflows must continue safely during technology outages, and when was recovery last exercised with business owners?",
         "kpi": "Critical-service monitoring coverage, time to acknowledge an alert, recovery objective fulfillment and tested restoration rate."
+      },
+      "latest_report": "2026-12-28"
+    },
+    {
+      "id": "candidate-2d65621e8c18",
+      "organization": "Lantern VPN",
+      "aliases": [
+        "Lantern VPN"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-29",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today.",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-29",
+          "publisher": "The Hacker News",
+          "type": "Feed report; not independently verified",
+          "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+          "finding": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today.",
+          "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-05",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-29"
+    },
+    {
+      "id": "candidate-becd3d51b51d",
+      "organization": "Citrix",
+      "aliases": [
+        "Citrix"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-29",
+      "last_reviewed": null,
+      "profile": "identity",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday.",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-29",
+          "publisher": "The Hacker News",
+          "type": "Feed report; not independently verified",
+          "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+          "finding": "An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday.",
+          "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-05",
+      "defense": {
+        "name": "Identity / unauthorized access",
+        "boundary": "Authentication, privileged access and cloud or application permissions",
+        "prevent": "Enforce phishing-resistant authentication where appropriate, least privilege, conditional access, access reviews, secrets management and tested account recovery.",
+        "signals": "Unexpected account or privilege changes, unusual authentication patterns, service accounts behaving outside their expected role or loss of log visibility.",
+        "telemetry": "Identity provider, privileged access management and cloud audit logs, endpoint and application audit records.",
+        "response": "Preserve identity evidence, revoke or restrict suspect access under policy, validate account ownership, review affected permissions and confirm recovery with service owners.",
+        "question": "Can the security team trace an administrative action to an accountable identity and promptly revoke inappropriate access?",
+        "kpi": "Privileged account monitoring coverage, alert triage time, time to revoke access, access review completion."
+      },
+      "latest_report": "2026-12-29"
+    },
+    {
+      "id": "candidate-9993dbad7f41",
+      "organization": "Mistral AI discloses",
+      "aliases": [
+        "Mistral AI discloses"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-28",
+      "last_reviewed": null,
+      "profile": "identity",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November. [...]",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-28",
+          "publisher": "BleepingComputer",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+          "finding": "Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November. [...]",
+          "title": "Mistral AI discloses breach, asks users to rotate credentials"
+        }
+      ],
+      "related_reports": [
+        {
+          "date": "2026-12-28",
+          "publisher": "SecurityWeek",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+          "finding": "An intruder accessed some Vibe sandboxes in early November, potentially exposing customer source code, files and session histories.",
+          "title": "Mistral AI Discloses Security Breach Affecting Vibe Users"
+        }
+      ],
+      "reviews": [],
+      "next_check": "2027-01-04",
+      "defense": {
+        "name": "Identity / unauthorized access",
+        "boundary": "Authentication, privileged access and cloud or application permissions",
+        "prevent": "Enforce phishing-resistant authentication where appropriate, least privilege, conditional access, access reviews, secrets management and tested account recovery.",
+        "signals": "Unexpected account or privilege changes, unusual authentication patterns, service accounts behaving outside their expected role or loss of log visibility.",
+        "telemetry": "Identity provider, privileged access management and cloud audit logs, endpoint and application audit records.",
+        "response": "Preserve identity evidence, revoke or restrict suspect access under policy, validate account ownership, review affected permissions and confirm recovery with service owners.",
+        "question": "Can the security team trace an administrative action to an accountable identity and promptly revoke inappropriate access?",
+        "kpi": "Privileged account monitoring coverage, alert triage time, time to revoke access, access review completion."
       },
       "latest_report": "2026-12-28"
     }

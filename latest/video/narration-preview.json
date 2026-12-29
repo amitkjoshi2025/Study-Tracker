@@ -1,26 +1,32 @@
 {
-  "profile": "kokoro-consultant-v3",
-  "voice": "Kokoro two-host-dialogue (af_heart) + Kokoro two-host-dialogue (am_michael)",
-  "seconds": 226.95,
-  "narration_profile": "kokoro-consultant-v3",
+  "profile": "kokoro-consultant-v4-fenrir",
+  "voice": "Kokoro two-host-dialogue (af_heart) + Kokoro two-host-dialogue (am_fenrir)",
+  "seconds": 197.86,
+  "narration_profile": "kokoro-consultant-v4-fenrir",
   "pronunciation_engine": "Kokoro tokenizer",
+  "preferred_hosts": {
+    "Host": "af_heart",
+    "Expert": "am_fenrir"
+  },
+  "curated_speech_forms": 1342,
+  "learned_initialisms": 8,
   "transcript": "Host: Imagine we are advising a manufacturing company with fifty sites. Some applications are in the data center and others are in AWS and Azure. The CIO says the network is slow and wants SD-WAN. Where would you begin?\nExpert: I would start by understanding the business problem, not by choosing an OEM. Which applications are critical to production? Are the users experiencing delay, packet loss, or simply peaks in demand? I would establish a baseline for latency, jitter, throughput, and availability. Then I would compare application paths and existing capacity, including the cost of disruption.\nHost: So moving to a new WAN architecture may not solve everything. What would you check in the network?\nExpert: Exactly. First, inspect routing and segmentation. BGP, OSPF, and VRFs may all be relevant. Check the MTU and TCP retransmissions. Verify DNS, DHCP, and TLS version 1.3 without assuming that they are the cause. A link advertised at 10 Gbps does not, by itself, establish application performance. We should test the paths and record the results.\nHost: What if the customer is also considering a modern data center fabric?\nExpert: We could evaluate VXLAN EVPN, segment routing, and network automation. But we need to be precise about the requirement. For a storage or AI workload, RDMA and RoCE version two might be useful, subject to the actual workload, switch capabilities and congestion design. A general office environment may need something much simpler. Interoperability and failure recovery need to be demonstrated.\nHost: And security? The customer asks about SASE, SSE, ZTNA, and SIEM. How do we put them in perspective?\nExpert: Start with the trust boundaries and application access. Evaluate identity, MFA, segmentation, and the operational response to alerts. Review relevant CVE and CVSS information using their original advisories. Do not promise protection merely because a product contains a particular feature. Explain the limits, then agree on a proof of concept with clear acceptance criteria.\nHost: How would you turn this into a credible proposal for the CFO and the IT leadership team?\nExpert: Use the RFP and discovery findings to make the requirements traceable. Compare the total cost of ownership, support model, and migration effort. Document the HLD, the bill of materials, the risk register, the SLA, and the rollback plan. Define RTO and RPO with the customer rather than imposing generic targets. Put the architectural decision and its limitations on one clear page.\nHost: What should we take into our next customer meeting?\nExpert: Ask better questions before offering better answers. A senior architect needs to connect evidence, business outcomes, and technical trade offs. Start with measurable requirements. Validate the design in a controlled lab. Show the alternatives and explain why you recommend one of them. That is the difference between listing product features and providing useful technical advice.",
   "audition_transcript": "The CIO asks whether SD-WAN will solve slow applications. I would not start with a product. I would first examine BGP and OSPF routing, TCP retransmissions, DNS, and the application path. Then we can compare VXLAN EVPN, SASE, and ZTNA where they fit the requirement. Demonstrate the SLA and proof of concept results, and discuss the total cost of ownership and risk with the CFO.",
   "auditions": [
     {
       "voice": "am_michael",
       "file": "audition-am_michael.mp3",
-      "seconds": 37.27
+      "seconds": 37.08
     },
     {
       "voice": "am_fenrir",
       "file": "audition-am_fenrir.mp3",
-      "seconds": 33.23
+      "seconds": 33.25
     },
     {
       "voice": "bm_george",
       "file": "audition-bm_george.mp3",
-      "seconds": 34.31
+      "seconds": 34.33
     }
   ],
   "source": "https://huggingface.co/hexgrad/Kokoro-82M"

@@ -6,415 +6,438 @@ Host: Welcome. How will we compare products and separate evidence from
 vendor claims?
 
 2
-00:00:04.631 --> 00:00:06.726
+00:00:04.631 --> 00:00:06.526
 Expert: Welcome to the OEM briefing.
 
 3
-00:00:06.726 --> 00:00:13.460
+00:00:06.526 --> 00:00:12.617
 Expert: We will compare product capabilities, documented restrictions and
 commercial implications.
 
 4
-00:00:13.460 --> 00:00:20.418
+00:00:12.617 --> 00:00:18.911
 Expert: This is a rotating review of the existing source library, not five
 new product announcements.
 
 5
-00:00:20.418 --> 00:00:24.459
+00:00:18.911 --> 00:00:22.566
 Expert: A restriction belongs to the cited release or feature.
 
 6
-00:00:24.459 --> 00:00:28.372
+00:00:22.566 --> 00:00:25.733
 Expert: A vendor case is not an independent benchmark.
 
 7
-00:00:28.372 --> 00:00:30.883
-Host: Let’s turn to Cisco Catalyst 9300.
+00:00:25.733 --> 00:00:28.633
+Host: Let’s turn to Fortinet FortiGate / FortiOS.
 
 8
-00:00:30.883 --> 00:00:36.864
+00:00:28.633 --> 00:00:34.097
 Host: Where could this product fit, and what would you validate before
 recommending it?
 
 9
-00:00:36.864 --> 00:00:38.681
-Expert: Cisco Catalyst 9300.
+00:00:34.097 --> 00:00:41.911
+Expert: Fortinet FortiGate / FortiOS. Integrated firewall, security
+inspection and FortiGuard services.
 
 10
-00:00:38.681 --> 00:00:48.310
-Expert: Enterprise campus access switching with stacking; software feature
-availability is release/model specific.
+00:00:41.911 --> 00:00:48.079
+Expert: Advantage: Consolidated network security and security subscription
+options.
 
 11
-00:00:48.310 --> 00:00:55.668
-Expert: Advantage: Stacking and common IOS XE operations can help campus
-standardization.
+00:00:48.079 --> 00:00:57.240
+Expert: Now, pay attention to the documented limitation for FortiOS 7.6.7:
+OEM 7.6.7 release notes report that
 
 12
-00:00:55.668 --> 00:01:07.064
-Expert: Now, pay attention to the documented limitation for IOS XE 17.18.x:
-C9300-24UB, C9300-24UXB and C9300-48UB
+00:00:57.240 --> 00:01:06.579
+Expert: upgrading from 7.6.6 may lose certain global configuration settings;
+verify exact affected paths/current
 
 13
-00:01:07.064 --> 00:01:15.664
-Expert: stack only with each other; automatic new-member upgrade requires
-install mode..
+00:01:06.579 --> 00:01:07.208
+Expert: fixes..
 
 14
-00:01:15.664 --> 00:01:27.275
-Expert: Here is the implementation tradeoff: Mixed hardware refresh and
-software compatibility can complicate staged
+00:01:07.208 --> 00:01:14.778
+Expert: Here is the implementation tradeoff: Sizing must reflect inspected
+traffic, concurrent sessions, logging,
 
 15
-00:01:27.275 --> 00:01:28.027
-Expert: change.
+00:01:14.778 --> 00:01:16.148
+Expert: feature mix and HA.
 
 16
-00:01:28.027 --> 00:01:32.850
+00:01:16.148 --> 00:01:20.971
 Host: Let’s make that practical. What should we consider before taking this
 to a customer?
 
 17
-00:01:32.850 --> 00:01:40.981
-Expert: On the commercial side, consider this: Confirm network feature
-license, subscription entitlement, optics,
+00:01:20.971 --> 00:01:27.886
+Expert: On the commercial side, consider this: FortiGuard subscription
+bundles, hardware and support; quote exact
 
 18
-00:01:40.981 --> 00:01:46.014
-Expert: stack cables, power supplies, support and renewal with SKU quote.
+00:01:27.886 --> 00:01:32.627
+Expert: appliance, subscriptions, central management/log retention and
+renewals.
 
 19
-00:01:46.014 --> 00:01:53.137
-Expert: For customer fit, consider this: Campus networks in healthcare,
-manufacturing and education.
+00:01:32.627 --> 00:01:38.949
+Expert: For customer fit, consider this: Branch through large distributed
+enterprise; assess complexity.
 
 20
-00:01:53.137 --> 00:01:57.184
-Expert: No reviewed customer experience in this chapter.
+00:01:38.949 --> 00:01:47.884
+Expert: Published experience: Fortinet staff described partial interface
+configuration loss after reboot in some
 
 21
-00:01:57.184 --> 00:02:04.939
-Expert: Validate: Test actual stack models, PoE load, redundancy, upgrade
-rollback and segmentation.
+00:01:47.884 --> 00:01:55.529
+Expert: managed deployments, fixed in 7.6.7 and 8.0.0. Separate issue from
+the 7.6.7 known issue.
 
 22
-00:02:04.939 --> 00:02:08.780
-Host: What advantages and limitations should a customer compare?
+00:01:55.529 --> 00:02:02.720
+Expert: Validate: Back up and compare configurations, test major version
+upgrade, HA failover, feature-enabled
 
 23
-00:02:08.780 --> 00:02:16.733
-Expert: Cisco Identity Services Engine (ISE). Central network access policy
-and identity services.
+00:02:02.720 --> 00:02:04.411
+Expert: throughput and rollback.
 
 24
-00:02:16.733 --> 00:02:22.919
-Expert: Advantage: Consistent access policies across supported
-infrastructure.
+00:02:04.411 --> 00:02:08.253
+Host: What advantages and limitations should a customer compare?
 
 25
-00:02:22.919 --> 00:02:32.462
-Expert: Now, pay attention to the documented limitation for ISE 3.4: Legacy
-IPsec ESR is unsupported in 3.4; migrate
+00:02:08.253 --> 00:02:18.423
+Expert: Palo Alto Networks NGFW / PAN-OS. Application-aware NGFW with
+optional cloud-delivered security subscriptions.
 
 26
-00:02:32.462 --> 00:02:35.290
-Expert: legacy tunnels before upgrading.
+00:02:18.423 --> 00:02:25.542
+Expert: Advantage: Granular application/security policy and optional threat
+services.
 
 27
-00:02:35.290 --> 00:02:41.806
-Expert: Transport Gateway smart-licensing configuration requires change
-before upgrade..
+00:02:25.542 --> 00:02:35.672
+Expert: Now, pay attention to the documented limitation for PAN-OS 12.1.5+
+PA-7500 / 12.1.7+ PA-5500: Specified
 
 28
-00:02:41.806 --> 00:02:50.603
-Expert: Here is the implementation tradeoff: Certificate lifecycle, endpoint
-profiling, legacy devices and non-Cisco
+00:02:35.672 --> 00:02:45.803
+Expert: PA-7500/PA-5500 versions cannot simultaneously operate in FIPS-CC
+and active/passive HA; OEM identifies
 
 29
-00:02:50.603 --> 00:02:53.942
-Expert: interoperability increase rollout effort.
+00:02:45.803 --> 00:02:49.343
+Expert: alternatives for both requirements..
 
 30
-00:02:53.942 --> 00:02:58.765
-Host: Let’s make that practical. What should we consider before taking this
-to a customer?
+00:02:49.343 --> 00:02:57.694
+Expert: Here is the implementation tradeoff: Compliance and HA requirements
+may constrain SKU choice; inspection and
 
 31
-00:02:58.765 --> 00:03:07.482
-Expert: On the commercial side, consider this: Confirm endpoint count and
-license tier; include PSN sizing, support,
+00:02:57.694 --> 00:03:00.169
+Expert: policy migration require sizing.
 
 32
-00:03:07.482 --> 00:03:11.356
-Expert: certificate infrastructure and migration effort.
-
-33
-00:03:11.356 --> 00:03:18.458
-Expert: For customer fit, consider this: BFSI, campuses, regulated or
-multi-vendor environments.
-
-34
-00:03:18.458 --> 00:03:22.332
-Expert: No reviewed customer experience in this chapter.
-
-35
-00:03:22.332 --> 00:03:34.800
-Expert: Validate: Validate RADIUS/TACACS interoperability, guest/BYOD,
-non-802.1X devices, HA and staged enforcement.
-
-36
-00:03:34.800 --> 00:03:38.535
-Host: What evidence would help you distinguish a good fit from a poor one?
-
-37
-00:03:38.535 --> 00:03:42.414
-Expert: RUCKUS Networks SmartZone / virtual SmartZone.
-
-38
-00:03:42.414 --> 00:03:48.822
-Expert: Centralized controller-based AP management with physical/virtual
-deployment.
-
-39
-00:03:48.822 --> 00:03:55.483
-Expert: Advantage: Central management and deployment options for dense
-campus wireless.
-
-40
-00:03:55.483 --> 00:04:06.051
-Expert: Now, pay attention to the documented limitation for SmartZone 7.3.0
-upgrade guide: vSZ originally installed
-
-41
-00:04:06.051 --> 00:04:14.644
-Expert: before 5.2.1 cannot upgrade directly from 7.2 to 7.3 because of root
-filesystem sizing.
-
-42
-00:04:14.644 --> 00:04:21.854
-Expert: SZ300 is unsupported from 7.2.0. Verify controller and AP
-compatibility..
-
-43
-00:04:21.854 --> 00:04:30.362
-Expert: Here is the implementation tradeoff: Controller topology, AP
-compatibility, roaming and upgrade windows must
-
-44
-00:04:30.362 --> 00:04:31.229
-Expert: be planned.
-
-45
-00:04:31.229 --> 00:04:36.052
+00:03:00.169 --> 00:03:04.991
 Host: Let’s make that practical. What should we consider before taking this
 to a customer?
 
+33
+00:03:04.991 --> 00:03:12.439
+Expert: On the commercial side, consider this: Threat prevention, URL
+filtering, WildFire and other services depend on
+
+34
+00:03:12.439 --> 00:03:16.299
+Expert: activated subscriptions. Validate bundle/SKU and renewal.
+
+35
+00:03:16.299 --> 00:03:22.257
+Expert: For customer fit, consider this: Regulated industries and large
+security transformation.
+
+36
+00:03:22.257 --> 00:03:25.507
+Expert: No reviewed customer experience in this chapter.
+
+37
+00:03:25.507 --> 00:03:34.040
+Expert: Validate: Verify cryptography/compliance requirements, HA, migration
+policy parity and inspection performance.
+
+38
+00:03:34.040 --> 00:03:37.775
+Host: What evidence would help you distinguish a good fit from a poor one?
+
+39
+00:03:37.775 --> 00:03:40.761
+Expert: Zscaler Zscaler Internet Access (ZIA).
+
+40
+00:03:40.761 --> 00:03:46.969
+Expert: Cloud security service edge supporting internet access security and
+inspection.
+
+41
+00:03:46.969 --> 00:03:52.078
+Expert: Advantage: Central policy for distributed users and cloud access.
+
+42
+00:03:52.078 --> 00:03:59.777
+Expert: Now, pay attention to the documented limitation for SSL inspection
+deployment guide: Certificate-pinned
+
+43
+00:03:59.777 --> 00:04:07.252
+Expert: applications can fail TLS inspection and may need carefully scoped
+policy exemptions; OS/application
+
+44
+00:04:07.252 --> 00:04:09.943
+Expert: certificate trust behavior differs..
+
+45
+00:04:09.943 --> 00:04:18.274
+Expert: Here is the implementation tradeoff: Exemptions may reduce
+inspection visibility; user experience depends on
+
 46
-00:04:36.052 --> 00:04:45.419
-Expert: On the commercial side, consider this: Controller RTU + AP capacity
-licenses; active support coverage required
+00:04:18.274 --> 00:04:20.896
+Expert: routing, TLS and service location.
 
 47
-00:04:45.419 --> 00:04:51.806
-Expert: for all allocated licenses to remain compliant and receive
-support/patches.
+00:04:20.896 --> 00:04:25.719
+Host: Let’s make that practical. What should we consider before taking this
+to a customer?
 
 48
-00:04:51.806 --> 00:04:58.959
-Expert: For customer fit, consider this: Hospitals, education, hospitality
-and large campus.
+00:04:25.719 --> 00:04:32.557
+Expert: On the commercial side, consider this: Quote edition, user count,
+optional capabilities and non-user-based
 
 49
-00:04:58.959 --> 00:05:08.012
-Expert: Published experience: RUCKUS case reports ICX switching with an 80
-Gb backbone between core/distribution for
+00:04:32.557 --> 00:04:37.138
+Expert: charges where applicable; government datasheet is not commercial
+quote.
 
 50
-00:05:08.012 --> 00:05:16.227
-Expert: two buildings and improved wireless coverage/capacity;
-vendor-reported, not independent benchmark.
+00:04:37.138 --> 00:04:43.073
+Expert: For customer fit, consider this: Distributed workforce and internet
+security transformation.
 
 51
-00:05:16.227 --> 00:05:26.621
-Expert: Validate: Survey RF density, roaming/voice, AP admission, controller
-outage in bridged vs tunnel mode, upgrade
+00:04:43.073 --> 00:04:46.612
+Expert: No reviewed customer experience in this chapter.
 
 52
-00:05:26.621 --> 00:05:27.944
-Expert: compatibility.
+00:04:46.612 --> 00:04:54.429
+Expert: Validate: Test critical thick clients, pinning, TLS inspection
+coverage, latency and exception governance.
 
 53
-00:05:27.944 --> 00:05:31.568
-Host: Let’s turn to HPE Networking Aruba Central on-premises.
+00:04:54.429 --> 00:04:57.056
+Host: Let’s turn to Microsoft Microsoft Sentinel.
 
 54
-00:05:31.568 --> 00:05:36.906
+00:04:57.056 --> 00:05:02.004
 Host: Where could this product fit, and what would you validate before
 recommending it?
 
 55
-00:05:36.906 --> 00:05:45.992
-Expert: HPE Networking Aruba Central on-premises. Management of supported
-Aruba APs, switches and controllers.
+00:05:02.004 --> 00:05:04.108
+Expert: Microsoft Microsoft Sentinel.
 
 56
-00:05:45.992 --> 00:05:52.228
-Expert: Advantage: Unified visibility and on-premises management where
-needed.
+00:05:04.108 --> 00:05:11.656
+Expert: Cloud-native SIEM; collects multi-environment telemetry, detection,
+hunting, investigation, response and
 
 57
-00:05:52.228 --> 00:06:03.644
-Expert: Now, pay attention to the documented limitation for 2.5.4.3
-on-premises guide: Single-node limit is topology
+00:05:11.656 --> 00:05:12.454
+Expert: automation.
 
 58
-00:06:03.644 --> 00:06:12.312
-Expert: dependent: 2,000 APs or 1,000 switches; mixed limit is 1,600 APs and
-400 switches.
+00:05:12.454 --> 00:05:20.292
+Expert: Advantage: Cloud-native multi-source detection and investigation;
+attractive with existing Microsoft estate.
 
 59
-00:06:12.312 --> 00:06:18.338
-Expert: Applies to specified on-prem release, not cloud Central..
+00:05:20.292 --> 00:05:28.474
+Expert: Now, pay attention to the documented limitation for Published
+service limits (reviewed Dec 2026): Default
 
 60
-00:06:18.338 --> 00:06:26.193
-Expert: Here is the implementation tradeoff: Management cluster sizing,
-platform compatibility and feature parity
+00:05:28.474 --> 00:05:36.421
+Expert: scheduled analytics rule limit is 512 enabled / 1,024 total;
+dedicated clusters have different limits.
 
 61
-00:06:26.193 --> 00:06:27.989
-Expert: across deployment modes.
+00:05:36.421 --> 00:05:40.395
+Expert: Incident list API returns up to 1,000 per request..
 
 62
-00:06:27.989 --> 00:06:32.811
-Host: Let’s make that practical. What should we consider before taking this
-to a customer?
+00:05:40.395 --> 00:05:48.379
+Expert: Here is the implementation tradeoff: Ingestion, analytics and
+retention economics vary with telemetry and use
 
 63
-00:06:32.811 --> 00:06:41.565
-Expert: On the commercial side, consider this: Device/model-specific
-Foundation/Advanced license entitlements: check
+00:05:48.379 --> 00:05:48.746
+Expert: case.
 
 64
-00:06:41.565 --> 00:06:47.969
-Expert: applicable licensing guide for chosen deployment, not assume cloud
-tiers apply.
-
-65
-00:06:47.969 --> 00:06:54.940
-Expert: For customer fit, consider this: Campus, healthcare, education and
-regulated networks.
-
-66
-00:06:54.940 --> 00:06:58.769
-Expert: No reviewed customer experience in this chapter.
-
-67
-00:06:58.769 --> 00:07:06.666
-Expert: Validate: Validate nodes, capacity, supported device versions,
-upgrade orchestration, retention and
-
-68
-00:07:06.666 --> 00:07:07.543
-Expert: operations.
-
-69
-00:07:07.543 --> 00:07:11.385
-Host: What advantages and limitations should a customer compare?
-
-70
-00:07:11.385 --> 00:07:14.516
-Expert: HPE / Juniper Mist Wired Assurance.
-
-71
-00:07:14.516 --> 00:07:23.642
-Expert: Cloud-managed switching operations and service-level experience
-telemetry; update adds selected AOS-CX
-
-72
-00:07:23.642 --> 00:07:30.263
-Expert: devices. Advantage: Central experience monitoring and assurance
-workflows.
-
-73
-00:07:30.263 --> 00:07:39.794
-Expert: Now, pay attention to the documented limitation for September 9,
-2026 update: Selected AOS-CX models support
-
-74
-00:07:39.794 --> 00:07:48.443
-Expert: only a subset of Mist features in this release; Marvis Actions
-access requires active Wired Marvis
-
-75
-00:07:48.443 --> 00:07:49.679
-Expert: subscription..
-
-76
-00:07:49.679 --> 00:07:57.645
-Expert: Here is the implementation tradeoff: Mixed-vendor feature parity and
-cloud reachability need validation.
-
-77
-00:07:57.645 --> 00:08:02.468
+00:05:48.746 --> 00:05:53.568
 Host: Let’s make that practical. What should we consider before taking this
 to a customer?
 
-78
-00:08:02.468 --> 00:08:10.153
-Expert: On the commercial side, consider this: Check Wired Assurance/Marvis
-entitlements, supported device
+65
+00:05:53.568 --> 00:06:00.365
+Expert: On the commercial side, consider this: Pay-as-you-go / commitment
+tier; model analytics vs data lake,
 
-79
-00:08:10.153 --> 00:08:14.545
-Expert: subscriptions, hardware/support and migration quotation.
+66
+00:06:00.365 --> 00:06:04.268
+Expert: retention, auxiliary services and region-specific charges.
 
-80
-00:08:14.545 --> 00:08:21.368
-Expert: For customer fit, consider this: Multi-site enterprise campus and
-mixed-vendor network.
+67
+00:06:04.268 --> 00:06:11.334
+Expert: For customer fit, consider this: Evaluate when Microsoft identity,
+security or Azure services are already
 
-81
-00:08:21.368 --> 00:08:25.132
+68
+00:06:11.334 --> 00:06:13.891
+Expert: prominent; test non-Microsoft sources.
+
+69
+00:06:13.891 --> 00:06:17.429
 Expert: No reviewed customer experience in this chapter.
 
+70
+00:06:17.429 --> 00:06:24.873
+Expert: Validate: Connector support, data residency, retention, ingestion
+costs, detection coverage, response
+
+71
+00:06:24.873 --> 00:06:26.790
+Expert: permissions and licensing.
+
+72
+00:06:26.790 --> 00:06:30.631
+Host: What advantages and limitations should a customer compare?
+
+73
+00:06:30.631 --> 00:06:33.756
+Expert: Cisco / Splunk Splunk Enterprise Security.
+
+74
+00:06:33.756 --> 00:06:39.709
+Expert: SIEM with investigation and detection workflows; capabilities depend
+on edition.
+
+75
+00:06:39.709 --> 00:06:46.332
+Expert: Advantage: Flexible search and varied data sources; established
+custom analytics options.
+
+76
+00:06:46.332 --> 00:06:54.547
+Expert: Now, pay attention to the documented limitation for ES 8.3
+limitations; 8.x: ES 8.x search head clustering is
+
+77
+00:06:54.547 --> 00:07:02.837
+Expert: Linux-only; investigation data from ES 7.3.2 or earlier does not
+migrate to new investigations; listed SLA and
+
+78
+00:07:02.837 --> 00:07:06.455
+Expert: role-based incident type filtering limitations..
+
+79
+00:07:06.455 --> 00:07:13.737
+Expert: Here is the implementation tradeoff: Data normalization, skill
+requirements, migration and retention can
+
+80
+00:07:13.737 --> 00:07:15.277
+Expert: increase project cost.
+
+81
+00:07:15.277 --> 00:07:20.100
+Host: Let’s make that practical. What should we consider before taking this
+to a customer?
+
 82
-00:08:25.132 --> 00:08:33.623
-Expert: Validate: Build model-by-feature matrix, measure experience
-telemetry coverage and controller/cloud loss
+00:07:20.100 --> 00:07:27.362
+Expert: On the commercial side, consider this: Base Splunk Enterprise/Cloud
+plus ES premium app, indexing volume or
 
 83
-00:08:33.623 --> 00:08:34.357
-Expert: behavior.
+00:07:27.362 --> 00:07:30.551
+Expert: vCPU license; obtain workload-specific pricing.
 
 84
-00:08:34.357 --> 00:08:38.796
+00:07:30.551 --> 00:07:37.678
+Expert: For customer fit, consider this: Evaluate where varied on-premises
+and cloud log sources, existing Splunk
+
+85
+00:07:37.678 --> 00:07:39.985
+Expert: skills or custom analytics matter.
+
+86
+00:07:39.985 --> 00:07:47.044
+Expert: Published experience: Splunk office hours describe functional
+changes, heavily qualified restore support and
+
+87
+00:07:47.044 --> 00:07:50.834
+Expert: validation requirements; not independent customer failure.
+
+88
+00:07:50.834 --> 00:07:57.632
+Expert: Validate: Edition features, ingestion or workload pricing, data
+onboarding effort, retention, deployment
+
+89
+00:07:57.632 --> 00:07:59.723
+Expert: operations and analyst workflow.
+
+90
+00:07:59.723 --> 00:08:04.162
 Host: Before we finish, what should I take into my next customer
 conversation?
 
-85
-00:08:38.796 --> 00:08:43.505
+91
+00:08:04.162 --> 00:08:08.153
 Expert: Compare equivalent products using the same business use cases.
 
-86
-00:08:43.505 --> 00:08:51.783
+92
+00:08:08.153 --> 00:08:15.171
 Expert: Verify throughput with required features enabled, supported
 topology, high availability behavior, operational
 
-87
-00:08:51.783 --> 00:08:55.960
+93
+00:08:15.171 --> 00:08:18.712
 Expert: integrations, release lifecycle and migration rollback.
 
-88
-00:08:55.960 --> 00:09:01.504
+94
+00:08:18.712 --> 00:08:23.412
 Expert: Obtain a current commercial quote and validate all licensing
 assumptions.
 
-89
-00:09:01.504 --> 00:09:08.950
+95
+00:08:23.412 --> 00:08:30.036
 Expert: A strong architect can explain where a product fits, where it does
 not, and what evidence would change the
 
-90
-00:09:08.950 --> 00:09:10.004
+96
+00:08:30.036 --> 00:08:30.974
 Expert: recommendation.
