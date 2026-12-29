@@ -15,6 +15,7 @@ with tempfile.TemporaryDirectory() as tmp:
     const item=(title,excerpt,id)=>({title,excerpt,id,url:'https://example.org/'+id,source:'Test source',date:'2026-12-29'});
     daily={date:'2026-12-29',market:[item('Market example','Actual market excerpt.','market')],cases:[item('Customer example','Actual customer excerpt.','case')],technology:[item('Technology example','Actual technology excerpt.','tech')]};document.querySelector('main').innerHTML=dailyHome();
     </script><script src="../../hub/mentor.js" defer></script></body></html>""")
+    (intel/'presales.html').write_text("""<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main><article><h3>RFx reseller opportunity</h3><div class="meta">Test customer</div><p>Actual RFx requirements.</p><div class="links"><a href="https://example.org/rfx">Official notice</a></div></article></main><script src="../../hub/mentor.js?edition=resize-2" defer></script></body></html>""")
     data=root/'latest/data';data.mkdir(parents=True)
     (data/'daily.json').write_text(json.dumps({'updated':'test edition','market':[{'title':'BGP deployment','excerpt':'BGP exchanges routing reachability.','url':'https://example.org/bgp'}]}))
     handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=tmp)
@@ -68,6 +69,22 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert excerpt in page.get_by_role('textbox',name='Context to explain').input_value()
                 page.get_by_role('button',name='Close mentor').click()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.goto(f'http://127.0.0.1:{server.server_port}/Study-Tracker/latest/intelligence/presales.html')
+            page.locator('.links').get_by_role('button',name='Ask mentor',exact=True).click()
+            size=page.get_by_role('combobox',name='Mentor window size')
+            assert 'Actual RFx requirements.' in page.get_by_role('textbox',name='Context to explain').input_value()
+            size.select_option('maximized')
+            assert page.get_by_role('dialog').evaluate('(e)=>e.getBoundingClientRect().width')>=width-18
+            size.select_option('compact')
+            if width>640:
+                grip=page.get_by_role('button',name='Resize mentor window with arrow keys')
+                w=page.get_by_role('dialog').evaluate('(e)=>e.getBoundingClientRect().width')
+                grip.press('ArrowRight')
+                assert size.input_value()=='custom'
+                assert page.get_by_role('dialog').evaluate('(e)=>e.getBoundingClientRect().width')>w
+                page.reload()
+                page.locator('.links').get_by_role('button',name='Ask mentor',exact=True).click()
+                assert page.get_by_role('combobox',name='Mentor window size').input_value()=='custom'
             page.close()
         browser.close()
     server.shutdown()

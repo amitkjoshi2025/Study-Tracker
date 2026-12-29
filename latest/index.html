@@ -161,6 +161,6 @@ document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;
 chrome();
 fetch('data/news.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{data=d;render()}).catch(()=>{$('#out').innerHTML='<p>The first collection has not finished yet. Reload this page in a few minutes.</p>'});
 </script>
-<script src="../hub/mentor.js?edition=1" defer></script></body>
+<script src="../hub/mentor.js?edition=resize-2" defer></script></body>
 </html>
 
