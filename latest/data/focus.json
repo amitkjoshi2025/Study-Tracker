@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T04:34+00:00",
+  "updated": "2026-12-29T08:30+00:00",
   "focus": [
     {
       "title": "Infrastructure architecture: Three of the best: RPKI",
@@ -50,20 +50,20 @@
     }
   ],
   "topic_counts": {
-    "Vulnerabilities": 74,
+    "Vulnerabilities": 76,
     "Firewall & Network Security": 9,
     "SIEM, XDR & Hunting": 8,
     "Threat Intelligence": 37,
-    "Identity": 22,
+    "Identity": 23,
     "FinOps": 27,
     "Market & Presales": 18,
     "Data Center": 9,
-    "Automation": 6,
+    "Automation": 7,
     "AWS": 52,
-    "AI & Emerging Tech": 157,
+    "AI Security": 57,
+    "Ransomware & Malware": 22,
+    "AI & Emerging Tech": 158,
     "GRC & Compliance": 22,
-    "AI Security": 56,
-    "Ransomware & Malware": 21,
     "Cryptography": 31,
     "Cloud Security": 33,
     "Azure": 20,

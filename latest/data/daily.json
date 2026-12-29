@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T04:34+00:00",
+  "updated": "2026-12-29T08:30+00:00",
   "date": "2026-12-29",
   "market": [
     {
@@ -53,18 +53,20 @@
       "seen": "2026-12-29"
     },
     {
-      "id": "n549f467ac05a",
-      "url": "https://thenewstack.io/claude-generated-ci-checks/",
-      "title": "Claude Code’s creator asked AI to prevent 90% of past bugs. It got to 40% overnight.",
-      "source": "The New Stack",
+      "id": "n2009505fb5e4",
+      "url": "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "title": "Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation",
+      "source": "InfoQ",
       "kind": "market",
       "domain": "ent",
-      "date": "2026-12-28",
-      "excerpt": "Claude Code creator Boris Cherny prompted Claude to review a project’s entire bug history and to write CI checks that",
+      "date": "2026-12-29",
+      "excerpt": "Lightpanda 1.0, a headless browser engine written in Zig, ends two years of beta. It runs JavaScript against an in-memory DOM and works with Puppeteer, Playwright and Selenium.",
       "topics": [
-        "AI & Emerging Tech"
+        "AI & Emerging Tech",
+        "Automation"
       ],
       "related_domains": [
+        "sec",
         "cld"
       ],
       "seen": "2026-12-29"
@@ -632,6 +634,36 @@
         "seen": "2026-12-29"
       },
       {
+        "id": "n524da6f3b0aa",
+        "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+        "title": "Citrix discloses breach, urges customers to rotate credentials",
+        "source": "BleepingComputer",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2026-12-29",
+        "excerpt": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys. [...]",
+        "topics": [],
+        "related_domains": [],
+        "seen": "2026-12-29"
+      },
+      {
+        "id": "n4d9908f3ea52",
+        "url": "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/",
+        "title": "Industrial Automation Giant Phoenix Contact Hit by Cyberattack",
+        "source": "SecurityWeek",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2026-12-29",
+        "excerpt": "The German company has taken IT systems offline after hackers stole data in what appears to be preparation for a ransomware attack.",
+        "topics": [
+          "Ransomware & Malware"
+        ],
+        "related_domains": [
+          "ent"
+        ],
+        "seen": "2026-12-29"
+      },
+      {
         "id": "n538006770148",
         "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
         "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
@@ -662,21 +694,6 @@
         "seen": "2026-12-29"
       },
       {
-        "id": "n4d67993bdc1e",
-        "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
-        "title": "Blackboard confirms security breach behind global LMS outage",
-        "source": "BleepingComputer",
-        "kind": "news",
-        "domain": "sec",
-        "date": "2026-12-28",
-        "excerpt": "Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments. [...]",
-        "topics": [],
-        "related_domains": [
-          "cld"
-        ],
-        "seen": "2026-12-29"
-      },
-      {
         "id": "ndb3f02326516",
         "url": "https://www.theregister.com/security/2026/12/28/starlink-praised-for-quick-patch-of-rce-vuln-in-dishy-terminal/5318495",
         "title": "Starlink praised for quick patch of RCE vuln in Dishy terminal",
@@ -688,19 +705,6 @@
         "topics": [
           "Vulnerabilities"
         ],
-        "related_domains": [],
-        "seen": "2026-12-29"
-      },
-      {
-        "id": "n21c9f39503be",
-        "url": "https://www.darkreading.com/cyber-risk/tour-of-hacktivism-united-states",
-        "title": "A Tour of Hacktivism in the United States",
-        "source": "Dark Reading",
-        "kind": "news",
-        "domain": "sec",
-        "date": "2026-12-28",
-        "excerpt": "Dark Reading Confidential Episode 24: Threat landscape experts offer an overview of hacktivism in the US, including what is and isn't hacktivism, and who needs to care about it.",
-        "topics": [],
         "related_domains": [],
         "seen": "2026-12-29"
       }
@@ -729,11 +733,11 @@
       "source": "CISA Exploited Vulnerabilities",
       "ok": true,
       "count": 15,
-      "new_count": 3,
+      "new_count": 0,
       "error": null,
       "method": "Primary CISA catalog",
-      "checked": "2026-12-29T04:34+00:00",
-      "last_success": "2026-12-29T04:34+00:00",
+      "checked": "2026-12-29T08:30+00:00",
+      "last_success": "2026-12-29T08:30+00:00",
       "cached_count": 54,
       "latest_cached": "2026-12-28",
       "state": "fresh",

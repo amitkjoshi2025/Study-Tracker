@@ -140,15 +140,6 @@
       ]
     }
   },
-  "new": [
-    "AMT",
-    "CSA",
-    "DOJ",
-    "ESG",
-    "FTC",
-    "IIS",
-    "ORF",
-    "PSWG"
-  ],
+  "new": [],
   "note": "Automatically learned letter readings only. Source expansions are evidence, not validated definitions or phonetic training."
 }

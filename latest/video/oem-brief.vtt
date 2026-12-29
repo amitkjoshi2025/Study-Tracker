@@ -113,331 +113,331 @@ Expert: throughput and rollback.
 Host: What advantages and limitations should a customer compare?
 
 25
-00:02:08.253 --> 00:02:18.423
+00:02:08.253 --> 00:02:18.410
 Expert: Palo Alto Networks NGFW / PAN-OS. Application-aware NGFW with
 optional cloud-delivered security subscriptions.
 
 26
-00:02:18.423 --> 00:02:25.542
+00:02:18.410 --> 00:02:25.521
 Expert: Advantage: Granular application/security policy and optional threat
 services.
 
 27
-00:02:25.542 --> 00:02:35.672
+00:02:25.521 --> 00:02:35.647
 Expert: Now, pay attention to the documented limitation for PAN-OS 12.1.5+
 PA-7500 / 12.1.7+ PA-5500: Specified
 
 28
-00:02:35.672 --> 00:02:45.803
+00:02:35.647 --> 00:02:45.773
 Expert: PA-7500/PA-5500 versions cannot simultaneously operate in FIPS-CC
 and active/passive HA; OEM identifies
 
 29
-00:02:45.803 --> 00:02:49.343
+00:02:45.773 --> 00:02:49.312
 Expert: alternatives for both requirements..
 
 30
-00:02:49.343 --> 00:02:57.694
+00:02:49.312 --> 00:02:57.663
 Expert: Here is the implementation tradeoff: Compliance and HA requirements
 may constrain SKU choice; inspection and
 
 31
-00:02:57.694 --> 00:03:00.169
+00:02:57.663 --> 00:03:00.137
 Expert: policy migration require sizing.
 
 32
-00:03:00.169 --> 00:03:04.991
+00:03:00.137 --> 00:03:04.960
 Host: Let’s make that practical. What should we consider before taking this
 to a customer?
 
 33
-00:03:04.991 --> 00:03:12.439
+00:03:04.960 --> 00:03:12.408
 Expert: On the commercial side, consider this: Threat prevention, URL
 filtering, WildFire and other services depend on
 
 34
-00:03:12.439 --> 00:03:16.299
+00:03:12.408 --> 00:03:16.267
 Expert: activated subscriptions. Validate bundle/SKU and renewal.
 
 35
-00:03:16.299 --> 00:03:22.257
+00:03:16.267 --> 00:03:22.226
 Expert: For customer fit, consider this: Regulated industries and large
 security transformation.
 
 36
-00:03:22.257 --> 00:03:25.507
+00:03:22.226 --> 00:03:25.475
 Expert: No reviewed customer experience in this chapter.
 
 37
-00:03:25.507 --> 00:03:34.040
+00:03:25.475 --> 00:03:34.009
 Expert: Validate: Verify cryptography/compliance requirements, HA, migration
 policy parity and inspection performance.
 
 38
-00:03:34.040 --> 00:03:37.775
+00:03:34.009 --> 00:03:37.743
 Host: What evidence would help you distinguish a good fit from a poor one?
 
 39
-00:03:37.775 --> 00:03:40.761
+00:03:37.743 --> 00:03:40.730
 Expert: Zscaler Zscaler Internet Access (ZIA).
 
 40
-00:03:40.761 --> 00:03:46.969
+00:03:40.730 --> 00:03:46.938
 Expert: Cloud security service edge supporting internet access security and
 inspection.
 
 41
-00:03:46.969 --> 00:03:52.078
+00:03:46.938 --> 00:03:52.046
 Expert: Advantage: Central policy for distributed users and cloud access.
 
 42
-00:03:52.078 --> 00:03:59.777
+00:03:52.046 --> 00:03:59.745
 Expert: Now, pay attention to the documented limitation for SSL inspection
 deployment guide: Certificate-pinned
 
 43
-00:03:59.777 --> 00:04:07.252
+00:03:59.745 --> 00:04:07.220
 Expert: applications can fail TLS inspection and may need carefully scoped
 policy exemptions; OS/application
 
 44
-00:04:07.252 --> 00:04:09.943
+00:04:07.220 --> 00:04:09.911
 Expert: certificate trust behavior differs..
 
 45
-00:04:09.943 --> 00:04:18.274
+00:04:09.911 --> 00:04:18.242
 Expert: Here is the implementation tradeoff: Exemptions may reduce
 inspection visibility; user experience depends on
 
 46
-00:04:18.274 --> 00:04:20.896
+00:04:18.242 --> 00:04:20.865
 Expert: routing, TLS and service location.
 
 47
-00:04:20.896 --> 00:04:25.719
+00:04:20.865 --> 00:04:25.687
 Host: Let’s make that practical. What should we consider before taking this
 to a customer?
 
 48
-00:04:25.719 --> 00:04:32.557
+00:04:25.687 --> 00:04:32.526
 Expert: On the commercial side, consider this: Quote edition, user count,
 optional capabilities and non-user-based
 
 49
-00:04:32.557 --> 00:04:37.138
+00:04:32.526 --> 00:04:37.106
 Expert: charges where applicable; government datasheet is not commercial
 quote.
 
 50
-00:04:37.138 --> 00:04:43.073
+00:04:37.106 --> 00:04:43.041
 Expert: For customer fit, consider this: Distributed workforce and internet
 security transformation.
 
 51
-00:04:43.073 --> 00:04:46.612
+00:04:43.041 --> 00:04:46.581
 Expert: No reviewed customer experience in this chapter.
 
 52
-00:04:46.612 --> 00:04:54.429
+00:04:46.581 --> 00:04:54.398
 Expert: Validate: Test critical thick clients, pinning, TLS inspection
 coverage, latency and exception governance.
 
 53
-00:04:54.429 --> 00:04:57.056
+00:04:54.398 --> 00:04:57.052
 Host: Let’s turn to Microsoft Microsoft Sentinel.
 
 54
-00:04:57.056 --> 00:05:02.004
+00:04:57.052 --> 00:05:02.052
 Host: Where could this product fit, and what would you validate before
 recommending it?
 
 55
-00:05:02.004 --> 00:05:04.108
+00:05:02.052 --> 00:05:04.157
 Expert: Microsoft Microsoft Sentinel.
 
 56
-00:05:04.108 --> 00:05:11.656
+00:05:04.157 --> 00:05:11.705
 Expert: Cloud-native SIEM; collects multi-environment telemetry, detection,
 hunting, investigation, response and
 
 57
-00:05:11.656 --> 00:05:12.454
+00:05:11.705 --> 00:05:12.503
 Expert: automation.
 
 58
-00:05:12.454 --> 00:05:20.292
+00:05:12.503 --> 00:05:20.341
 Expert: Advantage: Cloud-native multi-source detection and investigation;
 attractive with existing Microsoft estate.
 
 59
-00:05:20.292 --> 00:05:28.474
+00:05:20.341 --> 00:05:28.522
 Expert: Now, pay attention to the documented limitation for Published
 service limits (reviewed Dec 2026): Default
 
 60
-00:05:28.474 --> 00:05:36.421
+00:05:28.522 --> 00:05:36.470
 Expert: scheduled analytics rule limit is 512 enabled / 1,024 total;
 dedicated clusters have different limits.
 
 61
-00:05:36.421 --> 00:05:40.395
+00:05:36.470 --> 00:05:40.444
 Expert: Incident list API returns up to 1,000 per request..
 
 62
-00:05:40.395 --> 00:05:48.379
+00:05:40.444 --> 00:05:48.428
 Expert: Here is the implementation tradeoff: Ingestion, analytics and
 retention economics vary with telemetry and use
 
 63
-00:05:48.379 --> 00:05:48.746
+00:05:48.428 --> 00:05:48.794
 Expert: case.
 
 64
-00:05:48.746 --> 00:05:53.568
+00:05:48.794 --> 00:05:53.617
 Host: Let’s make that practical. What should we consider before taking this
 to a customer?
 
 65
-00:05:53.568 --> 00:06:00.365
+00:05:53.617 --> 00:06:00.414
 Expert: On the commercial side, consider this: Pay-as-you-go / commitment
 tier; model analytics vs data lake,
 
 66
-00:06:00.365 --> 00:06:04.268
+00:06:00.414 --> 00:06:04.317
 Expert: retention, auxiliary services and region-specific charges.
 
 67
-00:06:04.268 --> 00:06:11.334
+00:06:04.317 --> 00:06:11.382
 Expert: For customer fit, consider this: Evaluate when Microsoft identity,
 security or Azure services are already
 
 68
-00:06:11.334 --> 00:06:13.891
+00:06:11.382 --> 00:06:13.940
 Expert: prominent; test non-Microsoft sources.
 
 69
-00:06:13.891 --> 00:06:17.429
+00:06:13.940 --> 00:06:17.478
 Expert: No reviewed customer experience in this chapter.
 
 70
-00:06:17.429 --> 00:06:24.873
+00:06:17.478 --> 00:06:24.922
 Expert: Validate: Connector support, data residency, retention, ingestion
 costs, detection coverage, response
 
 71
-00:06:24.873 --> 00:06:26.790
+00:06:24.922 --> 00:06:26.838
 Expert: permissions and licensing.
 
 72
-00:06:26.790 --> 00:06:30.631
+00:06:26.838 --> 00:06:30.680
 Host: What advantages and limitations should a customer compare?
 
 73
-00:06:30.631 --> 00:06:33.756
+00:06:30.680 --> 00:06:33.805
 Expert: Cisco / Splunk Splunk Enterprise Security.
 
 74
-00:06:33.756 --> 00:06:39.709
+00:06:33.805 --> 00:06:39.758
 Expert: SIEM with investigation and detection workflows; capabilities depend
 on edition.
 
 75
-00:06:39.709 --> 00:06:46.332
+00:06:39.758 --> 00:06:46.381
 Expert: Advantage: Flexible search and varied data sources; established
 custom analytics options.
 
 76
-00:06:46.332 --> 00:06:54.547
+00:06:46.381 --> 00:06:54.600
 Expert: Now, pay attention to the documented limitation for ES 8.3
 limitations; 8.x: ES 8.x search head clustering is
 
 77
-00:06:54.547 --> 00:07:02.837
+00:06:54.600 --> 00:07:02.894
 Expert: Linux-only; investigation data from ES 7.3.2 or earlier does not
 migrate to new investigations; listed SLA and
 
 78
-00:07:02.837 --> 00:07:06.455
+00:07:02.894 --> 00:07:06.514
 Expert: role-based incident type filtering limitations..
 
 79
-00:07:06.455 --> 00:07:13.737
+00:07:06.514 --> 00:07:13.795
 Expert: Here is the implementation tradeoff: Data normalization, skill
 requirements, migration and retention can
 
 80
-00:07:13.737 --> 00:07:15.277
+00:07:13.795 --> 00:07:15.336
 Expert: increase project cost.
 
 81
-00:07:15.277 --> 00:07:20.100
+00:07:15.336 --> 00:07:20.158
 Host: Let’s make that practical. What should we consider before taking this
 to a customer?
 
 82
-00:07:20.100 --> 00:07:27.362
+00:07:20.158 --> 00:07:27.424
 Expert: On the commercial side, consider this: Base Splunk Enterprise/Cloud
 plus ES premium app, indexing volume or
 
 83
-00:07:27.362 --> 00:07:30.551
+00:07:27.424 --> 00:07:30.615
 Expert: vCPU license; obtain workload-specific pricing.
 
 84
-00:07:30.551 --> 00:07:37.678
+00:07:30.615 --> 00:07:37.745
 Expert: For customer fit, consider this: Evaluate where varied on-premises
 and cloud log sources, existing Splunk
 
 85
-00:07:37.678 --> 00:07:39.985
+00:07:37.745 --> 00:07:40.054
 Expert: skills or custom analytics matter.
 
 86
-00:07:39.985 --> 00:07:47.044
+00:07:40.054 --> 00:07:47.112
 Expert: Published experience: Splunk office hours describe functional
 changes, heavily qualified restore support and
 
 87
-00:07:47.044 --> 00:07:50.834
+00:07:47.112 --> 00:07:50.903
 Expert: validation requirements; not independent customer failure.
 
 88
-00:07:50.834 --> 00:07:57.632
+00:07:50.903 --> 00:07:57.700
 Expert: Validate: Edition features, ingestion or workload pricing, data
 onboarding effort, retention, deployment
 
 89
-00:07:57.632 --> 00:07:59.723
+00:07:57.700 --> 00:07:59.792
 Expert: operations and analyst workflow.
 
 90
-00:07:59.723 --> 00:08:04.162
+00:07:59.792 --> 00:08:04.230
 Host: Before we finish, what should I take into my next customer
 conversation?
 
 91
-00:08:04.162 --> 00:08:08.153
+00:08:04.230 --> 00:08:08.222
 Expert: Compare equivalent products using the same business use cases.
 
 92
-00:08:08.153 --> 00:08:15.171
+00:08:08.222 --> 00:08:15.240
 Expert: Verify throughput with required features enabled, supported
 topology, high availability behavior, operational
 
 93
-00:08:15.171 --> 00:08:18.712
+00:08:15.240 --> 00:08:18.781
 Expert: integrations, release lifecycle and migration rollback.
 
 94
-00:08:18.712 --> 00:08:23.412
+00:08:18.781 --> 00:08:23.481
 Expert: Obtain a current commercial quote and validate all licensing
 assumptions.
 
 95
-00:08:23.412 --> 00:08:30.036
+00:08:23.481 --> 00:08:30.105
 Expert: A strong architect can explain where a product fits, where it does
 not, and what evidence would change the
 
 96
-00:08:30.036 --> 00:08:30.974
+00:08:30.105 --> 00:08:31.042
 Expert: recommendation.

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "updated": "2026-12-29T04:34+00:00",
+  "updated": "2026-12-29T08:30+00:00",
   "editorial_reviewed": "2026-12-27",
   "daily_ids": [
     "orlando-health-2026-12",
@@ -641,7 +641,16 @@
           "title": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation"
         }
       ],
-      "related_reports": [],
+      "related_reports": [
+        {
+          "date": "2026-12-29",
+          "publisher": "BleepingComputer",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+          "finding": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys. [...]",
+          "title": "Citrix discloses breach, urges customers to rotate credentials"
+        }
+      ],
       "reviews": [],
       "next_check": "2027-01-05",
       "defense": {
@@ -702,6 +711,44 @@
         "kpi": "Privileged account monitoring coverage, alert triage time, time to revoke access, access review completion."
       },
       "latest_report": "2026-12-28"
+    },
+    {
+      "id": "candidate-38a4b2d3c1f4",
+      "organization": "Industrial Automation Giant Phoenix Contact",
+      "aliases": [
+        "Industrial Automation Giant Phoenix Contact"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-29",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. The German company has taken IT systems offline after hackers stole data in what appears to be preparation for a ransomware attack.",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-29",
+          "publisher": "SecurityWeek",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/",
+          "finding": "The German company has taken IT systems offline after hackers stole data in what appears to be preparation for a ransomware attack.",
+          "title": "Industrial Automation Giant Phoenix Contact Hit by Cyberattack"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-05",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-29"
     }
   ],
   "guidance": [
