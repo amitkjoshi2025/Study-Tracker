@@ -11,6 +11,8 @@ on:
       - 'study-dashboard.*'
       - 'study-focus*.js'
       - 'architecture-practice*'
+      - 'competency*'
+      - 'tests/competency_test.*'
       - 'tests/architecture_practice_test.*'
       - 'tests/study_dashboard_test.*'
       - 'technology-resource-catalog.csv'
@@ -43,6 +45,7 @@ jobs:
       - run: node --check hub/mentor.js && node --check mentor-cloud/worker.mjs && node --check study-hub-sw.js
       - run: node --check study-dashboard.js && node --check study-focus-data.js && node --check study-focus.js && node tests/study_dashboard_test.js
       - run: node --check architecture-practice-data.js && node --check architecture-practice.js && node tests/architecture_practice_test.js
+      - run: node --check competency-data.js && node --check competency.js && node tests/competency_test.js
       - run: node tests/architect_plan_test.js && node tests/technology_catalog_test.js
       - run: node tests/mentor-core.test.cjs && node tests/mentor-worker.test.mjs
       - run: pip install playwright
@@ -51,5 +54,6 @@ jobs:
       - run: python tests/technology_catalog_test.py
       - run: python tests/study_dashboard_test.py
       - run: python tests/architecture_practice_test.py
+      - run: python tests/competency_test.py
       - run: python tests/mentor-browser-test.py
       - run: python tests/hub_curriculum_integration.py
