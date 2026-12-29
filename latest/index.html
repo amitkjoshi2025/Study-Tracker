@@ -183,6 +183,6 @@ chrome();
 fetch('intelligence/research-resources.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{research=d;if(st.view==='research')render()}).catch(()=>{researchError=true;if(st.view==='research')renderResearch()});
 fetch('data/news.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{data=d;render()}).catch(()=>{if(st.view!=='research')results()});
 </script>
-<script src="../hub/mentor.js?edition=resize-2" defer></script></body>
+<script src="../hub/mentor.js?edition=context-3" defer></script></body>
 </html>
 

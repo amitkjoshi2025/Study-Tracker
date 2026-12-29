@@ -13,3 +13,6 @@ dialog[data-size="compact"]{inset:auto 16px 75px auto;margin:0;width:min(500px,c
 dialog[data-size="custom"]{inset:0;margin:auto;width:min(var(--custom-width,1080px),calc(100vw - 24px));height:min(var(--custom-height,800px),calc(100dvh - 24px))}
 .resize-grip{position:absolute;bottom:2px;right:2px;width:28px;height:28px;min-height:0;padding:0;border:0;background:transparent;color:#a9c5e6;cursor:nwse-resize;touch-action:none;font-size:24px;line-height:1;z-index:2;border-radius:4px}.resize-grip:hover,.resize-grip:focus-visible{background:#294361}.status{padding-right:34px}
 @media(max-width:640px){dialog[data-size="custom"]{inset:0;margin:0;width:100vw;height:100dvh;border-radius:0;border:0}.resize-grip{display:none}}
+
+/* Context-aware suggested prompts: keep the composer usable on smaller screens. */
+.suggestions button{text-align:left;max-width:100%;white-space:normal;line-height:1.25}.suggestions{max-height:112px;overflow:auto}.context #context-status{max-height:44px;overflow:auto}.context textarea{min-height:62px}.context textarea:placeholder-shown{min-height:38px}@media(max-height:650px){.suggestions{max-height:72px}.context textarea{min-height:42px}.context #context-status{max-height:30px}}

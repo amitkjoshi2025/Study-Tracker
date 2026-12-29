@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as tmp:
     const item=(title,excerpt,id)=>({title,excerpt,id,url:'https://example.org/'+id,source:'Test source',date:'2026-12-29'});
     daily={date:'2026-12-29',market:[item('Market example','Actual market excerpt.','market')],cases:[item('Customer example','Actual customer excerpt.','case')],technology:[item('Technology example','Actual technology excerpt.','tech')]};document.querySelector('main').innerHTML=dailyHome();
     </script><script src="../../hub/mentor.js" defer></script></body></html>""")
-    (intel/'presales.html').write_text("""<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main><article><h3>RFx reseller opportunity</h3><div class="meta">Test customer</div><p>Actual RFx requirements.</p><div class="links"><a href="https://example.org/rfx">Official notice</a></div></article></main><script src="../../hub/mentor.js?edition=resize-2" defer></script></body></html>""")
+    (intel/'presales.html').write_text("""<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main><section id='rfx'><h2>Customer RFx opportunities</h2><article><h3>RFx reseller opportunity</h3><div class="meta">Test customer</div><p>Actual RFx requirements.</p><div class="links"><a href="https://example.org/rfx">Official notice</a></div></article></section><section><h2>Study resources</h2><article class="cat-resource"><h3>Routing design book</h3><div class="cat-chip">Book</div><div class="cat-focus"><p>Routing architecture topics.</p></div><div class="cat-actions"><a href="https://example.org/book">Publisher</a><button type="button" data-ajm-resource="catalog">Ask mentor</button></div></article><article><button class="thumb" data-play="abc">Play</button><h3>External course</h3><div class="note">Course provider</div><a href="https://example.org/video">Watch</a></article></section></main><script src="../../hub/mentor.js?edition=context-3" defer></script></body></html>""")
     data=root/'latest/data';data.mkdir(parents=True)
     (data/'daily.json').write_text(json.dumps({'updated':'test edition','market':[{'title':'BGP deployment','excerpt':'BGP exchanges routing reachability.','url':'https://example.org/bgp'}]}))
     handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=tmp)
@@ -66,13 +66,23 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert btn.evaluate('(e)=>e.getBoundingClientRect().width>75 && e.getBoundingClientRect().height<55')
                 assert btn.evaluate('(e)=>{const b=e.getBoundingClientRect(),p=e.closest(".daily-item").getBoundingClientRect();return b.left>=p.left+26 && b.right<=p.right+1}')
                 btn.click()
-                assert excerpt in page.get_by_role('textbox',name='Context to explain').input_value()
+                attached=page.get_by_role('textbox',name='Context to explain').input_value()
+                assert excerpt in attached
+                assert 'Section: '+['Market radar','Potential customer case studies','Technology signals'][i] in attached
+                assert 'Resource: '+['Market example','Customer example','Technology example'][i] in attached
+                assert 'Page:' in attached and 'Evidence coverage:' in attached
+                assert all(other not in attached for other in ['Actual market excerpt.','Actual customer excerpt.','Actual technology excerpt.'] if other!=excerpt)
                 page.get_by_role('button',name='Close mentor').click()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.goto(f'http://127.0.0.1:{server.server_port}/Study-Tracker/latest/intelligence/presales.html')
             page.locator('.links').get_by_role('button',name='Ask mentor',exact=True).click()
             size=page.get_by_role('combobox',name='Mentor window size')
-            assert 'Actual RFx requirements.' in page.get_by_role('textbox',name='Context to explain').input_value()
+            attached=page.get_by_role('textbox',name='Context to explain').input_value()
+            assert 'Actual RFx requirements.' in attached
+            assert 'Section: Customer RFx opportunities' in attached and 'Resource type: RFx / procurement' in attached
+            assert page.get_by_role('button',name='Summarize buyer requirements and pain areas.').count()==1
+            page.get_by_role('button',name='Summarize buyer requirements and pain areas.').click()
+            assert 'buyer requirements' in page.get_by_role('textbox',name='Question',exact=True).input_value()
             size.select_option('maximized')
             assert page.get_by_role('dialog').evaluate('(e)=>e.getBoundingClientRect().width')>=width-18
             size.select_option('compact')
@@ -85,6 +95,16 @@ with tempfile.TemporaryDirectory() as tmp:
                 page.reload()
                 page.locator('.links').get_by_role('button',name='Ask mentor',exact=True).click()
                 assert page.get_by_role('combobox',name='Mentor window size').input_value()=='custom'
+            page.get_by_role('button',name='Close mentor').click()
+            page.locator('.cat-resource').get_by_role('button',name='Ask mentor',exact=True).click()
+            attached=page.get_by_role('textbox',name='Context to explain').input_value()
+            assert 'Resource type: Book' in attached and 'Routing architecture topics.' in attached
+            assert 'Actual RFx requirements.' not in attached
+            page.get_by_role('button',name='Close mentor').click()
+            page.locator('article').filter(has_text='External course').get_by_role('button',name='Ask mentor',exact=True).click()
+            attached=page.get_by_role('textbox',name='Context to explain').input_value()
+            assert 'Resource type: Video / course' in attached and 'full source not read' in attached
+            assert 'Routing architecture topics.' not in attached
             page.close()
         browser.close()
     server.shutdown()
