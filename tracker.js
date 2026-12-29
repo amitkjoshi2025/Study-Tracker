@@ -63,7 +63,7 @@ function logUnits(i,n){
 let view=location.hash.slice(1)||'overview';
 let flt={type:'all',done:false,q:'',pri:'',group:''};
 const tabName=Object.fromEntries(SEED.tabs);
-const views=[['overview','Overview'],...(APP.slug==='study'&&typeof renderPractice==='function'?[['practice','Architecture in practice']]:[]),...(APP.slug==='study'&&typeof renderFocus==='function'?[['focus','Focused study guide']]:[]),...(APP.slug==='study'&&typeof renderCatalog==='function'?[['catalog','Technology resource catalog']]:[]),...(APP.slug==='study'&&typeof renderArchitectPlan==='function'?[['architect','Architect study plan']]:[]),...SEED.tabs,['notes','Notes'],['settings','Backup & sync']];
+const views=[['overview','Overview'],...(APP.slug==='study'&&typeof renderCompetency==='function'?[['competency','Architect competency']]:[]),...(APP.slug==='study'&&typeof renderPractice==='function'?[['practice','Architecture in practice']]:[]),...(APP.slug==='study'&&typeof renderFocus==='function'?[['focus','Focused study guide']]:[]),...(APP.slug==='study'&&typeof renderCatalog==='function'?[['catalog','Technology resource catalog']]:[]),...(APP.slug==='study'&&typeof renderArchitectPlan==='function'?[['architect','Architect study plan']]:[]),...SEED.tabs,['notes','Notes'],['settings','Backup & sync']];
 function go(v){view=v;flt={type:'all',done:false,q:'',pri:'',group:''};try{history.replaceState(null,'','#'+v)}catch(e){}render();scrollTo(0,0)}
 addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'overview';if(v!==view)go(v)});
 function renderNav(){
@@ -82,6 +82,7 @@ function render(){
  if(!views.some(v=>v[0]===view))view='overview';
  renderNav();
  if(view==='overview'&&APP.slug==='study'&&typeof renderStudyDashboard==='function')return renderStudyDashboard();
+ if(view==='competency'&&APP.slug==='study'&&typeof renderCompetency==='function')return renderCompetency();
  if(view==='practice'&&APP.slug==='study'&&typeof renderPractice==='function')return renderPractice();
  if(view==='focus'&&APP.slug==='study'&&typeof renderFocus==='function')return renderFocus();
  if(view==='architect'&&APP.slug==='study'&&typeof renderArchitectPlan==='function')return renderArchitectPlan();
@@ -487,3 +488,4 @@ render();
 if(inClaude)startClaude().catch(()=>setSync('Cloud storage did not connect. Saved in this browser only.'));
 else if(ghConfig())startGitHub();
 if(!inClaude){addEventListener('online',()=>{if(ghConfig())ghSync()});setInterval(()=>{if(ghConfig()&&document.visibilityState==='visible'&&navigator.onLine)ghSync()},120000)}
+
