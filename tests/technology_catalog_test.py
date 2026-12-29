@@ -27,7 +27,7 @@ try:
         page.locator("#catScope").select_option("Neutral")
         page.locator("#catKind").select_option("Book")
         expect(page.locator(".cat-resource")).to_have_count(24)
-        page.locator("#catQ").fill("Solution Architecture Foundations")
+        page.locator("#catQ").fill("9781780177359")
         expect(page.locator(".cat-resource")).to_have_count(1)
         card=page.locator('[data-cat-id="B01"]')
         expect(card).to_contain_text("Mark Lovatt")
@@ -42,7 +42,7 @@ try:
         expect(page.locator('[data-id="cat-v2-b01"]')).to_contain_text("340 source-listed pages")
         page.locator('nav a[data-go="catalog"]').click()
         page.locator("#catReset").click()
-        page.locator("#catQ").fill("Segment Routing Training on IOS")
+        page.locator("#catQ").fill("Segment Routing Training on IOS XR/IOS XE with Labs")
         expect(page.locator(".cat-resource")).to_have_count(1)
         course=page.locator('[data-cat-id="C13"]')
         expect(course).to_contain_text("11h 25m 46s")
@@ -56,8 +56,8 @@ try:
         expect(page.locator('[data-cat-id="B27"]')).to_be_visible()
         page.reload()
         expect(page.locator("h1")).to_have_text("Technology resource catalog")
-        page.locator("#catQ").fill("Solution Architecture Foundations")
-        expect(page.locator('[data-cat-id="B01"] button')).to_have_text("Open tracked item")
+        page.locator("#catQ").fill("9781780177359")
+        expect(page.locator('[data-cat-id="B01"] button[data-cat-open]')).to_have_text("Open tracked item")
         page.set_viewport_size({"width":390,"height":844})
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth+1"), "Mobile horizontal overflow"
         assert not errors, errors

@@ -1,0 +1,11 @@
+name = "aj-technical-mentor"
+main = "worker.mjs"
+compatibility_date = "2026-12-28"
+workers_dev = true
+[vars]
+PORTAL_ORIGIN = "https://amitkjoshi2025.github.io"
+FREE_ONLY = "true"
+[ai]
+binding = "AI"
+[observability]
+enabled = false

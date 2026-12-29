@@ -1,0 +1,14 @@
+{
+ "id":"./",
+ "name":"AJ Study Hub",
+ "short_name":"AJ Study Hub",
+ "description":"Infrastructure, cloud, security, study planning and AJ AI Technical Mentor.",
+ "start_url":"./",
+ "scope":"./",
+ "display":"standalone",
+ "orientation":"any",
+ "background_color":"#eceefb",
+ "theme_color":"#352787",
+ "icons":[{"src":"icons/aj-hub-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"icons/aj-hub-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}],
+ "shortcuts":[{"name":"Technology resource catalog","url":"./#catalog"},{"name":"Cloud tracker","url":"cloud/"},{"name":"Security tracker","url":"security/"},{"name":"Latest reading and videos","url":"latest/"},{"name":"Task planner","url":"tasks/"}]
+}

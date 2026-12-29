@@ -1,4 +1,4 @@
-name: Validate Infrastructure study plan
+name: Validate Infrastructure study plan and AJ Study Hub
 on:
   pull_request:
     paths:
@@ -8,6 +8,16 @@ on:
       - 'architect-plan.*'
       - 'technology-catalog*'
       - 'technology-resource-catalog.csv'
+      - 'mentor*'
+      - 'mentor-worker/**'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - 'icons/**'
+      - 'cloud/index.html'
+      - 'security/index.html'
+      - 'tasks/**'
+      - 'latest/**.html'
+      - 'tests/mentor*'
       - 'tests/architect_plan_test.*'
       - 'tests/technology_catalog_test.*'
       - '.github/workflows/architect-plan-check.yml'
@@ -32,7 +42,11 @@ jobs:
       - run: node --check technology-catalog.js
       - run: node tests/architect_plan_test.js
       - run: node tests/technology_catalog_test.js
+      - run: node --check mentor.js && node --check mentor-core.js && node --check sw.js && node --check mentor-worker/worker.mjs
+      - run: node tests/mentor_core_test.js
+      - run: node tests/mentor_worker_test.mjs
       - run: pip install playwright
       - run: python -m playwright install --with-deps chromium
       - run: python tests/architect_plan_test.py
       - run: python tests/technology_catalog_test.py
+      - run: python tests/mentor_browser_test.py
