@@ -1,0 +1,670 @@
+{
+  "checked": "2026-12-28",
+  "resources": [
+    {
+      "title": "Solution Architecture Foundations, 2nd Edition",
+      "url": "https://www.oreilly.com/library/view/solution-architecture-foundations/9781780177359/",
+      "date": "2026",
+      "excerpt": "Neutral · Book | Architecture & presales | Architecture method and governance | Mark Lovatt | BCS | Aug 2026 | 340 publisher-listed pages | Stakeholder requirements, architecture lifecycle, viewpoints, option selection, governance, sign-off. | Start here; create discovery and decision templates.",
+      "id": "B01"
+    },
+    {
+      "title": "Solutions Architect's Handbook, Fourth Edition",
+      "url": "https://www.oreilly.com/library/view/solutions-architects-handbook/9781806114139/",
+      "date": "2026",
+      "excerpt": "Neutral · Book | Architecture & presales | Solution design and NFRs | Saurabh Shrivastava; Neelanjali Srivastav | Packt | Nov 2026 | 814 publisher-listed pages | Architecture role, design patterns, scalability, security, cloud and modern AI architecture. | Broad architecture with cloud/product examples; not tied to a single OEM.",
+      "id": "B02"
+    },
+    {
+      "title": "The Art of Network Architecture: Business-Driven Design",
+      "url": "https://www.oreilly.com/library/view/the-art-of/9780133259223/",
+      "date": "2014",
+      "excerpt": "Neutral · Book | Architecture & presales | Business-driven network design | Russ White; Denise Donohue | Cisco Press | Apr 2014 | 352 publisher-listed pages | Business-to-technical requirements, modularity, resilience, design trade-offs. | Cisco Press publication, but conceptual business-driven design. Not a Cisco product guide.",
+      "id": "B03"
+    },
+    {
+      "title": "Computer Networking: A Top-Down Approach, 9th Edition",
+      "url": "https://www.pearson.com/content/dam/global-store/en-gb/legal-information/pearson-higher-education-catalogue-autumn-2025.pdf#page=21",
+      "date": "2025",
+      "excerpt": "Neutral · Book | TCP/IP & system design | Protocol stack and application flows | James F. Kurose; Keith W. Ross | Pearson | Aug 2025 (copyright 2026) | 720 publisher-listed pages | Application, HTTP/DNS, transport, control/data plane, link layer, wireless, security. | Pearson physical catalogue: 720 pages, this ISBN. Copyright 2026 is not publication year.",
+      "id": "B07"
+    },
+    {
+      "title": "TCP/IP Illustrated, Volume 1: The Protocols, 2nd Edition",
+      "url": "https://www.oreilly.com/library/view/tcp-ip-illustrated-volume/9780132808200/",
+      "date": "2011",
+      "excerpt": "Neutral · Book | TCP/IP & system design | TCP/IP internals | Kevin R. Fall; W. Richard Stevens | Addison-Wesley Professional | Nov 2011 | 1056 publisher-listed pages | ARP, IP/ICMP, UDP, TCP connections, flow/congestion control, packet behavior. | Classic deep reference; supplement QUIC, HTTP/3 and modern TLS through current docs.",
+      "id": "B08"
+    },
+    {
+      "title": "Practical Packet Analysis, 3rd Edition",
+      "url": "https://nostarch.com/packetanalysis3",
+      "date": "2017",
+      "excerpt": "Neutral · Book | TCP/IP & system design | Packet capture and analysis | Chris Sanders | No Starch Press | Apr 2017 (print) | 368 publisher-listed pages | Capture/filter, ARP, DNS, TCP anomalies, latency and baseline analysis. | Print count; e-book lists March 2017 and same 368 pages.",
+      "id": "B09"
+    },
+    {
+      "title": "Managing Mission-Critical Domains and DNS",
+      "url": "https://www.packtpub.com/en-In/product/managing-mission-critical-domains-and-dns-9781789135077/chapter/types-and-uses-of-common-resource-records-7/section/summary-ch07lvl1sec33",
+      "date": "2018",
+      "excerpt": "Neutral · Book | TCP/IP & system design | Enterprise DNS | Mark E. Jeftovic | Packt | Jun 2018 | 368 publisher-listed pages | DNS hierarchy, authoritative/recursive services, delegation, record design, operational resilience. | Pair with NIST SP 800-81 Rev.3 (2026) and current BIND docs.",
+      "id": "B10"
+    },
+    {
+      "title": "SSL and TLS: Theory and Practice, Third Edition",
+      "url": "https://us.artechhouse.com/SSL-and-TLS-Theory-and-Practice-Third-Edition-P2346.aspx",
+      "date": "2023",
+      "excerpt": "Neutral · Book | TCP/IP & system design | TLS and PKI | Rolf Oppliger | Artech House | Copyright 2023 | 388 publisher-listed pages | TLS, DTLS, handshake, certificates and protocol security. | Use current TLS configuration docs; theory reference.",
+      "id": "B11"
+    },
+    {
+      "title": "Computer Networking Problems and Solutions",
+      "url": "https://www.oreilly.com/library/view/computer-networking-problems/9780134762814/",
+      "date": "2017",
+      "excerpt": "Neutral · Book | Routing & switching | Routing and switching architecture | Russ White; Ethan Banks | Addison-Wesley Professional | Dec 2017 (copyright 2018) | 832 publisher-listed pages | Control plane, graph theory, forwarding, routing architecture, design problems. | Useful architect-level synthesis after core foundations.",
+      "id": "B22"
+    },
+    {
+      "title": "Segment Routing in MPLS Networks",
+      "url": "https://www.oreilly.com/library/view/segment-routing-in/9781836203216/",
+      "date": "2024",
+      "excerpt": "Neutral · Book | MPLS & service provider | MPLS and segment routing | Hemant Sharma | Packt | Nov 2024 | 292 publisher-listed pages | MPLS/LDP recap, SR-MPLS, interworking and lab verification. | Efficient practical starting point.",
+      "id": "B27"
+    },
+    {
+      "title": "Wi-Fi 7 In Depth: Your guide to mastering Wi-Fi 7, the 802.11be protocol, and their deployment",
+      "url": "https://www.oreilly.com/library/view/wi-fi-7-in/9780135323519/",
+      "date": "2024",
+      "excerpt": "Neutral · Book | Wireless & 5G | Wi-Fi 7 | Jerome Henry (O’Reilly author listing) | Pearson / Cisco Press | Nov 2024 | 385 publisher-listed pages | Wi-Fi 7 features, RF and deployment/capacity considerations. | Standards-first 802.11be scope; publisher examples may appear. O’Reilly lists Jerome Henry.",
+      "id": "B30"
+    },
+    {
+      "title": "CWDP-305 Study and Reference Guide",
+      "url": "https://www.cwnp.com/cwdp305sg/",
+      "date": "2024",
+      "excerpt": "Neutral · Book | Wireless & 5G | RF survey and WLAN capacity | Tom Carpenter | Certitrek Publishing / CWNP | 2024 (bibliographic record) | 540 publisher-listed pages | Discovery, predictive/active/passive surveys, capacity and validation. | Publisher product page establishes count; matching Google Books record establishes author/year.",
+      "id": "B31"
+    },
+    {
+      "title": "5G Technology: 3GPP Evolution to 5G-Advanced, 2nd Edition",
+      "url": "https://www.wiley.com/en-us/5g-technology-3gpp-evolution-to-5g-advanced-2nd-edition-p-9781119816089",
+      "date": "2024",
+      "excerpt": "Neutral · Book | Wireless & 5G | 5G and private cellular | Harri Holma; Antti Toskala; Takehiro Nakamura (editors) | Wiley | Feb 2024 | 656 publisher-listed pages | Radio/core evolution, 5G Advanced, use cases and architecture. | Read only private-network, radio and architecture sections relevant to enterprise.",
+      "id": "B32"
+    },
+    {
+      "title": "How Linux Works, 3rd Edition",
+      "url": "https://nostarch.com/howlinuxworks3/",
+      "date": "2021",
+      "excerpt": "Neutral · Book | Servers & operating systems | Linux and service foundations | Brian Ward | No Starch Press | Apr 2021 (print) | 464 publisher-listed pages | Boot, kernel, processes, systemd, disks, networking and administration. | Print edition count; match ISBN against publisher.",
+      "id": "B37"
+    },
+    {
+      "title": "Systems Performance, 2nd Edition",
+      "url": "https://www.oreilly.com/library/view/systems-performance-2nd/9780136821694/",
+      "date": "2020",
+      "excerpt": "Neutral · Book | Servers & operating systems | Performance engineering | Brendan Gregg | Addison-Wesley Professional | Dec 2020 | 928 publisher-listed pages | CPU, memory, disk, network, methodology, metrics and bottlenecks. | Essential troubleshooting reference; focus on evidence rather than exhaustive tools.",
+      "id": "B39"
+    },
+    {
+      "title": "Virtualization Essentials, 3rd Edition",
+      "url": "https://www.wiley.com/en-us/shop/general-introductory-computer-science/virtualization-essentials-3rd-edition-p-9781394181568",
+      "date": "2023",
+      "excerpt": "Neutral · Book | Virtualization & HCI | Hypervisor and HCI fundamentals | Matthew Portnoy | Wiley | May 2023 (Wiley US listing) | 336 publisher-listed pages | Hypervisors, CPU/memory/storage/network virtualization and VM sizing. | Vendor-neutral principles, product examples.",
+      "id": "B41"
+    },
+    {
+      "title": "Data Storage Architectures and Technologies",
+      "url": "https://link.springer.com/book/10.1007/978-981-97-3534-1",
+      "date": "2024",
+      "excerpt": "Neutral · Book | Storage & DR | Block, file, object and storage architecture | Jiwu Shu | Springer | Aug 2024 | 428 publisher-listed pages | Storage layers, distributed/storage systems, media and architectures. | 428 numbered pages and XVII front matter, as Springer reports.",
+      "id": "B44"
+    },
+    {
+      "title": "Designing Data-Intensive Applications, 2nd Edition",
+      "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/",
+      "date": "2026",
+      "excerpt": "Neutral · Book | Database infrastructure | Distributed database architecture | Martin Kleppmann; Chris Riccomini | O’Reilly Media | Feb 2026 | 672 publisher-listed pages | Data system trade-offs, models, replication, partitioning, consistency, reliability. | Priority architecture text; relevant chapters plus database lab.",
+      "id": "B46"
+    },
+    {
+      "title": "SIP: Understanding the Session Initiation Protocol, Fourth Edition",
+      "url": "https://uk.artechhouse.com/SIP-Understanding-the-Session-Initiation-Protocol-Fourth-Edition-P1758.aspx",
+      "date": "2015",
+      "excerpt": "Neutral · Book | UC & Voice | SIP protocol | Alan B. Johnston | Artech House | Copyright 2015 | 530 publisher-listed pages | SIP signaling, SDP, registration, dialogs, call flows, interworking. | Protocol classic; update with current security and product documents.",
+      "id": "B48"
+    },
+    {
+      "title": "Cloud Native Data Center Networking",
+      "url": "https://www.oreilly.com/library/view/cloud-native-data/9781492045595/",
+      "date": "2019",
+      "excerpt": "Neutral · Book | Data center | Leaf-spine and EVPN design | Dinesh G. Dutt | O’Reilly Media | Nov 2019 (copyright 2020) | 483 publisher-listed pages | Clos, leaf-spine, BGP, EVPN, VXLAN, performance and container networking. | High-value conceptual design text; current implementations/docs supplement.",
+      "id": "B51"
+    },
+    {
+      "title": "Network Programmability and Automation, 2nd Edition",
+      "url": "https://www.oreilly.com/library/view/network-programmability-and/9781098110826/",
+      "date": "2023",
+      "excerpt": "Neutral · Book | Automation, reliability & cloud-native | Network automation and APIs | Matt Oswalt; Christian Adell; Scott S. Lowe; Jason Edelman | O’Reilly Media | Aug 2023 | 828 publisher-listed pages | Python, Git, APIs, data models, Ansible, Nornir, Terraform, CI. | Build a version-controlled configuration lab.",
+      "id": "B59"
+    },
+    {
+      "title": "Infrastructure as Code, 3rd Edition",
+      "url": "https://www.oreilly.com/library/view/infrastructure-as-code/9781098150341/",
+      "date": "2025",
+      "excerpt": "Neutral · Book | Automation, reliability & cloud-native | Infrastructure as Code | Kief Morris | O’Reilly Media | Mar 2025 | 436 publisher-listed pages | Declarative infrastructure, environments, testing, delivery and drift. | Practice without paid cloud where possible.",
+      "id": "B60"
+    },
+    {
+      "title": "Site Reliability Engineering, 2nd Edition",
+      "url": "https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/",
+      "date": "2026",
+      "excerpt": "Neutral · Book | Automation, reliability & cloud-native | SRE and operations | Betsy Beyer; Chris Jones; Christof Leng; David Huska; Jennifer Petoff; Niall Richard Murphy | O’Reilly Media | Sep 2026 (O’Reilly edition) | 771 publisher-listed pages | SLOs, incident response, monitoring, capacity and reliability governance. | O’Reilly lists 771 pages; other formats can differ.",
+      "id": "B62"
+    },
+    {
+      "title": "Zero Trust Networks, 2nd Edition",
+      "url": "https://www.oreilly.com/library/view/zero-trust-networks/9781492096580/",
+      "date": "2024",
+      "excerpt": "Neutral · Book | SD-WAN, SD-LAN & SASE | Zero trust architecture | Razi Rais; Christina Morillo; Evan Gilman; Doug Barth | O’Reilly Media | Feb 2024 | 334 publisher-listed pages | Zero trust architecture; trust decisions; data/control planes; identity; network policy; standards.",
+      "id": "Z01"
+    },
+    {
+      "title": "Cisco Certified Design Expert (CCDE 400-007) Official Cert Guide",
+      "url": "https://www.ciscopress.com/store/cisco-certified-design-expert-ccde-400-007-official-9780137601042",
+      "date": "2023",
+      "excerpt": "OEM · Book | Architecture & presales | Network design cases | Zig Zsiga | Cisco Press | May 2023 | 624 publisher-listed pages | Routing, campus, WAN, DC, design decision-making. | Pair with current v3.1 blueprint; not full current exam coverage.",
+      "id": "B04"
+    },
+    {
+      "title": "CCNA 200-301 Official Cert Guide, Volume 1, 2nd Edition",
+      "url": "https://www.ciscopress.com/store/ccna-200-301-official-cert-guide-volume-1-9780138229702",
+      "date": "2024",
+      "excerpt": "OEM · Book | Routing & switching | Campus foundation | Wendell Odom | Cisco Press | May 2024 | 944 publisher-listed pages | Ethernet, switching, IPv4, IPv6, routing fundamentals. | Foundation refresher only; Cisco CCNA v2.0 exam from Feb 2027.",
+      "id": "B14"
+    },
+    {
+      "title": "CCNP and CCIE Enterprise Core ENCOR 350-401 Official Cert Guide, 2nd Edition",
+      "url": "https://www.ciscopress.com/store/ccnp-and-ccie-enterprise-core-encor-350-401-official-9780138216764",
+      "date": "2023",
+      "excerpt": "OEM · Book | Routing & switching | Campus and routing implementation | Brad Edgeworth; Ramiro Garza Rios; Jason Gooley; David Hucaby | Cisco Press | Oct 2023 | 1072 publisher-listed pages | L2, STP/LACP, L3, redundancy, multicast/QoS, wireless and network virtualization. | Excellent core reading; supplement current ENCOR v1.2 with updated course.",
+      "id": "B16"
+    },
+    {
+      "title": "CCNP Enterprise Advanced Routing ENARSI 300-410 Official Cert Guide, 2nd Edition",
+      "url": "https://www.ciscopress.com/store/ccnp-enterprise-advanced-routing-enarsi-300-410-official-9780138217525",
+      "date": "2023",
+      "excerpt": "OEM · Book | Routing & switching | Advanced routing troubleshooting | Brad Edgeworth; Raymond Lacoste | Cisco Press | Oct 2023 | 1104 publisher-listed pages | OSPF, EIGRP, BGP, redistribution, route policy, VPN concepts and troubleshooting. | Use lab-led, not exam memorization.",
+      "id": "B17"
+    },
+    {
+      "title": "Routing TCP/IP, Volume II, 2nd Edition",
+      "url": "https://www.ciscopress.com/store/routing-tcp-ip-volume-ii-ccie-professional-development-9781587054709",
+      "date": "2016",
+      "excerpt": "OEM · Book | Routing & switching | BGP and external routing | Jeff Doyle | Cisco Press | Sep 2016 (print edition) | 1152 publisher-listed pages | BGP, path selection, policy and multicast. | Classic product-oriented examples. Verify current behavior using current IOS docs.",
+      "id": "B19"
+    },
+    {
+      "title": "Troubleshooting BGP: A Practical Guide to Understanding and Troubleshooting BGP",
+      "url": "https://www.ciscopress.com/store/troubleshooting-bgp-a-practical-guide-to-understanding-9781587144646",
+      "date": "2016",
+      "excerpt": "OEM · Book | Routing & switching | BGP troubleshooting | Vinit Jain; Brad Edgeworth | Cisco Press | Dec 2016 | 832 publisher-listed pages | BGP session faults, path policy, troubleshooting workflows. | Keep as deep fault-isolation reference.",
+      "id": "B20"
+    },
+    {
+      "title": "IP Multicast, Volume I: Cisco IP Multicast Networking",
+      "url": "https://www.ciscopress.com/store/ip-multicast-volume-i-cisco-ip-multicast-networking-9780134399614",
+      "date": "2016",
+      "excerpt": "OEM · Book | Multicast & QoS | Multicast | Josh Loveless; Raymond Blair; Arvind Durai | Cisco Press | Sep 2016 | 384 publisher-listed pages | IGMP, PIM, RPF, trees and troubleshooting. | Core multicast reference paired with labs.",
+      "id": "B23"
+    },
+    {
+      "title": "End-to-End QoS Network Design: Quality of Service for Rich-Media & Cloud Networks, 2nd Edition",
+      "url": "https://www.ciscopress.com/store/end-to-end-qos-network-design-quality-of-service-for-9780133116106",
+      "date": "2013",
+      "excerpt": "OEM · Book | Multicast & QoS | QoS and congestion | Tim Szigeti; Christina Hattingh; Robert Barton; Kenneth Briley Jr. | Cisco Press | Nov 2013 | 1040 publisher-listed pages | Classification, marking, queues, congestion, traffic policing and shaping. | Principles remain useful; validate hardware/platform limits today.",
+      "id": "B25"
+    },
+    {
+      "title": "Segment Routing for Service Provider and Enterprise Networks",
+      "url": "https://www.oreilly.com/library/view/segment-routing-for/9780138231248/",
+      "date": "2024",
+      "excerpt": "OEM · Book | MPLS & service provider | Segment routing implementations | Florian Deragisch; Leonir Hoxha; Rene Minder; Matthys Rabe; Kateel Vijayananda | Cisco Press | Nov 2024 (O’Reilly edition) | 1253 publisher-listed pages | SR-MPLS/SRv6, service design, traffic engineering and migration. | Use selected chapters from 1,253-page reference.",
+      "id": "B28"
+    },
+    {
+      "title": "Software-Defined Wide Area Network Architectures and Technologies",
+      "url": "https://www.routledge.com/Software-Defined-Wide-Area-Network-Architectures-and-Technologies/Sheng-Bai-Sun/p/book/9780367699673",
+      "date": "2021",
+      "excerpt": "OEM · Book | SD-WAN, SD-LAN & SASE | SD-WAN architecture — Huawei | Cheng Sheng; Jie Bai; Qi Sun | CRC Press | Copyright 2021 | 460 publisher-listed pages | Underlay/overlay, control/management, service design. | Publisher explicitly says the implementation is Huawei SD-WAN; categorized OEM, not neutral. Read with Mplify MEF 70.2, not as neutral source.",
+      "id": "B33"
+    },
+    {
+      "title": "Cisco Catalyst SD-WAN: Design, Deploy and Secure your WAN, 2nd Edition",
+      "url": "https://www.oreilly.com/library/view/cisco-catalyst-sd-wan/9780138313876/",
+      "date": "2024",
+      "excerpt": "OEM · Book | SD-WAN, SD-LAN & SASE | SD-WAN implementation — Cisco | Anastasiya Volkova; Osvaldo Tovar; Constantin Mohorea; Dustin Schuemann | Cisco Press | Oct 2024 | 705 publisher-listed pages | Topology, control/data plane, policies, high availability, migration. | Replaces first-edition Cisco SD-WAN as core.",
+      "id": "B34"
+    },
+    {
+      "title": "Cisco Software-Defined Access",
+      "url": "https://www.oreilly.com/library/view/cisco-software-defined-access/9780136448341/",
+      "date": "2020",
+      "excerpt": "OEM · Book | SD-WAN, SD-LAN & SASE | SD-LAN and fabric segmentation | Srilatha Vemula; Jason Gooley; Roddie Hasan | Cisco Press | Aug 2020 | 352 publisher-listed pages | Fabric, access segmentation, LISP, VXLAN, policy and management. | Check current Catalyst Center docs for implementation.",
+      "id": "B36"
+    },
+    {
+      "title": "Mastering Windows Server 2025, Fifth Edition",
+      "url": "https://www.oreilly.com/library/view/mastering-windows-server/9781837029914/",
+      "date": "2025",
+      "excerpt": "OEM · Book | Servers & operating systems | Windows Server | Jordan Krause | Packt | Oct 2025 | 824 publisher-listed pages | AD, DNS, server roles, security, storage and hybrid operations. | Current server product, use in a permitted VM lab.",
+      "id": "B40"
+    },
+    {
+      "title": "VCP-DCV for vSphere 8.x Cert Guide, 5th Edition",
+      "url": "https://www.pearsonitcertification.com/store/vcp-dcv-for-vsphere-8.x-cert-guide-9780138169886",
+      "date": "2023",
+      "excerpt": "OEM · Book | Virtualization & HCI | vSphere 8 operations | John A. Davis; Steve Baca | Pearson IT Certification | Dec 2023 | 752 publisher-listed pages | vSphere 8 architecture, networking, compute/storage, HA and operations. | Version-specific vSphere 8.x—not VCF 9.",
+      "id": "B43"
+    },
+    {
+      "title": "MS-700 Managing Microsoft Teams Exam Guide, Third Edition",
+      "url": "https://www.packtpub.com/en-us/product/ms-700-managing-microsoft-teams-exam-guide-9781835883945",
+      "date": "2024",
+      "excerpt": "OEM · Book | UC & Voice | Teams administration | Nate Chamberlain; Peter Rising | Packt | Aug 2024 | 502 publisher-listed pages | Teams administration, architecture and operational considerations. | Use official MS-721 learning for Teams Phone/SBC design.",
+      "id": "B50"
+    },
+    {
+      "title": "Building Data Centers with VXLAN BGP EVPN: A Cisco NX-OS Perspective",
+      "url": "https://www.ciscopress.com/store/building-data-centers-with-vxlan-bgp-evpn-a-cisco-nx-9781587144677",
+      "date": "2017",
+      "excerpt": "OEM · Book | Data center | EVPN fabric — Cisco | David Jansen; Lukas Krattiger; Shyam Kapadia | Cisco Press | Mar 2017 (print) | 352 publisher-listed pages | EVPN route types, VTEPs, overlays, multi-tenancy. | Keep as Cisco design reference; contemporary product doc needed.",
+      "id": "B52"
+    },
+    {
+      "title": "Deploying Juniper Data Centers with EVPN VXLAN",
+      "url": "https://www.oreilly.com/library/view/deploying-juniper-data/9780138225438/",
+      "date": "2024",
+      "excerpt": "OEM · Book | Data center | EVPN fabric — Juniper | Aninda Chatterjee | Addison-Wesley Professional | May 2024 | 688 publisher-listed pages | Modern fabric underlay, overlays, EVPN operational deployment. | Alternative OEM implementation; enhances multi-vendor perspective.",
+      "id": "B53"
+    },
+    {
+      "title": "Mastering Advanced Juniper Data Centers",
+      "url": "https://www.oreilly.com/library/view/mastering-advanced-juniper/9780135336311/",
+      "date": "2026",
+      "excerpt": "OEM · Book | Data center | Advanced fabric — Juniper | Aninda Chatterjee | Addison-Wesley Professional | May 2026 | 752 publisher-listed pages | Advanced fabrics, multi-vendor considerations and newer data-center workloads. | Use after 2024 foundational book; not a replacement for protocol basics.",
+      "id": "B54"
+    },
+    {
+      "title": "CCNP and CCIE Data Center Core DCCOR 350-601 Official Cert Guide, 2nd Edition",
+      "url": "https://www.ciscopress.com/store/ccnp-and-ccie-data-center-core-dccor-350-601-official-9780138228088",
+      "date": "2023",
+      "excerpt": "OEM · Book | Data center | Data center implementation | Somit Maloo; Iskren Nikolov; Firas Ahmed | Cisco Press | Dec 2023 (copyright 2024) | 1072 publisher-listed pages | Networking, compute, storage and automation. | Publication date Dec 2023; copyright 2024.",
+      "id": "B55"
+    },
+    {
+      "title": "AWS Certified Advanced Networking – Specialty (ANS-C01) Certification Guide",
+      "url": "https://www.oreilly.com/library/view/aws-certified-advanced/9781835080832/",
+      "date": "2025",
+      "excerpt": "OEM · Book | Hybrid cloud & system design | Hybrid cloud — AWS | Tim McConnaughy; Steve McNutt; Christopher Miles | Packt | Feb 2025 | 650 publisher-listed pages | VPC, route tables, Transit Gateway, Direct Connect, hybrid DNS, resilient connectivity.",
+      "id": "X03"
+    },
+    {
+      "title": "MCA Microsoft Certified Associate Azure Network Engineer Study Guide",
+      "url": "https://www.oreilly.com/library/view/mca-microsoft-certified/9781119872924/",
+      "date": "2022",
+      "excerpt": "OEM · Book | Hybrid cloud & system design | Hybrid cloud — Azure | Puthiyavan Udayakumar; Kathiravan Udayakumar | Wiley | Oct 2022 | 768 publisher-listed pages | VNet routing, VPN, ExpressRoute, load balancing, private access and network security.",
+      "id": "X04"
+    },
+    {
+      "title": "Google Cloud Platform (GCP) Professional Cloud Network Engineer Certification Companion",
+      "url": "https://www.oreilly.com/library/view/google-cloud-platform/9781484293546/",
+      "date": "2023",
+      "excerpt": "OEM · Book | Hybrid cloud & system design | Hybrid cloud — GCP | Dario Cabianca | Apress | Jun 2023 | 445 publisher-listed pages | VPC design, routing, load balancing, private and hybrid connectivity.",
+      "id": "X09"
+    },
+    {
+      "title": "RHCSA Red Hat Enterprise Linux 9",
+      "url": "https://www.oreilly.com/library/view/rhcsa-red-hat/9781835887325/",
+      "date": "2024",
+      "excerpt": "OEM · Book | Servers & operating systems | Linux enterprise — Red Hat | Asghar Ghori | Packt | Jul 2024 | 814 publisher-listed pages | System administration, network configuration, security contexts, services, and storage.",
+      "id": "X10"
+    },
+    {
+      "title": "Arista Warrior, 2nd Edition",
+      "url": "https://www.oreilly.com/library/view/arista-warrior-2nd/9781491953037/",
+      "date": "2019",
+      "excerpt": "OEM · Book | Data center | EOS switching and fabric | Gary A. Donahue | O’Reilly Media | Jul 2019 (English 2nd ed.) | 569 publisher-listed pages | EOS switching, MLAG, routing and data center implementations; validate current EOS release. | 2019 English edition; 2024 German edition is not a new English edition.",
+      "id": "X11"
+    },
+    {
+      "title": "TCP/IP Fundamentals LiveLessons, 2nd Edition",
+      "url": "https://www.oreilly.com/videos/tcpip-fundamentals-livelessons/9780137658909/",
+      "date": "2021",
+      "excerpt": "Neutral · Video / course | TCP/IP & system design | TCP/IP protocol foundations | Michael J. Shannon | O’Reilly / Cisco Press | Published Aug 2021 | 84 videos | 8h 53m | Ethernet, OSI, IPv4/IPv6, TCP and UDP; select routing/application protocols by gap. | Protocol-focused despite Cisco Press publisher.",
+      "id": "C03"
+    },
+    {
+      "title": "Packet Analysis Fundamentals with Wireshark",
+      "url": "https://www.oreilly.com/videos/packet-analysis-fundamentals/0636920959205/",
+      "date": "2023",
+      "excerpt": "Neutral · Video / course | TCP/IP & system design | Packet analysis | Ming Chow | O’Reilly | Published Dec 2023 | 15 videos | 2h 10m | TCP handshake, captures, filters and application traffic reconstruction. | Open-source analyzer, no OEM configuration dependency.",
+      "id": "C04"
+    },
+    {
+      "title": "DNS",
+      "url": "https://www.oreilly.com/videos/dns/9781836202059/",
+      "date": "2024",
+      "excerpt": "Neutral · Video / course | TCP/IP & system design | DNS deployment | ACI Learning; Don Pezet; Wes Bryan | O’Reilly / Packt | Published May 2024 | 28 videos | 13h 25m | dig/nslookup, record types, resolver/authoritative design, DNSSEC, BIND, Unbound and NSD. | Multiple DNS implementations.",
+      "id": "N02"
+    },
+    {
+      "title": "Large-Scale Network Design",
+      "url": "https://www.oreilly.com/videos/large-scale-network-design/9780134686547/",
+      "date": "2017",
+      "excerpt": "Neutral · Video / course | Routing & switching | Scalable routing design | Russ White; Alvaro Retana | O’Reilly / Pearson | Published Feb 2017 | 60 videos | 9h 32m | OSPF, IS-IS, BGP, EIGRP design, route control and scalability; principles rather than CLI. | Includes EIGRP and vendor examples; concepts/design-led. Pair with current RFCs.",
+      "id": "V04"
+    },
+    {
+      "title": "FRRouting Architecture and Features",
+      "url": "https://cms.ipspace.net/bin/list?id=FRR",
+      "date": "2019",
+      "excerpt": "Neutral · Video / course | Routing & switching | FRRouting deployment | Donald Sharp | ipSpace | Recorded Dec 2019; page modified Jan 2024 | 7 videos | 1h 32m 06s (sum of listed segments) | Open-source routing suite architecture, control plane, deployment, OSPF/BGP/IS-IS/PIM. | Reference concepts; current FRR docs for features. https://www.ipspace.net/FRRouting_Architecture_and_Features",
+      "id": "V02"
+    },
+    {
+      "title": "CWNA-110 eLearning",
+      "url": "https://www.cwnp.com/products/cwnaelearning110/",
+      "date": "",
+      "excerpt": "Neutral · Video / course | Wireless & 5G | RF and WLAN foundation | Tom Carpenter | CWNP | CWNA-110 syllabus released Sep 2026; recording date not stated | Not publicly stated | RF, frequency, channel planning, WLAN access, frame exchange, roaming and survey basics. | Do not treat the syllabus release year as video publication.",
+      "id": "C15"
+    },
+    {
+      "title": "CWDP-305 eLearning",
+      "url": "https://www.cwnp.com/cwdpelearning305/",
+      "date": "",
+      "excerpt": "Neutral · Video / course | Wireless & 5G | WLAN design and surveys | Tom Carpenter | CWNP | CWDP-305 syllabus; recording date not stated | Not publicly stated | RF capacity, predictive/passive/active surveys, AP placement, validation and high-density design. | Official recorded eLearning; access required.",
+      "id": "C16"
+    },
+    {
+      "title": "Software-Defined WAN (SD-WAN) Overview",
+      "url": "https://cms.ipspace.net/bin/list?id=SDWAN",
+      "date": "2018",
+      "excerpt": "Neutral · Video / course | SD-WAN, SD-LAN & SASE | SD-WAN planes and architecture | ipSpace | Recorded Sep–Dec 2018 | 7 videos | 1h 34m 52s (sum of listed segments) | Management/control/data-plane layers, CPE, path selection, controller/backend, cloud and PoP integration. | Classic architecture, not current vendor capability claims; pair with MEF 70.2.",
+      "id": "N10"
+    },
+    {
+      "title": "The Zero Trust Framework",
+      "url": "https://www.oreilly.com/videos/the-zero-trust/9780138251826/",
+      "date": "2023",
+      "excerpt": "Neutral · Video / course | SD-WAN, SD-LAN & SASE | Zero trust and secure access | Joseph Muniz | O’Reilly / Pearson | Published Aug 2023 | 47 videos | 6h 38m | Zero trust principles, security architecture fundamentals, implementation and maturity. | Pair with NIST 800-207 and Mplify SSE standards.",
+      "id": "N12"
+    },
+    {
+      "title": "Linux Network Administration",
+      "url": "https://www.oreilly.com/videos/linux-network-administration/9781837633067/",
+      "date": "2023",
+      "excerpt": "Neutral · Video / course | Servers & operating systems | Linux network administration | Imran Afzal | O’Reilly / Packt | Published Feb 2023 | 21 videos | 3h 10m | NIC bonding, networking configuration, reachability, tracing and Linux troubleshooting. | Lab software version examples may be dated; use supported Linux distribution.",
+      "id": "N04"
+    },
+    {
+      "title": "Everything You Wanted to Know About Storage — Geek Out on Storage Basics",
+      "url": "https://www.snia.org/geekout/everything-you-wanted-to-know",
+      "date": "",
+      "excerpt": "Neutral · Video / course | Storage & DR | Storage foundation | SNIA expert presenters | SNIA | Series described in 2020 provider blog; individual recordings vary | Individual webcast lengths vary | Block/file/object, RAID, initiators and targets, controllers, volume managers, storage stacks. | Vendor-neutral industry association; select sessions.",
+      "id": "C28"
+    },
+    {
+      "title": "Database Fundamentals LiveLessons",
+      "url": "https://www.oreilly.com/videos/database-fundamentals-livelessons/9780136617105/",
+      "date": "2019",
+      "excerpt": "Neutral · Video / course | Database infrastructure | Database foundation | Eric Johnson | O’Reilly / Pearson | Published Oct 2019 | 35 videos | 6h 42m | Relational model, keys, database storage and queries. Use official PostgreSQL docs for replication/backup. | Examples may use product tooling; focus on general database concepts.",
+      "id": "N08"
+    },
+    {
+      "title": "SIP School Certified Associate (SSCA)",
+      "url": "https://www.thesipschool.com/files/The-SSCA-SIP-training-program-Course-Outline.pdf",
+      "date": "",
+      "excerpt": "Neutral · Video / course | UC & Voice | SIP and voice troubleshooting | The SIP School | Public program outline last updated Mar 2021; current recording date unknown | 16h 15m estimated slide/video playback plus quizzes (2021 outline) | SIP signaling, RTP, SIP trunks, SBCs, Wireshark, hosted services and call flows. | Confirm current syllabus before purchase; quoted duration includes quizzes, excludes lab time.",
+      "id": "C33"
+    },
+    {
+      "title": "EVPN - VXLAN Training by Toni Pasanen",
+      "url": "https://orhanergun.net/courses/self-paced-evpn-vxlan-training",
+      "date": "",
+      "excerpt": "Neutral · Video / course | Data center | EVPN underlay and overlay | Toni Pasanen; Orhan Ergun | Orhan Ergun | Updated Dec 2025 | Outline: 8h 28m; header: 8h 32m 20s (provider discrepancy) | Underlay/overlay design, BUM, EVPN control and data planes, ESI and vPC multihoming, connectivity. | Design-driven standards with platform examples; no lab configs/workbooks included. Do not convert lectures into video count.",
+      "id": "C35"
+    },
+    {
+      "title": "Kubernetes Step-by-Step",
+      "url": "https://www.oreilly.com/videos/kubernetes-step-by-step/9780135313022/",
+      "date": "2024",
+      "excerpt": "Neutral · Video / course | Automation, reliability & cloud-native | Kubernetes foundations and networking | Sander van Vugt | O’Reilly / Pearson | Published Mar 2024 | 69 videos | 4h 3m | Containers, orchestration, Kubernetes networking, service exposure, deployment and lab demos. | Open-source platform; concepts apply irrespective of cloud provider.",
+      "id": "N07"
+    },
+    {
+      "title": "Site Reliability Engineering Essentials",
+      "url": "https://www.oreilly.com/videos/site-reliability-engineering/9780135415016/",
+      "date": "2025",
+      "excerpt": "Neutral · Video / course | Automation, reliability & cloud-native | SRE and observability | Karun Subramanian | O’Reilly / Pearson | Published Jan 2025 | 43 videos | 4h 9m | SLIs/SLOs, observability, incident management, toil, operational resilience.",
+      "id": "N14"
+    },
+    {
+      "title": "Cisco CCNP Enterprise Design (300-420 ENSLD) v1.1",
+      "url": "https://www.cbtnuggets.com/it-training/cisco/300-420-ensld",
+      "date": "",
+      "excerpt": "OEM · Video / course | Architecture & presales | Network design and resiliency | Jeff Kish; Knox Hutchinson; John McGovern | CBT Nuggets | Updated Dec 2025 | 250 videos | ~30h (provider rounded total) | IPv4/IPv6 addressing, OSPF/IS-IS/BGP design, campus availability and WAN options. | Cisco-oriented exam; architecture lessons transferable.",
+      "id": "C01"
+    },
+    {
+      "title": "Cisco CCNA 200-301 v2.0",
+      "url": "https://www.cbtnuggets.com/it-training/cisco/ccna",
+      "date": "2026",
+      "excerpt": "OEM · Video / course | Routing & switching | Campus implementation and foundation | Keith Barker; Jeff Kish | CBT Nuggets | Released Jul 2026; updated Oct 2026 | 470 videos | ~56h (provider rounded total) | Target foundation gaps: Ethernet/VLAN, IPv4/IPv6, routing, services. Skip topics you can demonstrate. | Course may precede exam change; check current exam blueprint.",
+      "id": "C06"
+    },
+    {
+      "title": "Cisco Enterprise Core (350-401 ENCOR v1.2) Learning Path",
+      "url": "https://ine.com/newsroom/ine-launches-fully-revamped-cisco-ccnp-enterprise-encor-v12-learning-path-for-certification-success",
+      "date": "2026",
+      "excerpt": "OEM · Video / course | Routing & switching | Enterprise network implementation | INE expert instructors (individual names not stated in announcement) | INE | Updated path released Apr 16, 2026 | Nearly 200h of content (not exact video-only runtime) | Primary deep technical path: campus, OSPF/BGP, virtualization, QoS, programmability and SDN. Select skills. | Official release announcement says 100+ labs; provider official LinkedIn post states 116 hands-on labs. Nearly 200 hours of content, not exact video runtime. Alternative to C08, not both mandatory.",
+      "id": "C07"
+    },
+    {
+      "title": "Cisco CCNP Enterprise Core (350-401 ENCOR) v1.2",
+      "url": "https://www.cbtnuggets.com/it-training/cisco/ccnp-enterprise-core",
+      "date": "",
+      "excerpt": "OEM · Video / course | Routing & switching | Enterprise network implementation | Jeff Kish; Keith Barker; John McGovern | CBT Nuggets | Updated Feb 2026 | 452 videos | ~67h (provider rounded total) | Selected topics: campus design, FHRP, QoS and software-defined architectures. Concise alternative to INE. | Alternative to C07; avoid duplicate viewing.",
+      "id": "C08"
+    },
+    {
+      "title": "Cisco CCNP ENARSI (300-410) Advanced Routing",
+      "url": "https://www.cbtnuggets.com/it-training/cisco/ccnp-enterprise-routing",
+      "date": "",
+      "excerpt": "OEM · Video / course | Routing & switching | Advanced routing troubleshooting | Keith Barker; Knox Hutchinson | CBT Nuggets | Updated Jan 2026 | 256 videos | ~40h (provider rounded total) | OSPF/BGP, redistribution, route filters, VRF-lite, BFD and troubleshooting.",
+      "id": "C09"
+    },
+    {
+      "title": "Segment Routing Training on IOS XR/IOS XE with Labs",
+      "url": "https://orhanergun.net/courses/self-paced-sr-training",
+      "date": "",
+      "excerpt": "OEM · Video / course | MPLS & service provider | Segment routing implementation | Orhan Ergun; Navid Yahyapour | Orhan Ergun | Updated Nov 29, 2025 | 11h 25m 46s (provider header) | Cisco SR-MPLS implementation, SR-TE, policies, SID, TI-LFA and IOS XR/XE labs. | Cisco IOS XR/XE implementation, not vendor-neutral.",
+      "id": "C13"
+    },
+    {
+      "title": "Cisco CCNP Implementing Cisco SD-WAN Solutions (300-415 ENSDWI) v1.2",
+      "url": "https://www.cbtnuggets.com/it-training/cisco/ensdwi-300-415",
+      "date": "",
+      "excerpt": "OEM · Video / course | SD-WAN, SD-LAN & SASE | SD-WAN implementation | Jeff Kish | CBT Nuggets | Updated Oct 2026 | 216 videos | ~35h (provider rounded total) | Catalyst SD-WAN control/data plane, controllers, certificates, edges, transport and VPN policies.",
+      "id": "C19"
+    },
+    {
+      "title": "VMware Certified Professional – VMware vSphere Foundation Administrator (2V0-16.25)",
+      "url": "https://www.cbtnuggets.com/it-training/vmware/vmware-certified-professional-vmware-vsphere-foundation-administrator-2v0-16-25",
+      "date": "",
+      "excerpt": "OEM · Video / course | Virtualization & HCI | Virtualization and HA | Keith Barker | CBT Nuggets | Updated Jul 2026 | 146 videos | ~16h (header; overview 16.4h) | ESXi, vCenter, clusters, management networking, NFS/iSCSI/vSAN, vMotion, DRS and HA.",
+      "id": "C25"
+    },
+    {
+      "title": "Cisco CCNP Collaboration Core (350-801 CLCOR) v2.0",
+      "url": "https://www.cbtnuggets.com/it-training/cisco/cisco-ccnp-collaboration-core-350-801-clcor-v2-0",
+      "date": "",
+      "excerpt": "OEM · Video / course | UC & Voice | Collaboration and SIP | Lalo Nunez (listed preview instructor) | CBT Nuggets | Updated Aug 2026 | 377 videos | ~64h (provider rounded header) | CUCM, SIP, dial plans, media, security, SBC and collaboration HA.",
+      "id": "C31"
+    },
+    {
+      "title": "Cisco CCNP Data Center Core (350-601 DCCOR) v1.2",
+      "url": "https://www.cbtnuggets.com/it-training/cisco/ccnp-data-center-core",
+      "date": "",
+      "excerpt": "OEM · Video / course | Data center | Data center technologies | Jeff Kish; David Smith | CBT Nuggets | Updated Dec 2025 | 553 videos | ~75h (provider rounded total) | VXLAN/EVPN, NX-OS, ACI, fabric, UCS, storage and automation.",
+      "id": "C34"
+    },
+    {
+      "title": "Junos Fundamentals – A Complete Guide to the JNCIA-Junos Certification",
+      "url": "https://www.oreilly.com/videos/junos-fundamentals/9781805809050/",
+      "date": "2025",
+      "excerpt": "OEM · Video / course | Routing & switching | Junos fundamentals | Show Version 6 | O’Reilly / Packt | Published Mar 2025 | 35 videos | 10h 50m | Junos configuration model, routing, policies, interfaces, filters and troubleshooting. | Compare protocol behavior to IOS and FRR.",
+      "id": "Z07"
+    },
+    {
+      "title": "Synology NAS Administration – Storage, Users, Shares and Backup Setup",
+      "url": "https://www.oreilly.com/videos/synology-nas-administration/9781808652974/",
+      "date": "2026",
+      "excerpt": "OEM · Video / course | Storage & DR | Storage and backup | Emilio Aguero; Palwasha Khan | O’Reilly / Packt | Published Jul 2026 | 48 videos | 7h | DSM, users/groups, shares, storage pools, backup and access; compare with enterprise storage architecture. | NAS product implementation, not full enterprise SAN design.",
+      "id": "N05"
+    },
+    {
+      "title": "Azure Network Engineer Associate (AZ-700) Certification Course: Designing and Implementing Azure Networking Solutions",
+      "url": "https://www.oreilly.com/videos/azure-network-engineer/0642572086336/",
+      "date": "2025",
+      "excerpt": "OEM · Video / course | Hybrid cloud & system design | Hybrid Azure networking | Kirk Whetton | O’Reilly | Published Jul 2025 | 11h 2m | VNets, private endpoints, routing, VPN, ExpressRoute, load balancing and monitoring.",
+      "id": "Z09"
+    },
+    {
+      "title": "AWS Certified Advanced Networking – Specialty (ANS-C01)",
+      "url": "https://www.oreilly.com/videos/aws-certified-advanced/9780138319311/",
+      "date": "2023",
+      "excerpt": "OEM · Video / course | Hybrid cloud & system design | Hybrid AWS networking | Chad Smith | O’Reilly / Pearson | Published Nov 2023 | 57 videos | 4h 19m | VPC connectivity, hybrid routing, load balancers, HA, observability. | Use current AWS docs for features/pricing.",
+      "id": "Z10"
+    },
+    {
+      "title": "Mastering Windows Server 2025 – Practical Labs for New Administrators",
+      "url": "https://www.oreilly.com/videos/mastering-windows-server/9781806386710/",
+      "date": "2025",
+      "excerpt": "OEM · Video / course | Servers & operating systems | Windows Server practical administration | Dan Mill | O’Reilly / Packt | Published Nov 2025 | 84 videos | 8h 6m | Roles/features, AD DS, DHCP, DNS, server administration and practice scenarios.",
+      "id": "V07"
+    },
+    {
+      "title": "HPE Aruba Networking Certified Professional – Switching (HPE7-A08)",
+      "url": "https://www.cbtnuggets.com/it-training/aruba/hpe7-a08",
+      "date": "",
+      "excerpt": "OEM · Video / course | Routing & switching | Aruba campus switching | John McGovern | CBT Nuggets | Updated Oct 2025 | 129 videos | ~26h (provider rounded total) | Aruba Central, VLAN, STP, L3 routing, overlays, multicast, security and QoS. | Use alongside Cisco and Junos to compare technology implementations.",
+      "id": "F03"
+    },
+    {
+      "title": "Secure Domain Name System (DNS) Deployment Guide",
+      "url": "https://csrc.nist.gov/pubs/sp/800/81/r3/final",
+      "date": "",
+      "excerpt": "Neutral · Reference | TCP/IP & system design | Standards / technical reference | NIST SP 800-81 Rev. 3 | Mar 2026 | DNS architecture, encrypted DNS, DNSSEC, protective DNS; check errata | Excluded from book/video balance.",
+      "id": "R01"
+    },
+    {
+      "title": "Segment Routing Architecture",
+      "url": "https://www.rfc-editor.org/rfc/rfc8402",
+      "date": "",
+      "excerpt": "Neutral · Reference | MPLS & service provider | Standards / technical reference | RFC 8402 | 2018 | Architectural terminology and segment types | Excluded from book/video balance.",
+      "id": "R02"
+    },
+    {
+      "title": "Segment Routing Policy Architecture",
+      "url": "https://www.rfc-editor.org/rfc/rfc9256",
+      "date": "",
+      "excerpt": "Neutral · Reference | MPLS & service provider | Standards / technical reference | RFC 9256 | 2022 | Candidate paths, constraints and SR policy | Excluded from book/video balance.",
+      "id": "R03"
+    },
+    {
+      "title": "SD-WAN Service Attributes and Service Framework",
+      "url": "https://www.mplify.net/resources/mef-70-2-sd-wan-service-attributes-and-service-framework/",
+      "date": "",
+      "excerpt": "Neutral · Reference | SD-WAN, SD-LAN & SASE | Standards / technical reference | MEF 70.2 | 2023 | Vendor-neutral service attributes, SLAs and RFP requirements | Excluded from book/video balance.",
+      "id": "R04"
+    },
+    {
+      "title": "SASE Service Attributes and Service Framework Revision",
+      "url": "https://www.mplify.net/resources/mplify-117-1-sase-service-attributes-and-service-framework-revision/",
+      "date": "",
+      "excerpt": "Neutral · Reference | SD-WAN, SD-LAN & SASE | Standards / technical reference | Mplify 117.1 | Rev. 117.1 | SASE boundaries and procurement terminology | Excluded from book/video balance.",
+      "id": "R05"
+    },
+    {
+      "title": "Security Service Edge Framework",
+      "url": "https://www.mplify.net/resources/mplify-169-security-service-edge-framework/",
+      "date": "",
+      "excerpt": "Neutral · Reference | SD-WAN, SD-LAN & SASE | Standards / technical reference | Mplify 169 | Feb 2026 | SSE functions and use cases; vendor-neutral evaluation | Excluded from book/video balance.",
+      "id": "R06"
+    },
+    {
+      "title": "Zero Trust Architecture",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "date": "",
+      "excerpt": "Neutral · Reference | SD-WAN, SD-LAN & SASE | Standards / technical reference | NIST SP 800-207 | 2020 | Zero trust principles and logical components | Excluded from book/video balance.",
+      "id": "R07"
+    },
+    {
+      "title": "FRRouting User Guide",
+      "url": "https://docs.frrouting.org/en/latest/index.html",
+      "date": "",
+      "excerpt": "Neutral · Reference | Routing & switching | Standards / technical reference | FRRouting | Version matched to lab | Open routing lab reference, OSPF, BGP, IS-IS, EVPN; feature support varies | Excluded from book/video balance.",
+      "id": "R08"
+    },
+    {
+      "title": "Containerlab Quickstart",
+      "url": "https://containerlab.dev/quickstart/",
+      "date": "",
+      "excerpt": "Neutral · Reference | Automation, reliability & cloud-native | Standards / technical reference | Containerlab | Current | Topology automation and lab reproducibility; licensed NOS images may be needed | Excluded from book/video balance.",
+      "id": "R09"
+    },
+    {
+      "title": "SD-WAN Core Administrator",
+      "url": "https://training.fortinet.com/local/staticpage/view.php?page=library_sd-wan-core-administrator",
+      "date": "",
+      "excerpt": "OEM · Reference | SD-WAN, SD-LAN & SASE | Standards / technical reference | Fortinet Training Institute | Current self-paced 7.6 catalog; publication year not stated | FortiGate SD-WAN implementation, routing and sessions, policies; provider estimates 13 hours total course time, not video-only runtime. | Excluded from book/video balance.",
+      "id": "R10"
+    },
+    {
+      "title": "FortiSASE Core Administrator",
+      "url": "https://training.fortinet.com/local/staticpage/view.php?page=library_fortisase-core-administrator",
+      "date": "",
+      "excerpt": "OEM · Reference | SD-WAN, SD-LAN & SASE | Standards / technical reference | Fortinet Training Institute | Current course catalog; publication year not stated | FortiSASE architecture, endpoint and access policies; provider estimates 7 hours total course time, not video-only runtime. | Excluded from book/video balance.",
+      "id": "R11"
+    },
+    {
+      "title": "NetApp ONTAP Associate learning path",
+      "url": "https://www.netapp.com/support-and-training/netapp-learning-services/learning-paths/ontap-associate/",
+      "date": "",
+      "excerpt": "OEM · Reference | Storage & DR | Standards / technical reference | NetApp | Current provider learning path; publication year not stated | ONTAP, enterprise storage data management and architecture. Check the official individual course details. | Excluded from book/video balance.",
+      "id": "R12"
+    },
+    {
+      "title": "CWNA-110 Study and Reference Guide: Digital Edition — availability check",
+      "url": "https://www.cwnp.com/product/cwnadigitalstudyguide110de/",
+      "date": "",
+      "excerpt": "Neutral · Reference | Wireless & 5G | Standards / technical reference | CWNP | CWNA-110 syllabus Sep 2026; actual guide publication date not confirmed | Found conflicting stock/pre-order language. Verify current release and page count before adding as a book. | Availability and actual publication year need confirmation; excluded from books and courses.",
+      "id": "R13"
+    },
+    {
+      "title": "PostgreSQL current official tutorial",
+      "url": "https://www.postgresql.org/docs/current/tutorial.html",
+      "date": "",
+      "excerpt": "Neutral · Reference | Database infrastructure | Standards / technical reference | PostgreSQL | Version-specific, maintained documentation | Relational concepts, SQL, joins, transactions; use version-matched administration docs for backup and replication. | Excluded from book/video balance.",
+      "id": "R14"
+    },
+    {
+      "title": "Nutanix Cloud Bible – Book of AHV",
+      "url": "https://www.nutanixbible.com/5-book-of-ahv.html",
+      "date": "",
+      "excerpt": "OEM · Reference | Virtualization & HCI | Standards / technical reference | Nutanix | Living product guide; edition year not stated | AHV architecture and implementation for HCI comparison. | Excluded from book/video balance.",
+      "id": "R15"
+    }
+  ]
+}

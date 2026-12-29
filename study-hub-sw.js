@@ -1,9 +1,9 @@
 /* Study Hub: public static shell, network-first data, no private/API caching. */
-const CACHE='aj-study-hub-shell-v1';
+const CACHE='aj-study-hub-shell-v2';
 const ROOT=new URL('./',self.location.href);
-const SHELL=['hub/','hub/manifest.webmanifest','hub/hub.css','hub/hub.js','hub/mentor.js','hub/mentor.css','hub/mentor-core.js','hub/icon-192.png','hub/icon-512.png','hub/glossary.json'];
-const PUBLIC_DATA=new Set(['latest/data/daily.json','latest/data/news.json','latest/data/incidents.json','latest/data/focus.json','latest/data/pronunciation-review.json','latest/intelligence/catalog.json','latest/intelligence/oem.json','latest/intelligence/presales-intelligence.json']);
-const STATIC=new Set(['tracker.js','tracker.css','index.html','cloud/index.html','security/index.html','tasks/index.html','tasks/tasks.js','latest/index.html','latest/intelligence/index.html','latest/intelligence/presales.html','latest/intelligence/oem.html','latest/intelligence/cybersecurity/index.html','latest/intelligence/cybersecurity/incidents/index.html','latest/intelligence/voice-lab.html',...SHELL]);
+const SHELL=['hub/','hub/manifest.webmanifest','hub/hub.css','hub/hub.js','hub/mentor.js','hub/mentor.css','hub/mentor-core.js','hub/icon-192.png','hub/icon-512.png','hub/glossary.json','hub/pronunciation.json','architect-plan.css','architect-plan.js','technology-catalog.css','technology-catalog-data.js','technology-catalog.js','technology-catalog-reference.json'];
+const PUBLIC_DATA=new Set(['latest/data/daily.json','latest/data/news.json','latest/data/incidents.json','latest/data/focus.json','latest/data/pronunciation-review.json','latest/intelligence/catalog.json','latest/intelligence/oem.json','latest/intelligence/presales-intelligence.json','technology-catalog-reference.json']);
+const STATIC=new Set(['tracker.js','tracker.css','architect-plan.css','architect-plan.js','technology-catalog.css','technology-catalog-data.js','technology-catalog.js','technology-resource-catalog.csv','index.html','cloud/index.html','security/index.html','tasks/index.html','tasks/tasks.js','latest/index.html','latest/intelligence/index.html','latest/intelligence/presales.html','latest/intelligence/oem.html','latest/intelligence/cybersecurity/index.html','latest/intelligence/cybersecurity/incidents/index.html','latest/intelligence/voice-lab.html',...SHELL]);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(SHELL.map(p=>c.add(new URL(p,ROOT)))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('aj-study-hub-shell-')&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{
@@ -17,3 +17,4 @@ self.addEventListener('fetch',e=>{
    const r=await fetch(e.request);if(r.ok&&r.type==='basic')await c.put(key,r.clone());return r;
  }catch(err){const cached=await c.match(key)||await c.match(e.request);if(cached)return cached;if(e.request.mode==='navigate')return (await c.match(new URL('hub/',ROOT)))||Response.error();return Response.error()}})());
 });
+

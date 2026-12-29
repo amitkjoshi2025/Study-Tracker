@@ -11,4 +11,11 @@ assert.equal((await worker.fetch(req('/chat',{method:'POST',headers,body:'{}'}),
 const r=await worker.fetch(req('/chat',{method:'POST',headers,body:JSON.stringify({question:'Explain BGP',evidence:'Reference excerpt'})}),env);
 assert.equal(r.status,200);assert.equal((await r.json()).answer,'BGP is a routing protocol.');assert.equal(calls,1);
 env.AI.run=async()=>{throw Error('quota')};assert.equal((await worker.fetch(req('/chat',{method:'POST',headers,body:JSON.stringify({question:'Explain BGP'})}),env)).status,503);
-console.log('Worker authorization, origin, validation and exhausted-quota fallback tests passed');
+assert.equal((await worker.fetch(req('/chat',{method:'POST',headers,body:JSON.stringify({question:'x'.repeat(36000)})}),env)).status,413);
+assert.equal((await worker.fetch(req('/transcribe',{method:'POST',headers:{...headers,'Content-Type':'audio/wav'},body:'invalid'}),env)).status,400);
+env.AI.run=async(model,body)=>{assert.equal(model,'@cf/openai/whisper-large-v3-turbo');assert(body.initial_prompt.includes('BGP'));return{ text:'BGP convergence' }};
+const wav=new Uint8Array(48);wav.set(new TextEncoder().encode('RIFF'),0);wav.set(new TextEncoder().encode('WAVE'),8);
+const tr=await worker.fetch(req('/transcribe',{method:'POST',headers:{...headers,'Content-Type':'audio/wav'},body:wav}),env);
+assert.equal(tr.status,200);assert.equal((await tr.json()).text,'BGP convergence');
+console.log('Worker authorization, origin, validation, bounded payload, mock Whisper and exhausted-quota fallback tests passed');
+

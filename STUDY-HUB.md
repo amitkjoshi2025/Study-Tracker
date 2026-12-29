@@ -13,3 +13,7 @@ The shared Mentor panel is attached to the existing tracker/intelligence pages. 
 The PWA uses the same site origin and current portal data. Existing infrastructure, cloud, security, task and intelligence seed data are not replaced. The optional model downloads and real cloud inference require device/account validation; the CI tests exercise UI and reference mode with synthetic fixtures, plus the gateway with mocked AI inference.
 
 Cloud setup: https://amitkjoshi2025.github.io/Study-Tracker/mentor-cloud/setup.html
+
+
+## Integrated infrastructure curriculum — 29 December 2026
+The main Study Hub, previous narration engine, published videos, and existing single service worker are preserved. The Infrastructure tracker adds the 24-week architecture roadmap, 24 lab items, and the technology-first 95-entry source catalog (48 books, 32 courses, 15 references). The existing Hub links directly to the catalog and roadmap; its Mentor can retrieve the reviewed resource metadata and accepts selected resource context via Ask mentor buttons. The existing glossary is extended to 62 terms, learning depth and Career specialty, pronunciation-aware device speech, optional authenticated Whisper, and an explicit Save to study notes action. On non-tracker pages, notes wait locally for opening and syncing the relevant tracker. The actual cloud Worker still requires owner account setup; if already deployed, redeploy the new worker to enable Whisper. No live inference or actual device hardware is asserted from mocked tests.
