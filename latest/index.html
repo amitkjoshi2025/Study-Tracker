@@ -49,6 +49,8 @@ dialog label{display:block;margin:10px 0 4px;font-size:13.5px}
 dialog select{width:100%}
 table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--panel)}
 .research-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0}.research-stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}.research-stat b{display:block;font-size:26px;color:var(--accent)}.research-stat span{font-size:13px;color:var(--mute)}.research-card{--c:var(--accent)}.research-card p{max-width:none}.research-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:5px}.research-tag{font-weight:600;font-size:12px;background:var(--field);padding:3px 8px;border-radius:5px}.research-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:10px 0;color:var(--mute)}.research-card details{margin:9px 0}.research-card summary{cursor:pointer;font-weight:600;color:var(--accent)}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left}
+
+.research-board{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.research-board h3{margin:0 0 6px;font-size:16px}.decision-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}.decision-grid button{text-align:left;white-space:normal;min-height:68px;padding:9px}.decision-grid button b{display:block;font-size:22px;line-height:1.2}.decision-grid span{font-size:12px}.decision-grid button[aria-pressed=true] span{color:inherit}.research-flow{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:13px}.research-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.research-action-default{font-weight:600;color:var(--accent)}.research-tag.priority{background:#e3f4e9;color:#176039}.research-tag.deferred{background:#f5e6db;color:#824413}.research-tag.shortlisted{background:#dfe9ff;color:#244e9d}.research-tag.committed{background:#e3f4e9;color:#176039}.recommendation{border-left:3px solid var(--accent);padding:8px 10px;background:var(--field);border-radius:4px;margin:8px 0;font-size:13.5px}.recommendation p{margin:3px 0}.research-hint{border-top:1px solid var(--line);margin:9px 0 0;padding-top:9px}.research-feedback{min-height:1em;margin:0;color:var(--mute);font-size:13px}.research-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.research-filters label{display:flex;gap:6px;align-items:center;font-size:13px}.research-filters select{max-width:100%}.research-card[data-decision="deferred"]{--c:#aa754d}.research-card[data-decision="shortlisted"]{--c:#346bd2}.research-card[data-decision="committed"]{--c:#23834d}@media(max-width:620px){.decision-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.research-actions{width:100%}.research-actions button{flex:1 1 auto}.research-filters label{width:100%;justify-content:space-between}.research-filters select{max-width:65%}}
 </style>
 <link rel="manifest" href="../hub/manifest.webmanifest"><link rel="apple-touch-icon" href="../hub/icon-192.png"></head>
 <body>
@@ -59,7 +61,7 @@ table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--pane
 <div class="row" id="filters"></div>
 <div id="out"><p class="note">Loading the latest items…</p></div>
 </main>
-<dialog id="dlg"><form method="dialog"><h3 id="dtitle" style="margin:0"></h3><label for="dtab">Add to which tracker tab?</label><select id="dtab"></select>
+<dialog id="dlg"><form method="dialog"><h3 id="dtitle" style="margin:0"></h3><label for="dtab">Add to which tracker tab?</label><select id="dtab"></select><div id="research-priority" hidden><label for="dpriority">Study plan priority</label><select id="dpriority"><option value="Should">Should — topic-dependent</option><option value="Must">Must — committed priority</option><option value="Nice">Nice — optional reference</option></select><p class="note">This is the only step that adds the resource to your study plan. Shortlisting does not add anything.</p></div>
 <div class="row" style="justify-content:flex-end;margin:16px 0 0"><button value="no">Cancel</button><button value="yes">Add item</button></div></form></dialog>
 <script>
 const TABS={"ent": [["basic", "Basics & Management"], ["tcpip", "TCP/IP & System Design"], ["routing", "Routing"], ["switching", "Switching"], ["mpls", "MPLS"], ["wireless", "Wireless & 5G"], ["sdx", "SD-X, SD-WAN & SASE"], ["server", "Servers & OS"], ["virt", "Virtualization"], ["storage", "Storage"], ["database", "Database"], ["voice", "UC & Voice"], ["dc", "Data Center"], ["sp", "Service Provider"]], "sec": [["netsec", "Network Security"], ["cyber", "Cyber Security"], ["infosec", "Information Security"]], "cld": [["cloud", "Cloud (Vendor Neutral)"], ["awsb", "AWS Basic"], ["azb", "Azure Basic"], ["gcpb", "GCP Basic"], ["awsa", "AWS Advanced"], ["aza", "Azure Advanced"], ["gcpa", "GCP Advanced"], ["awss", "AWS Security"], ["cnapp", "CNAPP, CSPM, CWPP"], ["azs", "Azure Security"], ["ccsp", "Cloud Security (CCSP)"]]};
@@ -70,12 +72,24 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const link=u=>/^https?:\/\//i.test(u)?esc(u):'#';
-let st={view:'read',domain:'ent',kind:'',topic:'',q:'',n:30,researchKind:'',scope:''},data=null,research=null,researchError=false;
+let st={view:'read',domain:'ent',kind:'',topic:'',q:'',n:30,researchKind:'',scope:'',researchDecision:'',researchTier:'',researchSort:'recommended'},data=null,research=null,researchError=false;
 try{Object.assign(st,JSON.parse(localStorage.getItem('aj-latest-view'))||{},{q:'',n:30})}catch(e){}
 if(location.hash==='#research')st.view='research';
 const save=()=>{try{localStorage.setItem('aj-latest-view',JSON.stringify(st))}catch(e){}};
 const cacheOf=d=>{try{return JSON.parse(localStorage.getItem(DOMAINS[d][1]))||{}}catch(e){return{}}};
 const added=i=>{const d=cacheOf(i.domain)['item_'+i.id];return d&&!d.deleted};
+const DECISION_KEY='aj-research-shortlist-v1';
+let resourceDecisions={};
+try{const saved=JSON.parse(localStorage.getItem(DECISION_KEY)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))resourceDecisions=saved}catch(e){}
+const TIERS=['Architecture priority','Foundation refresh','Targeted deepening','Product reference'];
+const tierOf=x=>TIERS.includes(x.recommendation)?x.recommendation:'Not classified';
+const decisionOf=x=>added(x)?'committed':(['shortlisted','deferred'].includes(resourceDecisions[x.id])?resourceDecisions[x.id]:'unreviewed');
+const DECISIONS={unreviewed:'Unreviewed',shortlisted:'Shortlisted',deferred:'Deferred',committed:'In study plan'};
+function setResourceDecision(id,next){
+ const item=research?.resources?.find(x=>x.id===id);if(!item||added(item)||!['shortlisted','deferred','unreviewed'].includes(next))return;
+ const changes={...resourceDecisions};if(next==='unreviewed')delete changes[id];else changes[id]=next;
+ try{localStorage.setItem(DECISION_KEY,JSON.stringify(changes));resourceDecisions=changes;results();$('#research-feedback').textContent=DECISIONS[next]+': '+item.title+'.'}catch(e){alert('Your selection could not be saved in this browser. Your study tracker has not changed.')}
+}
 const addBtn=i=>added(i)?'<span class="note">In your tracker</span>':`<button data-add="${esc(i.id)}">Add to tracker</button>`;
 const card=i=>`<article><h3><a href="${link(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3>
 <div class="note">${esc(i.source)}, ${day(i.date)}${i.topics.length?', '+esc(i.topics.join(', ')):''}</div>
@@ -119,14 +133,25 @@ function results(){
 function renderResearch(){
  const out=$('#out');
  if(!research){out.innerHTML='<p role="status" class="note">'+(researchError?'Verified-resource data could not be loaded. Please reload.':'Loading verified resources…')+'</p>';return}
- const all=research.resources,q=st.q.toLowerCase();
- let a=all.filter(x=>x.domain===st.domain&&(!st.researchKind||x.kind===st.researchKind)&&(!st.scope||x.scope===st.scope)&&(!q||JSON.stringify(x).toLowerCase().includes(q))).sort((a,b)=>b.discovered.localeCompare(a.discovered)||a.title.localeCompare(b.title));
+ const all=research.resources,q=st.q.toLowerCase(),domain=all.filter(x=>x.domain===st.domain);
+ const counts=Object.fromEntries(Object.keys(DECISIONS).map(k=>[k,domain.filter(x=>decisionOf(x)===k).length]));
+ const tierRank=x=>TIERS.includes(tierOf(x))?TIERS.indexOf(tierOf(x)):TIERS.length;
+ const newest=(a,b)=>String(b.discovered||'').localeCompare(String(a.discovered||''))||a.title.localeCompare(b.title);
+ let a=domain.filter(x=>(!st.researchKind||x.kind===st.researchKind)&&(!st.scope||x.scope===st.scope)&&(!st.researchDecision||decisionOf(x)===st.researchDecision)&&(!st.researchTier||tierOf(x)===st.researchTier)&&(!q||JSON.stringify(x).toLowerCase().includes(q))).sort((a,b)=>st.researchSort==='newest'?newest(a,b):st.researchSort==='title'?a.title.localeCompare(b.title):tierRank(a)-tierRank(b)||newest(a,b));
  const neutral=all.filter(x=>x.scope==='Neutral').length,books=all.filter(x=>x.kind==='Book').length,videos=all.filter(x=>x.kind==='Video / course').length;
  const stats=[['Verified entries',all.length],['Technology-first',neutral],['OEM-specific',all.length-neutral],['Books / courses',books+' / '+videos]];
  const last=research.reviewLog?.[research.reviewLog.length-1];
  const unknown=v=>v==null?'Not verified':esc(v);
- const row=x=>'<article class="research-card"><div class="research-tags">'+[x.kind,x.scope==='Neutral'?'Vendor-neutral / technology-first':'OEM / implementation',x.priority,x.topic].map(t=>'<span class="research-tag">'+esc(t)+'</span>').join('')+'</div><h3><a href="'+link(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a></h3><p class="note">'+esc(x.provider)+' · '+unknown(x.creator)+'</p><div class="research-meta"><span><b>Published:</b> '+unknown(x.published)+'</span><span><b>Provider updated:</b> '+unknown(x.updated)+'</span>'+(x.kind==='Book'?'<span><b>Pages:</b> '+unknown(x.pages)+'</span><span><b>ISBN:</b> '+unknown(x.isbn)+'</span>':x.kind==='Video / course'?'<span><b>Videos:</b> '+unknown(x.videos)+'</span><span><b>Duration:</b> '+unknown(x.duration)+'</span>':'')+'<span><b>Checked:</b> '+esc(x.reviewed)+'</span></div><p><b>Study:</b> '+esc(x.study)+'</p><details><summary>Defer / metadata and evidence</summary><p><b>Defer:</b> '+esc(x.defer)+'</p><p class="note">'+esc(x.dateNote)+' '+esc(x.evidence)+'</p><div>'+x.metadataSources.map((u,i)=>'<a href="'+link(u)+'" target="_blank" rel="noopener noreferrer">Source '+(i+1)+'</a>').join(' · ')+'</div></details><div class="foot"><a href="'+link(x.url)+'" target="_blank" rel="noopener noreferrer">Publisher / provider</a>'+addBtn(x)+'</div></article>';
- out.innerHTML='<h2>Verified study resources</h2><p class="note">Editorial discovery scan every 3 days (scheduled target). Last completed review: '+esc(research.lastReviewed)+'. Publication and provider update dates are distinct. No page/lesson ranges or missing metadata are guessed.</p><div class="research-stats">'+stats.map(([k,v])=>'<div class="research-stat"><b>'+esc(v)+'</b><span>'+k+'</span></div>').join('')+'</div>'+(last?'<p class="note">Latest review: '+esc(last.date)+' · '+esc(last.added)+' added · '+esc(last.updated)+' revised. '+esc(last.note)+'</p>':'')+'<p class="note">'+a.length+' matching entries in '+esc(DOMAINS[st.domain][0])+'. These are additions to the curated core catalog; adding to your tracker is optional.</p>'+(a.map(row).join('')||'<p>No matching resources. Try another domain or filter.</p>');
+ const action=(x,value,label)=>'<button data-resource-id="'+esc(x.id)+'" data-resource-decision="'+value+'" aria-label="'+esc(label+': '+x.title)+'">'+esc(label)+'</button>';
+ const row=x=>{
+ const dec=decisionOf(x),tier=tierOf(x);
+ const guidance='<div class="recommendation"><p><b>Architect fit:</b> '+esc(tier)+'</p>'+(x.learningObjective?'<p><b>Learning objective:</b> '+esc(x.learningObjective)+'</p>':'')+(x.architectOutcome?'<p><b>Outcome:</b> '+esc(x.architectOutcome)+'</p>':'<p class="note">Role-fit classification pending editorial review.</p>')+'</div>';
+ return '<article class="research-card" data-decision="'+dec+'" data-id="'+esc(x.id)+'"><div class="research-tags">'+[x.kind,x.scope==='Neutral'?'Vendor-neutral / technology-first':'OEM / implementation',x.topic].map(t=>'<span class="research-tag">'+esc(t)+'</span>').join('')+'<span class="research-tag '+(tier==='Architecture priority'?'priority':'')+'">'+esc(tier)+'</span><span class="research-tag '+dec+'">'+DECISIONS[dec]+'</span></div><h3><a href="'+link(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a></h3><p class="note">'+esc(x.provider)+' · '+unknown(x.creator)+'</p><div class="research-meta"><span><b>Published:</b> '+unknown(x.published)+'</span><span><b>Provider updated:</b> '+unknown(x.updated)+'</span>'+(x.kind==='Book'?'<span><b>Pages:</b> '+unknown(x.pages)+'</span><span><b>ISBN:</b> '+unknown(x.isbn)+'</span>':x.kind==='Video / course'?'<span><b>Videos:</b> '+unknown(x.videos)+'</span><span><b>Duration:</b> '+unknown(x.duration)+'</span>':'')+'<span><b>Checked:</b> '+esc(x.reviewed)+'</span></div>'+guidance+'<p><b>Study:</b> '+esc(x.study)+'</p><details><summary>Defer / metadata and evidence</summary><p><b>Skip / defer:</b> '+esc(x.defer)+'</p><p class="note">'+esc(x.dateNote)+' '+esc(x.evidence)+'</p><div>'+x.metadataSources.map((u,i)=>'<a href="'+link(u)+'" target="_blank" rel="noopener noreferrer">Source '+(i+1)+'</a>').join(' · ')+'</div></details><div class="foot"><a href="'+link(x.url)+'" target="_blank" rel="noopener noreferrer">Publisher / provider</a><div class="research-actions">'+(dec==='committed'?addBtn(x):((dec==='shortlisted'?action(x,'unreviewed','Remove from shortlist'):action(x,'shortlisted','Shortlist'))+(dec==='deferred'?action(x,'unreviewed','Restore to review'):action(x,'deferred','Defer'))+addBtn(x)))+'</div></div></article>';
+ };
+ const statusButtons=Object.entries(DECISIONS).map(([k,v])=>'<button data-research-filter="'+k+'" aria-pressed="'+(st.researchDecision===k)+'"><b>'+counts[k]+'</b><span>'+v+'</span></button>').join('');
+ const tierOptions=['',...TIERS,'Not classified'].map(k=>'<option value="'+esc(k)+'" '+(st.researchTier===k?'selected':'')+'>'+esc(k||'All recommendations')+'</option>').join('');
+ const sortOptions=[['recommended','Architect recommendation'],['newest','Newest discoveries'],['title','Title A–Z']].map(([k,v])=>'<option value="'+k+'" '+(st.researchSort===k?'selected':'')+'>'+v+'</option>').join('');
+ out.innerHTML='<h2>Verified study resources</h2><p class="note">Editorial discovery scan every 3 days (scheduled target). Last completed review: '+esc(research.lastReviewed)+'. Publication and provider update dates are distinct. No page/lesson ranges or missing metadata are guessed.</p><div class="research-stats">'+stats.map(([k,v])=>'<div class="research-stat"><b>'+esc(v)+'</b><span>'+k+'</span></div>').join('')+'</div>'+(last?'<p class="note">Latest review: '+esc(last.date)+' · '+esc(last.added)+' added · '+esc(last.updated)+' revised. '+esc(last.note)+'</p>':'')+'<section class="research-board" aria-label="Study selection"><h3>My study shortlist · '+esc(DOMAINS[st.domain][0])+'</h3><div class="research-flow">Discover → Review → Shortlist → Add deliberately to study plan</div><div class="decision-grid">'+statusButtons+'</div><button data-research-filter="all" aria-pressed="'+(!st.researchDecision)+'">All decisions</button><p class="note research-hint">Shortlist resources relevant to your current knowledge gap. Defer the others; they remain searchable. Shortlist choices are saved in this browser only. A resource enters your tracker only after you choose Add to tracker and confirm.</p><p id="research-feedback" class="research-feedback" role="status"></p></section><div class="research-filters"><label>Recommendation <select id="researchTier" aria-label="Recommendation">'+tierOptions+'</select></label><label>Sort by <select id="researchSort" aria-label="Sort resources">'+sortOptions+'</select></label></div><p class="note">'+a.length+' matching entries in '+esc(DOMAINS[st.domain][0])+'. Recommendations are editorial role-fit judgments, not provider ratings.</p>'+(a.map(row).join('')||'<p>No matching resources. Try another domain or clear a filter.</p>');
 }
 async function summary(when){
  const d=st.domain,out=$('#out'),byId=Object.fromEntries(data.items.map(i=>[i.id,i]));
@@ -156,6 +181,8 @@ document.addEventListener('click',e=>{
  const d=t.dataset;
  if(d.view){st.view=d.view;st.n=30;st.q='';if(location.hash==='#research'&&d.view!=='research')history.replaceState(null,'',location.pathname+location.search);return render()}
  if(d.domain){st.domain=d.domain;st.topic='';st.n=30;return render()}
+ if(d.researchFilter){st.researchDecision=d.researchFilter==='all'?'':d.researchFilter;results();save();return;}
+ if(d.resourceId&&d.resourceDecision){return setResourceDecision(d.resourceId,d.resourceDecision);}
  if(t.id==='more'){st.n+=30;return results()}
  if(d.play){const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(d.play)}?autoplay=1`;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='YouTube video';return t.replaceWith(f)}
  if(d.seek!==undefined){const v=$('video');v.currentTime=+d.seek;return v.play()}
@@ -164,6 +191,7 @@ document.addEventListener('click',e=>{
 let adding=null;
 function add(i){
  adding=i;$('#dtitle').textContent=i.title;
+ const isResearch=i.id.startsWith('research-');$('#research-priority').hidden=!isResearch;$('#dpriority').value='Should';
  $('#dtab').innerHTML=TABS[i.domain].map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');
  if(i.tab&&TABS[i.domain].some(([k])=>k===i.tab))$('#dtab').value=i.tab;
  $('#dlg').returnValue='';$('#dlg').showModal();
@@ -174,15 +202,17 @@ $('#dlg').addEventListener('close',()=>{
  if(docs['item_'+i.id]&&!docs['item_'+i.id].deleted){results();return;}
  const isResearch=i.id.startsWith('research-'),isVideo=i.kind==='video'||i.kind==='Video / course';
  const source=isResearch?(i.kind==='Book'?'Book':isVideo?'Video course':'Reference'):i.kind==='video'?'YouTube':i.kind==='rfc'?'RFC':i.kind==='blog'?'Blog':i.source.startsWith('IEEE')?'IEEE paper':'Article';
- docs['item_'+i.id]={id:i.id,tab:$('#dtab').value,type:isVideo?'watching':'reading',title:i.title,source,group:isResearch?i.topic:'',url:i.url,...(isResearch?{priority:i.priority==='Core'?'Must':'Should',total:(isVideo?i.videos:i.pages)??null,done:0,status:'idle'}:{}),updatedAt:Date.now()};
+ docs['item_'+i.id]={id:i.id,tab:$('#dtab').value,type:isVideo?'watching':'reading',title:i.title,source,group:isResearch?i.topic:'',url:i.url,...(isResearch?{priority:['Must','Should','Nice'].includes($('#dpriority').value)?$('#dpriority').value:'Should',total:(isVideo?i.videos:i.pages)??null,done:0,status:'idle'}:{}),updatedAt:Date.now()};
  try{localStorage.setItem(DOMAINS[i.domain][1],JSON.stringify(docs));results()}catch(e){alert('This browser is not allowing saved data, so the item was not added.')}
 });
-document.addEventListener('change',e=>{if(['kind','topic','researchKind','scope'].includes(e.target.id)){st[e.target.id]=e.target.value;st.n=30;results();save()}});
+document.addEventListener('change',e=>{if(['kind','topic','researchKind','scope','researchTier','researchSort'].includes(e.target.id)){st[e.target.id]=e.target.value;st.n=30;results();save()}});
 document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;results()}});
+window.addEventListener('storage',e=>{if(e.key===DECISION_KEY){try{resourceDecisions=JSON.parse(e.newValue||'{}')||{}}catch{resourceDecisions={}}}if(st.view==='research'&&(e.key===DECISION_KEY||Object.values(DOMAINS).some(d=>d[1]===e.key)))results()});
 chrome();
 fetch('intelligence/research-resources.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{research=d;if(st.view==='research')render()}).catch(()=>{researchError=true;if(st.view==='research')renderResearch()});
 fetch('data/news.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{data=d;render()}).catch(()=>{if(st.view!=='research')results()});
 </script>
 <script src="../hub/mentor.js?edition=claude-4" defer></script></body>
 </html>
+
 
