@@ -7,3 +7,6 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)status
 else status.textContent='Open in your browser or use its Add to Home Screen / Install command if available.';
 document.getElementById('open-mentor').addEventListener('click',()=>window.AJMentor?.open());
 fetch('../latest/data/daily.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('not available');return r.json()}).then(d=>document.getElementById('edition').textContent='Latest collection: '+(d.updated||d.date||'date unavailable')).catch(()=>document.getElementById('edition').textContent='Latest data unavailable; cached pages may still work.');
+
+document.getElementById('open-artifact-link')?.addEventListener('click',()=>window.AJMentor?.openArtifact());
+document.getElementById('open-voice-bridge')?.addEventListener('click',()=>window.AJMentor?.openVoice());
