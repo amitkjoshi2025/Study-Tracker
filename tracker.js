@@ -63,7 +63,7 @@ function logUnits(i,n){
 let view=location.hash.slice(1)||'overview';
 let flt={type:'all',done:false,q:'',pri:'',group:''};
 const tabName=Object.fromEntries(SEED.tabs);
-const views=[['overview','Overview'],...(APP.slug==='study'&&typeof renderCompetency==='function'?[['competency','Architect competency']]:[]),...(APP.slug==='study'&&typeof renderPractice==='function'?[['practice','Architecture in practice']]:[]),...(APP.slug==='study'&&typeof renderFocus==='function'?[['focus','Focused study guide']]:[]),...(APP.slug==='study'&&typeof renderCatalog==='function'?[['catalog','Technology resource catalog']]:[]),...(APP.slug==='study'&&typeof renderArchitectPlan==='function'?[['architect','Architect study plan']]:[]),...SEED.tabs,['notes','Notes'],['settings','Backup & sync']];
+const views=[['overview','Overview'],...(typeof renderCompetency==='function'?[['competency','Architect competency']]:[]),...(APP.slug==='study'&&typeof renderPractice==='function'?[['practice','Architecture in practice']]:[]),...(APP.slug==='study'&&typeof renderFocus==='function'?[['focus','Focused study guide']]:[]),...(APP.slug==='study'&&typeof renderCatalog==='function'?[['catalog','Technology resource catalog']]:[]),...(APP.slug==='study'&&typeof renderArchitectPlan==='function'?[['architect','Architect study plan']]:[]),...(typeof renderDomainFocus==='function'?[['focus','Focused study guide'],['catalog','Research-backed resource catalogue'],['architect','Architect study roadmap'],['comparison','Technology & OEM comparison']]:[]),...SEED.tabs,['notes','Notes'],['settings','Backup & sync']];
 function go(v){view=v;flt={type:'all',done:false,q:'',pri:'',group:''};try{history.replaceState(null,'','#'+v)}catch(e){}render();scrollTo(0,0)}
 addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'overview';if(v!==view)go(v)});
 function renderNav(){
@@ -81,8 +81,12 @@ function setSync(t){syncText=t;const e=$('#sync');if(e)e.textContent=t}
 function render(){
  if(!views.some(v=>v[0]===view))view='overview';
  renderNav();
- if(view==='overview'&&APP.slug==='study'&&typeof renderStudyDashboard==='function')return renderStudyDashboard();
- if(view==='competency'&&APP.slug==='study'&&typeof renderCompetency==='function')return renderCompetency();
+ if(view==='overview'&&typeof renderStudyDashboard==='function')return renderStudyDashboard();
+ if(view==='competency'&&typeof renderCompetency==='function')return renderCompetency();
+ if(view==='focus'&&typeof renderDomainFocus==='function')return renderDomainFocus();
+ if(view==='catalog'&&typeof renderDomainCatalog==='function')return renderDomainCatalog();
+ if(view==='architect'&&typeof renderDomainPlan==='function')return renderDomainPlan();
+ if(view==='comparison'&&typeof renderDomainCompare==='function')return renderDomainCompare();
  if(view==='practice'&&APP.slug==='study'&&typeof renderPractice==='function')return renderPractice();
  if(view==='focus'&&APP.slug==='study'&&typeof renderFocus==='function')return renderFocus();
  if(view==='architect'&&APP.slug==='study'&&typeof renderArchitectPlan==='function')return renderArchitectPlan();
@@ -128,6 +132,7 @@ function moveItem(id,to){
 function renderTab(){
  $('main').innerHTML=`<div class="head"><h1>${esc(tabName[view])}</h1>${syncLine()}</div>
  ${APP.slug==='study'&&typeof renderCatalog==='function'?'<section class="panel arch-cta"><div><h2>Research-backed catalog</h2><p>This tracker retains your existing titles, personal totals and progress. Verified editions and course metrics are in the technology catalog.</p></div><button type="button" id="catalogForTab">Find curated resources</button>'+(typeof focusOpenTab==='function'?'<button type="button" data-focus-tab="'+esc(view)+'">Focused study guide</button>':'')+(typeof practiceOpenTab==='function'?'<button type="button" id="practiceForTab">Customer designs & integration</button>':'')+'</section>':''}
+ ${typeof renderDomainFocus==='function'?'<section class="panel arch-cta"><div><h2>Architecture-first guidance</h2><p>Focused resources, competency and customer design practice without replacing existing study items.</p></div><button id="domainFocusForTab" type="button">Open focused study</button></section>':''}
  ${APP.subtabs?'<div class="subtabs" id="subtabs" role="group" aria-label="Sections"></div>':''}
  <section class="panel" id="panel"></section>
  <div class="bar">
@@ -138,6 +143,7 @@ function renderTab(){
   ${APP.subtabs?'':`<select id="grp" aria-label="Sub-topic" style="max-width:230px"><option value="">All sub-topics</option>${groupsOf(view).map(g=>`<option ${flt.group===g?'selected':''}>${esc(g)}</option>`).join('')}</select>`}
   <span class="spacer"></span><button class="pri" data-add>Add item</button>
  </div><div id="list"></div>`;
+ const domainBtn=$('#domainFocusForTab');if(domainBtn)domainBtn.onclick=()=>domainFocusOpen(domainForTrackerTab(view));
  const practiceBtn=$('#practiceForTab');if(practiceBtn)practiceBtn.onclick=()=>practiceOpenTab(view);
  const catBtn=$('#catalogForTab');if(catBtn)catBtn.onclick=()=>{const domain=view==='sp'?'MPLS & service provider':(typeof INFRA_CATALOG!=='undefined'?INFRA_CATALOG.find(r=>r.tab===view)?.domain:'');catFilter={...CAT_FILTER_DEFAULT,domain:domain||''};go('catalog')};
  renderList();
@@ -488,4 +494,5 @@ render();
 if(inClaude)startClaude().catch(()=>setSync('Cloud storage did not connect. Saved in this browser only.'));
 else if(ghConfig())startGitHub();
 if(!inClaude){addEventListener('online',()=>{if(ghConfig())ghSync()});setInterval(()=>{if(ghConfig()&&document.visibilityState==='visible'&&navigator.onLine)ghSync()},120000)}
+
 
