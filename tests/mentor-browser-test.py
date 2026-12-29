@@ -58,6 +58,30 @@ with tempfile.TemporaryDirectory() as tmp:
             page.get_by_text('Claude Pro • pasted by you',exact=True).wait_for()
             assert page.get_by_text('Border Gateway Protocol',exact=False).count()>0
             assert page.get_by_role('dialog').evaluate('(e)=>e.scrollWidth<=e.clientWidth')
+            # Mentor 2.0: saved answer, bookmarking, searchable sidebar, glossary, native voice handoff.
+            page.get_by_role('button',name='Bookmark',exact=True).click()
+            assert page.get_by_role('button',name='Bookmarked',exact=True).get_attribute('aria-pressed')=='true'
+            assert page.get_by_role('button',name='Voice in Claude').is_visible()
+            sidebar=page.get_by_role('complementary',name='Conversations')
+            if not sidebar.is_visible():
+                page.get_by_role('button',name='Toggle conversations').click()
+            assert sidebar.is_visible()
+            page.get_by_role('searchbox',name='Search conversations').fill('BGP')
+            assert sidebar.get_by_role('button',name='★ What is BGP?').is_visible()
+            page.get_by_role('searchbox',name='Search conversations').fill('')
+            sidebar.get_by_role('button',name='Technical glossary').click()
+            page.locator('#glossary-query').fill('BGP')
+            page.locator('#glossary-results').get_by_text('BGP — Border Gateway Protocol',exact=True).wait_for()
+            page.get_by_role('button',name='Close',exact=True).click()
+            if not sidebar.is_visible():
+                page.get_by_role('button',name='Toggle conversations').click()
+            sidebar.get_by_role('button',name='＋ New conversation').click()
+            assert page.get_by_role('textbox',name='Question',exact=True).input_value()==''
+            if not sidebar.is_visible():
+                page.get_by_role('button',name='Toggle conversations').click()
+            sidebar.get_by_role('button',name='★ What is BGP?').click()
+            assert page.get_by_text('Border Gateway Protocol (test response)',exact=False).count()>0
+
             page.get_by_role('button',name='Mentor settings').click()
             page.get_by_text('AI engine: Claude Pro only',exact=True).wait_for()
             page.get_by_role('button',name='Back to mentor').click()
