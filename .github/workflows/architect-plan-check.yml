@@ -5,6 +5,11 @@ on:
     paths:
       - 'index.html'
       - 'cloud/**'
+      - 'programming/**'
+      - 'ai-ml/**'
+      - 'quantum/**'
+      - 'foundation-*'
+      - 'tests/foundation_learning_test.*'
       - 'security/**'
       - 'domain-*'
       - 'cloud-learning-data.js'
@@ -53,6 +58,7 @@ jobs:
       - run: node --check architecture-practice-data.js && node --check architecture-practice.js && node tests/architecture_practice_test.js
       - run: node --check competency-data.js && node --check competency.js && node tests/competency_test.js
       - run: node tests/cloud_security_learning_test.js
+      - run: node tests/foundation_learning_test.js
       - run: node tests/architect_plan_test.js && node tests/technology_catalog_test.js
       - run: node tests/mentor-core.test.cjs && node tests/mentor-worker.test.mjs
       - run: pip install playwright
@@ -63,6 +69,7 @@ jobs:
       - run: python tests/architecture_practice_test.py
       - run: python tests/competency_test.py
       - run: python tests/cloud_security_learning_test.py
+      - run: python tests/foundation_learning_test.py
       - run: python tests/mentor-browser-test.py
       - run: python tests/hub_curriculum_integration.py
 
