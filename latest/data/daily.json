@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T09:12+00:00",
+  "updated": "2026-12-28T13:19+00:00",
   "date": "2026-12-28",
   "market": [
     {
@@ -21,14 +21,14 @@
       "seen": "2026-12-28"
     },
     {
-      "id": "nf34440c41999",
-      "url": "https://siliconangle.com/2026/12/27/more-than-50-chinese-payment-firms-targeted-by-hackers-using-ai-tools/",
-      "title": "More than 50 Chinese payment firms targeted by hackers using AI tools",
-      "source": "SiliconANGLE",
+      "id": "ndd583b7b18be",
+      "url": "https://www.theregister.com/columnists/2026/12/28/what-evil-lurks-in-the-hearts-of-llms-ai-forensics-is-on-the-case/5316953",
+      "title": "What evil lurks in the hearts of LLMs? AI forensics is on the case",
+      "source": "The Register",
       "kind": "market",
       "domain": "ent",
-      "date": "2026-12-27",
-      "excerpt": "Hackers using artificial intelligence tools have targeted settlement accounts linked to more than 50 third-party payment firms in China in a series of attacks that have seen at least one company lose several million yuan.",
+      "date": "2026-12-28",
+      "excerpt": "Researchers are learning to trace models' inner workings. Can we please call it something better than mechanistic interpretability?",
       "topics": [
         "AI & Emerging Tech"
       ],
@@ -39,34 +39,38 @@
       "seen": "2026-12-28"
     },
     {
-      "id": "neba43c028733",
-      "url": "https://siliconangle.com/2026/12/27/google-rolls-out-safeguards-to-stop-gemini-from-being-used-to-break-cryptography/",
-      "title": "Google rolls out safeguards to stop Gemini from being used to break cryptography",
-      "source": "SiliconANGLE",
+      "id": "n8983dfbee708",
+      "url": "https://www.infoq.com/news/2026/12/design-AI-interaction/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "title": "Designing AI Interaction to Foster Creativity and Help People Engage with Each Other",
+      "source": "InfoQ",
       "kind": "market",
-      "domain": "sec",
-      "date": "2026-12-27",
-      "excerpt": "Google LLC today began rolling out new safeguards designed to stop its latest Gemini artificial intelligence models from being used to break widely used cryptography.",
+      "domain": "ent",
+      "date": "2026-12-28",
+      "excerpt": "Conversational AI is shifting design from capturing attention to fostering attachment.",
       "topics": [
-        "Cryptography",
-        "AI Security"
+        "AI & Emerging Tech"
       ],
-      "related_domains": [],
+      "related_domains": [
+        "cld"
+      ],
       "seen": "2026-12-28"
     },
     {
-      "id": "nffb71331a181",
-      "url": "https://www.theregister.com/software/2026/12/27/former-microsoft-tester-recalls-the-bugs-that-kept-windows-printing-on-hold/5309834",
-      "title": "Former Microsoft tester recalls the bugs that kept Windows printing on hold",
-      "source": "The Register",
+      "id": "na312ff9556a5",
+      "url": "https://www.channeldive.com/news/rest-assured-ai-agents-will-fail-metrigy/886232/",
+      "title": "Rest assured: Your AI agents will fail",
+      "source": "Channel Dive",
       "kind": "market",
-      "domain": "cld",
-      "date": "2026-12-27",
-      "excerpt": "Alan Morris on overflowing printer labs, disappearing test teams, and waiting nearly 50 days for something to go wrong",
+      "domain": "ent",
+      "date": "2026-12-28",
+      "excerpt": "AI agents are handling more customer service calls and, much like people, they're making mistakes. What’s critical is quickly detecting when they do.",
       "topics": [
-        "Azure"
+        "AI & Emerging Tech"
       ],
-      "related_domains": [],
+      "related_domains": [
+        "sec",
+        "cld"
+      ],
       "seen": "2026-12-28"
     },
     {
@@ -196,6 +200,24 @@
   ],
   "technology": [
     {
+      "id": "n705ddd0b325e",
+      "url": "https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api/",
+      "title": "Policy as code for multi-tenant AI inference with Kyverno and the Gateway API",
+      "source": "CNCF Blog",
+      "kind": "blog",
+      "domain": "cld",
+      "date": "2026-12-28",
+      "excerpt": "Platform teams run AI models on shared Kubernetes clusters. With the Gateway API Inference Extension, a team routes traffic to a model the same way it routes traffic to any other backend: an HTTPRoute points at...",
+      "topics": [
+        "Kubernetes & Containers",
+        "AI & Emerging Tech"
+      ],
+      "related_domains": [
+        "ent"
+      ],
+      "seen": "2026-12-28"
+    },
+    {
       "id": "n82425b1883fd",
       "url": "https://blog.apnic.net/2026/12/28/three-of-the-best-rpki-7/",
       "title": "Three of the best: RPKI",
@@ -285,21 +307,6 @@
       "excerpt": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here’s how we disaggregated the tokenizer and vision encoder to enable more efficient routing and greater throughput.",
       "topics": [
         "AI Security"
-      ],
-      "related_domains": [],
-      "seen": "2026-12-24"
-    },
-    {
-      "id": "n2eadd52acd10",
-      "url": "https://www.rfc-editor.org/info/rfc10103/",
-      "title": "RFC 10103: Supply Chain Integrity, Transparency, and Trust (SCITT) Reference APIs",
-      "source": "RFC Editor",
-      "kind": "rfc",
-      "domain": "cld",
-      "date": "2026-12-23",
-      "excerpt": "This document specifies a Representational State Transfer (REST) API with the HTTP resources, request and response messages, and error handling needed for an interoperable implementation of a Transparency Service, as defined by the Supply Chain Integrity, Transparency, and Trust…",
-      "topics": [
-        "Architecture & Migration"
       ],
       "related_domains": [],
       "seen": "2026-12-24"
@@ -650,6 +657,19 @@
         "seen": "2026-12-28"
       },
       {
+        "id": "nc16969f7c5b6",
+        "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+        "title": "Academic publishing giant Springer Nature hit by cyberattack",
+        "source": "BleepingComputer",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2026-12-28",
+        "excerpt": "Academic publishing giant Springer Nature has taken some systems and digital platforms offline while investigating a cyberattack detected on Christmas Eve. [...]",
+        "topics": [],
+        "related_domains": [],
+        "seen": "2026-12-28"
+      },
+      {
         "id": "n7159ae83f9f0",
         "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
         "title": "Vodafone data breach exposes banking details of some UK customers",
@@ -658,19 +678,6 @@
         "domain": "sec",
         "date": "2026-12-27",
         "excerpt": "Vodafone has confirmed a data breach affecting fewer than 25,000 UK customers, potentially exposing personal information, bank account details, and partial payment card information. [...]",
-        "topics": [],
-        "related_domains": [],
-        "seen": "2026-12-28"
-      },
-      {
-        "id": "n5b681e89c940",
-        "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
-        "title": "Rogers warns of data breach impacting internet and TV customers",
-        "source": "BleepingComputer",
-        "kind": "news",
-        "domain": "sec",
-        "date": "2026-12-27",
-        "excerpt": "Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. [...]",
         "topics": [],
         "related_domains": [],
         "seen": "2026-12-28"
@@ -721,8 +728,8 @@
       "new_count": 0,
       "error": null,
       "method": "Primary CISA catalog",
-      "checked": "2026-12-28T09:12+00:00",
-      "last_success": "2026-12-28T09:12+00:00",
+      "checked": "2026-12-28T13:19+00:00",
+      "last_success": "2026-12-28T13:19+00:00",
       "cached_count": 51,
       "latest_cached": "2026-12-23",
       "state": "fresh",

@@ -33,17 +33,18 @@ jobs:
       - run: python scripts/intelligence.py
       - run: python scripts/daily_intelligence.py
       - run: python scripts/incident_watch.py
+      - run: python scripts/vocabulary_watch.py
       - name: Decide whether to make videos (Sundays, when asked, or when missing)
         id: v
         env:
           ASKED: ${{ inputs.videos }}
-          UPGRADE: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Deploy Kokoro storytelling with ordered offline failover' }}
+          UPGRADE: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Deploy Kokoro professional consultant V3' }}
         run: |
           if [ "$(date -u +%u)" = 7 ] && [ "${{ github.event_name }}" = schedule ] || [ "$ASKED" = true ] || [ "$UPGRADE" = true ] || [ ! -f latest/video/sec.mp4 ] || [ ! -f latest/video/focus.mp4 ]; then echo "make=1" >> "$GITHUB_OUTPUT"; fi
       - name: Make briefing videos
         continue-on-error: true
         env:
-          UPGRADE: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Deploy Kokoro storytelling with ordered offline failover' }}
+          UPGRADE: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Deploy Kokoro professional consultant V3' }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng
@@ -56,6 +57,7 @@ jobs:
             curl -fL --retry 2 --max-time 120 -o "$RUNNER_TEMP/kokoro/voices.bin" https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin; then
             export KOKORO_MODEL="$RUNNER_TEMP/kokoro/kokoro.onnx"
             export KOKORO_VOICES="$RUNNER_TEMP/kokoro/voices.bin"
+            pip install "misaki[en]" phonemizer-fork || echo "::warning::Optional Misaki unavailable; using Kokoro tokenizer"
           else
             echo "::warning::Kokoro installation or weight download failed; using offline Piper fallback"
           fi
@@ -72,7 +74,7 @@ jobs:
               export PIPER_VOICE_BACKUP="$RUNNER_TEMP/voices/en_US-ljspeech-medium.onnx"
             fi
           fi
-          python -m unittest discover -s tests -p 'test_narration.py'
+          python -m unittest discover -s tests -p 'test_narration*.py'
           VIDEO_FAILURE=0
           run_video() { if ! "$@"; then echo "::warning::Video command failed: $*"; VIDEO_FAILURE=1; fi; }
           run_video python scripts/narration_preview.py

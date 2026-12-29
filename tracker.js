@@ -276,8 +276,9 @@ function itemForm(item,tab){
 window.AJStudySaveMentorNote=function(n){
  if(!n||typeof n.text!=='string'||typeof n.question!=='string')throw Error('Invalid note');
  const title=('Mentor · '+n.question).slice(0,180),body=[n.kind,n.mode,n.context?.title,n.context?.url,n.text].filter(Boolean).join('\n\n').slice(0,22000);
- const key='note_mentor_'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36));
- put(key,{title,body,link:'',created:Date.now()});if(view==='notes')renderNotes();
+ const key='note_mentor_'+(/^[\w-]{1,100}$/.test(n.id||'')?n.id:(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)));
+ if(docs[key]&&!docs[key].deleted)return false;
+ put(key,{title,body,link:'',created:Date.now()});if(view==='notes')renderNotes();return true;
 };
 
 let pendingLink='';

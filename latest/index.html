@@ -50,11 +50,7 @@ dialog select{width:100%}
 table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--panel)}
 td,th{border:1px solid var(--line);padding:6px 9px;text-align:left}
 </style>
-<meta name="theme-color" content="#352787">
-<link rel="manifest" href="../manifest.webmanifest">
-<link rel="apple-touch-icon" href="../icons/aj-hub-180.png">
-<link rel="stylesheet" href="../mentor.css?v=1">
-</head>
+<link rel="manifest" href="../hub/manifest.webmanifest"><link rel="apple-touch-icon" href="../hub/icon-192.png"></head>
 <body>
 <header><b>Latest</b><span class="links"><a href="intelligence/" style="font-weight:700;color:#fff">Knowledge Intelligence</a><a href="../tasks/">Task planner</a><a href="../">Infrastructure tracker</a><a href="../security/">Security tracker</a><a href="../cloud/">Cloud tracker</a></span></header>
 <main>
@@ -82,10 +78,10 @@ const added=i=>{const d=cacheOf(i.domain)['item_'+i.id];return d&&!d.deleted};
 const addBtn=i=>added(i)?'<span class="note">In your tracker</span>':`<button data-add="${esc(i.id)}">Add to tracker</button>`;
 const card=i=>`<article><h3><a href="${link(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3>
 <div class="note">${esc(i.source)}, ${day(i.date)}${i.topics.length?', '+esc(i.topics.join(', ')):''}</div>
-${i.excerpt?`<p>${esc(i.excerpt)}</p>`:''}<div class="foot"><a href="${link(i.url)}" target="_blank" rel="noopener">Read the original</a><a href="../tasks/#new=news:${esc(i.id)}">Add task</a>${addBtn(i)}<button type="button" class="ajm-resource" data-ajm-resource="news">Ask mentor</button></div></article>`;
+${i.excerpt?`<p>${esc(i.excerpt)}</p>`:''}<div class="foot"><a href="${link(i.url)}" target="_blank" rel="noopener">Read the original</a><a href="../tasks/#new=news:${esc(i.id)}">Add task</a>${addBtn(i)}</div></article>`;
 const sourceCached=i=>data?.status?.some(s=>!s.ok&&s.source===i.source+' (YouTube)');
 const vcard=i=>`<article><button class="thumb" data-play="${esc(i.video)}" aria-label="Play ${esc(i.title)}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(i.video)}/mqdefault.jpg"><span>▶</span></button>
-<div class="body"><h3><a href="${link(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3><div class="note">${esc(i.source)}, ${day(i.date)}${sourceCached(i)?' · Cached (feed unavailable)':''}</div><div class="foot"><a href="../tasks/#new=news:${esc(i.id)}">Add task</a>${addBtn(i)}<button type="button" class="ajm-resource" data-ajm-resource="news">Ask mentor</button></div></div></article>`;
+<div class="body"><h3><a href="${link(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3><div class="note">${esc(i.source)}, ${day(i.date)}${sourceCached(i)?' · Cached (feed unavailable)':''}</div><div class="foot"><a href="../tasks/#new=news:${esc(i.id)}">Add task</a>${addBtn(i)}</div></div></article>`;
 function list(){
  const q=st.q.toLowerCase(),watch=st.view==='watch';
  return data.items.filter(i=>i.domain===st.domain&&(i.kind==='video')===watch&&(watch||!st.kind||i.kind===st.kind)&&(!st.topic||i.topics.includes(st.topic))&&(!q||(i.title+' '+i.source+' '+i.excerpt).toLowerCase().includes(q)));
@@ -120,8 +116,8 @@ async function summary(when){
  let v=null;try{const r=await fetch(`video/${d}.json?t=${Date.now()}`);if(r.ok)v=await r.json()}catch(e){}
  if(st.view!=='summary'||st.domain!==d)return;
  const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
- out.innerHTML=when+(v?`<h2>Weekly briefing video, ${mm(v.seconds)}</h2><video controls preload="metadata" playsinline src="video/${d}.mp4?d=${encodeURIComponent(v.made)}"></video>
-  <button type="button" class="ajm-resource" data-ajm-resource="briefing" data-ajm-title="Weekly briefing video">Ask mentor about this briefing</button><p class="note">Made on ${day(v.made)} with a computer voice. A new one is made every Sunday.</p><ul class="chapters">${v.chapters.map(c=>`<li><button data-seek="${+c.at}">${mm(c.at)}  ${esc(c.title)}</button></li>`).join('')}</ul>`:'<p class="note">The briefing video has not been made yet.</p>')+
+ out.innerHTML=when+(v?`<h2>Weekly briefing video, ${mm(v.seconds)}</h2><video controls preload="metadata" playsinline src="video/${d}.mp4?d=${encodeURIComponent(v.made+"-"+(v.narration_profile||"v2"))}"></video>
+  <p class="note">Made on ${day(v.made)} with a computer voice. A new one is made every Sunday.</p><ul class="chapters">${v.chapters.map(c=>`<li><button data-seek="${+c.at}">${mm(c.at)}  ${esc(c.title)}</button></li>`).join('')}</ul>`:'<p class="note">The briefing video has not been made yet.</p>')+
   `<h2>This week in brief</h2><p class="note">These are the opening lines of each article, picked from the newest items that match your study topics.</p>${picks.length?picks.map(card).join(''):'<p>Nothing new this week.</p>'}`;
 }
 async function market(when){
@@ -165,9 +161,6 @@ document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;
 chrome();
 fetch('data/news.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{data=d;render()}).catch(()=>{$('#out').innerHTML='<p>The first collection has not finished yet. Reload this page in a few minutes.</p>'});
 </script>
-<script src="../mentor-core.js?v=1"></script>
-<script src="../mentor.js?v=1"></script>
-</body>
+<script src="../hub/mentor.js?edition=1" defer></script></body>
 </html>
-
 

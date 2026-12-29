@@ -1,0 +1,31 @@
+name: Study Hub checks
+on:
+  push:
+    branches: [main]
+    paths: ['hub/**','mentor-cloud/**','study-hub-sw.js','tests/mentor-*','.github/workflows/study-hub-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          node --check hub/mentor.js
+          node --check hub/hub.js
+          node --check hub/local-model-worker.js
+          node --check hub/kokoro-worker.js
+          node --check study-hub-sw.js
+          node tests/mentor-core.test.cjs
+          node tests/mentor-worker.test.mjs
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/mentor-browser-test.py

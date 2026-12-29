@@ -4,8 +4,8 @@ One synthesized utterance per chapter. Captions subdivided proportionally, not w
 import json,re,subprocess,tempfile,shutil
 from pathlib import Path
 from video import ROOT, OUT, speak, font, wrap, plain
-from narration import AUDIO_FILTER, voice_info, reset_voice_usage, speak_dialogue
-from story import transcript
+from narration import profile_info, AUDIO_FILTER, voice_info, reset_voice_usage, speak_dialogue
+from story import transcript, caption_segments
 from PIL import Image, ImageDraw
 from focus_video import cue
 
@@ -66,7 +66,7 @@ def build(data):
         for _,_,secs,title,turns in parts:
             timeline.append({'at':round(cursor),'title':title,'transcript':transcript(turns)})
             elapsed=0
-            for role,sentence,segment_seconds in turns:
+            for role,sentence,segment_seconds in caption_segments(turns):
                 start=cursor+elapsed/speed;elapsed+=segment_seconds
                 end=cursor+elapsed/speed
                 captions.extend([str(idx),cue(start)+' --> '+cue(end),role+': '+sentence,'']);idx+=1
@@ -78,6 +78,6 @@ def build(data):
         shutil.copyfile(output,OUT/'incidents.mp4')
         (OUT/'incidents.vtt').write_text('\n'.join(captions))
         (OUT/'incidents-transcript.txt').write_text('\n\n'.join(title+'\n'+transcript(turns) for _,_,_,title,turns in parts))
-        (OUT/'incidents.json').write_text(json.dumps({'made':data['date'],'seconds':round(duration),'voice':voice_info(),'chapters':timeline,'caption_timing':'Actual spoken segment durations, adjusted by playback rate'},ensure_ascii=False))
+        (OUT/'incidents.json').write_text(json.dumps({'made':data['date'],'seconds':round(duration),'voice':voice_info(),**profile_info(),'chapters':timeline,'caption_timing':'Measured speech-unit boundaries; estimated internal cue timings, adjusted by playback rate'},ensure_ascii=False))
         print('Incident briefing:',round(duration),'seconds,',len(parts),'chapters')
 if __name__=='__main__':build(json.loads((ROOT/'latest/data/incidents.json').read_text()))

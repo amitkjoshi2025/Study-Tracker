@@ -5,8 +5,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 from video import ROOT, OUT, slide, speak
-from narration import AUDIO_FILTER, voice_info, reset_voice_usage, speak_dialogue
-from story import transcript
+from narration import profile_info, AUDIO_FILTER, voice_info, reset_voice_usage, speak_dialogue
+from story import transcript, caption_segments
 def cue(s):
     ms=round(s*1000)
     return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02}.{ms%1000:03}'
@@ -34,7 +34,7 @@ def main():
             secs,turns=speak_dialogue('focus',title,narration,no,no==len(rows)-1,wav)
             chapters.append({'at':round(total),'title':title,'transcript':transcript(turns)})
             cursor=total
-            for role,sentence,duration in turns:
+            for role,sentence,duration in caption_segments(turns):
                 captions.extend([str(len(captions)//4+1),cue(cursor)+' --> '+cue(cursor+duration),role+': '+sentence,''])
                 cursor+=duration
             parts.append((png,wav,secs));total+=secs
@@ -45,6 +45,6 @@ def main():
         (OUT/'focus.vtt').write_text('\n'.join(captions))
         import shutil
         shutil.copyfile(output,OUT/'focus.mp4')
-        (OUT/'focus.json').write_text(json.dumps(dict(made=brief['updated'][:10],seconds=round(total),voice=voice_info(),chapters=chapters),ensure_ascii=False))
+        (OUT/'focus.json').write_text(json.dumps(dict(made=brief['updated'][:10],seconds=round(total),voice=voice_info(),**profile_info(),chapters=chapters),ensure_ascii=False))
     print('Focus briefing generated:',round(total),'seconds')
 if __name__=='__main__':main()

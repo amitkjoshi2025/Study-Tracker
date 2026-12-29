@@ -3,8 +3,8 @@ import json, re, subprocess, tempfile, shutil
 from pathlib import Path
 from PIL import Image, ImageDraw
 from video import ROOT, OUT, font, wrap, speak, plain
-from narration import AUDIO_FILTER, voice_info, reset_voice_usage, speak_dialogue
-from story import transcript
+from narration import profile_info, AUDIO_FILTER, voice_info, reset_voice_usage, speak_dialogue
+from story import transcript, caption_segments
 from focus_video import cue
 
 def clip(s,n=350):
@@ -55,7 +55,7 @@ def build(data):
             chapters.append(dict(at=round(total),title=title,transcript=transcript(turns)))
             parts.append((png,wav,seconds))
             cursor=total
-            for role,sentence,secs in turns:
+            for role,sentence,secs in caption_segments(turns):
                 captions.extend([str(len(captions)//4+1),cue(cursor)+' --> '+cue(cursor+secs),role+': '+sentence,''])
                 cursor+=secs
             total+=seconds
@@ -64,7 +64,7 @@ def build(data):
         output=tmp/'cyber.mp4'
         subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',str(tmp/'v.txt'),'-f','concat','-safe','0','-i',str(tmp/'a.txt'),'-vf','fps=5,format=yuv420p','-c:v','libx264','-tune','stillimage','-crf','30','-af',AUDIO_FILTER,'-ar','44100','-c:a','aac','-ac','1','-b:a','64k','-t',f'{total:.2f}','-movflags','+faststart',str(output)],check=True)
         shutil.copyfile(output,OUT/'cyber.mp4');(OUT/'cyber.vtt').write_text('\n'.join(captions))
-        (OUT/'cyber.json').write_text(json.dumps(dict(made=data['date'],seconds=round(total),voice=voice_info(),chapters=chapters),ensure_ascii=False))
+        (OUT/'cyber.json').write_text(json.dumps(dict(made=data['date'],seconds=round(total),voice=voice_info(),**profile_info(),chapters=chapters),ensure_ascii=False))
     print('Daily cyber briefing:',round(total),'seconds')
 if __name__=='__main__':
     build(json.loads((ROOT/'latest/data/daily.json').read_text()))

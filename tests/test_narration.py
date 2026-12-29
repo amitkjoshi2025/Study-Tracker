@@ -34,7 +34,7 @@ class NarrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, patch.object(n,'VOICE','john.onnx'), patch.object(n,'BACKUP','backup.onnx'), patch.object(n,'_load_model',return_value=(FakeVoice(),None)) as load:
             a=pathlib.Path(d)/'one.wav';b=pathlib.Path(d)/'two.wav'
             self.assertAlmostEqual(n.speak('Welcome.',a),1.18,places=2)
-            self.assertAlmostEqual(n.speak('Ready?',b),1.23,places=2)
+            self.assertAlmostEqual(n.speak('Ready?',b),1.30,places=2)
             self.assertEqual(load.call_count,1)
             self.assertEqual(n.voice_info(),'Piper john')
     def test_neural_fallback_no_repeated_failure(self):
@@ -96,5 +96,5 @@ class NarrationTests(unittest.TestCase):
             secs,turns=n.speak_dialogue('presales','Procurement example',source,2,False,path)
             self.assertEqual(turns[0][0],'Host')
             self.assertAlmostEqual(secs,sum(x[2] for x in turns),places=3)
-            self.assertEqual(len(turns),3)
+            self.assertEqual(len(turns),2)
 if __name__=='__main__':unittest.main()

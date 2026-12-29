@@ -1,0 +1,335 @@
+{
+  "BGP": {
+    "full": "Border Gateway Protocol",
+    "definition": "Exchanges IP network reachability and routing policy between autonomous systems; also used within an autonomous system and as EVPN's control plane.",
+    "url": "https://www.rfc-editor.org/rfc/rfc4271"
+  },
+  "OSPF": {
+    "full": "Open Shortest Path First",
+    "definition": "An interior link-state routing protocol that calculates routes from a shared topology database.",
+    "url": "https://www.rfc-editor.org/rfc/rfc2328"
+  },
+  "IS-IS": {
+    "full": "Intermediate System to Intermediate System",
+    "definition": "A link-state interior routing protocol used in provider, enterprise and data center networks.",
+    "url": "https://www.rfc-editor.org/rfc/rfc1195"
+  },
+  "EVPN": {
+    "full": "Ethernet VPN",
+    "definition": "A BGP-based control plane for Ethernet VPN services, including MAC and IP reachability; can be used with MPLS or IP overlays.",
+    "url": "https://www.rfc-editor.org/rfc/rfc7432"
+  },
+  "VXLAN": {
+    "full": "Virtual Extensible LAN",
+    "definition": "An IP-based encapsulation for extending Layer 2 virtual networks over a Layer 3 underlay.",
+    "url": "https://www.rfc-editor.org/rfc/rfc7348"
+  },
+  "VRF": {
+    "full": "Virtual Routing and Forwarding",
+    "definition": "Separate routing and forwarding tables allow overlapping addresses and segmentation on shared network infrastructure.",
+    "url": "https://www.rfc-editor.org/rfc/rfc4364"
+  },
+  "MPLS": {
+    "full": "Multiprotocol Label Switching",
+    "definition": "Forwards packets using labels rather than only destination IP addresses; supports VPNs and traffic-engineering architectures.",
+    "url": "https://www.rfc-editor.org/rfc/rfc3031"
+  },
+  "SRV6": {
+    "full": "Segment Routing over IPv6",
+    "definition": "Uses IPv6 segment identifiers to express a packet-processing path or function.",
+    "url": "https://www.rfc-editor.org/rfc/rfc8986"
+  },
+  "TCP": {
+    "full": "Transmission Control Protocol",
+    "definition": "A reliable, ordered byte-stream transport over IP with flow and congestion control.",
+    "url": "https://www.rfc-editor.org/rfc/rfc9293"
+  },
+  "UDP": {
+    "full": "User Datagram Protocol",
+    "definition": "A minimal datagram transport without built-in delivery or ordering guarantees.",
+    "url": "https://www.rfc-editor.org/rfc/rfc768"
+  },
+  "QUIC": {
+    "full": "QUIC transport protocol",
+    "definition": "A secure multiplexed transport protocol over UDP used by HTTP/3.",
+    "url": "https://www.rfc-editor.org/rfc/rfc9000"
+  },
+  "HTTP": {
+    "full": "Hypertext Transfer Protocol",
+    "definition": "An application-layer protocol defining request and response semantics for web resources.",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110"
+  },
+  "TLS": {
+    "full": "Transport Layer Security",
+    "definition": "Provides confidentiality and integrity for communications and can authenticate endpoints.",
+    "url": "https://www.rfc-editor.org/rfc/rfc8446"
+  },
+  "DNS": {
+    "full": "Domain Name System",
+    "definition": "A distributed naming system that resolves domain names and other resource records.",
+    "url": "https://www.rfc-editor.org/rfc/rfc1034"
+  },
+  "DHCP": {
+    "full": "Dynamic Host Configuration Protocol",
+    "definition": "Automatically assigns network configuration such as IP address, gateway and DNS server information to hosts.",
+    "url": "https://www.rfc-editor.org/rfc/rfc2131"
+  },
+  "MTU": {
+    "full": "Maximum Transmission Unit",
+    "definition": "The largest packet size supported on a link without requiring fragmentation or another segmentation mechanism.",
+    "url": "https://www.rfc-editor.org/rfc/rfc1191"
+  },
+  "IPSEC": {
+    "full": "Internet Protocol Security",
+    "definition": "A suite of IP-layer security protocols for authentication and encryption.",
+    "url": "https://www.rfc-editor.org/rfc/rfc4301"
+  },
+  "NAT": {
+    "full": "Network Address Translation",
+    "definition": "Changes network addresses at a boundary; by itself it is not a substitute for security policies.",
+    "url": "https://www.rfc-editor.org/rfc/rfc3022"
+  },
+  "SD-WAN": {
+    "full": "Software-Defined Wide Area Network",
+    "definition": "A policy-driven WAN architecture for managing multiple transports and application paths. Feature behavior depends on the implementation.",
+    "url": "https://www.mplify.net/"
+  },
+  "SASE": {
+    "full": "Secure Access Service Edge",
+    "definition": "An architecture combining wide-area networking and cloud-delivered security functions; implementations vary.",
+    "url": "https://www.mplify.net/"
+  },
+  "SSE": {
+    "full": "Security Service Edge",
+    "definition": "Cloud-delivered security access capabilities, often including secure web gateway, CASB and ZTNA; scope depends on vendor and design.",
+    "url": "https://www.mplify.net/"
+  },
+  "ZTNA": {
+    "full": "Zero Trust Network Access",
+    "definition": "Provides policy-controlled access to applications based on identity and context rather than broad trust in a network location.",
+    "url": "https://csrc.nist.gov/publications/detail/sp/800-207/final"
+  },
+  "SIEM": {
+    "full": "Security Information and Event Management",
+    "definition": "Collects and correlates security-relevant records to support monitoring, investigations and alerting.",
+    "url": "https://csrc.nist.gov/glossary"
+  },
+  "SOAR": {
+    "full": "Security Orchestration, Automation and Response",
+    "definition": "Coordinates security tools and automates repeatable response workflows, with appropriate human review.",
+    "url": "https://csrc.nist.gov/glossary"
+  },
+  "EDR": {
+    "full": "Endpoint Detection and Response",
+    "definition": "Endpoint telemetry and detection capabilities supporting investigation and response.",
+    "url": "https://csrc.nist.gov/glossary"
+  },
+  "CVE": {
+    "full": "Common Vulnerabilities and Exposures",
+    "definition": "A standardized public identifier for a disclosed cybersecurity vulnerability; an identifier alone does not establish business risk.",
+    "url": "https://www.cve.org/"
+  },
+  "CVSS": {
+    "full": "Common Vulnerability Scoring System",
+    "definition": "A standardized framework for describing vulnerability severity, distinct from organization-specific risk.",
+    "url": "https://www.first.org/cvss/"
+  },
+  "RFI": {
+    "full": "Request for Information",
+    "definition": "A buyer's market-discovery request used to understand potential suppliers, approaches and capabilities.",
+    "url": "https://www.acquisition.gov/"
+  },
+  "RFP": {
+    "full": "Request for Proposal",
+    "definition": "A procurement request asking suppliers to propose a solution and explain how requirements will be met.",
+    "url": "https://www.acquisition.gov/"
+  },
+  "RFQ": {
+    "full": "Request for Quotation",
+    "definition": "A request for priced offers against defined goods or services; exact procurement rules vary.",
+    "url": "https://www.acquisition.gov/"
+  },
+  "RFC": {
+    "full": "Request for Comments / Request for Change",
+    "definition": "In networking, an RFC is a publication in the Internet standards series; in IT service management it can mean a request for change. Context determines the meaning.",
+    "url": "https://www.rfc-editor.org/"
+  },
+  "SLA": {
+    "full": "Service Level Agreement",
+    "definition": "An agreed set of measurable service commitments and associated responsibilities; conditions and remedies depend on the contract.",
+    "url": "https://csrc.nist.gov/glossary"
+  },
+  "RTO": {
+    "full": "Recovery Time Objective",
+    "definition": "Target elapsed time for restoring an affected service after interruption.",
+    "url": "https://csrc.nist.gov/glossary"
+  },
+  "RPO": {
+    "full": "Recovery Point Objective",
+    "definition": "Target recovery point in time, expressing tolerable data loss measured in time.",
+    "url": "https://csrc.nist.gov/glossary"
+  },
+  "TCO": {
+    "full": "Total Cost of Ownership",
+    "definition": "A lifecycle cost view covering acquisition, implementation, operations, support and retirement under stated assumptions.",
+    "url": "https://www.acquisition.gov/"
+  },
+  "POC": {
+    "full": "Proof of Concept",
+    "definition": "A bounded evaluation to test feasibility and evidence against agreed acceptance criteria; it is not a production guarantee.",
+    "url": "https://www.acquisition.gov/"
+  },
+  "IAM": {
+    "full": "Identity and Access Management",
+    "definition": "Processes and controls governing digital identities, authentication and access permissions.",
+    "url": "https://csrc.nist.gov/glossary"
+  },
+  "MFA": {
+    "full": "Multi-factor Authentication",
+    "definition": "Authentication using more than one distinct factor, such as knowledge, possession or inherence.",
+    "url": "https://csrc.nist.gov/glossary"
+  },
+  "RAG": {
+    "full": "Retrieval-Augmented Generation",
+    "definition": "A method that retrieves relevant reference text and supplies it to a generative model to improve grounding. It does not guarantee accuracy.",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+  },
+  "IP": {
+    "full": "Internet Protocol",
+    "definition": "The network-layer protocol for addressing and forwarding packets between networks. IPv4 and IPv6 differ in header and addressing design.",
+    "url": "https://www.rfc-editor.org/rfc/rfc8200",
+    "pronunciation": "eye pee"
+  },
+  "ARP": {
+    "full": "Address Resolution Protocol",
+    "definition": "Resolves an IPv4 address to a local link-layer address. IPv6 uses Neighbor Discovery instead.",
+    "url": "https://www.rfc-editor.org/rfc/rfc826",
+    "pronunciation": "arp"
+  },
+  "NDP": {
+    "full": "Neighbor Discovery Protocol",
+    "definition": "IPv6 neighbor/router discovery, address resolution and reachability functions using ICMPv6.",
+    "url": "https://www.rfc-editor.org/rfc/rfc4861",
+    "pronunciation": "en dee pee"
+  },
+  "BFD": {
+    "full": "Bidirectional Forwarding Detection",
+    "definition": "Provides rapid detection of forwarding-path failures independently of routing protocol hello intervals. Tune intervals with resource and stability constraints.",
+    "url": "https://www.rfc-editor.org/rfc/rfc5880",
+    "pronunciation": "bee eff dee"
+  },
+  "SR": {
+    "full": "Segment Routing",
+    "definition": "Source routing using an ordered list of segments that represent instructions. SR-MPLS uses MPLS labels; SRv6 uses IPv6 segment identifiers.",
+    "url": "https://www.rfc-editor.org/rfc/rfc8402",
+    "pronunciation": "ess ar"
+  },
+  "VTEP": {
+    "full": "VXLAN Tunnel Endpoint",
+    "definition": "The endpoint that encapsulates and decapsulates VXLAN traffic. It maps local segments to VNIs and remote endpoints.",
+    "url": "https://www.rfc-editor.org/rfc/rfc7348",
+    "pronunciation": "vee tep"
+  },
+  "VLAN": {
+    "full": "Virtual LAN",
+    "definition": "Logical separation of Ethernet broadcast domains. IEEE 802.1Q specifies VLAN tagging and bridging mechanisms.",
+    "url": "https://standards.ieee.org/standard/802_1Q-2022.html",
+    "pronunciation": "vee lan"
+  },
+  "STP": {
+    "full": "Spanning Tree Protocol",
+    "definition": "Prevents forwarding loops in bridged Ethernet by selecting loop-free forwarding paths, with fast variants for convergence.",
+    "url": "https://standards.ieee.org/standard/802_1Q-2022.html",
+    "pronunciation": "ess tee pee"
+  },
+  "LACP": {
+    "full": "Link Aggregation Control Protocol",
+    "definition": "Negotiates aggregation of compatible physical links into a logical link. Hashing and failure behaviour affect usable bandwidth.",
+    "url": "https://standards.ieee.org/standard/802_1AX-2020.html",
+    "pronunciation": "el ay see pee"
+  },
+  "QOS": {
+    "full": "Quality of Service",
+    "definition": "Classifies, marks, queues, schedules and polices traffic to manage congestion and differentiated service.",
+    "url": "https://www.rfc-editor.org/rfc/rfc2475",
+    "pronunciation": "cue oh ess"
+  },
+  "ZERO TRUST": {
+    "full": "Zero trust architecture",
+    "definition": "A security approach that avoids implicit trust based on location or ownership; access decisions are resource-specific and continuously informed by policy and context.",
+    "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+    "pronunciation": "zero trust"
+  },
+  "DLP": {
+    "full": "Data Loss Prevention",
+    "definition": "Controls designed to discover, classify, monitor and prevent unauthorized disclosure of sensitive information across supported channels.",
+    "url": "https://csrc.nist.gov/glossary/term/data_loss_prevention",
+    "pronunciation": "dee el pee"
+  },
+  "CASB": {
+    "full": "Cloud Access Security Broker",
+    "definition": "A policy enforcement capability for cloud-service use, often covering visibility, data protection and access policy; deployment models vary.",
+    "url": "https://www.mplify.net/resources/mplify-169-security-service-edge-framework/",
+    "pronunciation": "cas bee"
+  },
+  "WAF": {
+    "full": "Web Application Firewall",
+    "definition": "Inspects web application traffic against configured security rules; complements secure coding and application testing.",
+    "url": "https://owasp.org/www-project-web-security-testing-guide/",
+    "pronunciation": "double you ay eff"
+  },
+  "NVME": {
+    "full": "Non-Volatile Memory Express",
+    "definition": "A storage protocol designed for nonvolatile memory devices; NVMe over Fabrics extends access across supported network fabrics.",
+    "url": "https://nvmexpress.org/specifications/",
+    "pronunciation": "en vee em ee"
+  },
+  "ISCSI": {
+    "full": "Internet Small Computer Systems Interface",
+    "definition": "Transports SCSI commands over TCP/IP between initiators and targets. Design for network resilience, throughput and latency.",
+    "url": "https://www.rfc-editor.org/rfc/rfc7143",
+    "pronunciation": "eye scuzzy"
+  },
+  "SAN": {
+    "full": "Storage Area Network",
+    "definition": "A network providing block storage access between hosts and storage systems. It differs from file-based NAS access.",
+    "url": "https://www.snia.org/education/online-dictionary",
+    "pronunciation": "san"
+  },
+  "NAS": {
+    "full": "Network Attached Storage",
+    "definition": "Network-accessible file storage typically exposed via protocols such as SMB or NFS.",
+    "url": "https://www.snia.org/education/online-dictionary",
+    "pronunciation": "nas"
+  },
+  "OFDMA": {
+    "full": "Orthogonal Frequency Division Multiple Access",
+    "definition": "Allocates different groups of subcarriers to different users to improve shared-channel scheduling efficiency.",
+    "url": "https://www.ieee802.org/11/",
+    "pronunciation": "oh eff dee em ay"
+  },
+  "MIMO": {
+    "full": "Multiple Input Multiple Output",
+    "definition": "Uses multiple transmit/receive antennas, enabling spatial streams or robustness depending on channel conditions and design.",
+    "url": "https://www.ieee802.org/11/",
+    "pronunciation": "my moh"
+  },
+  "BOM": {
+    "full": "Bill of Materials",
+    "definition": "Structured list of required equipment, software, licenses and services with quantities and assumptions. Validate against current OEM documentation.",
+    "url": "",
+    "pronunciation": "bee oh em"
+  },
+  "HLD": {
+    "full": "High-Level Design",
+    "definition": "Architecture document describing requirements, topology, major components, dependencies, resilience and key decisions.",
+    "url": "",
+    "pronunciation": "aitch el dee"
+  },
+  "LLD": {
+    "full": "Low-Level Design",
+    "definition": "Implementation-level design including addressing, configuration details, policies, dependencies, runbooks and test criteria.",
+    "url": "",
+    "pronunciation": "el el dee"
+  }
+}

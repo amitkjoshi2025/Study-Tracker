@@ -162,7 +162,7 @@ function card({t,key,late}){
   <label>Time spent <input type="number" min="0" inputmode="numeric" data-f="minutes" value="${p.minutes||''}" placeholder="0"> min${t.hours?` of ${t.hours*60}`:''}</label>
  </div>
  <div class="meter"><i style="width:${Math.round(share(t,key)*100)}%"></i></div>
- <div class="acts"><a href="${esc(gcal(t))}" target="_blank" rel="noopener">Add to Google Calendar</a><button data-edit>Edit</button><button type="button" class="ajm-resource" data-ajm-resource="task">Ask mentor</button></div></article>`;
+ <div class="acts"><a href="${esc(gcal(t))}" target="_blank" rel="noopener">Add to Google Calendar</a><button data-edit>Edit</button></div></article>`;
 }
 function renderPeriod(){
  const key=keyOf(view,today()),a=listFor(view,key),s=summary(view,key);
@@ -176,7 +176,7 @@ function renderPeriod(){
 function renderAll(){
  const a=tasks().sort((x,y)=>x.period.localeCompare(y.period)||x.start.localeCompare(y.start));
  $('main').innerHTML=head('All tasks')+`<div class="bar"><span class="spacer"></span><button class="pri" data-add>Add task</button></div>`+
- (a.length?a.map(t=>`<article class="task" data-id="${esc(t.id)}"><div class="top"><div class="what"><div class="title">${esc(t.title)}</div><div class="tags">${PERIODS[t.period][1]}, ${t.repeat?'repeats from':'for'} ${nice(t.start)}${t.time?', at '+esc(t.time):''}${linkText(t.link)}</div></div><button data-edit>Edit</button><button type="button" class="ajm-resource" data-ajm-resource="task">Ask mentor</button></div></article>`).join(''):'<div class="empty">No tasks yet.</div>');
+ (a.length?a.map(t=>`<article class="task" data-id="${esc(t.id)}"><div class="top"><div class="what"><div class="title">${esc(t.title)}</div><div class="tags">${PERIODS[t.period][1]}, ${t.repeat?'repeats from':'for'} ${nice(t.start)}${t.time?', at '+esc(t.time):''}${linkText(t.link)}</div></div><button data-edit>Edit</button></div></article>`).join(''):'<div class="empty">No tasks yet.</div>');
 }
 function renderProgress(){
  const rows=(period,keys)=>keys.map(k=>{const s=summary(period,k),pc=s.due?Math.round(s.done/s.due*100):0;
@@ -367,4 +367,3 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
   else form(null,{link:{app:m[1],id:m[2]}})}
  remindHere();setInterval(remindHere,60000);
 })();
-

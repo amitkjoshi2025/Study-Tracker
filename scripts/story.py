@@ -91,17 +91,48 @@ def chapter_question(section,title,body,index,last=False):
     questions=QUESTIONS.get(key,QUESTIONS['weekly'])
     return questions[(index-1)%len(questions)]
 
-def chunks(text,limit=180):
-    """Caption-size segments, preserving all original words and punctuation."""
+def chunks(text,limit=310):
+    """Paragraph-like speech units: keep complete sentences together where possible."""
     text=' '.join(str(text).split())
-    for sentence in re.split(r'(?<=[.!?])\s+(?=[A-Z0-9“"])',text):
+    # Avoid breaks at common abbreviations and preserve exact wording.
+    sentences=re.split(r'(?<=[.!?])\s+(?=[A-Z0-9“"])',text)
+    units=[]; current=''
+    for sentence in sentences:
         while len(sentence)>limit:
-            marks=[m.end() for m in re.finditer(r'[,;:]\s+',sentence[:limit+1]) if m.end()>=65]
+            if current:units.append(current);current=''
+            marks=[m.end() for m in re.finditer(r'[,;:]\s+',sentence[:limit+1]) if m.end()>=110]
             cut=marks[-1] if marks else sentence.rfind(' ',0,limit+1)
             if cut<1:break
-            yield sentence[:cut].strip()
-            sentence=sentence[cut:].strip()
-        if sentence:yield sentence
+            units.append(sentence[:cut].strip());sentence=sentence[cut:].strip()
+        if not sentence:continue
+        if current and len(current)+1+len(sentence)>limit:
+            units.append(current);current=''
+        current=(current+' '+sentence).strip()
+    if current:units.append(current)
+    yield from units
+
+def caption_segments(turns,limit=110):
+    """Readable cues; exact total duration per synthesized unit, estimated internal
+    boundaries proportional to text length. No claim of word-level alignment."""
+    for role,text,duration in turns:
+        lines=list(chunks(text,limit))
+        weights=[max(1,len(s)) for s in lines]
+        total=sum(weights)
+        elapsed=0
+        for i,(line,weight) in enumerate(zip(lines,weights)):
+            seconds=duration-elapsed if i==len(lines)-1 else duration*weight/total
+            yield role,line,seconds
+            elapsed+=seconds
+
+def context_question(section,title,body,index,last=False):
+    question=chapter_question(section,title,body,index,last)
+    # Use a concise title as the anchor only where it improves the conversation.
+    # It is source-derived, not an invented customer situation.
+    short=' '.join(str(title).split()).strip(' .:-')
+    if index and not last and 8<=len(short)<=95 and not short.endswith('?') and index%3==1:
+        if section in ('market','presales','oem','cyber','weekly','focus'):
+            question='Let’s turn to '+short+'. '+question
+    return question
 
 def dialogue_segments(section,title,body,index,last=False):
     # Change editorial labels into spoken transitions; factual values remain unchanged.
@@ -122,7 +153,25 @@ def dialogue_segments(section,title,body,index,last=False):
     }
     for label,spoken in transitions.items():
         body=body.replace(label,spoken)
-    return [('Host',chapter_question(section,title,original,index,last))]+[('Expert',s) for s in chunks(body)]
+    # Follow-up questions at a genuine shift in the source, rather than chopping
+    # each line into a new turn. Preserve the source-derived expert answer.
+    markers=('For a discovery meeting, consider this:', 'Here is how to approach it in pre-sales:',
+             'On the commercial side, consider this:', 'Here is the implementation tradeoff:')
+    turns=[('Host',context_question(section,title,original,index,last))]
+    split=None
+    if len(body)>440:
+        for marker in markers:
+            pos=body.find(marker)
+            if 140<=pos<=len(body)-90:
+                split=pos;break
+    if split:
+        turns.extend(('Expert',x) for x in chunks(body[:split]))
+        follow='Let’s make that practical. What should we consider before taking this to a customer?'
+        turns.append(('Host',follow))
+        turns.extend(('Expert',x) for x in chunks(body[split:]))
+    else:
+        turns.extend(('Expert',x) for x in chunks(body))
+    return turns
 
 def transcript(segments):
     return '\n'.join(f'{role}: {text}' for role,text,*_ in segments)

@@ -431,6 +431,30 @@
       "title": "Dell'Oro sees 6G RAN revenue nearing $30B by 2035",
       "note": "Dell'Oro's December forecast trims cumulative 6G RAN revenue by about 5% and calls the path evolutionary, with the 6.4-8.4 GHz band playing a role like C-band did for 5G.",
       "url": "https://www.delloro.com/newsroom/6g-ran-market-forecast-2035/"
+    },
+    {
+      "date": "2026-12-02",
+      "type": "product",
+      "domain": "cld",
+      "title": "HPE adds cyber vault and air-gapped option to its sovereign cloud line",
+      "note": "HPE says regulated firms and governments can now run sovereign clouds with tighter control over placement and recovery, including a StoreOnce cyber vault that isolates recovery copies and an air-gapped Private Cloud PC3000 due in January 2027. Zerto also gets a SentinelOne threat-detection link.",
+      "url": "https://helpnetsecurity.com/2026/12/02/hpe-sovereign-cloud-capabilities"
+    },
+    {
+      "date": "2026-12-03",
+      "type": "product",
+      "domain": "ent",
+      "title": "HPE calls its new CX7300 the first agentic access switch",
+      "note": "At Discover Barcelona HPE introduced an access switch that runs small language models locally, plus its Marvis agentic harness for self-driving network operations. It also added on-premises Private 5G and NAC that keeps working through cloud outages.",
+      "url": "https://www.hpe.com/us/en/newsroom/press-release/2026/12/hpe-accelerates-secure-self-driving-networking-with-new-agentic-ai-and-security-innovations.html"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "product",
+      "domain": "cld",
+      "title": "Thales opens early access to S3NS, a sovereign cloud built on Google technology in Germany",
+      "note": "Thales runs the platform in three Berlin-region data centres, with general availability expected in Q1 2027, after which Google is meant to lose all access. Thales says it is pursuing BSI C5, ISO 27001 and SecNumCloud.",
+      "url": "https://www.thalesgroup.com/en/news-centre/press-releases/s3ns-launches-sovereign-european-cloud-offering-germany"
     }
   ],
   "reports": [
