@@ -18,6 +18,7 @@ try:
         page.locator('main a[href="#competency"]').click()
         expect(page.locator('h1')).to_have_text('Architect competency & job readiness')
         expect(page.locator('.comp-matrix tbody tr')).to_have_count(14)
+        assert page.evaluate('SEED.tabs.every(([k])=>Object.hasOwn(COMP_DOMAINS,k))')
         expect(page.locator('.comp-stats article').first).to_contain_text('0 / 70')
         page.locator('[name=explain_level]').select_option('3')
         page.get_by_role('button',name='Save competency assessment').click()
@@ -53,7 +54,7 @@ try:
         assert page.evaluate("""()=>{const d=JSON.parse(localStorage.getItem('aj-study-v1'));return d.meta_competency_v1_basic.explain.level===3&&d.meta_competency_case_v1_manufacturing.gates.validation&&d.meta_competency_artifact_v1_manufacturing_hld.reviewed&&!Object.keys(d).some(k=>k.startsWith('item_'))}""")
         page.set_viewport_size({'width':390,'height':844})
         for label in ['Competency scorecard','Industry design studio','Presales workbench']:
-            page.get_by_role('button',name=label).click()
+            page.get_by_role('button',name=label,exact=True).click()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),label
         page.get_by_role('button',name='Competency scorecard').click()
         page.get_by_role('button',name='Related architecture practice').click()
