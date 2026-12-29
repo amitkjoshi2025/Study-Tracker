@@ -20,6 +20,8 @@ for x in r['resources']:
     assert x['metadataSources'] and all(s.startswith('https://') for s in x['metadataSources'])
     assert all(x[k] is None or isinstance(x[k],int) and x[k]>0 for k in ('videos','pages'))
     assert x['reviewed'] and x['study'] and x['defer']
+    assert x.get('recommendation') in ('Architecture priority','Foundation refresh','Targeted deepening','Product reference')
+    assert x.get('learningObjective') and x.get('architectOutcome')
 handler=functools.partial(SimpleHTTPRequestHandler,directory=str(root))
 server=ThreadingHTTPServer(('127.0.0.1',0),handler)
 threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -42,15 +44,35 @@ with sync_playwright() as p:
     page.select_option('#researchKind','Video / course')
     page.select_option('#scope','Neutral')
     assert page.locator('.research-card').count()>=1
-    page.locator('.research-card button[data-add]').first.click()
+    item=page.locator('.research-card').first
+    item_id=item.get_attribute('data-id')
+    item.locator('[data-resource-decision=shortlisted]').click()
+    page.locator('.research-card[data-id="'+item_id+'"][data-decision=shortlisted]').wait_for()
+    assert page.evaluate("id=>!JSON.parse(localStorage.getItem('aj-study-v1')||'{}')['item_'+id]",item_id)
+    page.locator('[data-research-filter=shortlisted]').click()
+    assert page.locator('.research-card').count()==1
+    page.reload()
+    page.locator('.research-card[data-id="'+item_id+'"][data-decision=shortlisted]').wait_for()
+    page.locator('.research-card [data-resource-decision=deferred]').click()
+    assert page.locator('.research-card').count()==0
+    page.locator('[data-research-filter=deferred]').click()
+    page.locator('.research-card[data-id="'+item_id+'"][data-decision=deferred]').wait_for()
+    page.locator('.research-card [data-resource-decision=unreviewed]').click()
+    assert page.locator('.research-card').count()==0
+    page.locator('[data-research-filter=all]').click()
+    item=page.locator('.research-card[data-id="'+item_id+'"]')
+    item.locator('[data-add]').click()
     assert page.locator('#dlg').is_visible()
+    assert page.locator('#dpriority').input_value()=='Should'
+    page.select_option('#dpriority','Nice')
     page.locator('#dlg button[value=yes]').click()
     page.locator('#dlg').wait_for(state='hidden')
-    page.locator('.research-card').first.get_by_text('In your tracker').wait_for(state='visible')
-    assert page.locator('.research-card').first.get_by_text('In your tracker').is_visible()
+    item.get_by_text('In your tracker').wait_for(state='visible')
+    assert page.evaluate("id=>JSON.parse(localStorage.getItem('aj-study-v1'))['item_'+id].priority",item_id)=='Nice'
     page.reload()
-    page.wait_for_selector('.research-card')
+    page.locator('.research-card[data-id="'+item_id+'"][data-decision=committed]').wait_for()
     assert page.get_by_text('In your tracker').count()>=1
     b.close()
 server.shutdown()
 print('Research catalog and OEM comparison checks passed.')
+
