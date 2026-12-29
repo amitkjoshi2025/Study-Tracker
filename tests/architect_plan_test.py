@@ -98,8 +98,11 @@ try:
         # Shared tracker is still compatible with the other two trackers.
         for slug in ("security", "cloud"):
             page.goto(url + "/" + slug + "/")
-            expect(page.locator("h1")).to_have_text("Where your study stands")
-            assert page.locator('#jump option[value="architect"]').count() == 0
+            expect(page.locator("h1")).to_have_text("Study performance")
+            assert page.locator('#jump option[value="architect"]').count() == 1
+            page.locator("#jump").select_option("architect")
+            expect(page.locator("h1")).to_have_text("Architect study roadmap")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
         assert not errors, errors
         browser.close()
 finally:
