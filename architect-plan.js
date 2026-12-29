@@ -448,7 +448,7 @@ function renderArchitectPlan(){
  </section></div>
  <section class="panel arch-note"><h2>Lab access and validation</h2><p>EVE-NG is your preferred platform. Use authorized images only; Linux namespaces, FRRouting, Wireshark, QEMU/KVM and other open-source tools can cover many outcomes without paid training. Wireless, commercial SD-WAN/SSE, hypervisor clustering and native cloud behavior may require hardware, licensed images or vendor sandboxes. Keep emulated or design-only results separate from real product validation. No new paid service is required by this plan.</p><p><a href="cloud/">Cloud tracker</a> · <a href="security/">Security tracker</a> · <a href="latest/intelligence/">Industry case studies</a> · <a href="latest/intelligence/presales.html">Presales intelligence</a> · <a href="tasks/">Task planner</a></p></section>`;
  root.querySelectorAll('[data-arch-week]').forEach(b=>b.addEventListener('click',()=>{archWeek=Number(b.dataset.archWeek);renderArchitectPlan();root.querySelector('.arch-detail h2')?.scrollIntoView({block:'nearest'});root.querySelector('.arch-weeks [aria-pressed="true"]')?.focus({preventScroll:true})}));
- const curated=$('#archCurated');if(curated)curated.onclick=()=>catOpenWeek(w.week);
+ const curated=$('#archCurated');if(curated){curated.onclick=()=>catOpenWeek(w.week);if(typeof focusOpenWeek==='function'){const button=document.createElement('button');button.type='button';button.textContent='Focused chapters / lessons';button.dataset.focusWeek=String(w.week);curated.after(button)}}
  const form=$('#archForm');
  form.onsubmit=e=>{
   e.preventDefault();

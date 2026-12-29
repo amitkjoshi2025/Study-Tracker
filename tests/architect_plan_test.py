@@ -45,13 +45,13 @@ try:
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(url)
-        expect(page.locator("h1")).to_have_text("Where your study stands")
+        expect(page.locator("h1")).to_have_text("Study performance")
         # Synthetic historical completion must survive the added curriculum.
         page.evaluate("""() => localStorage.setItem('aj-study-v1', JSON.stringify({
           'item_tcpip-9': {id:'tcpip-9', status:'completed', done:1057, updatedAt:1}
         }))""")
         page.reload()
-        expect(page.locator(".stats > div").first).to_contain_text("completed")
+        expect(page.locator(".dash-completion")).to_contain_text("completed")
         expect(page.locator('nav a[data-go="tcpip"] small')).to_contain_text("1/")
         page.get_by_text("Open architect study plan", exact=True).click()
         expect(page.locator("h1")).to_have_text("Architect study plan")

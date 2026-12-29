@@ -91,7 +91,7 @@ function catCard(r,items){
   '<div class="cat-focus"><b>Study these topics</b><p>'+esc(r.focus)+'</p></div><p class="cat-provenance">Week '+esc(r.weeks.join(', '))+' · '+esc(r.access||'Check source access')+'</p>'+
   (r.note?'<p class="cat-provenance">'+esc(r.note)+'</p>':'')+
   (exists&&!exists.linked?'<p class="cat-alert">Matching legacy title: inspect edition and progress. No automatic merge.</p>':'')+
-  '<div class="cat-actions">'+track+sourceLink+evidence+'<button type="button" class="ajm-resource" data-ajm-resource="catalog">Ask mentor</button></div><p class="cat-checked">Metadata checked '+esc(r.checked)+'</p></article>';
+  '<div class="cat-actions">'+track+sourceLink+evidence+(typeof focusOpenResource==='function'?'<button type="button" data-focus-resource="'+esc(r.id)+'">Focused chapters / lessons</button>':'')+'<button type="button" class="ajm-resource" data-ajm-resource="catalog">Ask mentor</button></div><p class="cat-checked">Metadata checked '+esc(r.checked)+'</p></article>';
 }
 function catOptions(values,selected,allLabel) {
  return '<option value="">'+esc(allLabel)+'</option>'+values.map(([v,n])=>'<option value="'+esc(v)+'" '+(String(v)===String(selected)?'selected':'')+'>'+esc(n)+'</option>').join('');
