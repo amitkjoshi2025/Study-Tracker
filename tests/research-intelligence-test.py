@@ -45,6 +45,8 @@ with sync_playwright() as p:
     page.locator('.research-card button[data-add]').first.click()
     assert page.locator('#dlg').is_visible()
     page.locator('#dlg button[value=yes]').click()
+    page.locator('#dlg').wait_for(state='hidden')
+    page.locator('.research-card').first.get_by_text('In your tracker').wait_for(state='visible')
     assert page.locator('.research-card').first.get_by_text('In your tracker').is_visible()
     page.reload()
     page.wait_for_selector('.research-card')
