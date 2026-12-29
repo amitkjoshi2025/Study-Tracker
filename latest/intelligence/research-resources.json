@@ -37,7 +37,10 @@
       "study": "Architecture role, requirements, topology, design considerations and trade-offs.",
       "defer": "Detailed configuration examples unless required for a design review.",
       "dateNote": "Publisher-listed publication month.",
-      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified."
+      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified.",
+      "recommendation": "Architecture priority",
+      "learningObjective": "Architecture & design",
+      "architectOutcome": "Create an HLD outline with business requirements, logical topology, non-functional requirements and trade-off rationale."
     },
     {
       "id": "research-linux-command-line-3",
@@ -65,7 +68,10 @@
       "study": "Filesystem, permissions, processes, networking and shell concepts; understand how to interpret operational outputs.",
       "defer": "Advanced scripting exercises unless required for automation design.",
       "dateNote": "Publisher-listed publication month.",
-      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified."
+      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified.",
+      "recommendation": "Foundation refresh",
+      "learningObjective": "Foundations",
+      "architectOutcome": "Explain OS resource, permission and network dependencies; interpret common diagnostic output without intensive scripting."
     },
     {
       "id": "research-k8s-interview",
@@ -93,7 +99,10 @@
       "study": "Part 3: Networking, Services, and Security. Explain service discovery, exposure, policy and integration.",
       "defer": "Interview trivia or repetitive implementation exercises; use only if a knowledge gap exists.",
       "dateNote": "Publisher-hosted book/part metadata.",
-      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified."
+      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified.",
+      "recommendation": "Targeted deepening",
+      "learningObjective": "Integration",
+      "architectOutcome": "Explain how Kubernetes services, ingress, DNS and network policy interact with enterprise infrastructure."
     },
     {
       "id": "research-network-plus-n10009",
@@ -121,7 +130,10 @@
       "study": "Review fundamentals selectively: models, addressing, switching, routing, network services and troubleshooting methodology.",
       "defer": "Exam cramming and routine command drills once foundational concepts are understood.",
       "dateNote": "Provider update month; 33 skills. Rounded total as displayed.",
-      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified."
+      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified.",
+      "recommendation": "Foundation refresh",
+      "learningObjective": "Foundations",
+      "architectOutcome": "Use as a gap assessment for address planning, packet flow, protocols, services and troubleshooting. Skip concepts you can already explain."
     },
     {
       "id": "research-l2-design",
@@ -149,7 +161,10 @@
       "study": "Layer 2 design decisions, redundancy, loop prevention and design trade-offs.",
       "defer": "Skip repetitive configuration demos after understanding the topology and failure modes.",
       "dateNote": "Provider-listed update date and duration; video count not verified.",
-      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified."
+      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified.",
+      "recommendation": "Architecture priority",
+      "learningObjective": "Architecture & design",
+      "architectOutcome": "Compare redundant campus topologies, loop avoidance, failure domains and design trade-offs."
     },
     {
       "id": "research-bgp-fundamentals",
@@ -177,7 +192,10 @@
       "study": "BGP fundamentals, path selection, policy, peering, route reflection and convergence; examples may use OEM CLI.",
       "defer": "Exam-focused configuration repetition and optional labs.",
       "dateNote": "Provider-listed update date and duration; video count not verified.",
-      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified."
+      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified.",
+      "recommendation": "Targeted deepening",
+      "learningObjective": "Integration",
+      "architectOutcome": "Explain BGP policy and convergence across enterprise, cloud and service-provider boundaries."
     },
     {
       "id": "research-palo-alto-3",
@@ -205,7 +223,10 @@
       "study": "Study policy architecture, security profiles, management plane and Chapter 7 (Managing Firewalls Through Panorama).",
       "defer": "Routine GUI workflows and lab steps; review only enough to understand the control and failure domains.",
       "dateNote": "Publisher-listed edition metadata.",
-      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified."
+      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified.",
+      "recommendation": "Product reference",
+      "learningObjective": "OEM evaluation",
+      "architectOutcome": "Explain management and data-plane separation, policy design, integration and operational implications for an NGFW proposal."
     },
     {
       "id": "research-azure-mapbook-2",
@@ -233,7 +254,10 @@
       "study": "Focus on architecture choices, integration, landing zones, application/data platform decisions, security and resilience.",
       "defer": "Detailed deployment recipes where architectural principles are already clear.",
       "dateNote": "Publisher-listed publication month.",
-      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified."
+      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified.",
+      "recommendation": "Architecture priority",
+      "learningObjective": "Architecture & design",
+      "architectOutcome": "Map requirements to Azure design choices; justify governance, security, resilience and integration options."
     },
     {
       "id": "research-ccna-auto-2",
@@ -261,7 +285,10 @@
       "study": "Use Chapters 6–8, 12 and 15 for architecture-level understanding of automation concepts; review the publisher TOC before reading.",
       "defer": "Exam drills and intensive coding tasks outside your job scope.",
       "dateNote": "Cisco Press print edition listed publication/estimated release date; copyright 2027. Availability not confirmed. Print pagination differs from digital editions.",
-      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified."
+      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified.",
+      "recommendation": "Targeted deepening",
+      "learningObjective": "Integration",
+      "architectOutcome": "Describe automation architecture, API integration, source of truth and change-control considerations."
     },
     {
       "id": "research-ine-prisma-sdwan",
@@ -289,7 +316,10 @@
       "study": "Understand architecture, components, deployment model, policy and integration; provider announcement is not a full lesson list.",
       "defer": "Routine configuration exercises; exact lesson selection pending provider syllabus.",
       "dateNote": "Provider launch announcement 2026-07-28; actual course publication date, instructor, video count and runtime not disclosed in reviewed source.",
-      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified."
+      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified.",
+      "recommendation": "Product reference",
+      "learningObjective": "OEM evaluation",
+      "architectOutcome": "Compare Prisma SD-WAN design building blocks, deployment, integration and validation questions to alternative architectures."
     },
     {
       "id": "research-fortinet-nse7-76",
@@ -317,7 +347,10 @@
       "study": "Prioritize enterprise firewall architecture, HA, policy, routing and diagnostic interpretation.",
       "defer": "Certification drill and individual GUI/CLI exercises if architectural understanding is sufficient.",
       "dateNote": "Provider update month; 13 skills. Rounded total as displayed.",
-      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified."
+      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified.",
+      "recommendation": "Product reference",
+      "learningObjective": "OEM evaluation",
+      "architectOutcome": "Prepare a FortiGate solution design checklist covering HA, policy, routing, sizing and validation; avoid routine exam configuration drills."
     },
     {
       "id": "research-az305-cbt",
@@ -346,7 +379,10 @@
       "study": "Design identity, governance, networking, compute, storage, disaster recovery and business continuity.",
       "defer": "Exam question repetition and step-by-step provisioning.",
       "dateNote": "Provider update date; video count and rounded duration displayed in the course catalog.",
-      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified."
+      "evidence": "Provider/publisher metadata; study/defer guidance is editorial, not a verified page or lesson range unless explicitly identified.",
+      "recommendation": "Architecture priority",
+      "learningObjective": "Architecture & design",
+      "architectOutcome": "Practice translating a customer scenario into design decisions for identity, governance, networking, compute, data and continuity."
     }
   ]
 }
