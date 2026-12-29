@@ -1,6 +1,7 @@
 name: Validate Infrastructure study plan and AJ Study Hub
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'index.html'
       - 'tracker.js'
@@ -21,6 +22,8 @@ on:
       - 'tests/architect_plan_test.*'
       - 'tests/technology_catalog_test.*'
       - '.github/workflows/architect-plan-check.yml'
+  push:
+    branches: [infrastructure-study-plan-review-2026-12-28]
   workflow_dispatch:
 permissions:
   contents: read
