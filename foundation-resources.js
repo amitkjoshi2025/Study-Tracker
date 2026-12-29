@@ -68,9 +68,12 @@ const F_COMPARE={
   ['Quantum risk','PQC; QKD; crypto-agile classical architecture','Distinguish technologies. Prioritize inventory, standard-aligned migration, interoperability and governance.','https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved']
  ]
 };
+/* Freeze the initial study queue; future research entries remain catalogue-only until chosen. */
+const F_INITIAL={"programming":["p-cs50p","p-crash","p-auto","p-alg","p-sqlbook","p-sqlcourse","p-mit","p-gitbook","p-data-book","p-pytest"],"ai-ml":["a-ml-special","a-mathbook","a-linalg","a-prob-v","a-geron","a-data-book","a-google","a-fastai","a-dml","a-aieng","a-hf","a-azure"],"quantum":["q-bcs","q-bernhardt","q-glasner","q-hidary","q-depth","q-linalg","q-ibm-info","q-ibm-algo","q-ibm-qec","q-ibm-practice","q-ms"]};
+function foundationItem(r){return {id:'learn-'+r.id,tab:r.topics[0],title:r.title,type:r.kind==='book'?'reading':'watching',source:r.kind==='book'?'Book':'Video course',total:r.pages||r.videos||0,perDay:r.kind==='book'?12:1,priority:r.priority,group:'',catalogRef:r.id}}
 function foundationSeed(slug){
  const t=F_CURRICULA[slug];
  return {tabs:t.modules.map(m=>[m.id,m.title]),groups:{},items:[
- ...F_RESOURCES[slug].filter(r=>r.kind!=='reference').map(r=>({id:'learn-'+r.id,tab:r.topics[0],title:r.title,type:r.kind==='book'?'reading':'watching',source:r.kind==='book'?'Book':'Video course',total:r.pages||r.videos||0,perDay:r.kind==='book'?12:1,priority:r.priority,group:'',catalogRef:r.id})),
+ ...F_RESOURCES[slug].filter(r=>r.kind!=='reference'&&F_INITIAL[slug].includes(r.id)).map(foundationItem),
  ...t.modules.map(m=>({id:'practice-'+m.id,tab:m.id,title:'Practice: '+m.title,type:'handson',source:'Lab',total:1,perDay:1,priority:'Must',group:''}))]};
 }
