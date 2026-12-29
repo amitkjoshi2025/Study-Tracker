@@ -63,7 +63,7 @@ function logUnits(i,n){
 let view=location.hash.slice(1)||'overview';
 let flt={type:'all',done:false,q:'',pri:'',group:''};
 const tabName=Object.fromEntries(SEED.tabs);
-const views=[['overview','Overview'],...(APP.slug==='study'&&typeof renderCatalog==='function'?[['catalog','Technology resource catalog']]:[]),...(APP.slug==='study'&&typeof renderArchitectPlan==='function'?[['architect','Architect study plan']]:[]),...SEED.tabs,['notes','Notes'],['settings','Backup & sync']];
+const views=[['overview','Overview'],...(APP.slug==='study'&&typeof renderFocus==='function'?[['focus','Focused study guide']]:[]),...(APP.slug==='study'&&typeof renderCatalog==='function'?[['catalog','Technology resource catalog']]:[]),...(APP.slug==='study'&&typeof renderArchitectPlan==='function'?[['architect','Architect study plan']]:[]),...SEED.tabs,['notes','Notes'],['settings','Backup & sync']];
 function go(v){view=v;flt={type:'all',done:false,q:'',pri:'',group:''};try{history.replaceState(null,'','#'+v)}catch(e){}render();scrollTo(0,0)}
 addEventListener('hashchange',()=>{const v=location.hash.slice(1)||'overview';if(v!==view)go(v)});
 function renderNav(){
@@ -81,6 +81,8 @@ function setSync(t){syncText=t;const e=$('#sync');if(e)e.textContent=t}
 function render(){
  if(!views.some(v=>v[0]===view))view='overview';
  renderNav();
+ if(view==='overview'&&APP.slug==='study'&&typeof renderStudyDashboard==='function')return renderStudyDashboard();
+ if(view==='focus'&&APP.slug==='study'&&typeof renderFocus==='function')return renderFocus();
  if(view==='architect'&&APP.slug==='study'&&typeof renderArchitectPlan==='function')return renderArchitectPlan();
  if(view==='catalog'&&APP.slug==='study'&&typeof renderCatalog==='function')return renderCatalog();
  ({overview:renderOverview,notes:renderNotes,settings:renderSettings}[view]||renderTab)();
@@ -123,7 +125,7 @@ function moveItem(id,to){
 }
 function renderTab(){
  $('main').innerHTML=`<div class="head"><h1>${esc(tabName[view])}</h1>${syncLine()}</div>
- ${APP.slug==='study'&&typeof renderCatalog==='function'?'<section class="panel arch-cta"><div><h2>Research-backed catalog</h2><p>This tracker retains your existing titles, personal totals and progress. Verified editions and course metrics are in the technology catalog.</p></div><button type="button" id="catalogForTab">Find curated resources</button></section>':''}
+ ${APP.slug==='study'&&typeof renderCatalog==='function'?'<section class="panel arch-cta"><div><h2>Research-backed catalog</h2><p>This tracker retains your existing titles, personal totals and progress. Verified editions and course metrics are in the technology catalog.</p></div><button type="button" id="catalogForTab">Find curated resources</button>'+(typeof focusOpenTab==='function'?'<button type="button" data-focus-tab="'+esc(view)+'">Focused study guide</button>':'')+'</section>':''}
  ${APP.subtabs?'<div class="subtabs" id="subtabs" role="group" aria-label="Sections"></div>':''}
  <section class="panel" id="panel"></section>
  <div class="bar">
@@ -168,6 +170,7 @@ function card(i,at){
   <select class="status ${status(i)}" data-f="status" aria-label="Status">${Object.entries(STATUS).map(([k,n])=>`<option value="${k}" ${status(i)===k?'selected':''}>${n}</option>`).join('')}</select></div>
  <div class="ajm-item-action"><button type="button" class="ajm-resource" data-ajm-resource="tracker">Ask mentor</button></div>
  ${APP.slug==='study'&&typeof catTrackerMeta==='function'?catTrackerMeta(i):''}
+ ${APP.slug==='study'&&typeof focusTrackerLink==='function'?focusTrackerLink(i):''}
  ${i.planWeek&&APP.slug==='study'&&typeof renderArchitectPlan==='function'?`<p class="tags">Architect roadmap • Week ${Number(i.planWeek)||0} · <a href="#architect" data-go="architect" data-arch-return="${Number(i.planWeek)||0}">View plan and evidence criteria</a></p>`:''}
  <div class="cols">
   <label>Source<select data-f="source">${opt(sourcesFor(i.type,i.source),i.source)}<option value="__new">Add a new name…</option></select></label>

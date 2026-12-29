@@ -1,0 +1,77 @@
+"""Read-only dashboard, guide filters and isolated section progress, using a synthetic learner."""
+import functools,http.server,pathlib,threading,os
+from playwright.sync_api import sync_playwright,expect
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args):pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url='http://127.0.0.1:'+str(server.server_port)
+try:
+    with sync_playwright() as p:
+        executable=os.getenv('CHROMIUM_EXECUTABLE_PATH')
+        browser=p.chromium.launch(headless=True,args=['--no-sandbox'],**({'executable_path':executable} if executable else {}))
+        context=browser.new_context(viewport={'width':1440,'height':1000})
+        context.route('**/*',lambda route:route.continue_() if route.request.url.startswith(url) else route.abort())
+        page=context.new_page()
+        errors=[]
+        page.on('pageerror',lambda error: errors.append(str(error)))
+        page.goto(url)
+        expect(page.locator('h1')).to_have_text('Study performance')
+        expect(page.locator('.dash-domain')).to_have_count(14)
+        page.evaluate("""() => {const d=JSON.parse(localStorage.getItem('aj-study-v1')||'{}');d['item_tcpip-9']={id:'tcpip-9',status:'completed',done:1057,updatedAt:1};localStorage.setItem('aj-study-v1',JSON.stringify(d))}""")
+        page.reload()
+        expect(page.locator('.dash-completion h2')).to_have_text('1 of 480 completed')
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+        page.screenshot(path='/tmp/aj-dashboard-desktop.png',full_page=False)
+        page.locator('#dashTab').select_option('routing')
+        expect(page.locator('.dash-domain')).to_have_count(1)
+        page.locator('#dashType').select_option('watching')
+        expect(page.locator('.dash-unit')).to_have_count(1)
+        page.locator('#dashPeriod').select_option('7')
+        expect(page.locator('.dash-columns > div')).to_have_count(7)
+        page.locator('[data-dash-tab="routing"]').click()
+        expect(page.locator('h1')).to_have_text('Routing')
+        expect(page.locator('[data-type="watching"]')).to_have_attribute('aria-pressed','true')
+        page.locator('nav a[data-go="overview"]').click()
+        page.get_by_role('link',name='Open focused study guide').click()
+        expect(page.locator('h1')).to_have_text('Focused study guide')
+        page.locator('#focusReset').click()
+        expect(page.locator('.focus-card')).to_have_count(95)
+        page.locator('#focusEvidence').select_option('confirmed')
+        expect(page.locator('.focus-card')).to_have_count(29)
+        page.locator('#focusQ').fill('ENARSI 300-410 Official Cert Guide')
+        expect(page.locator('.focus-card')).to_have_count(1)
+        card=page.locator('[data-focus-card="B17"]')
+        expect(card).to_contain_text('pp. 426–619')
+        card.locator('[data-focus-check="b"]').check()
+        expect(card.locator('.focus-progress')).to_contain_text('1 / 4')
+        assert page.evaluate("JSON.parse(localStorage.getItem('aj-study-v1')).meta_focus_v1_B17_b.done === true")
+        assert page.evaluate("JSON.parse(localStorage.getItem('aj-study-v1'))['item_tcpip-9'].done === 1057")
+        assert page.evaluate("!JSON.parse(localStorage.getItem('aj-study-v1'))['item_cat-v2-b17']")
+        page.screenshot(path='/tmp/aj-focus-desktop.png',full_page=False)
+        page.reload()
+        page.locator('#focusReset').click()
+        page.locator('#focusQ').fill('ENARSI 300-410 Official Cert Guide')
+        expect(page.locator('[data-focus-card="B17"] [data-focus-check="b"]')).to_be_checked()
+        page.locator('[data-focus-card="B17"] [data-focus-check="b"]').uncheck()
+        assert page.evaluate("JSON.parse(localStorage.getItem('aj-study-v1')).meta_focus_v1_B17_b.done === false")
+        page.locator('[data-focus-card="B17"] [data-focus-catalog="B17"]').click()
+        expect(page.locator('h1')).to_have_text('Technology resource catalog')
+        page.locator('[data-cat-id="B17"] [data-focus-resource="B17"]').click()
+        expect(page.locator('.focus-card')).to_have_count(1)
+        page.set_viewport_size({'width':390,'height':844})
+        expect(page.locator('[data-focus-card="B17"]')).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),'Mobile guide overflow'
+        page.screenshot(path='/tmp/aj-focus-mobile.png',full_page=False)
+        page.goto(url+'/#overview')
+        expect(page.locator('h1')).to_have_text('Study performance')
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),'Mobile dashboard overflow'
+        page.screenshot(path='/tmp/aj-dashboard-mobile.png',full_page=False)
+        page.set_viewport_size({'width':820,'height':1024})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"),'Tablet dashboard overflow'
+        assert not errors,errors
+        browser.close()
+    print('PASS: dashboard, filters, priority guide counts, section check/uncheck/reload, source navigation, mobile/tablet, existing records.')
+finally:
+    server.shutdown()
