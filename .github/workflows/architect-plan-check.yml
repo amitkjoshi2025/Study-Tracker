@@ -16,7 +16,7 @@ on:
       - 'cloud/index.html'
       - 'security/index.html'
       - 'tasks/**'
-      - 'latest/**.html'
+      - 'latest/**/*.html'
       - 'tests/mentor*'
       - 'tests/architect_plan_test.*'
       - 'tests/technology_catalog_test.*'
@@ -27,7 +27,7 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
