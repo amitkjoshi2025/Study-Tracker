@@ -58,6 +58,30 @@ with tempfile.TemporaryDirectory() as tmp:
             page.get_by_text('Claude Pro • pasted by you',exact=True).wait_for()
             assert page.get_by_text('Border Gateway Protocol',exact=False).count()>0
             assert page.get_by_role('dialog').evaluate('(e)=>e.scrollWidth<=e.clientWidth')
+            # Mentor 2.0: saved answer, bookmarking, searchable sidebar, glossary, native voice handoff.
+            page.get_by_role('button',name='Bookmark',exact=True).click()
+            assert page.get_by_role('button',name='Bookmarked',exact=True).get_attribute('aria-pressed')=='true'
+            assert page.get_by_role('button',name='Voice in Claude').is_visible()
+            sidebar=page.get_by_role('complementary',name='Conversations')
+            if not sidebar.is_visible():
+                page.get_by_role('button',name='Toggle conversations').click()
+            assert sidebar.is_visible()
+            page.get_by_role('searchbox',name='Search conversations').fill('BGP')
+            assert sidebar.get_by_role('button',name='★ What is BGP?').is_visible()
+            page.get_by_role('searchbox',name='Search conversations').fill('')
+            sidebar.get_by_role('button',name='Technical glossary').click()
+            page.locator('#glossary-query').fill('BGP')
+            page.locator('#glossary-results').get_by_text('BGP — Border Gateway Protocol',exact=True).wait_for()
+            page.get_by_role('button',name='Close',exact=True).click()
+            if not sidebar.is_visible():
+                page.get_by_role('button',name='Toggle conversations').click()
+            sidebar.get_by_role('button',name='＋ New conversation').click()
+            assert page.get_by_role('textbox',name='Question',exact=True).input_value()==''
+            if not sidebar.is_visible():
+                page.get_by_role('button',name='Toggle conversations').click()
+            sidebar.get_by_role('button',name='★ What is BGP?').click()
+            assert page.get_by_text('Border Gateway Protocol (test response)',exact=False).count()>0
+
             page.get_by_role('button',name='Mentor settings').click()
             page.get_by_text('AI engine: Claude Pro only',exact=True).wait_for()
             page.get_by_role('button',name='Back to mentor').click()
@@ -73,8 +97,12 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert btn.evaluate('(e)=>e.getBoundingClientRect().width>75 && e.getBoundingClientRect().height<55')
                 assert btn.evaluate('(e)=>{const b=e.getBoundingClientRect(),p=e.closest(".daily-item").getBoundingClientRect();return b.left>=p.left+26 && b.right<=p.right+1}')
                 btn.click()
-                attached=page.get_by_role('textbox',name='Context to explain').input_value()
+                attached=page.get_by_role('textbox',name='Context to explain',include_hidden=True).input_value()
                 assert excerpt in attached
+                drawer=page.locator('.context-drawer')
+                if not drawer.evaluate('(e)=>e.open'):
+                    drawer.locator('summary').click()
+                assert page.get_by_role('textbox',name='Context to explain').is_visible()
                 assert 'Section: '+['Market radar','Potential customer case studies','Technology signals'][i] in attached
                 assert 'Resource: '+['Market example','Customer example','Technology example'][i] in attached
                 assert 'Page:' in attached and 'Evidence coverage:' in attached
@@ -89,7 +117,7 @@ with tempfile.TemporaryDirectory() as tmp:
             page.goto(f'http://127.0.0.1:{server.server_port}/Study-Tracker/latest/intelligence/presales.html')
             page.locator('.links').get_by_role('button',name='Ask mentor',exact=True).click()
             size=page.get_by_role('combobox',name='Mentor window size')
-            attached=page.get_by_role('textbox',name='Context to explain').input_value()
+            attached=page.get_by_role('textbox',name='Context to explain',include_hidden=True).input_value()
             assert 'Actual RFx requirements.' in attached
             assert 'Section: Customer RFx opportunities' in attached and 'Resource type: RFx / procurement' in attached
             assert page.get_by_role('button',name='Summarize buyer requirements and pain areas.').count()==1
@@ -109,12 +137,12 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert page.get_by_role('combobox',name='Mentor window size').input_value()=='custom'
             page.get_by_role('button',name='Close mentor').click()
             page.locator('.cat-resource').get_by_role('button',name='Ask mentor',exact=True).click()
-            attached=page.get_by_role('textbox',name='Context to explain').input_value()
+            attached=page.get_by_role('textbox',name='Context to explain',include_hidden=True).input_value()
             assert 'Resource type: Book' in attached and 'Routing architecture topics.' in attached
             assert 'Actual RFx requirements.' not in attached
             page.get_by_role('button',name='Close mentor').click()
             page.locator('article').filter(has_text='External course').get_by_role('button',name='Ask mentor',exact=True).click()
-            attached=page.get_by_role('textbox',name='Context to explain').input_value()
+            attached=page.get_by_role('textbox',name='Context to explain',include_hidden=True).input_value()
             assert 'Resource type: Video / course' in attached and 'full source not read' in attached
             assert 'Routing architecture topics.' not in attached
             page.close()
