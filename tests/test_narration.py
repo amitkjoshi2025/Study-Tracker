@@ -61,7 +61,7 @@ class NarrationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d,patch.object(n,'KOKORO_MODEL','model.onnx'),patch.object(n,'KOKORO_VOICES','voices.bin'),patch.object(n,'_load_kokoro',return_value=object()),patch.object(n,'_render_kokoro',side_effect=fake_render) as render:
             n.speak('Question?',pathlib.Path(d)/'host.wav',speaker='Host')
             n.speak('Answer.',pathlib.Path(d)/'expert.wav',speaker='Expert')
-            self.assertEqual([x.args[2] for x in render.call_args_list],['af_heart','am_michael'])
+            self.assertEqual([x.args[2] for x in render.call_args_list],['af_heart','am_fenrir'])
             self.assertIn('two-host-dialogue',n.voice_info())
     def test_exact_kokoro_fallback_order(self):
         seen=[]
@@ -71,7 +71,7 @@ class NarrationTests(unittest.TestCase):
             with wave.open(str(path),'wb') as w:FakeVoice().synthesize_wav(text,w)
         with tempfile.TemporaryDirectory() as d,patch.object(n,'KOKORO_MODEL','model.onnx'),patch.object(n,'KOKORO_VOICES','voices.bin'),patch.object(n,'_load_kokoro',return_value=object()),patch.object(n,'_render_kokoro',side_effect=fake_render):
             n.speak('Answer.',pathlib.Path(d)/'expert.wav',speaker='Expert')
-            self.assertEqual(seen,['am_michael','af_heart','am_fenrir','bm_george','am_michael'])
+            self.assertEqual(seen,['am_fenrir','af_heart','am_fenrir','bm_george','am_michael'])
             n.speak('Next.',pathlib.Path(d)/'next.wav',speaker='Host')
             self.assertEqual(seen[-1],'am_michael')
             self.assertEqual(n.voice_info(),'Kokoro am_michael')

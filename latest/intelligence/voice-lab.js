@@ -22,12 +22,12 @@ async function preview(){
 async function vocabulary(){
   try{
     const d=await loadJson('../data/pronunciation-review.json');
-    byId('vocab-status').textContent=d.speech_forms+' curated speech forms · target '+d.target+' · '+d.candidates.length+' evidence-linked review candidates shown (not yet approved)';
+    byId('vocab-status').textContent=d.speech_forms+' curated speech forms · '+(d.learned_initialisms||0)+' learned initialisms · '+(d.new_initialisms?.length||0)+' newly learned · '+d.candidates.length+' review candidates · '+(d.updated||'last published edition');
     for(const c of d.candidates.slice(0,20)){
       const row=el('details',undefined,'voice-candidate');row.append(el('summary',c.term+' · '+c.occurrences+' mentions'));
       for(const ex of c.examples||[]){row.append(el('p',ex.context));if(typeof ex.url==='string'&&ex.url.startsWith('https://')){const link=el('a',ex.title||'Source');link.href=ex.url;link.target='_blank';link.rel='noopener noreferrer';row.append(link);}}byId('terms').append(row);
     }
-    const link=el('a','View complete candidate report');link.href='../data/pronunciation-review.json';byId('terms').append(link);
+    const learned=el('a','Daily learned letter readings and sources');learned.href='../data/pronunciation-learned.json';byId('terms').append(learned,el('p','Automatic learning only adds verified-pattern letter readings; it does not train model weights or infer definitions.'));const link=el('a','View complete candidate report');link.href='../data/pronunciation-review.json';byId('terms').append(link);
   }catch(e){byId('vocab-status').textContent='The daily vocabulary report is not yet available.';}
 }
 preview();vocabulary();

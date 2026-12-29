@@ -34,17 +34,19 @@ jobs:
       - run: python scripts/daily_intelligence.py
       - run: python scripts/incident_watch.py
       - run: python scripts/vocabulary_watch.py
+      - run: node tests/test_voice_lexicon.mjs
+      - run: python -m unittest discover -s tests -p 'test_narration*.py'
       - name: Decide whether to make videos (Sundays, when asked, or when missing)
         id: v
         env:
           ASKED: ${{ inputs.videos }}
-          UPGRADE: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Deploy Kokoro professional consultant V3' }}
+          UPGRADE: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Deploy Kokoro Heart Fenrir daily technical mentor' }}
         run: |
           if [ "$(date -u +%u)" = 7 ] && [ "${{ github.event_name }}" = schedule ] || [ "$ASKED" = true ] || [ "$UPGRADE" = true ] || [ ! -f latest/video/sec.mp4 ] || [ ! -f latest/video/focus.mp4 ]; then echo "make=1" >> "$GITHUB_OUTPUT"; fi
       - name: Make briefing videos
         continue-on-error: true
         env:
-          UPGRADE: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Deploy Kokoro professional consultant V3' }}
+          UPGRADE: ${{ github.event_name == 'push' && github.event.head_commit.message == 'Deploy Kokoro Heart Fenrir daily technical mentor' }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng

@@ -38,7 +38,7 @@ def main():
         try:
             prev=json.loads(meta.read_text())
             if prev.get('profile')==PROFILE and len(prev.get('auditions',[]))==3 and all((OUT/a['file']).exists() for a in prev['auditions']):
-                print('Existing V3 preview and auditions are current');return
+                print('Existing V4 preview and auditions are current');return
         except (ValueError,OSError,KeyError):pass
     with tempfile.TemporaryDirectory() as d:
         d=Path(d);wav=d/'preview.wav';mp3=d/'preview.mp3'
@@ -69,5 +69,5 @@ def main():
           **details,'transcript':'\n'.join(role+': '+line for role,line in DIALOGUE),
           'audition_transcript':AUDITION,'auditions':auditions,
           'source':'https://huggingface.co/hexgrad/Kokoro-82M'},indent=2))
-        print('Offline V3 dialogue preview:',voice,round(seconds,2),'seconds',len(auditions),'auditions')
+        print('Offline V4 dialogue preview:',voice,round(seconds,2),'seconds',len(auditions),'auditions')
 if __name__=='__main__':main()

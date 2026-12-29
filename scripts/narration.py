@@ -8,7 +8,7 @@ import sys
 import unicodedata
 import tempfile
 import wave
-from pronunciation import normalize as technical_normalize
+from pronunciation import normalize as technical_normalize, CURATED_TERMS, LEARNED_TERMS
 
 # Every clip uses a common PCM format so FFmpeg concat cannot mix sample rates.
 RATE = 22050
@@ -22,7 +22,7 @@ KOKORO_MODEL = os.environ.get('KOKORO_MODEL', '')
 KOKORO_VOICES = os.environ.get('KOKORO_VOICES', '')
 # User-selected priority; the first mode uses the same pair as the approved demo.
 KOKORO_ORDER = ('two-host-dialogue', 'af_heart', 'am_fenrir', 'bm_george', 'am_michael')
-HOST_PAIR = {'Host':'af_heart', 'Expert':'am_michael'}
+HOST_PAIR = {'Host':'af_heart', 'Expert':'am_fenrir'}
 _kokoro = None
 _kokoro_index = 0
 _kokoro_unavailable = False
@@ -90,13 +90,13 @@ def reset_voice_usage():
     _used.clear()
     _pronunciation_engines.clear()
 
-PROFILE='kokoro-consultant-v3'
+PROFILE='kokoro-consultant-v4-fenrir'
 
 def voice_info():
     return ' + '.join(sorted(_used)) if _used else 'No narration generated'
 
 def profile_info():
-    return {'narration_profile':PROFILE,'pronunciation_engine':', '.join(sorted(_pronunciation_engines)) or 'Offline text normalization'}
+    return {'narration_profile':PROFILE,'pronunciation_engine':', '.join(sorted(_pronunciation_engines)) or 'Offline text normalization','preferred_hosts':HOST_PAIR,'curated_speech_forms':len(CURATED_TERMS),'learned_initialisms':len(LEARNED_TERMS)}
 
 def _load_model(path):
     try:
@@ -201,7 +201,7 @@ def _try_kokoro(spoken, path, raw, speaker):
             return None
     while _kokoro_index<len(KOKORO_ORDER):
         mode=KOKORO_ORDER[_kokoro_index]
-        voice=HOST_PAIR.get(speaker,'am_michael') if mode=='two-host-dialogue' else mode
+        voice=HOST_PAIR.get(speaker,'am_fenrir') if mode=='two-host-dialogue' else mode
         try:
             _render_kokoro(_kokoro, spoken, voice, raw)
             seconds=_standardize(raw,path,spoken)
