@@ -25,12 +25,21 @@ with tempfile.TemporaryDirectory() as tmp:
         browser=p.chromium.launch(args=['--no-sandbox'],executable_path=os.environ.get('PLAYWRIGHT_CHROMIUM_EXECUTABLE'))
         for width,height in [(1920,1080),(1280,800),(390,844),(768,1024)]:
             page=browser.new_page(viewport={'width':width,'height':height})
+            page.add_init_script("""if(!localStorage.getItem('aj-mentor-history-v1')) localStorage.setItem('aj-mentor-history-v1',JSON.stringify([{id:'archived-test',role:'assistant',text:'Legacy archive fixture',updatedAt:1,engine:'Historical response'}]));""")
             page.goto(f'http://127.0.0.1:{server.server_port}/Study-Tracker/hub/')
             page.get_by_text('Latest collection: test edition').wait_for()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.get_by_role('button',name='Context & notes',exact=True).first.click()
             page.get_by_role('dialog').wait_for()
             dialog=page.get_by_role('dialog')
+            assert dialog.get_by_text('Legacy archive fixture',exact=True).count()==0
+            sidebar=page.get_by_role('complementary',name='Conversations')
+            if not sidebar.is_visible(): page.get_by_role('button',name='Toggle conversations').click()
+            sidebar.get_by_role('button',name='Archived conversations (legacy)',exact=True).click()
+            dialog.get_by_text('Legacy archive fixture',exact=True).wait_for()
+            if not sidebar.is_visible(): page.get_by_role('button',name='Toggle conversations').click()
+            sidebar.get_by_role('button',name='＋ New conversation').click()
+            assert dialog.get_by_text('Legacy archive fixture',exact=True).count()==0
             size=page.get_by_role('combobox',name='Mentor window size')
             assert size.input_value()=='wide'
             assert dialog.evaluate('(e)=>e.getBoundingClientRect().width') >= min(width-45,1000)
