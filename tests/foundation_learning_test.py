@@ -13,7 +13,7 @@ try:
     browser=p.chromium.launch(headless=True,args=['--no-sandbox'],**({'executable_path':executable} if executable else {}))
     ctx=browser.new_context(viewport={'width':1440,'height':1000},service_workers='block')
     ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url) else r.abort())
-    for slug,n,count in [('programming',12,27),('ai-ml',14,27),('quantum',12,28)]:
+    for slug,n,count in [('programming',12,29),('ai-ml',14,27),('quantum',12,28)]:
         page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(url+'/'+slug+'/')
         expect(page.locator('h1')).to_have_text('Study performance')
