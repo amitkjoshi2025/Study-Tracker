@@ -1,14 +1,6 @@
 {
   "radar": [
     {
-      "date": "2026-11-25",
-      "type": "market",
-      "domain": "ent",
-      "title": "1.6T Ethernet ports pass a million in their first quarter",
-      "note": "Dell'Oro says AI back-end Ethernet switch sales more than doubled in Q3 2026, with Celestica and NVIDIA sharing first place, Arista third and Cisco fourth but gaining most share. Over one million 1.6 Tbps switch ports shipped in the first quarter of volume.",
-      "url": "https://www.delloro.com/newsroom/ai-back-end-ethernet-sales-3q-2026/"
-    },
-    {
       "date": "2026-12-08",
       "type": "market",
       "domain": "sec",
@@ -455,6 +447,38 @@
       "title": "Thales opens early access to S3NS, a sovereign cloud built on Google technology in Germany",
       "note": "Thales runs the platform in three Berlin-region data centres, with general availability expected in Q1 2027, after which Google is meant to lose all access. Thales says it is pursuing BSI C5, ISO 27001 and SecNumCloud.",
       "url": "https://www.thalesgroup.com/en/news-centre/press-releases/s3ns-launches-sovereign-european-cloud-offering-germany"
+    },
+    {
+      "date": "2026-11-19",
+      "type": "market",
+      "domain": "sec",
+      "title": "Palo Alto Networks to buy Applied Compute for $4.5B in stock",
+      "note": "The target trains and runs open-weight AI models; Palo Alto wants to secure models it helped build, in public or sovereign clouds. Closing is expected in its fiscal Q3 2027 (February to April).",
+      "url": "https://csoonline.com/article/4250669/palo-alto-networks-bets-4-5b-on-enterprise-ai-with-applied-compute-acquisition.html"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "trend",
+      "domain": "cld",
+      "title": "AWS says attacks on AI software flaws grew about ninefold in 2026",
+      "note": "AWS honeypot data, as reported by iTWire, shows exploit attempts against known AI software vulnerabilities rising from roughly 680,000 in Q1 to 6.2 million in Q3. These are AWS's own figures.",
+      "url": "https://itwire.com/business-it-news/data/aws-re-invent-2026-wrap-ai-agents-get-a-home-a-budget-a-rulebook-and-a-security-guard.html"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "product",
+      "domain": "cld",
+      "title": "AWS takes Claude and a zero-operator-access Nitro into customer data centres",
+      "note": "At re:Invent AWS said Claude inference can stay on-premises through AI Factories, and Nitro v7 adds Zero Operator Access so AWS staff cannot reach customer data. Both speak to sovereignty questions in presales.",
+      "url": "https://itwire.com/business-it-news/data/aws-re-invent-2026-wrap-ai-agents-get-a-home-a-budget-a-rulebook-and-a-security-guard.html"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "trend",
+      "domain": "ent",
+      "title": "Converge and Nokia open quantum-safe links to Philippine enterprises",
+      "note": "The Philippine provider is letting banks, telcos and government clients pilot live quantum-safe optical and IP links, using key distribution hardware and post-quantum algorithms, plus a cryptographic inventory review. Nokia argues 'harvest now, decrypt later' is reason to start now.",
+      "url": "https://developingtelecoms.com/telecom-technology/cybersecurity/21312-converge-and-nokia-trial-quantum-safe-network-tech-for-enterprises.html.md"
     }
   ],
   "reports": [
