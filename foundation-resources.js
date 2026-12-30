@@ -111,12 +111,12 @@ const F_COMPARE={
   ['Quantum risk','PQC; QKD; crypto-agile classical architecture','Distinguish technologies. Prioritize inventory, standard-aligned migration, interoperability and governance.','https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved']
  ]
 };
-/* Freeze the initial study queue; future research entries remain catalogue-only until chosen. */
-const F_INITIAL={"programming":["p-cs50p","p-crash","p-auto","p-alg","p-sqlbook","p-sqlcourse","p-mit","p-gitbook","p-data-book","p-pytest"],"ai-ml":["a-ml-special","a-mathbook","a-linalg","a-prob-v","a-geron","a-data-book","a-google","a-fastai","a-dml","a-aieng","a-hf","a-azure"],"quantum":["q-bcs","q-bernhardt","q-glasner","q-hidary","q-depth","q-linalg","q-ibm-info","q-ibm-algo","q-ibm-qec","q-ibm-practice","q-ms"]};
-function foundationItem(r){const watching=r.kind==='course';const source={book:'Book',course:'Video course',article:'Article',blog:'Blog',paper:'Technical paper',reference:'Documentation'}[r.kind]||'Documentation';return {id:'learn-'+r.id,tab:r.topics[0],title:r.title,type:watching?'watching':'reading',source,total:watching?(r.videos||0):(r.pages||0),perDay:watching?1:12,priority:r.priority,group:'',catalogRef:r.id}}
+/* Approved 30 Dec catalogue inventory. Fixed IDs preserve saved edits and deletions; future research remains catalogue-only until chosen. */
+const F_INITIAL={"programming":["p-cs50p","p-crash","p-auto","p-alg","p-sqlbook","p-sqlcourse","p-mit","p-gitbook","p-data-book","p-pytest","p-beyond","p-fluent","p-ddia2","p-cs50x","p-mit-python","p-mit-algo","p-ci","p-test-pyramid","p-retries","p-pytut","p-pep8","p-fastapi","p-tail","p-mapreduce"],"ai-ml":["a-ml-special","a-mathbook","a-linalg","a-prob-v","a-geron","a-data-book","a-google","a-fastai","a-dml","a-aieng","a-hf","a-azure","a-mlopsref","a-islp","a-d2l","a-ras","a-dls","a-fsdl","a-llmboot","a-transformer-blog","a-agents-blog","a-rules","a-pitfalls","a-attention","a-rag-paper","a-debt-paper","a-lora"],"quantum":["q-bcs","q-bernhardt","q-glasner","q-hidary","q-depth","q-linalg","q-ibm-info","q-ibm-algo","q-ibm-qec","q-ibm-practice","q-ms","q-pqc-std","q-penny","q-nielsen","q-yanofsky","q-kaye","q-uchicago","q-mit-8370","q-use-today","q-country","q-willow","q-nccoe","q-estimate","q-shor","q-grover","q-preskill","q-vqa","q-surface"]};
+function foundationItem(r){const watching=r.kind==='course';const source={book:'Book',course:'Video course',article:'Article',blog:'Blog',paper:'Technical paper',reference:'Documentation'}[r.kind]||'Documentation';return {id:'learn-'+r.id,tab:r.topics[0],title:r.title,type:watching?'watching':'reading',source,total:watching?(r.videos||0):(r.pages||0),perDay:watching?1:12,priority:r.priority,group:'',catalogRef:r.id,url:r.url}}
 function foundationSeed(slug){
  const t=F_CURRICULA[slug];
  return {tabs:t.modules.map(m=>[m.id,m.title]),groups:{},items:[
- ...F_RESOURCES[slug].filter(r=>r.kind!=='reference'&&F_INITIAL[slug].includes(r.id)).map(foundationItem),
+ ...F_RESOURCES[slug].filter(r=>F_INITIAL[slug].includes(r.id)).map(foundationItem),
  ...t.modules.map(m=>({id:'practice-'+m.id,tab:m.id,title:'Practice: '+m.title,type:'handson',source:'Lab',total:1,perDay:1,priority:'Must',group:''}))]};
 }

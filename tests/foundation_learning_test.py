@@ -18,6 +18,8 @@ try:
         page.goto(url+'/'+slug+'/')
         expect(page.locator('h1')).to_have_text('Study performance')
         expect(page.locator('.fd-start')).to_be_visible()
+        assert page.evaluate('F_INITIAL[APP.slug].every(id=>{const r=F_RES.find(x=>x.id===id), i=getItem("learn-"+id);return i&&i.tab===r.topics[0]&&i.url===r.url&&i.type===(r.kind==="course"?"watching":"reading")})')
+        assert page.evaluate('allItems().length')==count+n
         page.locator('nav [data-go="architect"]').click()
         expect(page.locator('[data-f-module]')).to_have_count(n)
         first=page.evaluate('F_TRACK.modules[0].id')
@@ -44,11 +46,19 @@ try:
         page.locator('#fd-reset').click()
         assert page.evaluate('F_RES.length')>=count
         expect(page.locator('.fd-resource')).to_have_count(page.evaluate('F_RES.length'))
-        for kind,label in [('article','Article'),('blog','Technical blog'),('paper','Research paper')]:
+        for kind,label in [('article','Article'),('blog','Technical blog'),('paper','Research paper'),('reference','Reference')]:
             page.locator('#fd-kind').select_option(kind)
             expect(page.locator('.fd-resource')).to_have_count(page.evaluate('(kind)=>F_RES.filter(r=>r.kind===kind).length',kind))
             expect(page.locator('.fd-resource .fd-tags span').first).to_have_text(label)
             assert page.locator('[data-f-log]').count()>0
+            target=page.evaluate('(kind)=>F_RES.find(r=>r.kind===kind&&F_INITIAL[APP.slug].includes(r.id))',kind)
+            log=page.locator('[data-f-log="'+target['id']+'"]')
+            expect(log).to_have_text('Study log')
+            log.click()
+            item=page.locator('.item[data-id="learn-'+target['id']+'"]')
+            expect(item).to_be_visible()
+            expect(item.get_by_role('link',name='Open',exact=True)).to_have_attribute('href',target['url'])
+            page.locator('nav [data-go="catalog"]').click()
         page.locator('#fd-reset').click()
         page.locator('nav [data-go="competency"]').click()
         form=page.locator('#fd-skill-form')
@@ -74,6 +84,14 @@ try:
         assert page.evaluate('fStats().done===1 && fStats().reviewed===1 && fStats().projects===1')
         assert page.evaluate('allItems().every(i=>status(i)==="idle")')
         assert not errors,errors
+        # Simulate a device that saved progress before this catalogue batch, and an explicit deletion.
+        preserved=page.evaluate('F_RES[0].id')
+        deleted=page.evaluate('F_RES.find(r=>r.kind==="paper").id')
+        page.evaluate('([a,b])=>{const i=getItem("learn-"+a);saveItem({...i,done:3,status:"progress",title:"Personal edited title"});put("item_learn-"+b,{deleted:true});}',[preserved,deleted])
+        page.reload()
+        assert page.evaluate('(id)=>getItem("learn-"+id).done===3&&getItem("learn-"+id).title==="Personal edited title"&&status(getItem("learn-"+id))==="progress"',preserved)
+        assert page.evaluate('(id)=>!getItem("learn-"+id)',deleted)
+        assert page.evaluate('new Set(allItems().map(i=>i.id)).size===allItems().length')
         page.close()
     # New cross-domain wiring: fresh context, synthetic task links, no private account.
     ctx.close()
