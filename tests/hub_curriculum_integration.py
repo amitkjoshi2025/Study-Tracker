@@ -22,12 +22,12 @@ try:
     mentor=page.locator("aj-technical-mentor")
     expect(mentor.locator("dialog")).to_be_visible()
     expect(mentor.locator("#context")).to_have_value(__import__('re').compile("Solution Architecture Foundations"))
-    expect(mentor.locator("#domain option")).to_have_count(13)
-    assert {'Automatic — resource-aware','Architecture mentor','Enterprise Architecture mentor','Pre-sales mentor','Cybersecurity mentor','Cloud mentor','Interview mentor','OEM mentor'}.issubset(set(mentor.locator("#domain option").all_text_contents()))
+    assert mentor.locator('#domain').count()==0
     mentor.locator("#question").fill("BGP")
     mentor.locator("#prepare-prompt").click()
     prompt=mentor.locator("#claude-prompt").input_value()
     assert "BGP" in prompt and "Solution Architecture Foundations" in prompt
+    assert 'Automatically choose the relevant expertise' in prompt and 'Perspective:' not in prompt
     assert "senior, vendor-neutral" in prompt
     expect(mentor.get_by_role("button",name="Copy & open Mentor 3.1")).to_be_visible()
     # Never request an external AI response in CI. Exercise explicit import of a synthetic answer.
@@ -63,5 +63,5 @@ try:
     page.locator("#catQ").fill("9781780177359");page.locator('[data-cat-id="B01"] button[data-ajm-resource]').click()
     expect(page.locator("aj-technical-mentor dialog")).to_be_visible()
     ctx.close();browser.close()
- print("PASS: one existing Study Hub, direct catalog mentor context, 13 resource-aware specialties, prepared Claude prompt and explicit pasted response, explicit deduplicated notes, mobile and offline catalog.")
+ print("PASS: one existing Study Hub, direct catalog mentor context, automatic resource-aware expertise, prepared Claude prompt and explicit pasted response, explicit deduplicated notes, mobile and offline catalog.")
 finally: server.shutdown()
