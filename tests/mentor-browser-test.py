@@ -50,9 +50,22 @@ with tempfile.TemporaryDirectory() as tmp:
             page.get_by_role('button',name='Prepare prompt',exact=True).click()
             prompt=page.get_by_role('textbox',name='Prepared Claude prompt').input_value()
             assert 'What is BGP?' in prompt and 'senior, vendor-neutral' in prompt
-            assert page.get_by_role('button',name='Copy & open Claude').count()==1
+            assert page.get_by_role('button',name='Copy & open Mentor 3.1').count()==1
             assert page.get_by_role('combobox',name='Engine',exact=True).count()==0
-            page.get_by_text('Paste Claude’s answer here for listening or saving',exact=True).click()
+            assert page.locator('#load-kokoro,#device-voice,#listen-pasted').count()==0
+            # Private link stays device-local; verify contextual handoff using a synthetic URL and stub.
+            page.evaluate("() => { window.__opened=[]; window.open=(...args)=>{window.__opened.push(args)}; }")
+            page.get_by_role('button',name='Copy & open Mentor 3.1').click()
+            page.get_by_text('Paste your private Mentor 3.1 link, then save it.',exact=False).wait_for()
+            page.locator('#artifact-url').fill('https://claude.ai/artifact/synthetic-test')
+            page.get_by_role('button',name='Save link').click()
+            page.get_by_text('Saved on this device.',exact=True).wait_for()
+            page.get_by_role('button',name='Back to mentor').click()
+            page.get_by_role('button',name='Copy & open Mentor 3.1').click()
+            assert page.evaluate('window.__opened[0][0]')=='https://claude.ai/artifact/synthetic-test'
+            assert page.evaluate('window.__opened[0][2]')=='noopener,noreferrer'
+            assert 'What is BGP?' in page.get_by_role('textbox',name='Prepared Claude prompt').input_value()
+            page.get_by_text('Paste Claude’s answer here to save',exact=True).click()
             page.get_by_role('textbox',name='Claude answer').fill('BGP is Border Gateway Protocol (test response).')
             page.get_by_role('button',name='Add Claude answer').click()
             page.get_by_text('Claude Pro • pasted by you',exact=True).wait_for()
@@ -61,7 +74,7 @@ with tempfile.TemporaryDirectory() as tmp:
             # Mentor 2.0: saved answer, bookmarking, searchable sidebar, glossary, native voice handoff.
             page.get_by_role('button',name='Bookmark',exact=True).click()
             assert page.get_by_role('button',name='Bookmarked',exact=True).get_attribute('aria-pressed')=='true'
-            assert page.get_by_role('button',name='Voice in Claude').is_visible()
+            assert page.get_by_role('button',name='Claude voice').is_visible()
             sidebar=page.get_by_role('complementary',name='Conversations')
             if not sidebar.is_visible():
                 page.get_by_role('button',name='Toggle conversations').click()
