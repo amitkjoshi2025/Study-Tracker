@@ -146,6 +146,8 @@ function cardResource(card,btn){
  // Prioritize the selected summary and labeled buyer evidence before inferred analysis.
  return {title,page:pageLabel(),pageUrl:pageURL(),section,type,url,meta,relatedSources:editorial.sources,excerpt:excerpts.join('\n').slice(0,4300),coverage:chapter?'Published portal chapter text; external source not independently read':editorial.parts.length?'Selected public portal summary and expandable editorial evidence; original document not independently read':parts.length?'Visible portal excerpt / metadata only; full source not read':'Resource title and available metadata only; full source not read',video,chapter};
 }
+const LEGACY_ARCHIVE='legacy:unassigned-conversations';
+const messageScope=m=>m.resourceKey||LEGACY_ARCHIVE;
 const scopeKey=r=>conversationOverride|| (r?[r.pageUrl,r.section,r.type,r.title,r.url].join('|').slice(0,800):pageURL()+'|general');
 function contextText(r){return ['Page: '+r.page,'Section: '+r.section,'Resource type: '+r.type,'Resource: '+r.title,r.pageUrl?'Portal page: '+r.pageUrl:'',r.url?'Source: '+r.url:'',r.relatedSources?.length?'Related source links from the selected card:\n'+r.relatedSources.map(a=>a.label+': '+a.url).join('\n').slice(0,1000):'',r.meta?'Published / displayed metadata: '+r.meta.slice(0,1000):'','Evidence coverage: '+r.coverage,r.excerpt?'Visible evidence:\n'+r.excerpt:''].filter(Boolean).join('\n').slice(0,6000)}
 const defaultQuestions=['Explain this in simple terms.','Explain the architecture and integration.','Give pre-sales discovery questions and trade-offs.'];
@@ -268,13 +270,13 @@ function saveStudyNote(m){
  }catch{statusText('Could not save to study notes. Copy or export the answer instead.')}
 }
 function renderHistory(){
- log.replaceChildren();const messages=history.filter(x=>!x.deleted&&(x.resourceKey===scopeKey(activeResource)||(!x.resourceKey&&!activeResource&&!conversationOverride))).slice(-30);
+ log.replaceChildren();const messages=history.filter(x=>!x.deleted&&(messageScope(x)===scopeKey(activeResource))).slice(-30);
  if(!messages.length){const h=el('article',undefined,'welcome');h.append(el('span','✦','welcome-symbol'),el('h3','What would you like to explore, Amit?'),el('p',activeResource?'Ask about the attached resource, its design trade-offs or business implications.':'Ask a technical, architecture or pre-sales question. You can also attach a portal resource.'));h.append(el('small','Mentor 3.1 opens in Claude. Paste your prepared prompt there, ask and listen using native Claude voice. Bring the answer back to save notes.'));log.append(h)}
  messages.forEach(renderMessage);renderConversationList();log.scrollTop=log.scrollHeight
 }
 function renderConversationList(){
  historyList.replaceChildren();const groups=new Map(),filter=$('#history-search',sh).value.trim().toLowerCase();
- for(const m of history.filter(m=>!m.deleted&&m.resourceKey).slice().reverse()){let g=groups.get(m.resourceKey);if(!g){g={key:m.resourceKey,last:m.updatedAt,title:m.resourceTitle||'',message:m};groups.set(m.resourceKey,g)}if(m.bookmarked)g.bookmarked=true;if(m.role==='user'&&!g.title)g.title=m.text.slice(0,100)}
+ for(const m of history.filter(m=>!m.deleted).slice().reverse()){const key=messageScope(m);let g=groups.get(key);if(!g){g={key,last:m.updatedAt,title:key===LEGACY_ARCHIVE?'Archived conversations (legacy)':m.resourceTitle||'',message:m};groups.set(key,g)}if(m.bookmarked)g.bookmarked=true;if(m.role==='user'&&!g.title)g.title=m.text.slice(0,100)}
  for(const g of groups.values()){const title=g.title||'Earlier conversation';if(filter&&!title.toLowerCase().includes(filter))continue;const b=el('button',(g.bookmarked?'★ ':'')+title,'history-item');b.type='button';b.setAttribute('aria-pressed',String(g.key===scopeKey(activeResource)));b.title=title;b.addEventListener('click',()=>{resetPrepared();contextRevision++;conversationOverride=g.key;activeResource=null;activeVideo=null;question.value='';context.value=g.message.contextSnapshot||'';updateContextCaption();$('#context-status',sh).textContent=context.value?'Saved context from this conversation. Review before asking.':'Earlier conversation has no saved context. Attach the resource again if needed.';contextDrawer.open=false;updateSuggestions();renderHistory();toggleHistory(false);question.focus()});historyList.append(b)}
  if(!historyList.children.length)historyList.append(el('small',filter?'No matching conversations.':'No saved conversations yet.'));
 }
