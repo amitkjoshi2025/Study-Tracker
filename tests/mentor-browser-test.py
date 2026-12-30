@@ -111,34 +111,44 @@ with tempfile.TemporaryDirectory() as tmp:
             page.get_by_role('button',name='Close mentor').click()
             page.get_by_role('dialog').wait_for(state='hidden')
             page.goto(f'http://127.0.0.1:{server.server_port}/Study-Tracker/latest/intelligence/')
+            # A configured resource button opens the private Artifact directly and copies only that resource.
+            page.evaluate("""() => {window.__opened=[];window.__copied=[];window.open=(...args)=>{window.__opened.push(args)};Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:(s)=>{window.__copied.push(s);return Promise.resolve()}}});}""")
             cards=page.locator('.daily-item')
             assert cards.count()==3
             for i,excerpt in enumerate(['Actual market excerpt.','Actual customer excerpt.','Actual technology excerpt.']):
                 card=cards.nth(i)
-                btn=card.locator('.actions').get_by_role('button',name='Ask mentor',exact=True)
+                btn=card.locator('.actions').get_by_role('button',name='AJ Mentor 3.1',exact=True)
                 btn.wait_for()
                 assert btn.evaluate('(e)=>e.getBoundingClientRect().width>75 && e.getBoundingClientRect().height<55')
                 assert btn.evaluate('(e)=>{const b=e.getBoundingClientRect(),p=e.closest(".daily-item").getBoundingClientRect();return b.left>=p.left+26 && b.right<=p.right+1}')
                 btn.click()
                 attached=page.get_by_role('textbox',name='Context to explain',include_hidden=True).input_value()
                 assert excerpt in attached
-                drawer=page.locator('.context-drawer')
-                if not drawer.evaluate('(e)=>e.open'):
-                    drawer.locator('summary').click()
-                assert page.get_by_role('textbox',name='Context to explain').is_visible()
+                assert not page.get_by_role('dialog').is_visible()
                 assert 'Section: '+['Market radar','Potential customer case studies','Technology signals'][i] in attached
                 assert 'Resource: '+['Market example','Customer example','Technology example'][i] in attached
                 assert 'Page:' in attached and 'Evidence coverage:' in attached
                 assert all(other not in attached for other in ['Actual market excerpt.','Actual customer excerpt.','Actual technology excerpt.'] if other!=excerpt)
-                page.get_by_role('textbox',name='Question',exact=True).fill('Explain this selected article.')
-                page.get_by_role('button',name='Prepare prompt',exact=True).click()
-                prompt=page.get_by_role('textbox',name='Prepared Claude prompt').input_value()
-                assert excerpt in prompt and 'Explain this selected article.' in prompt
+                assert page.evaluate('window.__opened.length')==i+1
+                assert page.evaluate('window.__opened.at(-1)[0]')=='https://claude.ai/artifact/synthetic-test'
+                prompt=page.evaluate('window.__copied.at(-1)')
+                assert excerpt in prompt and 'QUESTION:' in prompt
                 assert all(other not in prompt for other in ['Actual market excerpt.','Actual customer excerpt.','Actual technology excerpt.'] if other!=excerpt)
-                page.get_by_role('button',name='Close mentor').click()
+                page.get_by_text('Context copied.',exact=False).wait_for()
+                page.get_by_role('button',name='Dismiss',exact=True).click()
+            # Clipboard denial leaves the review helper available, but still opens Claude.
+            page.evaluate("() => {navigator.clipboard.writeText=()=>Promise.reject(Error('denied'))}")
+            cards.nth(0).get_by_role('button',name='AJ Mentor 3.1',exact=True).click()
+            page.get_by_text('Clipboard unavailable.',exact=False).wait_for()
+            page.get_by_role('button',name='Context & notes',exact=True).click()
+            assert page.get_by_role('dialog').is_visible()
+            assert 'Actual market excerpt.' in page.get_by_role('textbox',name='Prepared Claude prompt').input_value()
+            page.get_by_role('button',name='Close mentor').click()
+            # Unconfigured browsers retain the context and notes fallback.
+            page.evaluate("localStorage.removeItem('aj-mentor-private-artifact-v1')")
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.goto(f'http://127.0.0.1:{server.server_port}/Study-Tracker/latest/intelligence/presales.html')
-            page.locator('.links').get_by_role('button',name='Ask mentor',exact=True).click()
+            page.locator('.links').get_by_role('button',name='AJ Mentor 3.1',exact=True).click()
             size=page.get_by_role('combobox',name='Mentor window size')
             attached=page.get_by_role('textbox',name='Context to explain',include_hidden=True).input_value()
             assert 'Actual RFx requirements.' in attached
@@ -156,15 +166,15 @@ with tempfile.TemporaryDirectory() as tmp:
                 assert size.input_value()=='custom'
                 assert page.get_by_role('dialog').evaluate('(e)=>e.getBoundingClientRect().width')>w
                 page.reload()
-                page.locator('.links').get_by_role('button',name='Ask mentor',exact=True).click()
+                page.locator('.links').get_by_role('button',name='AJ Mentor 3.1',exact=True).click()
                 assert page.get_by_role('combobox',name='Mentor window size').input_value()=='custom'
             page.get_by_role('button',name='Close mentor').click()
-            page.locator('.cat-resource').get_by_role('button',name='Ask mentor',exact=True).click()
+            page.locator('.cat-resource').get_by_role('button',name='AJ Mentor 3.1',exact=True).click()
             attached=page.get_by_role('textbox',name='Context to explain',include_hidden=True).input_value()
             assert 'Resource type: Book' in attached and 'Routing architecture topics.' in attached
             assert 'Actual RFx requirements.' not in attached
             page.get_by_role('button',name='Close mentor').click()
-            page.locator('article').filter(has_text='External course').get_by_role('button',name='Ask mentor',exact=True).click()
+            page.locator('article').filter(has_text='External course').get_by_role('button',name='AJ Mentor 3.1',exact=True).click()
             attached=page.get_by_role('textbox',name='Context to explain',include_hidden=True).input_value()
             assert 'Resource type: Video / course' in attached and 'full source not read' in attached
             assert 'Routing architecture topics.' not in attached
