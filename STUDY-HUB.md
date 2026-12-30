@@ -28,3 +28,7 @@ The portal no longer asks for a manual specialty. Each handoff asks Claude to in
 
 ## Foundation catalogue expansion — 30 December 2026
 Added 43 optional, primary-source-reviewed guides: 14 Programming, 14 AI/ML, 15 Quantum. The catalogue now contains 79 guides across the three tracks, including books, courses/videos, articles, blogs, papers and documentation. New guide types have dedicated filters and correct reading/study-log categories. Original F_INITIAL seed lists, checkpoints, user progress, study history and research schedules are unchanged. Exact video-only runtime or page count remains unknown wherever providers did not verify it. Foundational papers are historical research and should not be interpreted as current performance benchmarks. The long-term catalogue checks accept future verified additions without requiring a fixed total.
+
+
+## Approved tracker entries — 30 December 2026
+At Amit's request, all 79 guides in the current Programming (24), AI/ML (27), and Quantum (28) catalogues are now explicit study-log seed entries in their primary mapped topic, including the 43 new guides and three previously reference-only guides. The same stable learn-IDs and existing tracker seed merge keep progress, custom edits, and tombstones authoritative. Source links open from the actual entries; book/article/blog/paper/reference are reading and course is watching. Future resource additions remain catalogue-only until selected. No personal records are manually modified.
