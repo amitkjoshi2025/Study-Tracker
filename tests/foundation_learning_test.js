@@ -12,3 +12,5 @@ for(const [slug,modules,weeks,count] of [['programming',12,16,10],['ai-ml',14,28
  assert.equal(result.modules,modules);assert.equal(result.weeks,weeks);assert.equal(result.resources,count);assert.equal(result.projects,4);assert.equal(result.comp,4);assert(result.covered&&result.valid);assert.equal(new Set(result.ids).size,modules);assert.equal(new Set(result.seed.items.map(i=>i.id)).size,result.seed.items.length);assert(result.seed.items.every(i=>result.ids.includes(i.tab)));assert.equal(result.initial.done,0);assert.equal(result.initial.proficient,0);assert.equal(result.gate,false);assert.equal(result.positive,true);assert.equal(result.badRating,0);assert.equal(result.goodRating,3);assert.equal(result.range,0);
  console.log(slug, modules+' checkpoints',weeks+' weeks',count+' resources',result.seed.items.length+' tracked items');
 }
+
+require('./six_track_integration_test.js');
