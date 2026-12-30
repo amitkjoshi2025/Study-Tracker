@@ -199,7 +199,7 @@ function showHandoffNotice(message,p){
 function copyResourcePrompt(p){
  try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');const pending=navigator.clipboard.writeText(p);showHandoffNotice('Preparing context for AJ Mentor 3.1…',p);pending.then(()=>{if(noticePrompt===p)showHandoffNotice('Context copied. In AJ Mentor 3.1, paste into Question and press Ask once for this resource. Continue follow-up questions there using the selected context.',p)},()=>{if(noticePrompt===p)showHandoffNotice('Clipboard unavailable. Open Context & notes to copy the prepared prompt manually.',p)});}catch{showHandoffNotice('Clipboard unavailable. Open Context & notes to copy the prepared prompt manually.',p)}
 }
-function openResource(resource){
+function openLegacyResource(resource){
  const url=artifactURL(read(ARTIFACT_KEY,''));
  if(!url){open(resource);question.value=resourceQuestions(resource.type)[0];makePrompt(false);statusText('Save your private AJ Mentor 3.1 link in Settings once, then use Copy & open Mentor 3.1.');return}
  const time=resource.video&&!resource.chapter?Number(resource.video.currentTime)||0:null;
@@ -207,8 +207,20 @@ function openResource(resource){
  applyResource(resource);question.value=resourceQuestions(resource.type)[0];const p=makePrompt(false);if(!p)return;
  copyResourcePrompt(p);window.open(url,'_blank','noopener,noreferrer');
 }
+const MENTOR5_URL='https://aj-ai-mentor-5-poc.sociablecurry256.chatgpt.site/';
+function openProduction(){window.open(MENTOR5_URL,'_blank','noopener,noreferrer')}
+function openResource(resource){
+ if(!resource||typeof resource.title!=='string')return openProduction();
+ const t=resource.video&&!resource.chapter?Number(resource.video.currentTime)||0:null;
+ if(t!==null)resource={...resource,meta:[resource.meta,'Playback '+Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')].filter(Boolean).join(' | '),coverage:resource.coverage+'; playback position captured, full video not read'};
+ const q=resourceQuestions(resource.type)[0],context=contextText(resource);
+ const fragment=new URLSearchParams({context:JSON.stringify({title:resource.title,page:resource.page,section:resource.section,url:resource.url,pageUrl:resource.pageUrl,context,question:q})});
+ // Copy the visible context too, in case initial sign-in drops a URL fragment.
+ try{navigator.clipboard?.writeText(q+'\n\n'+context).catch(()=>{})}catch{}
+ window.open(MENTOR5_URL+'#'+fragment.toString(),'_blank','noopener,noreferrer');
+}
 function openBackground(text=''){const t=String(text||'').trim();if(t.length>100000){statusText('The player accepts up to 100,000 characters. Copy a shorter public passage manually.');return;}if(t){try{if(!navigator.clipboard?.writeText)throw Error();navigator.clipboard.writeText(t).then(()=>statusText('Answer copied. Paste it into Background listening, then generate audio.'),()=>statusText('Clipboard unavailable. Copy the answer manually and paste it into Background listening.'));}catch{statusText('Clipboard unavailable. Copy the answer manually and paste it into Background listening.');}}window.open(BACKGROUND_URL,'_blank','noopener,noreferrer');}
-window.AJMentor={open,openArtifact,openVoice:openArtifact,openResource,openBackground};$('.fab',sh).addEventListener('click',()=>openArtifact());
+window.AJMentor={open,openArtifact,openVoice:openArtifact,openResource,openLegacyResource,openProduction,openBackground};$('.fab',sh).setAttribute('aria-label','Open AJ Mentor 5.0');$('.fab span',sh).textContent='AJ Mentor 5.0';$('.fab',sh).addEventListener('click',()=>openProduction());
 document.addEventListener('click',e=>{
  const btn=e.target.closest?.('[data-ajm-resource]');if(!btn)return;
  e.preventDefault();
@@ -218,7 +230,7 @@ document.addEventListener('click',e=>{
  if(!card)return;openResource(cardResource(card,btn));
 });
 const main=document.querySelector('main');let queued=false;
-function addMentorButton(container,kind,label='AJ Mentor 3.1'){const b=el('button',label,'ajm-resource-action');b.type='button';b.title='Open AJ Mentor 3.1 directly and copy this resource context';b.dataset.ajmResource=kind;container.append(b)}
+function addMentorButton(container,kind,label='AJ Mentor 5.0'){const b=el('button',label,'ajm-resource-action');b.type='button';b.title='Open AJ Mentor 5.0 with selected resource context';b.dataset.ajmResource=kind;container.append(b)}
 function attach(){
  queued=false;
  for(const card of main?.querySelectorAll('article,.executive-brief,.video-resource')||[]){
@@ -228,10 +240,10 @@ function attach(){
   else if(card.matches('.daily-item')){const body=card.querySelector(':scope > div:nth-child(2)');if(body){const row=el('div',undefined,'actions');body.append(row);addMentorButton(row,'article')}else addMentorButton(card,'article')}
   else addMentorButton(card,'article');
  }
- for(const v of main?.querySelectorAll('video')||[])if(!v.closest('article,.executive-brief')&&!v.nextElementSibling?.matches('[data-ajm-resource="standalone-video"]')){const b=el('button','AJ Mentor 3.1','ajm-resource-action');b.type='button';b.dataset.ajmResource='standalone-video';v.after(b)}
- for(const detail of main?.querySelectorAll('.briefing-chapters details')||[])if(!detail.querySelector('[data-ajm-resource="chapter"]'))addMentorButton(detail,'chapter','AJ Mentor 3.1');
- for(const block of main?.querySelectorAll('.focus-block')||[])if(!block.querySelector('[data-ajm-resource="focus-block"]'))addMentorButton(block.lastElementChild||block,'focus-block','AJ Mentor 3.1');
- for(const b of main?.querySelectorAll('[data-ajm-resource]')||[]){if(b.textContent.trim()!=='AJ Mentor 3.1')b.textContent='AJ Mentor 3.1';b.title='Open AJ Mentor 3.1 directly and copy this resource context'}
+ for(const v of main?.querySelectorAll('video')||[])if(!v.closest('article,.executive-brief')&&!v.nextElementSibling?.matches('[data-ajm-resource="standalone-video"]')){const b=el('button','AJ Mentor 5.0','ajm-resource-action');b.type='button';b.dataset.ajmResource='standalone-video';v.after(b)}
+ for(const detail of main?.querySelectorAll('.briefing-chapters details')||[])if(!detail.querySelector('[data-ajm-resource="chapter"]'))addMentorButton(detail,'chapter','AJ Mentor 5.0');
+ for(const block of main?.querySelectorAll('.focus-block')||[])if(!block.querySelector('[data-ajm-resource="focus-block"]'))addMentorButton(block.lastElementChild||block,'focus-block','AJ Mentor 5.0');
+ for(const b of main?.querySelectorAll('[data-ajm-resource]')||[]){if(b.textContent.trim()!=='AJ Mentor 5.0')b.textContent='AJ Mentor 5.0';b.title='Open AJ Mentor 5.0 with selected resource context'}
 }
 attach();if(main)new MutationObserver(()=>{if(!queued){queued=true;queueMicrotask(attach)}}).observe(main,{childList:true,subtree:true});
 $('#close',sh).addEventListener('click',()=>dialog.close());
