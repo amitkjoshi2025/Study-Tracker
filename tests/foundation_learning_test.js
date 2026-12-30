@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-for(const [slug,modules,weeks,count,initialCount] of [['programming',12,16,24,24],['ai-ml',14,28,27,27],['quantum',12,24,28,28]]){
+for(const [slug,modules,weeks,count,initialCount] of [['programming',12,16,27,27],['ai-ml',14,28,27,27],['quantum',12,24,28,28]]){
  const c=vm.createContext({APP:{slug},docs:{},console});
  for(const file of ['foundation-curricula.js','foundation-resources.js','foundation-learning.js'])vm.runInContext(fs.readFileSync(file,'utf8'),c);
  const result=vm.runInContext(`({modules:F_TRACK.modules.length,weeks:fWeeks,resources:F_RES.length,projects:F_TRACK.projects.length,
