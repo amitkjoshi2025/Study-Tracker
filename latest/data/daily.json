@@ -1,75 +1,77 @@
 {
-  "updated": "2026-12-29T08:30+00:00",
-  "date": "2026-12-29",
+  "updated": "2026-12-30T08:04+00:00",
+  "date": "2026-12-30",
   "market": [
     {
-      "id": "na9616b907edd",
-      "url": "https://siliconangle.com/2026/12/28/stalled-growth-and-soaring-costs-reportedly-threaten-openais-1t-ipo-plan/",
-      "title": "Stalled growth and soaring costs reportedly threaten OpenAI’s $1T IPO plan",
-      "source": "SiliconANGLE",
-      "kind": "market",
-      "domain": "cld",
-      "date": "2026-12-29",
-      "excerpt": "Prospective investors in OpenAI Group PBC’s initial public offering are reportedly having second thoughts about the idea amid concerns that its revenue simply doesn’t justify its proposed valuation, according to a report by the Financial Times today.",
-      "topics": [
-        "FinOps",
-        "Market & Presales"
-      ],
-      "related_domains": [
-        "ent",
-        "sec"
-      ],
-      "seen": "2026-12-29"
-    },
-    {
-      "id": "ncb7f349f2249",
-      "url": "https://siliconangle.com/2026/12/28/hackers-breach-ansible-galaxy-automation-workflow-registry/",
-      "title": "Hackers breach Ansible Galaxy automation workflow registry",
+      "id": "na75c8874588b",
+      "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/",
+      "title": "Meta’s AI chief Alexandr Wang said humans are ‘retards’ and predicted they’ll soon become ‘obsolete’",
       "source": "SiliconANGLE",
       "kind": "market",
       "domain": "ent",
-      "date": "2026-12-29",
-      "excerpt": "Hackers have breached a platform that users of Ansible, a popular infrastructure management platform, rely on to share automation workflows. The incident was made public today by Lava Labs Inc., a provider of cybersecurity software for data center operators.",
+      "date": "2026-12-30",
+      "excerpt": "Meta Platforms Inc. Chief AI Officer Alexandr Wang has found himself in hot water after being recorded privately telling a meeting of startup founders that humans are “retards” next to artificial intelligence technology.",
       "topics": [
-        "Data Center",
-        "Automation"
-      ],
-      "related_domains": [],
-      "seen": "2026-12-29"
-    },
-    {
-      "id": "n936d8472815b",
-      "url": "https://www.theregister.com/columnists/2026/12/29/aws-has-a-new-way-to-hike-prices-and-gpus-may-just-be-the-beginning/5318535",
-      "title": "AWS has a new way to hike prices, and GPUs may just be the beginning",
-      "source": "The Register",
-      "kind": "market",
-      "domain": "cld",
-      "date": "2026-12-29",
-      "excerpt": "How many ineligible services fit on the head of a pin?",
-      "topics": [
-        "AWS"
-      ],
-      "related_domains": [],
-      "seen": "2026-12-29"
-    },
-    {
-      "id": "n2009505fb5e4",
-      "url": "https://www.infoq.com/news/2026/12/lightpanda-1-zig-browser/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-      "title": "Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation",
-      "source": "InfoQ",
-      "kind": "market",
-      "domain": "ent",
-      "date": "2026-12-29",
-      "excerpt": "Lightpanda 1.0, a headless browser engine written in Zig, ends two years of beta. It runs JavaScript against an in-memory DOM and works with Puppeteer, Playwright and Selenium.",
-      "topics": [
-        "AI & Emerging Tech",
-        "Automation"
+        "AI & Emerging Tech"
       ],
       "related_domains": [
         "sec",
         "cld"
       ],
-      "seen": "2026-12-29"
+      "seen": "2026-12-30"
+    },
+    {
+      "id": "nf09e21f58cf9",
+      "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/",
+      "title": "Congress calls on top tech CEOs to testify on AI regulation",
+      "source": "SiliconANGLE",
+      "kind": "market",
+      "domain": "sec",
+      "date": "2026-12-30",
+      "excerpt": "Dario Amodei, Sam Altman and Elon Musk are among a number of chief executives of top American artificial intelligence companies who have been called to testify before Congress on Feb. 9, as Democratic lawmakers push for increased regulation of the industry.",
+      "topics": [
+        "GRC & Compliance",
+        "AI Security"
+      ],
+      "related_domains": [
+        "ent",
+        "cld"
+      ],
+      "seen": "2026-12-30"
+    },
+    {
+      "id": "na1ef2229990f",
+      "url": "https://thenewstack.io/vercel-sdk-event-loop/",
+      "title": "A single chat request stalled a Node.js health check for 8 seconds — before the AI model was even called",
+      "source": "The New Stack",
+      "kind": "market",
+      "domain": "ent",
+      "date": "2026-12-29",
+      "excerpt": "Vercel has patched a bug in its open source AI SDK that, under certain conditions, permitted a single chat request",
+      "topics": [
+        "AI & Emerging Tech"
+      ],
+      "related_domains": [
+        "cld"
+      ],
+      "seen": "2026-12-30"
+    },
+    {
+      "id": "n8cf716d00a51",
+      "url": "https://thenewstack.io/diy-ai-sre-limits/",
+      "title": "Should you still roll your own AI SRE?",
+      "source": "The New Stack",
+      "kind": "market",
+      "domain": "ent",
+      "date": "2026-12-29",
+      "excerpt": "Over the summer, Palo Alto Networks’ Cortex XCOR joined The New Stack podcast to argue that companies should try building",
+      "topics": [
+        "AI & Emerging Tech"
+      ],
+      "related_domains": [
+        "cld"
+      ],
+      "seen": "2026-12-30"
     },
     {
       "date": "2026-12-22",
@@ -148,18 +150,6 @@
       "evidence": "Candidate • title/excerpt match, not a verified customer case"
     },
     {
-      "title": "Verizon",
-      "url": "https://aws.amazon.com/solutions/case-studies/innovators/verizon/",
-      "source": "AWS",
-      "excerpt": "Latency-sensitive applications need compute close to mobile devices. Publisher describes edge support for traffic and emergency applications; no comparative latency figure given.",
-      "evidence": "Reviewed library • not new today",
-      "case_id": "verizon-edge",
-      "vertical": "Service Provider & ISP",
-      "size": "Enterprise",
-      "scope": "Regional",
-      "date": null
-    },
-    {
       "title": "PropertyGuru",
       "url": "https://www.cloudflare.com/en-in/case-studies/propertyguru/",
       "source": "Cloudflare",
@@ -194,18 +184,47 @@
       "size": "Unknown",
       "scope": "Global",
       "date": null
+    },
+    {
+      "title": "abilis Group",
+      "url": "https://www.juniper.net/content/dam/www/assets/case-studies/us/en/2023/abilis-group-case-study.pdf",
+      "source": "Juniper",
+      "excerpt": "Data center network was increasingly hard to maintain. Vendor reports modernization and operational efficiency; no numerical result used here.",
+      "evidence": "Reviewed library • not new today",
+      "case_id": "abilis",
+      "vertical": "Data Centers",
+      "size": "Unknown",
+      "scope": "Unknown",
+      "date": null
     }
   ],
   "technology": [
     {
-      "id": "n705ddd0b325e",
-      "url": "https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api/",
-      "title": "Policy as code for multi-tenant AI inference with Kyverno and the Gateway API",
+      "id": "nd3481230685d",
+      "url": "https://arxiv.org/abs/2612.45566",
+      "title": "Priority-Aware Cooperative Semantic Communication for Resource-Constrained Edge Networks",
+      "source": "arXiv Networking",
+      "kind": "research",
+      "domain": "ent",
+      "date": "2026-12-30",
+      "excerpt": "Sending raw, high-resolution camera images over low-power wireless networks is difficult due to limited bandwidth, duty-cycle restrictions, and packet loss.",
+      "topics": [
+        "Wireless & 5G"
+      ],
+      "related_domains": [
+        "sec"
+      ],
+      "seen": "2026-12-30"
+    },
+    {
+      "id": "nbbca3260e9f1",
+      "url": "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/",
+      "title": "Running shared MCP memory for coding agents on Kubernetes: Stateless replicas, lease coordination, and guardrails",
       "source": "CNCF Blog",
       "kind": "blog",
       "domain": "cld",
-      "date": "2026-12-28",
-      "excerpt": "Platform teams run AI models on shared Kubernetes clusters. With the Gateway API Inference Extension, a team routes traffic to a model the same way it routes traffic to any other backend: an HTTPRoute points at...",
+      "date": "2026-12-29",
+      "excerpt": "Most teams start with AI coding agents the same way: a local markdown file in the repo, or a single-container Model Context Protocol (MCP) server on a laptop. For one engineer on one repo, that’s fine....",
       "topics": [
         "Kubernetes & Containers",
         "AI & Emerging Tech"
@@ -213,7 +232,22 @@
       "related_domains": [
         "ent"
       ],
-      "seen": "2026-12-28"
+      "seen": "2026-12-30"
+    },
+    {
+      "id": "ndcafcb9d6138",
+      "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
+      "title": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations",
+      "source": "Kubernetes Blog",
+      "kind": "blog",
+      "domain": "cld",
+      "date": "2026-12-29",
+      "excerpt": "Whenever a large Kubernetes cluster slows down, etcd usually takes the blame. This however has not been the case for many years as Kubernetes stopped requesting multi-gigabyte unpaginated reads from etcd . Closing this gap exposed a very different bottleneck.",
+      "topics": [
+        "Kubernetes & Containers"
+      ],
+      "related_domains": [],
+      "seen": "2026-12-30"
     },
     {
       "id": "n82425b1883fd",
@@ -244,40 +278,6 @@
       ],
       "related_domains": [],
       "seen": "2026-12-28"
-    },
-    {
-      "id": "n56ef6f2fcd2b",
-      "url": "https://eprint.iacr.org/2026/3640",
-      "title": "Reed: Post-Quantum-Secure Byzantine Consensus via Coded Authentication",
-      "source": "IACR ePrint",
-      "kind": "research",
-      "domain": "sec",
-      "date": "2026-12-26",
-      "excerpt": "Post-quantum signatures can make quorum certificates expensive to transmit.",
-      "topics": [
-        "Identity",
-        "Cryptography"
-      ],
-      "related_domains": [
-        "ent",
-        "cld"
-      ],
-      "seen": "2026-12-27"
-    },
-    {
-      "id": "n00e621e071cb",
-      "url": "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/",
-      "title": "When can you retire a signing algorithm?",
-      "source": "CNCF Blog",
-      "kind": "blog",
-      "domain": "cld",
-      "date": "2026-12-25",
-      "excerpt": "A path to cryptoagility with SPIRE If you maintain a software library, you probably know when you last shipped a security fix. It’s usually harder to say when the last application that depends on your library...",
-      "topics": [
-        "Cloud Security"
-      ],
-      "related_domains": [],
-      "seen": "2026-12-26"
     },
     {
       "id": "n585187ec5e6e",
@@ -312,6 +312,114 @@
   ],
   "cyber": {
     "vulnerabilities": [
+      {
+        "id": "n143d119f8339",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
+        "title": "Actively exploited: CVE-2026-161211, Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-29",
+        "excerpt": "Validator Nu.Validator contains an improper control of generation of code vulnerability which can allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service, which can result in arbitrary command execution in the context of the user…",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [],
+        "vendor": "Validator",
+        "product": "Nu.Validator",
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-01",
+        "ransomware": "Unknown",
+        "seen": "2026-12-30",
+        "cve": "CVE-2026-161211",
+        "class": "Other / verify advisory",
+        "mechanism": "The published vulnerability indicates a security control failure; the precise mechanism and impact require checking the official advisory.",
+        "defence": "Verify affected versions, exposure and vendor mitigation. Preserve relevant logs and confirm remediation with the asset owner.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "nc04dea6c3f9c",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
+        "title": "Actively exploited: CVE-2026-52728, pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-29",
+        "excerpt": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [],
+        "vendor": "pluginsGLPI",
+        "product": "GenericObject",
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-01",
+        "ransomware": "Unknown",
+        "seen": "2026-12-30",
+        "cve": "CVE-2026-52728",
+        "class": "Other / verify advisory",
+        "mechanism": "The published vulnerability indicates a security control failure; the precise mechanism and impact require checking the official advisory.",
+        "defence": "Verify affected versions, exposure and vendor mitigation. Preserve relevant logs and confirm remediation with the asset owner.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "n958ed86e7908",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
+        "title": "Actively exploited: CVE-2020-15175, Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-29",
+        "excerpt": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [],
+        "vendor": "GLPI Project / Teclib",
+        "product": "GLPI",
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-01",
+        "ransomware": "Unknown",
+        "seen": "2026-12-30",
+        "cve": "CVE-2020-15175",
+        "class": "Other / verify advisory",
+        "mechanism": "The published vulnerability indicates a security control failure; the precise mechanism and impact require checking the official advisory.",
+        "defence": "Verify affected versions, exposure and vendor mitigation. Preserve relevant logs and confirm remediation with the asset owner.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "n0b1415a13111",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
+        "title": "Actively exploited: CVE-2026-149358, CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-29",
+        "excerpt": "CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [],
+        "vendor": "CAREL",
+        "product": "boss Supervisors",
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-01",
+        "ransomware": "Unknown",
+        "seen": "2026-12-30",
+        "cve": "CVE-2026-149358",
+        "class": "Identity / authorization",
+        "mechanism": "Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes. Consequences depend on the affected product and account scope.",
+        "defence": "Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least privilege and isolate administration.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
       {
         "id": "nfe58b6acde62",
         "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
@@ -486,227 +594,125 @@
         "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
         "priority": "Known exploited • verify customer exposure",
         "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
-      },
-      {
-        "id": "n8ff3fb6a3268",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
-        "title": "Actively exploited: CVE-2026-144980, Six Apart Movable Type Observable Discrepancy Vulnerability",
-        "source": "CISA Exploited Vulnerabilities",
-        "kind": "advisory",
-        "domain": "sec",
-        "date": "2026-12-23",
-        "excerpt": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
-        "topics": [
-          "Vulnerabilities"
-        ],
-        "related_domains": [],
-        "vendor": "Six Apart",
-        "product": "Movable Type",
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-12-26",
-        "ransomware": "Unknown",
-        "seen": "2026-12-24",
-        "cve": "CVE-2026-144980",
-        "class": "Information exposure",
-        "mechanism": "An affected service may expose data outside its intended authorization boundary. The business impact depends on the information and exposure.",
-        "defence": "Apply vendor fixes; limit access and review access logs, data classification and evidence of unexpected retrieval.",
-        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "priority": "Known exploited • verify customer exposure",
-        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
-      },
-      {
-        "id": "n03da5e1a82be",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
-        "title": "Actively exploited: CVE-2026-138442, ServiceNow AI Platform Unsafe Reflection Vulnerability",
-        "source": "CISA Exploited Vulnerabilities",
-        "kind": "advisory",
-        "domain": "sec",
-        "date": "2026-12-22",
-        "excerpt": "ServiceNow AI Platform contains a use of externally-controlled input to select classes or code (“unsafe reflection”) vulnerability that allows an unauthenticated remote attacker to bypass script sandbox restrictions and execute arbitrary code on an affected instance.",
-        "topics": [
-          "Vulnerabilities"
-        ],
-        "related_domains": [
-          "ent",
-          "cld"
-        ],
-        "vendor": "ServiceNow",
-        "product": "ServiceNow AI Platform",
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-12-25",
-        "ransomware": "Unknown",
-        "seen": "2026-12-22",
-        "cve": "CVE-2026-138442",
-        "class": "Other / verify advisory",
-        "mechanism": "The published vulnerability indicates a security control failure; the precise mechanism and impact require checking the official advisory.",
-        "defence": "Verify affected versions, exposure and vendor mitigation. Preserve relevant logs and confirm remediation with the asset owner.",
-        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "priority": "Known exploited • verify customer exposure",
-        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
-      },
-      {
-        "id": "n02695a13cdad",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
-        "title": "Actively exploited: CVE-2026-145459, Apple iOS and iPadOS SQL Injection Vulnerability",
-        "source": "CISA Exploited Vulnerabilities",
-        "kind": "advisory",
-        "domain": "sec",
-        "date": "2026-12-22",
-        "excerpt": "Apple iOS and iPadOS contain a SQL injection vulnerability in MobileBackup in which processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution.",
-        "topics": [
-          "Vulnerabilities"
-        ],
-        "related_domains": [],
-        "vendor": "Apple",
-        "product": "iOS and iPadOS",
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-12-25",
-        "ransomware": "Unknown",
-        "seen": "2026-12-22",
-        "cve": "CVE-2026-145459",
-        "class": "Database injection",
-        "mechanism": "Application data is not adequately separated from database commands; confidentiality or integrity can be affected within the application account’s permissions.",
-        "defence": "Apply vendor updates, enforce least-privilege database access and review unusual database activity and application errors.",
-        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "priority": "Known exploited • verify customer exposure",
-        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
-      },
-      {
-        "id": "ncd6ee4f63cb4",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070",
-        "title": "Actively exploited: CVE-2026-152070, Acronis Backup Improper Authorization Vulnerability",
-        "source": "CISA Exploited Vulnerabilities",
-        "kind": "advisory",
-        "domain": "sec",
-        "date": "2026-12-18",
-        "excerpt": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log collection that allows for local privilege escalation.",
-        "topics": [
-          "Vulnerabilities"
-        ],
-        "related_domains": [],
-        "vendor": "Acronis",
-        "product": "Acronis Backup",
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2027-01-01",
-        "ransomware": "Unknown",
-        "seen": "2026-12-18",
-        "cve": "CVE-2026-152070",
-        "class": "Identity / authorization",
-        "mechanism": "Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes. Consequences depend on the affected product and account scope.",
-        "defence": "Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least privilege and isolate administration.",
-        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "priority": "Known exploited • verify customer exposure",
-        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
       }
     ],
     "news": [
       {
-        "id": "ne81137fbc70d",
-        "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
-        "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+        "id": "n0def7276f830",
+        "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+        "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
         "source": "The Hacker News",
         "kind": "news",
         "domain": "sec",
-        "date": "2026-12-29",
-        "excerpt": "Halo has disclosed that it's seeing limited exploitation associated with a newly disclosed critical security flaw in the HaloPSA Professional Services Automation (PSA) platform.",
+        "date": "2026-12-30",
+        "excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
         "topics": [
           "Vulnerabilities"
+        ],
+        "related_domains": [
+          "cld"
+        ],
+        "seen": "2026-12-30"
+      },
+      {
+        "id": "n00f96adf4335",
+        "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+        "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
+        "source": "The Hacker News",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2026-12-30",
+        "excerpt": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week.",
+        "topics": [
+          "Firewall & Network Security",
+          "Identity"
+        ],
+        "related_domains": [
+          "cld"
+        ],
+        "seen": "2026-12-30"
+      },
+      {
+        "id": "n984e0f749f6f",
+        "url": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/",
+        "title": "ezTaxReturn Data Breach Impacts 2.6 Million People",
+        "source": "SecurityWeek",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2026-12-30",
+        "excerpt": "ezTaxReturn provides online services for preparing and filing federal and state tax returns.",
+        "topics": [],
+        "related_domains": [],
+        "seen": "2026-12-30"
+      },
+      {
+        "id": "nf09e21f58cf9",
+        "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/",
+        "title": "Congress calls on top tech CEOs to testify on AI regulation",
+        "source": "SiliconANGLE",
+        "kind": "market",
+        "domain": "sec",
+        "date": "2026-12-30",
+        "excerpt": "Dario Amodei, Sam Altman and Elon Musk are among a number of chief executives of top American artificial intelligence companies who have been called to testify before Congress on Feb. 9, as Democratic lawmakers push for increased regulation of the industry.",
+        "topics": [
+          "GRC & Compliance",
+          "AI Security"
         ],
         "related_domains": [
           "ent",
           "cld"
         ],
-        "seen": "2026-12-29"
+        "seen": "2026-12-30"
       },
       {
-        "id": "nc9f91b395dcc",
-        "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
-        "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
-        "source": "The Hacker News",
+        "id": "n878a53f7d9e3",
+        "url": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac",
+        "title": "Why One-Size-Fits-All AI Governance Fails in APAC",
+        "source": "Dark Reading",
         "kind": "news",
         "domain": "sec",
-        "date": "2026-12-29",
-        "excerpt": "Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today.",
+        "date": "2026-12-30",
+        "excerpt": "Global AI strategies often fall short in the Asia-Pacific region. In this video Q&A, IQSIGHT's Sudhir Tiku explains why localized governance, edge AI, and data sovereignty matter, and how to find a better approach.",
         "topics": [
-          "Firewall & Network Security"
-        ],
-        "related_domains": [],
-        "seen": "2026-12-29"
-      },
-      {
-        "id": "n524da6f3b0aa",
-        "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
-        "title": "Citrix discloses breach, urges customers to rotate credentials",
-        "source": "BleepingComputer",
-        "kind": "news",
-        "domain": "sec",
-        "date": "2026-12-29",
-        "excerpt": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys. [...]",
-        "topics": [],
-        "related_domains": [],
-        "seen": "2026-12-29"
-      },
-      {
-        "id": "n4d9908f3ea52",
-        "url": "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/",
-        "title": "Industrial Automation Giant Phoenix Contact Hit by Cyberattack",
-        "source": "SecurityWeek",
-        "kind": "news",
-        "domain": "sec",
-        "date": "2026-12-29",
-        "excerpt": "The German company has taken IT systems offline after hackers stole data in what appears to be preparation for a ransomware attack.",
-        "topics": [
-          "Ransomware & Malware"
+          "GRC & Compliance"
         ],
         "related_domains": [
-          "ent"
+          "ent",
+          "cld"
         ],
-        "seen": "2026-12-29"
+        "seen": "2026-12-30"
       },
       {
-        "id": "n538006770148",
-        "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-        "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+        "id": "nd93225689c76",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+        "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
         "source": "CISA Advisories",
         "kind": "advisory",
         "domain": "sec",
-        "date": "2026-12-28",
-        "excerpt": "CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation.",
-        "topics": [
-          "Vulnerabilities",
-          "Identity",
-          "GRC & Compliance"
-        ],
-        "related_domains": [],
-        "seen": "2026-12-29"
-      },
-      {
-        "id": "nd98d15f21a0a",
-        "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
-        "title": "Japan suspends some online services after My Number Portal breach",
-        "source": "BleepingComputer",
-        "kind": "news",
-        "domain": "sec",
-        "date": "2026-12-28",
-        "excerpt": "Japan's Digital Agency has disclosed a cybersecurity incident involving unauthorized access to government application systems that has potentially exposed the data of 300,000 people. [...]",
-        "topics": [],
-        "related_domains": [],
-        "seen": "2026-12-29"
-      },
-      {
-        "id": "ndb3f02326516",
-        "url": "https://www.theregister.com/security/2026/12/28/starlink-praised-for-quick-patch-of-rce-vuln-in-dishy-terminal/5318495",
-        "title": "Starlink praised for quick patch of RCE vuln in Dishy terminal",
-        "source": "The Register",
-        "kind": "market",
-        "domain": "sec",
-        "date": "2026-12-28",
-        "excerpt": "Researchers gained full control of the device without needing physical access",
+        "date": "2026-12-29",
+        "excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation.",
         "topics": [
           "Vulnerabilities"
         ],
         "related_domains": [],
-        "seen": "2026-12-29"
+        "seen": "2026-12-30"
+      },
+      {
+        "id": "nd93ab8ba10c8",
+        "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+        "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+        "source": "BleepingComputer",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2026-12-29",
+        "excerpt": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers. [...]",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [
+          "cld"
+        ],
+        "seen": "2026-12-30"
       }
     ],
     "videos": [
@@ -733,13 +739,13 @@
       "source": "CISA Exploited Vulnerabilities",
       "ok": true,
       "count": 15,
-      "new_count": 0,
+      "new_count": 4,
       "error": null,
       "method": "Primary CISA catalog",
-      "checked": "2026-12-29T08:30+00:00",
-      "last_success": "2026-12-29T08:30+00:00",
-      "cached_count": 54,
-      "latest_cached": "2026-12-28",
+      "checked": "2026-12-30T08:04+00:00",
+      "last_success": "2026-12-30T08:04+00:00",
+      "cached_count": 58,
+      "latest_cached": "2026-12-29",
       "state": "fresh",
       "backup_sources": []
     }

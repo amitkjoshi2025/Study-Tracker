@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "speech_forms": 1342,
   "target": 1000,
   "learned_initialisms": 8,
@@ -16,29 +16,29 @@
   "candidates": [
     {
       "term": "BOD",
-      "occurrences": 84,
+      "occurrences": 96,
       "examples": [
         {
           "context": "accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes)",
-          "title": "Actively exploited: CVE-2026-152654, SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
+          "title": "Actively exploited: CVE-2026-161211, Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
         },
         {
           "context": "“Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product i",
-          "title": "Actively exploited: CVE-2026-152654, SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
+          "title": "Actively exploited: CVE-2026-161211, Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
         },
         {
           "context": "r evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-          "title": "Actively exploited: CVE-2026-152654, SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
+          "title": "Actively exploited: CVE-2026-161211, Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
         }
       ],
       "status": "needs human verification"
     },
     {
       "term": "SANS",
-      "occurrences": 77,
+      "occurrences": 81,
       "examples": [
         {
           "context": "SANS Internet Storm Center",
@@ -47,42 +47,64 @@
         },
         {
           "context": "SANS Internet Storm Center",
-          "title": "Wireshark's Distribution Feature, (Fri, Dec 25th)",
-          "url": "https://isc.sans.edu/diary/rss/33654"
+          "title": "ISC Stormcast For Tuesday, December 29th, 2026 https://isc.sans.edu/podcastdetail/10232, (Tue, Dec 29th)",
+          "url": "https://isc.sans.edu/diary/rss/33660"
         },
         {
-          "context": "Making SOC work fun | John Hubbard, SANS Senior Instructor",
-          "title": "Making SOC work fun | John Hubbard, SANS Senior Instructor",
-          "url": "https://www.youtube.com/watch?v=ZEmNPD8VUYc"
+          "context": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribut",
+          "title": "ISC Stormcast For Tuesday, December 29th, 2026 https://isc.sans.edu/podcastdetail/10232, (Tue, Dec 29th)",
+          "url": "https://isc.sans.edu/diary/rss/33660"
         }
       ],
       "status": "needs human verification"
     },
     {
       "term": "CRN",
-      "occurrences": 63,
+      "occurrences": 65,
       "examples": [
         {
           "context": "CRN",
-          "title": "The 10 Biggest Channel Chief Moves Of 2026",
-          "url": "https://www.crn.com/news/ai/2026/the-10-biggest-channel-chief-moves-of-2026"
+          "title": "The 10 Biggest Intel News Stories Of 2026",
+          "url": "https://www.crn.com/news/components-peripherals/2026/the-10-biggest-intel-news-stories-of-2026"
         },
         {
-          "context": "CRN ranks the 10 biggest channel chief moves of 2026, from OpenAI's Colle",
-          "title": "The 10 Biggest Channel Chief Moves Of 2026",
-          "url": "https://www.crn.com/news/ai/2026/the-10-biggest-channel-chief-moves-of-2026"
+          "context": "CRN rounds up the 10 biggest Intel news stories of 2026, including its wo",
+          "title": "The 10 Biggest Intel News Stories Of 2026",
+          "url": "https://www.crn.com/news/components-peripherals/2026/the-10-biggest-intel-news-stories-of-2026"
         },
         {
           "context": "CRN",
-          "title": "The 10 Hottest AI Networking Tools Of 2026",
-          "url": "https://www.crn.com/news/networking/2026/the-10-hottest-ai-networking-tools-of-2026"
+          "title": "The 10 Biggest Channel Chief Moves Of 2026",
+          "url": "https://www.crn.com/news/ai/2026/the-10-biggest-channel-chief-moves-of-2026"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "GRC",
+      "occurrences": 58,
+      "examples": [
+        {
+          "context": "GRC & Compliance",
+          "title": "Congress calls on top tech CEOs to testify on AI regulation",
+          "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/"
+        },
+        {
+          "context": "GRC & Compliance",
+          "title": "Why One-Size-Fits-All AI Governance Fails in APAC",
+          "url": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac"
+        },
+        {
+          "context": "GRC & Compliance",
+          "title": "Citrix cloud breach exposes customer data, triggers widespread credential reset warning",
+          "url": "https://www.networkworld.com/article/4265525/citrix-cloud-breach-exposes-customer-data-triggers-widespread-credential-reset-warning-3.html"
         }
       ],
       "status": "needs human verification"
     },
     {
       "term": "IACR",
-      "occurrences": 58,
+      "occurrences": 57,
       "examples": [
         {
           "context": "IACR ePrint",
@@ -98,28 +120,6 @@
           "context": "IACR ePrint",
           "title": "Lost in Translation: Bypassing Local Network Protections through NAT64",
           "url": "https://eprint.iacr.org/2026/3638"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "GRC",
-      "occurrences": 52,
-      "examples": [
-        {
-          "context": "GRC & Compliance",
-          "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-          "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
-        },
-        {
-          "context": "GRC & Compliance",
-          "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
-          "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
-        },
-        {
-          "context": "GRC & Compliance",
-          "title": "The rules of the internet are made by people who show up. You should show up",
-          "url": "https://www.theregister.com/networks/2026/12/24/the-rules-of-the-internet-are-made-by-people-who-show-up-you-should-show-up/5317200"
         }
       ],
       "status": "needs human verification"
@@ -213,8 +213,52 @@
       "status": "needs human verification"
     },
     {
-      "term": "PBC",
+      "term": "LLC",
       "occurrences": 16,
+      "examples": [
+        {
+          "context": "have stolen the code of two large language models developed by Google LLC. Gemini 4 Carbon, one of the affected algorithms, is the company’s mo",
+          "title": "Hackers steal code of Google’s Carbon and Hydrogen models",
+          "url": "https://siliconangle.com/2026/12/29/hackers-steal-code-of-googles-carbon-and-hydrogen-models/"
+        },
+        {
+          "context": "Google LLC today began rolling out new safeguards designed to stop its latest Ge",
+          "title": "Google rolls out safeguards to stop Gemini from being used to break cryptography",
+          "url": "https://siliconangle.com/2026/12/27/google-rolls-out-safeguards-to-stop-gemini-from-being-used-to-break-cryptography/"
+        },
+        {
+          "context": "Google LLC is reportedly exploring new ways of making money from its search engi",
+          "title": "Google reportedly testing new advertising features in AI search results",
+          "url": "https://siliconangle.com/2026/12/22/google-reportedly-testing-new-advertising-features-in-ai-search-results/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "ISC",
+      "occurrences": 15,
+      "examples": [
+        {
+          "context": "ISC Stormcast For Tuesday, December 29th, 2026 https://isc.sans.edu/podca",
+          "title": "ISC Stormcast For Tuesday, December 29th, 2026 https://isc.sans.edu/podcastdetail/10232, (Tue, Dec 29th)",
+          "url": "https://isc.sans.edu/diary/rss/33660"
+        },
+        {
+          "context": "[This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]",
+          "title": "Scan or Attack? 51 ToolShell Requests Hit My Honeypot [Guest Diary], (Tue, Dec 29th)",
+          "url": "https://isc.sans.edu/diary/rss/33658"
+        },
+        {
+          "context": "ISC Stormcast For Wednesday, December 23rd, 2026 https://isc.sans.edu/pod",
+          "title": "ISC Stormcast For Wednesday, December 23rd, 2026 https://isc.sans.edu/podcastdetail/10230, (Wed, Dec 23rd)",
+          "url": "https://isc.sans.edu/diary/rss/33652"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "PBC",
+      "occurrences": 15,
       "examples": [
         {
           "context": "Prospective investors in OpenAI Group PBC’s initial public offering are reportedly having second thoughts about",
@@ -230,28 +274,6 @@
           "context": "Anthropic PBC has repeatedly cried foul at Chinese artificial intelligence firms fo",
           "title": "Chinese podcast platform blocks Anthropic’s ‘aggressive’ web crawlers, accusing it of double standards",
           "url": "https://siliconangle.com/2026/12/24/chinese-podcast-platform-blocks-anthropics-aggressive-web-crawlers-accusing-it-of-double-standards/"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "LLC",
-      "occurrences": 15,
-      "examples": [
-        {
-          "context": "Google LLC today began rolling out new safeguards designed to stop its latest Ge",
-          "title": "Google rolls out safeguards to stop Gemini from being used to break cryptography",
-          "url": "https://siliconangle.com/2026/12/27/google-rolls-out-safeguards-to-stop-gemini-from-being-used-to-break-cryptography/"
-        },
-        {
-          "context": "Google LLC is reportedly exploring new ways of making money from its search engi",
-          "title": "Google reportedly testing new advertising features in AI search results",
-          "url": "https://siliconangle.com/2026/12/22/google-reportedly-testing-new-advertising-features-in-ai-search-results/"
-        },
-        {
-          "context": "ata theft and extortion group allegedly tried to have a former Google LLC security researcher killed, prosecutors in the Netherlands said Monda",
-          "title": "Alleged ShinyHunters leader tried to have former Google security researcher killed, prosecutors say",
-          "url": "https://siliconangle.com/2026/12/22/alleged-shinyhunters-leader-tried-to-have-former-google-security-researcher-killed-prosecutors-say/"
         }
       ],
       "status": "needs human verification"
@@ -301,23 +323,45 @@
       "status": "needs human verification"
     },
     {
-      "term": "ISC",
-      "occurrences": 13,
+      "term": "GLPI",
+      "occurrences": 12,
       "examples": [
         {
-          "context": "ISC Stormcast For Wednesday, December 23rd, 2026 https://isc.sans.edu/pod",
-          "title": "ISC Stormcast For Wednesday, December 23rd, 2026 https://isc.sans.edu/podcastdetail/10230, (Wed, Dec 23rd)",
-          "url": "https://isc.sans.edu/diary/rss/33652"
+          "context": "Actively exploited: CVE-2020-15175, Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+          "title": "Actively exploited: CVE-2020-15175, Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175"
         },
         {
-          "context": "ISC Stormcast For Tuesday, December 22nd, 2026 https://isc.sans.edu/podca",
-          "title": "ISC Stormcast For Tuesday, December 22nd, 2026 https://isc.sans.edu/podcastdetail/10228, (Tue, Dec 22nd)",
-          "url": "https://isc.sans.edu/diary/rss/33646"
+          "context": "Teclib GLPI contains a files or directories accessible to external parties vulner",
+          "title": "Actively exploited: CVE-2020-15175, Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175"
         },
         {
-          "context": "[This is a Guest Diary by Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]",
-          "title": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)",
-          "url": "https://isc.sans.edu/diary/rss/33644"
+          "context": "GLPI Project / Teclib",
+          "title": "Actively exploited: CVE-2020-15175, Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "LEO",
+      "occurrences": 11,
+      "examples": [
+        {
+          "context": "onversations Wait: Return-Aware KV Cache Placement for LLM Serving in LEO Networks",
+          "title": "Where Conversations Wait: Return-Aware KV Cache Placement for LLM Serving in LEO Networks",
+          "url": "https://arxiv.org/abs/2612.45497"
+        },
+        {
+          "context": "Priority-Safe Control of Sparse LEO Satellite Networks with Federated Capacity Booking",
+          "title": "Priority-Safe Control of Sparse LEO Satellite Networks with Federated Capacity Booking",
+          "url": "https://arxiv.org/abs/2612.36263"
+        },
+        {
+          "context": "Sparse low-Earth-orbit (LEO) constellations can serve remote regions, but their inter-satellite t",
+          "title": "Priority-Safe Control of Sparse LEO Satellite Networks with Federated Capacity Booking",
+          "url": "https://arxiv.org/abs/2612.36263"
         }
       ],
       "status": "needs human verification"
@@ -345,6 +389,72 @@
       "status": "needs human verification"
     },
     {
+      "term": "PHP",
+      "occurrences": 11,
+      "examples": [
+        {
+          "context": "atches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code",
+          "title": "Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code",
+          "url": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html"
+        },
+        {
+          "context": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bug",
+          "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
+          "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html"
+        },
+        {
+          "context": "The PHP development team has fixed 15 security flaws across all supported ver",
+          "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
+          "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "BIG-IP",
+      "occurrences": 10,
+      "examples": [
+        {
+          "context": "Actively exploited: CVE-2026-41225, F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+          "title": "Actively exploited: CVE-2026-41225, F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41225"
+        },
+        {
+          "context": "F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iContro",
+          "title": "Actively exploited: CVE-2026-41225, F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41225"
+        },
+        {
+          "context": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
+          "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
+          "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "CAREL",
+      "occurrences": 10,
+      "examples": [
+        {
+          "context": "Actively exploited: CVE-2026-149358, CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+          "title": "Actively exploited: CVE-2026-149358, CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
+        },
+        {
+          "context": "CAREL boss supervisors contain a use of weak credentials vulnerability that",
+          "title": "Actively exploited: CVE-2026-149358, CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
+        },
+        {
+          "context": "CAREL",
+          "title": "Actively exploited: CVE-2026-149358, CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "KFC",
       "occurrences": 10,
       "examples": [
@@ -362,72 +472,6 @@
           "context": "KFC Japan warns of data breach affecting up to 17.45 million customers",
           "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
           "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "LEO",
-      "occurrences": 10,
-      "examples": [
-        {
-          "context": "Priority-Safe Control of Sparse LEO Satellite Networks with Federated Capacity Booking",
-          "title": "Priority-Safe Control of Sparse LEO Satellite Networks with Federated Capacity Booking",
-          "url": "https://arxiv.org/abs/2612.36263"
-        },
-        {
-          "context": "Sparse low-Earth-orbit (LEO) constellations can serve remote regions, but their inter-satellite t",
-          "title": "Priority-Safe Control of Sparse LEO Satellite Networks with Federated Capacity Booking",
-          "url": "https://arxiv.org/abs/2612.36263"
-        },
-        {
-          "context": "Future Low Earth Orbit (LEO) communication constellations are increasingly being studied not only",
-          "title": "FreeRide: Custody-and-Drain Earth Observation Data Transport over Residual Low Earth Orbit Services",
-          "url": "https://arxiv.org/abs/2612.32881"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "PHP",
-      "occurrences": 10,
-      "examples": [
-        {
-          "context": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bug",
-          "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
-          "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html"
-        },
-        {
-          "context": "The PHP development team has fixed 15 security flaws across all supported ver",
-          "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
-          "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html"
-        },
-        {
-          "context": "guage, five of them rated critical. Two of the five have been part of PHP's Apache module since 2003 and 2005, according to the advisories publ",
-          "title": "PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module",
-          "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "BIG-IP",
-      "occurrences": 9,
-      "examples": [
-        {
-          "context": "Actively exploited: CVE-2026-41225, F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
-          "title": "Actively exploited: CVE-2026-41225, F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41225"
-        },
-        {
-          "context": "F5 BIG-IP contains an incorrect use of privileged APIs vulnerability in iContro",
-          "title": "Actively exploited: CVE-2026-41225, F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-41225"
-        },
-        {
-          "context": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
-          "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
-          "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/"
         }
       ],
       "status": "needs human verification"
@@ -455,6 +499,28 @@
       "status": "needs human verification"
     },
     {
+      "term": "FBI",
+      "occurrences": 9,
+      "examples": [
+        {
+          "context": "FBI",
+          "title": "",
+          "url": "https://www.fbi.gov/news/press-releases/update-on-sony-investigation"
+        },
+        {
+          "context": "The FBI is reportedly on the case",
+          "title": "Google cries thief as attacker steals code from two AI models",
+          "url": "https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581"
+        },
+        {
+          "context": "'Patching becomes an overnight emergency,' former FBI cyber official tells El Reg",
+          "title": "Hollywood-style cyberattacks became a reality in 2026, thanks to AI",
+          "url": "https://www.theregister.com/security/2026/12/28/hollywood-style-cyberattacks-became-a-reality-in-2026-thanks-to-ai/5318335"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "IBM",
       "occurrences": 9,
       "examples": [
@@ -477,23 +543,23 @@
       "status": "needs human verification"
     },
     {
-      "term": "FBI",
-      "occurrences": 8,
+      "term": "IOS",
+      "occurrences": 9,
       "examples": [
         {
-          "context": "FBI",
-          "title": "",
-          "url": "https://www.fbi.gov/news/press-releases/update-on-sony-investigation"
+          "context": "Redistributing OSPFv3 External Routes into RIPng on Cisco IOS",
+          "title": "Redistributing OSPFv3 External Routes into RIPng on Cisco IOS",
+          "url": "https://blog.ipspace.net/2026/12/cisco-ios-xe-ripng-ospf-externals/?utm_source=atom_feed"
         },
         {
-          "context": "'Patching becomes an overnight emergency,' former FBI cyber official tells El Reg",
-          "title": "Hollywood-style cyberattacks became a reality in 2026, thanks to AI",
-          "url": "https://www.theregister.com/security/2026/12/28/hollywood-style-cyberattacks-became-a-reality-in-2026-thanks-to-ai/5318335"
+          "context": "e known about in retrospect) inevitably trips me up. This time, Cisco IOS failed to redistribute OSPFv3 external routes into RIPng.",
+          "title": "Redistributing OSPFv3 External Routes into RIPng on Cisco IOS",
+          "url": "https://blog.ipspace.net/2026/12/cisco-ios-xe-ripng-ospf-externals/?utm_source=atom_feed"
         },
         {
-          "context": "FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billio",
-          "title": "FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist",
-          "url": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html"
+          "context": "Why Is EVPN-over-EBGP Slow to Converge on Cisco IOS/XE?",
+          "title": "Why Is EVPN-over-EBGP Slow to Converge on Cisco IOS/XE?",
+          "url": "https://blog.ipspace.net/2026/12/cisco-ios-xe-evpn-ebgp/?utm_source=atom_feed"
         }
       ],
       "status": "needs human verification"
@@ -516,28 +582,6 @@
           "context": "for fully homomorphic encryption relies on ring or module LWE. Plain LWE, the assumption of FrodoKEM, is the natural fallback should that stru",
           "title": "Fully Homomorphic Encryption without Rings: Plain LWE with a Practical Error Refresh",
           "url": "https://eprint.iacr.org/2026/3618"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "PING",
-      "occurrences": 8,
-      "examples": [
-        {
-          "context": "In this episode of PING, which is the last for 2026 - APNIC Chief Scientist Geoff Huston and",
-          "title": "Rolling the Root Key: What happened",
-          "url": "https://www.youtube.com/watch?v=tl0OlPmKVRo"
-        },
-        {
-          "context": "APNIC Senior Internet Security Specialist Adli Wahid returns to PING to discuss what the APNIC Honeynet is seeing in 2026 and how this dat",
-          "title": "[Podcast] The APNIC Honeynet in 2026",
-          "url": "https://blog.apnic.net/2026/11/26/podcast-the-apnic-honeynet-in-2026/"
-        },
-        {
-          "context": "In this episode of PING we hear again from APNIC’s security specialist Adli Wahid about APNIC",
-          "title": "The APNIC Honeynet in 2026",
-          "url": "https://www.youtube.com/watch?v=YE8mG6WQ3To"
         }
       ],
       "status": "needs human verification"
@@ -609,6 +653,50 @@
       "status": "needs human verification"
     },
     {
+      "term": "PING",
+      "occurrences": 7,
+      "examples": [
+        {
+          "context": "In 2026, the PING podcast covered a wide range: Students taking their first steps in In",
+          "title": "Three of the best: Podcasts",
+          "url": "https://blog.apnic.net/2026/12/30/three-of-the-best-podcasts-6/"
+        },
+        {
+          "context": "In this episode of PING, which is the last for 2026 - APNIC Chief Scientist Geoff Huston and",
+          "title": "Rolling the Root Key: What happened",
+          "url": "https://www.youtube.com/watch?v=tl0OlPmKVRo"
+        },
+        {
+          "context": "APNIC Senior Internet Security Specialist Adli Wahid returns to PING to discuss what the APNIC Honeynet is seeing in 2026 and how this dat",
+          "title": "[Podcast] The APNIC Honeynet in 2026",
+          "url": "https://blog.apnic.net/2026/11/26/podcast-the-apnic-honeynet-in-2026/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "W3C",
+      "occurrences": 7,
+      "examples": [
+        {
+          "context": "ags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+          "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+        },
+        {
+          "context": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Exploit, and More",
+          "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Exploit, and More",
+          "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html"
+        },
+        {
+          "context": "W3C resets all account passwords after hackers breach its systems",
+          "title": "W3C resets all account passwords after hackers breach its systems",
+          "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "ABAP",
       "occurrences": 6,
       "examples": [
@@ -626,6 +714,28 @@
           "context": "Actively exploited: CVE-2026-120017, SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vu",
           "title": "Actively exploited: CVE-2026-120017, SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "ASA",
+      "occurrences": 6,
+      "examples": [
+        {
+          "context": "31524 allows remote attackers to execute code with root privileges on ASA and FTD firewall appliances.",
+          "title": "Code Execution Flaw in Cisco Firewalls Exploited in Attacks",
+          "url": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/"
+        },
+        {
+          "context": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+          "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+          "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+        },
+        {
+          "context": "A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterd",
+          "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+          "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
         }
       ],
       "status": "needs human verification"
@@ -653,23 +763,23 @@
       "status": "needs human verification"
     },
     {
-      "term": "IOS",
+      "term": "IPAM",
       "occurrences": 6,
       "examples": [
         {
-          "context": "Redistributing OSPFv3 External Routes into RIPng on Cisco IOS",
-          "title": "Redistributing OSPFv3 External Routes into RIPng on Cisco IOS",
-          "url": "https://blog.ipspace.net/2026/12/cisco-ios-xe-ripng-ospf-externals/?utm_source=atom_feed"
+          "context": "Amazon VPC IPAM policies now support Network Load Balancers",
+          "title": "Amazon VPC IPAM policies now support Network Load Balancers",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-ipam-policies-support-nlb/"
         },
         {
-          "context": "e known about in retrospect) inevitably trips me up. This time, Cisco IOS failed to redistribute OSPFv3 external routes into RIPng.",
-          "title": "Redistributing OSPFv3 External Routes into RIPng on Cisco IOS",
-          "url": "https://blog.ipspace.net/2026/12/cisco-ios-xe-ripng-ospf-externals/?utm_source=atom_feed"
+          "context": "Amazon Virtual Private Cloud (VPC) IP Address Manager (IPAM) policies now let you control which public IPv4 addresses your intern",
+          "title": "Amazon VPC IPAM policies now support Network Load Balancers",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-ipam-policies-support-nlb/"
         },
         {
-          "context": "Why Is EVPN-over-EBGP Slow to Converge on Cisco IOS/XE?",
-          "title": "Why Is EVPN-over-EBGP Slow to Converge on Cisco IOS/XE?",
-          "url": "https://blog.ipspace.net/2026/12/cisco-ios-xe-evpn-ebgp/?utm_source=atom_feed"
+          "context": "AWS Cloud WAN, VPC IPAM and Gateway Load Balancer.",
+          "title": "",
+          "url": "https://aws.amazon.com/solutions/case-studies/carrier-global-case-study/"
         }
       ],
       "status": "needs human verification"
@@ -709,23 +819,13 @@
       "status": "needs human verification"
     },
     {
-      "term": "ASA",
+      "term": "ADC",
       "occurrences": 5,
       "examples": [
         {
-          "context": "31524 allows remote attackers to execute code with root privileges on ASA and FTD firewall appliances.",
-          "title": "Code Execution Flaw in Cisco Firewalls Exploited in Attacks",
-          "url": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/"
-        },
-        {
-          "context": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
-          "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
-          "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
-        },
-        {
-          "context": "A critical flaw in Cisco Secure Firewall ASA and FTD software has been exploited in the wild, Cisco warned yesterd",
-          "title": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
-          "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+          "context": "ates to address multiple security flaws in customer-managed NetScaler ADC, NetScaler Gateway, and NetScaler Console products.",
+          "title": "Citrix Patches Six Critical NetScaler Flaws That Could Allow RCE and Authentication Bypass",
+          "url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html"
         }
       ],
       "status": "needs human verification"
@@ -819,28 +919,6 @@
       "status": "needs human verification"
     },
     {
-      "term": "KSK",
-      "occurrences": 5,
-      "examples": [
-        {
-          "context": "Geoff Huston discusses what actually happened in the October KSK roll, as seen by the APNIC Labs measurement system.",
-          "title": "[Podcast] Rolling the root key: What happened",
-          "url": "https://blog.apnic.net/2026/12/10/podcast-rolling-the-root-key-what-happened/"
-        },
-        {
-          "context": "uss the recent change of the DNSSEC top key, the \"Key Signing Key\" or KSK. Replacing a key in a cryptographic system like this is called \"Rolli",
-          "title": "Rolling the Root Key: What happened",
-          "url": "https://www.youtube.com/watch?v=tl0OlPmKVRo"
-        },
-        {
-          "context": "The October 2026 Root KSK roll",
-          "title": "The October 2026 Root KSK roll",
-          "url": "https://www.youtube.com/watch?v=pFSBDkRL7h8"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
       "term": "NOC",
       "occurrences": 5,
       "examples": [
@@ -907,28 +985,6 @@
       "status": "needs human verification"
     },
     {
-      "term": "W3C",
-      "occurrences": 5,
-      "examples": [
-        {
-          "context": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Exploit, and More",
-          "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Exploit, and More",
-          "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html"
-        },
-        {
-          "context": "W3C resets all account passwords after hackers breach its systems",
-          "title": "W3C resets all account passwords after hackers breach its systems",
-          "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
-        },
-        {
-          "context": "The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, intern",
-          "title": "W3C resets all account passwords after hackers breach its systems",
-          "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
       "term": "CORE",
       "occurrences": 4,
       "examples": [
@@ -990,6 +1046,28 @@
           "context": "Why SPF or DKIM can pass while DMARC fails",
           "title": "Why SPF or DKIM can pass while DMARC fails",
           "url": "https://blog.apnic.net/2026/12/04/why-spf-or-dkim-can-pass-while-dmarc-fails/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "DRL",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "Deep Reinforcement Learning (DRL) promises adaptive network control, yet learned policies generalize p",
+          "title": "MaaT: Conformal Regime Adaptation for Learning-Based Network Systems",
+          "url": "https://arxiv.org/abs/2612.46494"
+        },
+        {
+          "context": "ffloading and Traffic Signal Control via Diffusion-based Hierarchical DRL",
+          "title": "Joint Optimization of MEC Offloading and Traffic Signal Control via Diffusion-based Hierarchical DRL",
+          "url": "https://arxiv.org/abs/2612.46700"
+        },
+        {
+          "context": "C Offloading and Traffic Signal Control via LLM-enhanced Hierarchical DRL",
+          "title": "Joint MEC Offloading and Traffic Signal Control via LLM-enhanced Hierarchical DRL",
+          "url": "https://arxiv.org/abs/2612.40627"
         }
       ],
       "status": "needs human verification"
@@ -1254,28 +1332,6 @@
       "status": "needs human verification"
     },
     {
-      "term": "WHM",
-      "occurrences": 4,
-      "examples": [
-        {
-          "context": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log co",
-          "title": "Actively exploited: CVE-2026-152070, Acronis Backup Improper Authorization Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070"
-        },
-        {
-          "context": "rs have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protecti",
-          "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
-          "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html"
-        },
-        {
-          "context": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local",
-          "title": "Actively exploited: CVE-2026-152079, Acronis Backup OS Command Injection Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
       "term": "AFT",
       "occurrences": 3,
       "examples": [
@@ -1342,18 +1398,6 @@
       "status": "needs human verification"
     },
     {
-      "term": "APK",
-      "occurrences": 3,
-      "examples": [
-        {
-          "context": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
-          "title": "Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still Use One",
-          "url": "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
       "term": "ARC",
       "occurrences": 3,
       "examples": [
@@ -1371,6 +1415,28 @@
           "context": "wered security operations through a partnership with Anthropic, Vobis ARC CEO Anup Kumar tells CRN.",
           "title": "Vobis ARC Brings Anthropic Claude To Security Operations With New Offering: CEO",
           "url": "https://www.crn.com/news/security/2026/vobis-arc-brings-anthropic-claude-to-security-operations-with-new-offering-ceo"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "BACS",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]",
+          "title": "Scan or Attack? 51 ToolShell Requests Hit My Honeypot [Guest Diary], (Tue, Dec 29th)",
+          "url": "https://isc.sans.edu/diary/rss/33658"
+        },
+        {
+          "context": "y Alain Jesulus (The Tech Dr.), an ISC intern as part of the SANS.edu BACS program]",
+          "title": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)",
+          "url": "https://isc.sans.edu/diary/rss/33644"
+        },
+        {
+          "context": "a Guest Diary by Mishal Thomas, an ISC intern as part of the SANS.edu BACS program]",
+          "title": "Probing for AI Tooling: MCP Scans and AI-Named SSH Logins [Guest Diary], (Thu, Dec 17th)",
+          "url": "https://isc.sans.edu/diary/rss/33596"
         }
       ],
       "status": "needs human verification"
@@ -1559,57 +1625,23 @@
       "status": "needs human verification"
     },
     {
-      "term": "IPAM",
+      "term": "IDE",
       "occurrences": 3,
       "examples": [
         {
-          "context": "Amazon VPC IPAM policies now support Network Load Balancers",
-          "title": "Amazon VPC IPAM policies now support Network Load Balancers",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-ipam-policies-support-nlb/"
+          "context": "What comes after the IDE?",
+          "title": "What comes after the IDE?",
+          "url": "https://thenewstack.io/future-ide-coding-agents/"
         },
         {
-          "context": "Amazon Virtual Private Cloud (VPC) IP Address Manager (IPAM) policies now let you control which public IPv4 addresses your intern",
-          "title": "Amazon VPC IPAM policies now support Network Load Balancers",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-ipam-policies-support-nlb/"
+          "context": "ols were still mostly relegated to autocomplete and a chat pane in an IDE like",
+          "title": "What comes after the IDE?",
+          "url": "https://thenewstack.io/future-ide-coding-agents/"
         },
         {
-          "context": "AWS Cloud WAN, VPC IPAM and Gateway Load Balancer.",
-          "title": "",
-          "url": "https://aws.amazon.com/solutions/case-studies/carrier-global-case-study/"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "IPO",
-      "occurrences": 3,
-      "examples": [
-        {
-          "context": "Stalled growth and soaring costs reportedly threaten OpenAI’s $1T IPO plan",
-          "title": "Stalled growth and soaring costs reportedly threaten OpenAI’s $1T IPO plan",
-          "url": "https://siliconangle.com/2026/12/28/stalled-growth-and-soaring-costs-reportedly-threaten-openais-1t-ipo-plan/"
-        },
-        {
-          "context": "Jio's IPO and the AI investment boom brightened Indian telecom's fortunes, whil",
-          "title": "India telecom 2026: winners and losers",
-          "url": "https://www.lightreading.com/wireless/india-telecom-2026-winners-and-losers"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "ISP",
-      "occurrences": 3,
-      "examples": [
-        {
-          "context": "Service Provider & ISP",
-          "title": "Verizon",
-          "url": "https://aws.amazon.com/solutions/case-studies/innovators/verizon/"
-        },
-        {
-          "context": "Service Provider & ISP",
-          "title": "",
-          "url": "https://aws.amazon.com/solutions/case-studies/innovators/verizon/"
+          "context": "Why JetBrains is betting on a future beyond the IDE",
+          "title": "Why JetBrains is betting on a future beyond the IDE",
+          "url": "https://thenewstack.io/jetbrains-ai-technical-debt/"
         }
       ],
       "status": "needs human verification"
@@ -1720,6 +1752,18 @@
           "context": "in AWS GovCloud (US-East) and AWS GovCloud (US-West), joining Amazon MWAA Serverless, which is already available in both Regions.",
           "title": "Amazon MWAA Provisioned environments now available in AWS GovCloud (US)",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-mwaa-provisioned-aws-govcloud/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "NCC",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "On November 18, 2026, the RIPE NCC published a renewed RPKI Trust Anchor certificate that caused an RPKI",
+          "title": "Observing BGP during an RPKI outage",
+          "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/"
         }
       ],
       "status": "needs human verification"
@@ -1869,6 +1913,28 @@
       "status": "needs human verification"
     },
     {
+      "term": "TARS",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in atta",
+          "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
+        },
+        {
+          "context": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+          "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+        },
+        {
+          "context": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under ac",
+          "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "TOC",
       "occurrences": 3,
       "examples": [
@@ -1974,6 +2040,28 @@
       "status": "needs human verification"
     },
     {
+      "term": "WHM",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "rs have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protecti",
+          "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html"
+        },
+        {
+          "context": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log co",
+          "title": "Actively exploited: CVE-2026-152070, Acronis Backup Improper Authorization Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070"
+        },
+        {
+          "context": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local",
+          "title": "Actively exploited: CVE-2026-152079, Acronis Backup OS Command Injection Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "WIBU",
       "occurrences": 3,
       "examples": [
@@ -2040,81 +2128,23 @@
       "status": "needs human verification"
     },
     {
-      "term": "ABSTRACT",
-      "occurrences": 2,
+      "term": "Y2K",
+      "occurrences": 3,
       "examples": [
         {
-          "context": "027! Register: https://nanog.org/events/nanog-99/registration/ ****** ABSTRACT AI training runs across thousands of GPUs, and how you split the work",
-          "title": "AI Training Parallelism, From a Network Engineer's Point of View",
-          "url": "https://www.youtube.com/watch?v=Xk2yoQhWPnI"
+          "context": "Y2K’s real lesson was not that nothing failed, but that early action kept",
+          "title": "Panic, Prepare & Nothing Happens: The Paradox of Crisis Prevention",
+          "url": "https://www.darkreading.com/cyber-risk/panic-prepare-nothing-paradox-crisis-prevention"
         },
         {
-          "context": "027! Register: https://nanog.org/events/nanog-99/registration/ ****** ABSTRACT Syntax checks, peer review, and even LLM-based review all share the s",
-          "title": "Your Change Deserves a Dress Rehearsal: Digital Twins from Production State with Containerlab + OTG",
-          "url": "https://www.youtube.com/watch?v=633Z0dxvMzg"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "ADC",
-      "occurrences": 2,
-      "examples": [
-        {
-          "context": "ates to address multiple security flaws in customer-managed NetScaler ADC, NetScaler Gateway, and NetScaler Console products.",
-          "title": "Citrix Patches Six Critical NetScaler Flaws That Could Allow RCE and Authentication Bypass",
-          "url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "ADK",
-      "occurrences": 2,
-      "examples": [
-        {
-          "context": "Java News Roundup: Yupiik BundleBee, ADK for Kotlin, Spring Tools, Azul Payara, JBang, Hibernate",
-          "title": "Java News Roundup: Yupiik BundleBee, ADK for Kotlin, Spring Tools, Azul Payara, JBang, Hibernate",
-          "url": "https://www.infoq.com/news/2026/12/java-news-roundup-dec07-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
+          "context": "AI hits the government buzzsaw, encryption hits its Y2K moment and AI gets physical",
+          "title": "AI hits the government buzzsaw, encryption hits its Y2K moment and AI gets physical",
+          "url": "https://siliconangle.com/2026/12/18/ai-hits-the-government-buzzsaw-encryption-hits-its-y2k-moment-and-ai-gets-physical/"
         },
         {
-          "context": "nd Spring AI Agent utilities; GA releases of Yupiik BundleBee 2.0 and ADK for Kotlin 2.0; point releases of TornadoVM, Spring Tools, JBang and",
-          "title": "Java News Roundup: Yupiik BundleBee, ADK for Kotlin, Spring Tools, Azul Payara, JBang, Hibernate",
-          "url": "https://www.infoq.com/news/2026/12/java-news-roundup-dec07-2026/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "AGENTPROTO",
-      "occurrences": 2,
-      "examples": [
-        {
-          "context": "IETF interim: Agent Communication Protocols (AGENTPROTO) 2026-12-16 14:00",
-          "title": "IETF interim: Agent Communication Protocols (AGENTPROTO) 2026-12-16 14:00",
-          "url": "https://www.youtube.com/watch?v=VBXqSGGwIJs"
-        },
-        {
-          "context": "Agent Communication Protocols (AGENTPROTO) interim meeting session 2026-12-16 14:00 https://datatracker.ietf.or",
-          "title": "IETF interim: Agent Communication Protocols (AGENTPROTO) 2026-12-16 14:00",
-          "url": "https://www.youtube.com/watch?v=VBXqSGGwIJs"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "AIDR",
-      "occurrences": 2,
-      "examples": [
-        {
-          "context": "Wiz AIDR: Evolving Detection and Response for the Agentic Era",
-          "title": "Wiz AIDR: Evolving Detection and Response for the Agentic Era",
-          "url": "https://www.wiz.io/blog/wiz-aidr"
-        },
-        {
-          "context": "With Wiz AIDR, teams can monitor their AI estate at runtime, detect novel threats l",
-          "title": "Wiz AIDR: Evolving Detection and Response for the Agentic Era",
-          "url": "https://www.wiz.io/blog/wiz-aidr"
+          "context": "People are freaking out over encryption. Is this Y2K all over again – or worse?",
+          "title": "People are freaking out over encryption. Is this Y2K all over again – or worse?",
+          "url": "https://siliconangle.com/2026/12/16/people-are-freaking-out-over-encryption-is-this-y2k-all-over-again-or-worse/"
         }
       ],
       "status": "needs human verification"

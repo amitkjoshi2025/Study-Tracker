@@ -17,241 +17,253 @@ Expert: Today we will separate confirmed exploitation from potential impact, wal
 Expert: failures and close with customer discovery questions.
 
 5
-00:00:22.300 --> 00:00:27.616
-Host: Let’s turn to CVE-2026-152654 • Identity / authorization.
+00:00:22.300 --> 00:00:27.604
+Host: Let’s turn to CVE-2026-161211 • Other / verify advisory.
 
 6
-00:00:27.616 --> 00:00:33.864
+00:00:27.604 --> 00:00:33.949
 Host: What does the published evidence tell us about this security issue?
 
 7
-00:00:33.864 --> 00:00:39.879
-Expert: First, let’s look at CVE-2026-152654. CISA lists it as known exploited.
+00:00:33.949 --> 00:00:40.184
+Expert: First, let’s look at CVE-2026-161211. CISA lists it as known exploited.
 
 8
-00:00:39.879 --> 00:00:48.775
-Expert: The affected product is described in the linked CVE record as SonicWall SMA1000 Appliances Authentication
+00:00:40.184 --> 00:00:49.317
+Expert: The affected product is described in the linked CVE record as Validator Nu.Validator Improper Control of
 
 9
-00:00:48.775 --> 00:00:53.519
-Expert: Bypass Using an Alternate Path or Channel Vulnerability.
+00:00:49.317 --> 00:00:52.215
+Expert: Generation of Code Vulnerability.
 
 10
-00:00:53.519 --> 00:01:01.427
-Expert: In general, Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes.
-
-11
-00:01:01.427 --> 00:01:08.185
-Expert: Consequences depend on the affected product and account scope. What should a security team do?
-
-12
-00:01:08.185 --> 00:01:15.724
-Expert: Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least
-
-13
-00:01:15.724 --> 00:01:23.194
-Expert: privilege and isolate administration. Confirm the asset owner and vendor guidance before claiming exposure.
-
-14
-00:01:23.194 --> 00:01:27.525
-Host: What should a security team validate before deciding how to respond?
-
-15
-00:01:27.525 --> 00:01:34.126
-Expert: Next on the watchlist, CVE-2026-139968. CISA lists it as known exploited.
-
-16
-00:01:34.126 --> 00:01:43.078
-Expert: The affected product is described in the linked CVE record as Six Apart Movable Type Code Injection
-
-17
-00:01:43.078 --> 00:01:44.344
-Expert: Vulnerability.
-
-18
-00:01:44.344 --> 00:01:51.358
+00:00:52.215 --> 00:00:59.229
 Expert: In general, The published vulnerability indicates a security control failure; the precise mechanism and impact
 
-19
-00:01:51.358 --> 00:01:55.884
+11
+00:00:59.229 --> 00:01:03.756
 Expert: require checking the official advisory. What should a security team do?
 
-20
-00:01:55.884 --> 00:01:59.519
+12
+00:01:03.756 --> 00:01:07.390
 Expert: Verify affected versions, exposure and vendor mitigation.
 
-21
-00:01:59.519 --> 00:02:03.854
+13
+00:01:07.390 --> 00:01:11.725
 Expert: Preserve relevant logs and confirm remediation with the asset owner.
 
-22
-00:02:03.854 --> 00:02:08.173
+14
+00:01:11.725 --> 00:01:16.044
 Expert: Confirm the asset owner and vendor guidance before claiming exposure.
 
-23
-00:02:08.173 --> 00:02:12.462
-Host: Where should defenders focus their attention, and what remains uncertain?
-
-24
-00:02:12.462 --> 00:02:17.963
-Expert: Our third item is CVE-2026-155261. CISA lists it as known exploited.
-
-25
-00:02:17.963 --> 00:02:26.863
-Expert: The affected product is described in the linked CVE record as Rocket Software Rocket Terminal Emulator Missing
-
-26
-00:02:26.863 --> 00:02:30.989
-Expert: Authentication for Critical Function Vulnerability.
-
-27
-00:02:30.989 --> 00:02:38.897
-Expert: In general, Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes.
-
-28
-00:02:38.897 --> 00:02:45.655
-Expert: Consequences depend on the affected product and account scope. What should a security team do?
-
-29
-00:02:45.655 --> 00:02:53.194
-Expert: Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least
-
-30
-00:02:53.194 --> 00:03:00.664
-Expert: privilege and isolate administration. Confirm the asset owner and vendor guidance before claiming exposure.
-
-31
-00:03:00.664 --> 00:03:05.357
-Host: Let’s turn to CVE-2026-156442 • Database injection.
-
-32
-00:03:05.357 --> 00:03:11.524
-Host: What does the published evidence tell us about this security issue?
-
-33
-00:03:11.524 --> 00:03:16.866
-Expert: Moving on to CVE-2026-156442. CISA lists it as known exploited.
-
-34
-00:03:16.866 --> 00:03:26.111
-Expert: The affected product is described in the linked CVE record as Quantum CatDV Server Improper Neutralization of
-
-35
-00:03:26.111 --> 00:03:30.690
-Expert: Special Elements used in an SQL Command Vulnerability.
-
-36
-00:03:30.690 --> 00:03:38.039
-Expert: In general, Application data is not adequately separated from database commands; confidentiality or integrity
-
-37
-00:03:38.039 --> 00:03:44.310
-Expert: can be affected within the application account’s permissions. What should a security team do?
-
-38
-00:03:44.310 --> 00:03:51.360
-Expert: Apply vendor updates, enforce least-privilege database access and review unusual database activity and
-
-39
-00:03:51.360 --> 00:03:57.512
-Expert: application errors. Confirm the asset owner and vendor guidance before claiming exposure.
-
-40
-00:03:57.512 --> 00:04:01.844
+15
+00:01:16.044 --> 00:01:20.376
 Host: What should a security team validate before deciding how to respond?
 
-41
-00:04:01.844 --> 00:04:09.300
-Expert: The final vulnerability in this edition is CVE-2026-156441. CISA lists it as known exploited.
+16
+00:01:20.376 --> 00:01:26.690
+Expert: Next on the watchlist, CVE-2026-52728. CISA lists it as known exploited.
 
-42
-00:04:09.300 --> 00:04:18.039
-Expert: The affected product is described in the linked CVE record as Quantum CatDV Server Missing Authentication for
+17
+00:01:26.690 --> 00:01:36.073
+Expert: The affected product is described in the linked CVE record as pluginsGLPI GenericObject Improper Control of
 
-43
-00:04:18.039 --> 00:04:20.605
-Expert: Critical Function Vulnerability.
+18
+00:01:36.073 --> 00:01:38.967
+Expert: Generation of Code Vulnerability.
 
-44
-00:04:20.605 --> 00:04:28.508
-Expert: In general, Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes.
+19
+00:01:38.967 --> 00:01:45.980
+Expert: In general, The published vulnerability indicates a security control failure; the precise mechanism and impact
 
-45
-00:04:28.508 --> 00:04:35.261
-Expert: Consequences depend on the affected product and account scope. What should a security team do?
+20
+00:01:45.980 --> 00:01:50.507
+Expert: require checking the official advisory. What should a security team do?
 
-46
-00:04:35.261 --> 00:04:42.800
-Expert: Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least
+21
+00:01:50.507 --> 00:01:54.141
+Expert: Verify affected versions, exposure and vendor mitigation.
 
-47
-00:04:42.800 --> 00:04:50.270
-Expert: privilege and isolate administration. Confirm the asset owner and vendor guidance before claiming exposure.
+22
+00:01:54.141 --> 00:01:58.477
+Expert: Preserve relevant logs and confirm remediation with the asset owner.
 
-48
-00:04:50.270 --> 00:04:54.559
+23
+00:01:58.477 --> 00:02:02.795
+Expert: Confirm the asset owner and vendor guidance before claiming exposure.
+
+24
+00:02:02.795 --> 00:02:07.085
 Host: Where should defenders focus their attention, and what remains uncertain?
 
-49
-00:04:54.559 --> 00:04:56.765
-Expert: Now for our first news item.
+25
+00:02:07.085 --> 00:02:13.097
+Expert: Our third item is CVE-2020-15175. CISA lists it as known exploited.
 
-50
-00:04:56.765 --> 00:05:05.038
-Expert: The Hacker News reports: Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA
+26
+00:02:13.097 --> 00:02:22.787
+Expert: The affected product is described in the linked CVE record as Teclib GLPI Files or Directories Accessible to
 
-51
-00:05:05.038 --> 00:05:09.608
-Expert: Servers. Read the linked article for the verified details.
+27
+00:02:22.787 --> 00:02:25.569
+Expert: External Parties Vulnerability.
 
-52
-00:05:09.608 --> 00:05:16.653
-Expert: In the customer conversation, ask which business service is exposed, what evidence exists, and who owns
+28
+00:02:25.569 --> 00:02:32.568
+Expert: In general, The published vulnerability indicates a security control failure; the precise mechanism and impact
 
-53
-00:05:16.653 --> 00:05:21.235
-Expert: incident response. Do not assume the attack method from a headline.
+29
+00:02:32.568 --> 00:02:37.085
+Expert: require checking the official advisory. What should a security team do?
 
-54
-00:05:21.235 --> 00:05:25.012
+30
+00:02:37.085 --> 00:02:40.712
+Expert: Verify affected versions, exposure and vendor mitigation.
+
+31
+00:02:40.712 --> 00:02:45.039
+Expert: Preserve relevant logs and confirm remediation with the asset owner.
+
+32
+00:02:45.039 --> 00:02:49.357
+Expert: Confirm the asset owner and vendor guidance before claiming exposure.
+
+33
+00:02:49.357 --> 00:02:54.663
+Host: Let’s turn to CVE-2026-149358 • Identity / authorization.
+
+34
+00:02:54.663 --> 00:03:00.900
 Host: What does the published evidence tell us about this security issue?
 
+35
+00:03:00.900 --> 00:03:05.335
+Expert: Moving on to CVE-2026-149358. CISA lists it as known exploited.
+
+36
+00:03:05.335 --> 00:03:12.938
+Expert: The affected product is described in the linked CVE record as CAREL boss Supervisors Use of Weak Credentials
+
+37
+00:03:12.938 --> 00:03:13.923
+Expert: Vulnerability.
+
+38
+00:03:13.923 --> 00:03:21.667
+Expert: In general, Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes.
+
+39
+00:03:21.667 --> 00:03:27.942
+Expert: Consequences depend on the affected product and account scope. What should a security team do?
+
+40
+00:03:27.942 --> 00:03:35.152
+Expert: Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least
+
+41
+00:03:35.152 --> 00:03:37.621
+Expert: privilege and isolate administration.
+
+42
+00:03:37.621 --> 00:03:41.940
+Expert: Confirm the asset owner and vendor guidance before claiming exposure.
+
+43
+00:03:41.940 --> 00:03:46.272
+Host: What should a security team validate before deciding how to respond?
+
+44
+00:03:46.272 --> 00:03:53.837
+Expert: The final vulnerability in this edition is CVE-2026-152654. CISA lists it as known exploited.
+
+45
+00:03:53.837 --> 00:04:02.377
+Expert: The affected product is described in the linked CVE record as SonicWall SMA1000 Appliances Authentication
+
+46
+00:04:02.377 --> 00:04:06.932
+Expert: Bypass Using an Alternate Path or Channel Vulnerability.
+
+47
+00:04:06.932 --> 00:04:14.835
+Expert: In general, Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes.
+
+48
+00:04:14.835 --> 00:04:21.588
+Expert: Consequences depend on the affected product and account scope. What should a security team do?
+
+49
+00:04:21.588 --> 00:04:29.132
+Expert: Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least
+
+50
+00:04:29.132 --> 00:04:36.607
+Expert: privilege and isolate administration. Confirm the asset owner and vendor guidance before claiming exposure.
+
+51
+00:04:36.607 --> 00:04:40.896
+Host: Where should defenders focus their attention, and what remains uncertain?
+
+52
+00:04:40.896 --> 00:04:43.206
+Expert: Now for our first news item.
+
+53
+00:04:43.206 --> 00:04:51.870
+Expert: The Hacker News reports: CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C
+
+54
+00:04:51.870 --> 00:04:56.573
+Expert: Breach. Read the linked article for the verified details.
+
 55
-00:05:25.012 --> 00:05:26.965
-Expert: Now for another news item.
-
-56
-00:05:26.965 --> 00:05:35.225
-Expert: The Hacker News reports: Lantern VPN Breach Exposed Android and Linux Signing Keys, Direct APK Downloads Still
-
-57
-00:05:35.225 --> 00:05:39.581
-Expert: Use One. Read the linked article for the verified details.
-
-58
-00:05:39.581 --> 00:05:46.625
+00:04:56.573 --> 00:05:03.617
 Expert: In the customer conversation, ask which business service is exposed, what evidence exists, and who owns
 
-59
-00:05:46.625 --> 00:05:51.208
+56
+00:05:03.617 --> 00:05:08.199
 Expert: incident response. Do not assume the attack method from a headline.
 
+57
+00:05:08.199 --> 00:05:11.955
+Host: What does the published evidence tell us about this security issue?
+
+58
+00:05:11.955 --> 00:05:13.834
+Expert: Now for another news item.
+
+59
+00:05:13.834 --> 00:05:21.495
+Expert: The Hacker News reports: Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and
+
 60
-00:05:51.208 --> 00:05:55.646
-Host: Before we finish, what should I take into my next customer conversation?
+00:05:21.495 --> 00:05:25.975
+Expert: Credentials. Read the linked article for the verified details.
 
 61
-00:05:55.646 --> 00:06:01.511
-Expert: Here is your takeaway. For a small customer, start with inventory and patch ownership.
+00:05:25.975 --> 00:05:33.020
+Expert: In the customer conversation, ask which business service is exposed, what evidence exists, and who owns
 
 62
-00:06:01.511 --> 00:06:08.466
-Expert: For a mid-market customer, ask about patch service levels, network visibility and security operations.
+00:05:33.020 --> 00:05:37.602
+Expert: incident response. Do not assume the attack method from a headline.
 
 63
-00:06:08.466 --> 00:06:16.112
-Expert: For global enterprises, connect security priorities to critical business services, change governance, evidence
+00:05:37.602 --> 00:05:42.041
+Host: Before we finish, what should I take into my next customer conversation?
 
 64
-00:06:16.112 --> 00:06:21.742
+00:05:42.041 --> 00:05:47.905
+Expert: Here is your takeaway. For a small customer, start with inventory and patch ownership.
+
+65
+00:05:47.905 --> 00:05:54.861
+Expert: For a mid-market customer, ask about patch service levels, network visibility and security operations.
+
+66
+00:05:54.861 --> 00:06:02.507
+Expert: For global enterprises, connect security priorities to critical business services, change governance, evidence
+
+67
+00:06:02.507 --> 00:06:08.137
 Expert: and recovery. A strong presales discussion connects risk to a measurable outcome.

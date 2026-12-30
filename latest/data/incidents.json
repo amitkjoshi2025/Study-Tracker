@@ -1,14 +1,15 @@
 {
-  "date": "2026-12-29",
-  "updated": "2026-12-29T08:30+00:00",
+  "date": "2026-12-30",
+  "updated": "2026-12-30T08:04+00:00",
   "editorial_reviewed": "2026-12-27",
   "daily_ids": [
-    "orlando-health-2026-12",
-    "nexi-2026-12",
-    "candidate-2d65621e8c18"
+    "candidate-683e5e6737e6",
+    "candidate-2d65621e8c18",
+    "candidate-becd3d51b51d"
   ],
   "followup_ids": [
-    "nexi-2026-12"
+    "nexi-2026-12",
+    "orlando-health-2026-12"
   ],
   "records": [
     {
@@ -96,8 +97,15 @@
           "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack"
         }
       ],
-      "reviews": [],
-      "next_check": "2026-12-30",
+      "reviews": [
+        {
+          "day": 7,
+          "checked": "2026-12-30",
+          "status": "Awaiting source verification",
+          "note": "Matching reports are leads, not confirmed updates. No new matched source does not establish that no new evidence exists."
+        }
+      ],
+      "next_check": "2027-01-06",
       "defense": {
         "name": "Critical service disruption",
         "boundary": "Clinical or critical application availability, trust boundaries and recovery readiness",
@@ -649,6 +657,14 @@
           "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
           "finding": "Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and API keys. [...]",
           "title": "Citrix discloses breach, urges customers to rotate credentials"
+        },
+        {
+          "date": "2026-12-29",
+          "publisher": "SecurityWeek",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/",
+          "finding": "An attacker exploited an Apache Axis flaw in Citrix’s Endpoint Management cloud service, stealing customer data.",
+          "title": "Citrix Cloud Service Hacked via Known Apache Vulnerability"
         }
       ],
       "reviews": [],
@@ -736,6 +752,91 @@
         }
       ],
       "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-05",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-29"
+    },
+    {
+      "id": "candidate-683e5e6737e6",
+      "organization": "ezTaxReturn Data",
+      "aliases": [
+        "ezTaxReturn Data"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-30",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. ezTaxReturn provides online services for preparing and filing federal and state tax returns.",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-30",
+          "publisher": "SecurityWeek",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/",
+          "finding": "ezTaxReturn provides online services for preparing and filing federal and state tax returns.",
+          "title": "ezTaxReturn Data Breach Impacts 2.6 Million People"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-06",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-30"
+    },
+    {
+      "id": "candidate-c65a8a71340c",
+      "organization": "Google",
+      "aliases": [
+        "Google"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-29",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code.",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-29",
+          "publisher": "The Hacker News",
+          "type": "Feed report; not independently verified",
+          "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+          "finding": "Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code.",
+          "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack"
+        }
+      ],
+      "related_reports": [
+        {
+          "date": "2026-12-29",
+          "publisher": "BleepingComputer",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+          "finding": "Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models. [...]",
+          "title": "Google confirms hackers stole Gemini 4 AI model code in breach"
+        }
+      ],
       "reviews": [],
       "next_check": "2027-01-05",
       "defense": {
