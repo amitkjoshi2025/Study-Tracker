@@ -13,7 +13,7 @@ try:
     browser=p.chromium.launch(headless=True,args=['--no-sandbox'],**({'executable_path':executable} if executable else {}))
     ctx=browser.new_context(viewport={'width':1440,'height':1000},service_workers='block')
     ctx.route('**/*',lambda r:r.continue_() if r.request.url.startswith(url) else r.abort())
-    for slug,n,count in [('programming',12,10),('ai-ml',14,13),('quantum',12,13)]:
+    for slug,n,count in [('programming',12,24),('ai-ml',14,27),('quantum',12,28)]:
         page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(url+'/'+slug+'/')
         expect(page.locator('h1')).to_have_text('Study performance')
@@ -42,7 +42,14 @@ try:
         assert page.evaluate('fStats().reviewed')==1
         page.locator('nav [data-go="catalog"]').click()
         page.locator('#fd-reset').click()
-        expect(page.locator('.fd-resource')).to_have_count(count)
+        assert page.evaluate('F_RES.length')>=count
+        expect(page.locator('.fd-resource')).to_have_count(page.evaluate('F_RES.length'))
+        for kind,label in [('article','Article'),('blog','Technical blog'),('paper','Research paper')]:
+            page.locator('#fd-kind').select_option(kind)
+            expect(page.locator('.fd-resource')).to_have_count(page.evaluate('(kind)=>F_RES.filter(r=>r.kind===kind).length',kind))
+            expect(page.locator('.fd-resource .fd-tags span').first).to_have_text(label)
+            assert page.locator('[data-f-log]').count()>0
+        page.locator('#fd-reset').click()
         page.locator('nav [data-go="competency"]').click()
         form=page.locator('#fd-skill-form')
         form.locator('select').first.select_option('3')
