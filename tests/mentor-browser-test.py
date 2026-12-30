@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as tmp:
     const item=(title,excerpt,id)=>({title,excerpt,id,url:'https://example.org/'+id,source:'Test source',date:'2026-12-29'});
     daily={date:'2026-12-29',market:[item('Market example','Actual market excerpt.','market')],cases:[item('Customer example','Actual customer excerpt.','case')],technology:[item('Technology example','Actual technology excerpt.','tech')]};document.querySelector('main').innerHTML=dailyHome();
     </script><script src="../../hub/mentor.js" defer></script></body></html>""")
-    (intel/'presales.html').write_text("""<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main><section id='rfx'><h2>Customer RFx opportunities</h2><article><h3>RFx reseller opportunity</h3><div class="meta">Test customer</div><p>Actual RFx requirements.</p><div class="links"><a href="https://example.org/rfx">Official notice</a></div></article></section><section><h2>Study resources</h2><article class="cat-resource"><h3>Routing design book</h3><div class="cat-chip">Book</div><div class="cat-focus"><p>Routing architecture topics.</p></div><div class="cat-actions"><a href="https://example.org/book">Publisher</a><button type="button" data-ajm-resource="catalog">Ask mentor</button></div></article><article><button class="thumb" data-play="abc">Play</button><h3>External course</h3><div class="note">Course provider</div><a href="https://example.org/video">Watch</a></article></section></main><script src="../../hub/mentor.js?edition=claude-4" defer></script></body></html>""")
+    (intel/'presales.html').write_text("""<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main><section id='rfx'><h2>Customer RFx opportunities</h2><article><h3>RFx reseller opportunity</h3><div class="meta">Test customer</div><p>Actual RFx requirements.</p><details><summary>Presales intelligence</summary><dl><dt>Verified buyer size</dt><dd>Unknown</dd><dt>Pain hypothesis</dt><dd>Illustrative compliance needs</dd></dl><div class="questions"><strong>Buyer requirement questions (paraphrased)</strong><ul><li>Is the fictional bidder annual revenue at least 12.34 crore?</li></ul></div></details><div class="links"><a href="https://example.org/rfx">Official notice</a><a href="https://example.org/rfx.pdf">Original RFx document (PDF)</a></div></article></section><section><h2>Study resources</h2><article class="cat-resource"><h3>Routing design book</h3><div class="cat-chip">Book</div><div class="cat-focus"><p>Routing architecture topics.</p></div><div class="cat-actions"><a href="https://example.org/book">Publisher</a><button type="button" data-ajm-resource="catalog">Ask mentor</button></div></article><article><button class="thumb" data-play="abc">Play</button><h3>External course</h3><div class="note">Course provider</div><a href="https://example.org/video">Watch</a></article></section></main><script src="../../hub/mentor.js?edition=claude-4" defer></script></body></html>""")
     data=root/'latest/data';data.mkdir(parents=True)
     (data/'daily.json').write_text(json.dumps({'updated':'test edition','market':[{'title':'BGP deployment','excerpt':'BGP exchanges routing reachability.','url':'https://example.org/bgp'}]}))
     handler=functools.partial(http.server.SimpleHTTPRequestHandler,directory=tmp)
@@ -52,6 +52,8 @@ with tempfile.TemporaryDirectory() as tmp:
             assert 'What is BGP?' in prompt and 'senior, vendor-neutral' in prompt
             assert page.get_by_role('button',name='Copy & open Mentor 3.1').count()==1
             assert page.get_by_role('combobox',name='Engine',exact=True).count()==0
+            assert page.get_by_role('combobox',name='Mentor specialty',exact=True).count()==0
+            assert 'Automatically choose the relevant expertise' in prompt and 'Perspective:' not in prompt
             assert page.locator('#load-kokoro,#device-voice,#listen-pasted').count()==0
             # Private link stays device-local; verify contextual handoff using a synthetic URL and stub.
             page.evaluate("() => { window.__opened=[]; window.open=(...args)=>{window.__opened.push(args)}; }")
@@ -153,9 +155,16 @@ with tempfile.TemporaryDirectory() as tmp:
             attached=page.get_by_role('textbox',name='Context to explain',include_hidden=True).input_value()
             assert 'Actual RFx requirements.' in attached
             assert 'Section: Customer RFx opportunities' in attached and 'Resource type: RFx / procurement' in attached
+            assert '12.34 crore' in attached and 'https://example.org/rfx.pdf' in attached and 'Verified buyer size: Unknown' in attached
+            assert 'original document not independently read' in attached
             assert page.get_by_role('button',name='Summarize buyer requirements and pain areas.').count()==1
             page.get_by_role('button',name='Summarize buyer requirements and pain areas.').click()
             assert 'buyer requirements' in page.get_by_role('textbox',name='Question',exact=True).input_value()
+            page.get_by_role('textbox',name='Question',exact=True).fill('What is the eligibility requirement?')
+            page.get_by_role('button',name='Prepare prompt',exact=True).click()
+            followup=page.get_by_role('textbox',name='Prepared Claude prompt').input_value()
+            assert 'What is the eligibility requirement?' in followup and '12.34 crore' in followup and 'RFx reseller opportunity' in followup
+            assert 'retain the newly selected resource' in followup and 'Perspective:' not in followup and 'Routing architecture topics.' not in followup
             size.select_option('maximized')
             assert page.get_by_role('dialog').evaluate('(e)=>e.getBoundingClientRect().width')>=width-18
             size.select_option('compact')
