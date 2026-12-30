@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory() as tmp:
             page.goto(f'http://127.0.0.1:{server.server_port}/Study-Tracker/hub/')
             page.get_by_text('Latest collection: test edition').wait_for()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-            page.get_by_role('button',name='Open mentor',exact=False).first.click()
+            page.get_by_role('button',name='Context & notes',exact=True).first.click()
             page.get_by_role('dialog').wait_for()
             dialog=page.get_by_role('dialog')
             size=page.get_by_role('combobox',name='Mentor window size')
@@ -43,7 +43,7 @@ with tempfile.TemporaryDirectory() as tmp:
             if width>640:assert dialog.evaluate('(e)=>e.getBoundingClientRect().width')<=501
             size.select_option('maximized')
             page.get_by_role('button',name='Close mentor').click()
-            page.get_by_role('button',name='Open mentor',exact=False).first.click()
+            page.get_by_role('button',name='Context & notes',exact=True).first.click()
             assert size.input_value()=='maximized'
             size.select_option('wide')
             page.get_by_role('textbox',name='Question',exact=True).fill('What is BGP?')
@@ -65,6 +65,15 @@ with tempfile.TemporaryDirectory() as tmp:
             assert page.evaluate('window.__opened[0][0]')=='https://claude.ai/artifact/synthetic-test'
             assert page.evaluate('window.__opened[0][2]')=='noopener,noreferrer'
             assert 'What is BGP?' in page.get_by_role('textbox',name='Prepared Claude prompt').input_value()
+            # The standalone launchers should go straight to the same private Artifact.
+            page.get_by_role('button',name='Close mentor').click()
+            page.locator('#open-artifact-link').click()
+            assert page.evaluate('window.__opened[1][0]')=='https://claude.ai/artifact/synthetic-test'
+            assert not page.get_by_role('dialog').is_visible()
+            page.get_by_role('button',name='Open AJ Mentor 3.1',exact=True).click()
+            assert page.evaluate('window.__opened[2][0]')=='https://claude.ai/artifact/synthetic-test'
+            assert not page.get_by_role('dialog').is_visible()
+            page.get_by_role('button',name='Context & notes',exact=True).click()
             page.get_by_text('Paste Claude’s answer here to save',exact=True).click()
             page.get_by_role('textbox',name='Claude answer').fill('BGP is Border Gateway Protocol (test response).')
             page.get_by_role('button',name='Add Claude answer').click()
@@ -74,7 +83,8 @@ with tempfile.TemporaryDirectory() as tmp:
             # Mentor 2.0: saved answer, bookmarking, searchable sidebar, glossary, native voice handoff.
             page.get_by_role('button',name='Bookmark',exact=True).click()
             assert page.get_by_role('button',name='Bookmarked',exact=True).get_attribute('aria-pressed')=='true'
-            assert page.get_by_role('button',name='Claude voice').is_visible()
+            assert page.locator('#voice-claude').count()==0
+            assert page.locator('a[href="https://claude.ai/new"]').count()==0
             sidebar=page.get_by_role('complementary',name='Conversations')
             if not sidebar.is_visible():
                 page.get_by_role('button',name='Toggle conversations').click()
