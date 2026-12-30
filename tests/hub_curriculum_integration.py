@@ -29,7 +29,7 @@ try:
     prompt=mentor.locator("#claude-prompt").input_value()
     assert "BGP" in prompt and "Solution Architecture Foundations" in prompt
     assert "senior, vendor-neutral" in prompt
-    expect(mentor.get_by_role("button",name="Copy & open Claude")).to_be_visible()
+    expect(mentor.get_by_role("button",name="Copy & open Mentor 3.1")).to_be_visible()
     # Never request an external AI response in CI. Exercise explicit import of a synthetic answer.
     mentor.locator("#return-answer summary").click()
     mentor.locator("#claude-answer").fill("BGP means Border Gateway Protocol (synthetic Claude response).")
