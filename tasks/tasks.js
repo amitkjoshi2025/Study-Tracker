@@ -1,6 +1,5 @@
 /* Task planner: daily, weekly and monthly tasks linked to the trackers and the Latest page */
 const GH_KEY='aj-study-github', CACHE='aj-tasks-v1', PENDING='aj-tasks-pending', DATA='tasks.json';
-const TRACKERS={study:['Infrastructure','../'],security:['Security','../security/'],cloud:['Cloud','../cloud/']};
 const PERIODS={day:['Today','Daily'],week:['This week','Weekly'],month:['This month','Monthly']};
 const UNITS={reading:'pages',watching:'videos',handson:'labs'};
 const $=(s,r=document)=>r.querySelector(s);
@@ -88,29 +87,22 @@ function syncSoon(){clearTimeout(timer);timer=setTimeout(sync,1200)}
 function sync(){
  clearTimeout(timer);
  return chain=chain.then(async()=>{
-  if(!ghConfig()){await flush();return}
+  if(!ghConfig()){await flush();if(!dlg.open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))render();return}
   await syncStore(CACHE,DATA);docs=read(CACHE,{});await flush();setSync('Synced with GitHub');
   if(!dlg.open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))render();
  }).catch(e=>setSync(e.status===401?'GitHub token expired or wrong. Connect again under Reminders & sync.':'Not synced yet. Your changes are kept on this device.'));
 }
 
-/* ---------- the three trackers ---------- */
+/* ---------- the six trackers ---------- */
 async function loadTrackers(){
  await Promise.all(Object.entries(TRACKERS).map(async([slug,[name,path]])=>{
-  try{const html=await (await fetch(path+'index.html',{cache:'no-cache'})).text();
-   const grab=n=>JSON.parse(html.match(new RegExp('^const '+n+' ?= ?(\\{.*\\});?\\s*$','m'))[1]);
-   trackers[slug]={name,path,app:grab('APP'),seed:grab('SEED')};
+  try{const response=await fetch(path+'index.html',{cache:'no-cache'});if(!response.ok)throw Error('Tracker unavailable');
+   trackers[slug]={name,path,...parseTrackerConfig(await response.text(),slug)};
    await syncStore(trackers[slug].app.cache,trackers[slug].app.data).catch(()=>{});
-  }catch(e){}
+  }catch(e){console.warn('Unable to load '+slug+' tracker',e.message)}
  }));
 }
-function trackerItems(slug){
- const T=trackers[slug];if(!T)return [];
- const d=read(T.app.cache,{}),seed=new Set(T.seed.items.map(i=>i.id)),names=Object.fromEntries(T.seed.tabs),out=[];
- for(const s of T.seed.items){const o=d['item_'+s.id];if(!o?.deleted)out.push({...s,...o})}
- for(const [k,o] of Object.entries(d))if(k.startsWith('item_')&&!seed.has(k.slice(5))&&!o.deleted&&o.title&&names[o.tab])out.push(o);
- return out.map(i=>({...i,tabName:names[i.tab]}));
-}
+function trackerItems(slug){const t=trackers[slug];return t?directoryItems(t.seed,read(t.app.cache,{})):[]}
 /* amounts logged on a task are added to the linked tracker item, after fetching its newest copy */
 let flushing=false;
 async function flush(){
@@ -135,7 +127,7 @@ async function flush(){
 
 /* ---------- screens ---------- */
 const VIEWS=[['day','Today'],['week','This week'],['month','This month'],['all','All tasks'],['progress','Progress'],['settings','Reminders & sync']];
-const LINKS=[['../latest/','Latest reading and videos'],['../','Infrastructure tracker'],['../security/','Security tracker'],['../cloud/','Cloud tracker']];
+const LINKS=[['../hub/','AJ Study Hub'],['../hub/integration.html','Cross-domain architecture &amp; presales'],['../latest/','Latest reading and videos'],...Object.values(TRACKERS).map(([n,h])=>[h,esc(n)+' tracker'])];
 function renderNav(){
  $('nav').innerHTML='<div class="brand">Task Planner</div><select id="jump" aria-label="Go to">'+
   VIEWS.map(([k,n])=>`<option value="${k}" ${k===view?'selected':''}>${n}</option>`).join('')+LINKS.map(([h,n])=>`<option value="open:${h}">${n}</option>`).join('')+'</select>'+
@@ -361,9 +353,10 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'
  await sync();render();
  if('serviceWorker'in navigator&&'Notification'in window&&Notification.permission==='granted')await navigator.serviceWorker.register('sw.js').catch(()=>{});
  /* links from the trackers and the Latest page: #new=<source>:<item id> */
- const m=start.match(/^new=(study|security|cloud|news):([\w-]+)$/);
+ const m=start.match(/^new=(study|security|cloud|programming|ai-ml|quantum|news):([\w-]+)$/);
  if(m){try{history.replaceState(null,'','#day')}catch(e){}
   if(m[1]==='news'&&!news.some(i=>i.id===m[2]))toast('That article is no longer in the latest list');
+  else if(m[1]!=='news'&&!trackerItems(m[1]).some(i=>i.id===m[2]))toast('That tracker item could not be loaded. Open the tracker and try again.');
   else form(null,{link:{app:m[1],id:m[2]}})}
  remindHere();setInterval(remindHere,60000);
 })();
