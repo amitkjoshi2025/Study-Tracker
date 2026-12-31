@@ -1,9 +1,11 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "speech_forms": 1342,
   "target": 1000,
-  "learned_initialisms": 8,
-  "new_initialisms": [],
+  "learned_initialisms": 9,
+  "new_initialisms": [
+    "TSL"
+  ],
   "note": "Curated speech forms plus safe automatic letter readings. Word-like pronunciation and uncertain terms require human verification.",
   "verification_starting_points": {
     "networking": "https://www.rfc-editor.org/",
@@ -16,29 +18,29 @@
   "candidates": [
     {
       "term": "BOD",
-      "occurrences": 96,
+      "occurrences": 120,
       "examples": [
         {
           "context": "accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes)",
-          "title": "Actively exploited: CVE-2026-161211, Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
+          "title": "Actively exploited: CVE-2026-107105, Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105"
         },
         {
           "context": "“Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product i",
-          "title": "Actively exploited: CVE-2026-161211, Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
+          "title": "Actively exploited: CVE-2026-107105, Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105"
         },
         {
           "context": "r evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-          "title": "Actively exploited: CVE-2026-161211, Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
+          "title": "Actively exploited: CVE-2026-107105, Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105"
         }
       ],
       "status": "needs human verification"
     },
     {
       "term": "SANS",
-      "occurrences": 81,
+      "occurrences": 82,
       "examples": [
         {
           "context": "SANS Internet Storm Center",
@@ -47,11 +49,11 @@
         },
         {
           "context": "SANS Internet Storm Center",
-          "title": "ISC Stormcast For Tuesday, December 29th, 2026 https://isc.sans.edu/podcastdetail/10232, (Tue, Dec 29th)",
-          "url": "https://isc.sans.edu/diary/rss/33660"
+          "title": "People Remember how you Make them Feel, (Wed, Dec 30th)",
+          "url": "https://isc.sans.edu/diary/rss/33662"
         },
         {
-          "context": "(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribut",
+          "context": "SANS Internet Storm Center",
           "title": "ISC Stormcast For Tuesday, December 29th, 2026 https://isc.sans.edu/podcastdetail/10232, (Tue, Dec 29th)",
           "url": "https://isc.sans.edu/diary/rss/33660"
         }
@@ -60,66 +62,66 @@
     },
     {
       "term": "CRN",
-      "occurrences": 65,
+      "occurrences": 67,
       "examples": [
+        {
+          "context": "CRN",
+          "title": "The 10 Hottest AI Startup Companies Of 2026",
+          "url": "https://www.crn.com/news/ai/2026/the-10-hottest-ai-startup-companies-of-2026"
+        },
+        {
+          "context": "Anthropic, Mistral AI and Fireworks AI rank among CRN’s list of the 10 hottest AI startups of 2026.",
+          "title": "The 10 Hottest AI Startup Companies Of 2026",
+          "url": "https://www.crn.com/news/ai/2026/the-10-hottest-ai-startup-companies-of-2026"
+        },
         {
           "context": "CRN",
           "title": "The 10 Biggest Intel News Stories Of 2026",
           "url": "https://www.crn.com/news/components-peripherals/2026/the-10-biggest-intel-news-stories-of-2026"
-        },
-        {
-          "context": "CRN rounds up the 10 biggest Intel news stories of 2026, including its wo",
-          "title": "The 10 Biggest Intel News Stories Of 2026",
-          "url": "https://www.crn.com/news/components-peripherals/2026/the-10-biggest-intel-news-stories-of-2026"
-        },
-        {
-          "context": "CRN",
-          "title": "The 10 Biggest Channel Chief Moves Of 2026",
-          "url": "https://www.crn.com/news/ai/2026/the-10-biggest-channel-chief-moves-of-2026"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "GRC",
-      "occurrences": 58,
-      "examples": [
-        {
-          "context": "GRC & Compliance",
-          "title": "Congress calls on top tech CEOs to testify on AI regulation",
-          "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/"
-        },
-        {
-          "context": "GRC & Compliance",
-          "title": "Why One-Size-Fits-All AI Governance Fails in APAC",
-          "url": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac"
-        },
-        {
-          "context": "GRC & Compliance",
-          "title": "Citrix cloud breach exposes customer data, triggers widespread credential reset warning",
-          "url": "https://www.networkworld.com/article/4265525/citrix-cloud-breach-exposes-customer-data-triggers-widespread-credential-reset-warning-3.html"
         }
       ],
       "status": "needs human verification"
     },
     {
       "term": "IACR",
-      "occurrences": 57,
+      "occurrences": 63,
       "examples": [
         {
           "context": "IACR ePrint",
-          "title": "Reed: Post-Quantum-Secure Byzantine Consensus via Coded Authentication",
-          "url": "https://eprint.iacr.org/2026/3640"
+          "title": "Rewind and Replay: Updatable and Time-Travel PIR from a Stale Hint",
+          "url": "https://eprint.iacr.org/2026/3717"
         },
         {
           "context": "IACR ePrint",
-          "title": "Side-Channel Analysis of Exclusive-OR (Featuring CHASKEY)",
-          "url": "https://eprint.iacr.org/2026/3639"
+          "title": "LanePIR: Keyword PIR at the Cost of One Index PIR Query",
+          "url": "https://eprint.iacr.org/2026/3716"
         },
         {
           "context": "IACR ePrint",
-          "title": "Lost in Translation: Bypassing Local Network Protections through NAT64",
-          "url": "https://eprint.iacr.org/2026/3638"
+          "title": "Near-Optimal One-Way Functions, Direct Product Hardness and Hash Functions from iO and NP versus coNP",
+          "url": "https://eprint.iacr.org/2026/3715"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "GRC",
+      "occurrences": 61,
+      "examples": [
+        {
+          "context": "GRC & Compliance",
+          "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+          "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/"
+        },
+        {
+          "context": "GRC & Compliance",
+          "title": "Human-in-the-Loop, Telemetry-Assisted Risk Assessment for Cyber and AI Risks",
+          "url": "https://arxiv.org/abs/2612.47437"
+        },
+        {
+          "context": "GRC & Compliance",
+          "title": "US agencies name the cryptographic algorithms most at risk from AI lab discoveries",
+          "url": "https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/"
         }
       ],
       "status": "needs human verification"
@@ -214,8 +216,13 @@
     },
     {
       "term": "LLC",
-      "occurrences": 16,
+      "occurrences": 17,
       "examples": [
+        {
+          "context": "s systems that were similar to a model code theft disclosed by Google LLC on Tuesday.",
+          "title": "Anthropic reportedly fends off intrusion attempts after Google model theft",
+          "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/"
+        },
         {
           "context": "have stolen the code of two large language models developed by Google LLC. Gemini 4 Carbon, one of the affected algorithms, is the company’s mo",
           "title": "Hackers steal code of Google’s Carbon and Hydrogen models",
@@ -225,11 +232,28 @@
           "context": "Google LLC today began rolling out new safeguards designed to stop its latest Ge",
           "title": "Google rolls out safeguards to stop Gemini from being used to break cryptography",
           "url": "https://siliconangle.com/2026/12/27/google-rolls-out-safeguards-to-stop-gemini-from-being-used-to-break-cryptography/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "PBC",
+      "occurrences": 16,
+      "examples": [
+        {
+          "context": "Anthropic PBC reportedly detected and blocked attempts to break into its systems th",
+          "title": "Anthropic reportedly fends off intrusion attempts after Google model theft",
+          "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/"
         },
         {
-          "context": "Google LLC is reportedly exploring new ways of making money from its search engi",
-          "title": "Google reportedly testing new advertising features in AI search results",
-          "url": "https://siliconangle.com/2026/12/22/google-reportedly-testing-new-advertising-features-in-ai-search-results/"
+          "context": "Prospective investors in OpenAI Group PBC’s initial public offering are reportedly having second thoughts about",
+          "title": "Stalled growth and soaring costs reportedly threaten OpenAI’s $1T IPO plan",
+          "url": "https://siliconangle.com/2026/12/28/stalled-growth-and-soaring-costs-reportedly-threaten-openais-1t-ipo-plan/"
+        },
+        {
+          "context": "OpenAI Group PBC recently made artificial intelligence news not with a new model but b",
+          "title": "Understanding OpenAI’s Skydive: It’s a copilot seat, not an autopilot",
+          "url": "https://siliconangle.com/2026/12/28/understanding-openais-skydive-its-a-co-pilot-seat-not-an-autopilot/"
         }
       ],
       "status": "needs human verification"
@@ -257,23 +281,23 @@
       "status": "needs human verification"
     },
     {
-      "term": "PBC",
-      "occurrences": 15,
+      "term": "LEO",
+      "occurrences": 14,
       "examples": [
         {
-          "context": "Prospective investors in OpenAI Group PBC’s initial public offering are reportedly having second thoughts about",
-          "title": "Stalled growth and soaring costs reportedly threaten OpenAI’s $1T IPO plan",
-          "url": "https://siliconangle.com/2026/12/28/stalled-growth-and-soaring-costs-reportedly-threaten-openais-1t-ipo-plan/"
+          "context": "d Adaptive Joint Cell Satellite Association and Beam Hopping in Dense LEO Networks",
+          "title": "LLM Guided Adaptive Joint Cell Satellite Association and Beam Hopping in Dense LEO Networks",
+          "url": "https://arxiv.org/abs/2612.48387"
         },
         {
-          "context": "OpenAI Group PBC recently made artificial intelligence news not with a new model but b",
-          "title": "Understanding OpenAI’s Skydive: It’s a copilot seat, not an autopilot",
-          "url": "https://siliconangle.com/2026/12/28/understanding-openais-skydive-its-a-co-pilot-seat-not-an-autopilot/"
+          "context": "In dense low earth orbit (LEO) satellite networks, changing service priorities and traffic forecast",
+          "title": "LLM Guided Adaptive Joint Cell Satellite Association and Beam Hopping in Dense LEO Networks",
+          "url": "https://arxiv.org/abs/2612.48387"
         },
         {
-          "context": "Anthropic PBC has repeatedly cried foul at Chinese artificial intelligence firms fo",
-          "title": "Chinese podcast platform blocks Anthropic’s ‘aggressive’ web crawlers, accusing it of double standards",
-          "url": "https://siliconangle.com/2026/12/24/chinese-podcast-platform-blocks-anthropics-aggressive-web-crawlers-accusing-it-of-double-standards/"
+          "context": "ce Gated LLM Scheduling With Estimated Digital Twins for RIS Assisted LEO Downlinks",
+          "title": "Confidence Gated LLM Scheduling With Estimated Digital Twins for RIS Assisted LEO Downlinks",
+          "url": "https://arxiv.org/abs/2612.48397"
         }
       ],
       "status": "needs human verification"
@@ -323,67 +347,23 @@
       "status": "needs human verification"
     },
     {
-      "term": "GLPI",
-      "occurrences": 12,
-      "examples": [
-        {
-          "context": "Actively exploited: CVE-2020-15175, Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
-          "title": "Actively exploited: CVE-2020-15175, Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175"
-        },
-        {
-          "context": "Teclib GLPI contains a files or directories accessible to external parties vulner",
-          "title": "Actively exploited: CVE-2020-15175, Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175"
-        },
-        {
-          "context": "GLPI Project / Teclib",
-          "title": "Actively exploited: CVE-2020-15175, Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "LEO",
-      "occurrences": 11,
-      "examples": [
-        {
-          "context": "onversations Wait: Return-Aware KV Cache Placement for LLM Serving in LEO Networks",
-          "title": "Where Conversations Wait: Return-Aware KV Cache Placement for LLM Serving in LEO Networks",
-          "url": "https://arxiv.org/abs/2612.45497"
-        },
-        {
-          "context": "Priority-Safe Control of Sparse LEO Satellite Networks with Federated Capacity Booking",
-          "title": "Priority-Safe Control of Sparse LEO Satellite Networks with Federated Capacity Booking",
-          "url": "https://arxiv.org/abs/2612.36263"
-        },
-        {
-          "context": "Sparse low-Earth-orbit (LEO) constellations can serve remote regions, but their inter-satellite t",
-          "title": "Priority-Safe Control of Sparse LEO Satellite Networks with Federated Capacity Booking",
-          "url": "https://arxiv.org/abs/2612.36263"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
       "term": "NVIDIA",
-      "occurrences": 11,
+      "occurrences": 13,
       "examples": [
+        {
+          "context": "r-defined code regions of MPI applications on CPUs (through RAPL) and NVIDIA GPUs (through NVML).",
+          "title": "PPMT: A Scalable and Hardware-Aware Power Measurement Toolkit for Distributed HPC Applications",
+          "url": "https://arxiv.org/abs/2612.47288"
+        },
+        {
+          "context": "Single-node unified-memory workstations such as NVIDIA DGX Spark (121 GiB) remove the PCIe wall between CPU and GPU, making",
+          "title": "Elastic Unified-Memory Co-Packing: Bidirectional KV-Sandbox Slab Swapping and Lifecycle-Aware Admission for Local AI Agent Fleets",
+          "url": "https://arxiv.org/abs/2612.47674"
+        },
         {
           "context": "ided Performance Engineering of Julia DMRG: GPU Performance Parity on NVIDIA and AMD, with Distributed-Memory MPI Improvements",
           "title": "TAU-Guided Performance Engineering of Julia DMRG: GPU Performance Parity on NVIDIA and AMD, with Distributed-Memory MPI Improvements",
           "url": "https://arxiv.org/abs/2612.35904"
-        },
-        {
-          "context": "From AI compute to AI factory: what it takes to put ASUS AI POD with NVIDIA Vera Rubin NVL72 into production",
-          "title": "From AI compute to AI factory: what it takes to put ASUS AI POD with NVIDIA Vera Rubin NVL72 into production",
-          "url": "https://www.theregister.com/ai-and-ml/2026/12/18/sponsored-from-ai-compute-to-ai-factory-what-it-takes-to-put-asus-ai-pod-with-nvidia-vera-rubin-nvl72-into-production/5316457"
-        },
-        {
-          "context": "Amazon Elastic Compute Cloud (Amazon EC2) G7 instances powered by NVIDIA RTX PRO 4500 Blackwell Server Edition GPUs are now available in AWS G",
-          "title": "Amazon EC2 G7 instances now available in AWS GovCloud (US-West) Region",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-govcloud-west/"
         }
       ],
       "status": "needs human verification"
@@ -428,28 +408,6 @@
           "context": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
           "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
           "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "CAREL",
-      "occurrences": 10,
-      "examples": [
-        {
-          "context": "Actively exploited: CVE-2026-149358, CAREL boss Supervisors Use of Weak Credentials Vulnerability",
-          "title": "Actively exploited: CVE-2026-149358, CAREL boss Supervisors Use of Weak Credentials Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
-        },
-        {
-          "context": "CAREL boss supervisors contain a use of weak credentials vulnerability that",
-          "title": "Actively exploited: CVE-2026-149358, CAREL boss Supervisors Use of Weak Credentials Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
-        },
-        {
-          "context": "CAREL",
-          "title": "Actively exploited: CVE-2026-149358, CAREL boss Supervisors Use of Weak Credentials Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
         }
       ],
       "status": "needs human verification"
@@ -565,6 +523,28 @@
       "status": "needs human verification"
     },
     {
+      "term": "HPC",
+      "occurrences": 8,
+      "examples": [
+        {
+          "context": "Scalable and Hardware-Aware Power Measurement Toolkit for Distributed HPC Applications",
+          "title": "PPMT: A Scalable and Hardware-Aware Power Measurement Toolkit for Distributed HPC Applications",
+          "url": "https://arxiv.org/abs/2612.47288"
+        },
+        {
+          "context": "Supercomputing gets trendy as the AI kids confront the same problems HPC boffins have been solving for decades",
+          "title": "Supercomputing gets trendy as the AI kids confront the same problems HPC boffins have been solving for decades",
+          "url": "https://www.theregister.com/hpc/2026/12/27/supercomputing-gets-trendy-as-the-ai-kids-confront-the-same-problems-hpc-boffins-have-been-solving-for-decades/5313276"
+        },
+        {
+          "context": "From Pragmas to Tensix: Compiling OpenMP and OpenACC HPC codes for Tenstorrent accelerators",
+          "title": "From Pragmas to Tensix: Compiling OpenMP and OpenACC HPC codes for Tenstorrent accelerators",
+          "url": "https://arxiv.org/abs/2612.39925"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "LWE",
       "occurrences": 8,
       "examples": [
@@ -582,28 +562,6 @@
           "context": "for fully homomorphic encryption relies on ring or module LWE. Plain LWE, the assumption of FrodoKEM, is the natural fallback should that stru",
           "title": "Fully Homomorphic Encryption without Rings: Plain LWE with a Practical Error Refresh",
           "url": "https://eprint.iacr.org/2026/3618"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "SMA1000",
-      "occurrences": 8,
-      "examples": [
-        {
-          "context": "Actively exploited: CVE-2026-152654, SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel V",
-          "title": "Actively exploited: CVE-2026-152654, SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
-        },
-        {
-          "context": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path o",
-          "title": "Actively exploited: CVE-2026-152654, SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
-        },
-        {
-          "context": "SMA1000 Appliances",
-          "title": "Actively exploited: CVE-2026-152654, SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
         }
       ],
       "status": "needs human verification"
@@ -631,23 +589,23 @@
       "status": "needs human verification"
     },
     {
-      "term": "HPC",
+      "term": "GLPI",
       "occurrences": 7,
       "examples": [
         {
-          "context": "Supercomputing gets trendy as the AI kids confront the same problems HPC boffins have been solving for decades",
-          "title": "Supercomputing gets trendy as the AI kids confront the same problems HPC boffins have been solving for decades",
-          "url": "https://www.theregister.com/hpc/2026/12/27/supercomputing-gets-trendy-as-the-ai-kids-confront-the-same-problems-hpc-boffins-have-been-solving-for-decades/5313276"
+          "context": "The cybersecurity agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rock",
+          "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+          "url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/"
         },
         {
-          "context": "From Pragmas to Tensix: Compiling OpenMP and OpenACC HPC codes for Tenstorrent accelerators",
-          "title": "From Pragmas to Tensix: Compiling OpenMP and OpenACC HPC codes for Tenstorrent accelerators",
-          "url": "https://arxiv.org/abs/2612.39925"
+          "context": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+          "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
         },
         {
-          "context": "efficiency for Machine Learning (ML) and High Performance Computing (HPC).",
-          "title": "From Pragmas to Tensix: Compiling OpenMP and OpenACC HPC codes for Tenstorrent accelerators",
-          "url": "https://arxiv.org/abs/2612.39925"
+          "context": "Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known E",
+          "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
         }
       ],
       "status": "needs human verification"
@@ -670,28 +628,6 @@
           "context": "APNIC Senior Internet Security Specialist Adli Wahid returns to PING to discuss what the APNIC Honeynet is seeing in 2026 and how this dat",
           "title": "[Podcast] The APNIC Honeynet in 2026",
           "url": "https://blog.apnic.net/2026/11/26/podcast-the-apnic-honeynet-in-2026/"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "W3C",
-      "occurrences": 7,
-      "examples": [
-        {
-          "context": "ags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
-          "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
-          "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
-        },
-        {
-          "context": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Exploit, and More",
-          "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Exploit, and More",
-          "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html"
-        },
-        {
-          "context": "W3C resets all account passwords after hackers breach its systems",
-          "title": "W3C resets all account passwords after hackers breach its systems",
-          "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
         }
       ],
       "status": "needs human verification"
@@ -741,6 +677,23 @@
       "status": "needs human verification"
     },
     {
+      "term": "ASML",
+      "occurrences": 6,
+      "examples": [
+        {
+          "context": "nix to procure almost $7B worth of advanced chipmaking equipment from ASML",
+          "title": "SK hynix to procure almost $7B worth of advanced chipmaking equipment from ASML",
+          "url": "https://siliconangle.com/2026/12/30/sk-hynix-to-procure-almost-7b-worth-of-advanced-chipmaking-equipment-from-asml/"
+        },
+        {
+          "context": "und $6.954 billion on new chipmaking equipment from Netherlands-based ASML Holding N.V. over the next two years.",
+          "title": "SK hynix to procure almost $7B worth of advanced chipmaking equipment from ASML",
+          "url": "https://siliconangle.com/2026/12/30/sk-hynix-to-procure-almost-7b-worth-of-advanced-chipmaking-equipment-from-asml/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "DBIR",
       "occurrences": 6,
       "examples": [
@@ -758,6 +711,28 @@
           "context": "2025 data in 2026 DBIR",
           "title": "",
           "url": "https://www.verizon.com/business/resources/executivebriefs/2026-dbir-executive-summary.pdf"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "DSA",
+      "occurrences": 6,
+      "examples": [
+        {
+          "context": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+          "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+          "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/"
+        },
+        {
+          "context": "arameter selection of lattice-based Fiat–Shamir signatures—such as ML-DSA (Dilithium), HAETAE, Gärtner's schemes, and Shuttle—security analyses",
+          "title": "A Linear-Loss Reduction from Self-Target Problems to MLWE and better parameter condition",
+          "url": "https://eprint.iacr.org/2026/3637"
+        },
+        {
+          "context": "Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows",
+          "title": "Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows",
+          "url": "https://arxiv.org/abs/2612.40065"
         }
       ],
       "status": "needs human verification"
@@ -819,6 +794,28 @@
       "status": "needs human verification"
     },
     {
+      "term": "W3C",
+      "occurrences": 6,
+      "examples": [
+        {
+          "context": "ags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+          "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+        },
+        {
+          "context": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Exploit, and More",
+          "title": "⚡ Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Exploit, and More",
+          "url": "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html"
+        },
+        {
+          "context": "W3C resets all account passwords after hackers breach its systems",
+          "title": "W3C resets all account passwords after hackers breach its systems",
+          "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "ADC",
       "occurrences": 5,
       "examples": [
@@ -848,6 +845,28 @@
           "context": "SQL injection vulnerability in the Audio, Web and Video Conferencing (AWV) component that could allow an authenticated remote attacker with adm",
           "title": "Actively exploited: CVE-2026-146857, Mitel MiCollab SQL Injection Vulnerability",
           "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "CAREL",
+      "occurrences": 5,
+      "examples": [
+        {
+          "context": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+          "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+        },
+        {
+          "context": "esday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabili",
+          "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+        },
+        {
+          "context": "Actively exploited: CVE-2026-149358, CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+          "title": "Actively exploited: CVE-2026-149358, CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
         }
       ],
       "status": "needs human verification"
@@ -985,6 +1004,50 @@
       "status": "needs human verification"
     },
     {
+      "term": "SMA",
+      "occurrences": 5,
+      "examples": [
+        {
+          "context": "agency added GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000, and Rocket flaws to the KEV catalog.",
+          "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+          "url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/"
+        },
+        {
+          "context": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+          "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+          "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+        },
+        {
+          "context": "released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation",
+          "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+          "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "SMA1000",
+      "occurrences": 5,
+      "examples": [
+        {
+          "context": "Actively exploited: CVE-2026-152654, SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel V",
+          "title": "Actively exploited: CVE-2026-152654, SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
+        },
+        {
+          "context": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path o",
+          "title": "Actively exploited: CVE-2026-152654, SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
+        },
+        {
+          "context": "SMA1000 Appliances",
+          "title": "Actively exploited: CVE-2026-152654, SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "CORE",
       "occurrences": 4,
       "examples": [
@@ -1068,28 +1131,6 @@
           "context": "C Offloading and Traffic Signal Control via LLM-enhanced Hierarchical DRL",
           "title": "Joint MEC Offloading and Traffic Signal Control via LLM-enhanced Hierarchical DRL",
           "url": "https://arxiv.org/abs/2612.40627"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "DSA",
-      "occurrences": 4,
-      "examples": [
-        {
-          "context": "arameter selection of lattice-based Fiat–Shamir signatures—such as ML-DSA (Dilithium), HAETAE, Gärtner's schemes, and Shuttle—security analyses",
-          "title": "A Linear-Loss Reduction from Self-Target Problems to MLWE and better parameter condition",
-          "url": "https://eprint.iacr.org/2026/3637"
-        },
-        {
-          "context": "Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows",
-          "title": "Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows",
-          "url": "https://arxiv.org/abs/2612.40065"
-        },
-        {
-          "context": "post-quantum (PQ) migration in 2026, following the publication of ML-DSA for JOSE (RFC 9964) and hybrid ML-KEM key agreement for TLS 1.3 (RFC",
-          "title": "Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows",
-          "url": "https://arxiv.org/abs/2612.40065"
         }
       ],
       "status": "needs human verification"
@@ -1288,23 +1329,23 @@
       "status": "needs human verification"
     },
     {
-      "term": "SMA",
+      "term": "TARS",
       "occurrences": 4,
       "examples": [
         {
-          "context": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-          "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-          "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+          "context": "The max-severity flaw was fixed in UI-TARS source code, but the patch was never pushed to NPM.",
+          "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+          "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/"
         },
         {
-          "context": "released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that's believed to have witnessed exploitation",
-          "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-          "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+          "context": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in atta",
+          "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
         },
         {
-          "context": "SonicWall Fixes SMA 1000 Flaw After Suspected Attacks",
-          "title": "SonicWall Fixes SMA 1000 Flaw After Suspected Attacks",
-          "url": "https://www.securityweek.com/sonicwall-fixes-sma-1000-flaw-after-suspected-attacks/"
+          "context": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+          "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
         }
       ],
       "status": "needs human verification"
@@ -1415,6 +1456,18 @@
           "context": "wered security operations through a partnership with Anthropic, Vobis ARC CEO Anup Kumar tells CRN.",
           "title": "Vobis ARC Brings Anthropic Claude To Security Operations With New Offering: CEO",
           "url": "https://www.crn.com/news/security/2026/vobis-arc-brings-anthropic-claude-to-security-operations-with-new-offering-ceo"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "ASF",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to interna",
+          "title": "Apache Software Foundation discloses breach, resets credentials",
+          "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/"
         }
       ],
       "status": "needs human verification"
@@ -1564,6 +1617,28 @@
       "status": "needs human verification"
     },
     {
+      "term": "GNU",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "A 26-year-old local privilege escalation flaw in the GNU C Library (glibc) allows unprivileged local attackers to gain root on",
+          "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
+          "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/"
+        },
+        {
+          "context": "26-year-old GNU C Library bug can give local users root on most major Linux distribut",
+          "title": "26-year-old GNU C Library bug can give local users root on most major Linux distributions",
+          "url": "https://siliconangle.com/2026/12/29/26-year-old-gnu-c-library-bug-can-give-local-users-root-on-most-major-linux-distributions/"
+        },
+        {
+          "context": "startup Wakefield today published details of a 26-year-old bug in the GNU C Library that can give a local user root access on most major Linux",
+          "title": "26-year-old GNU C Library bug can give local users root on most major Linux distributions",
+          "url": "https://siliconangle.com/2026/12/29/26-year-old-gnu-c-library-bug-can-give-local-users-root-on-most-major-linux-distributions/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "GSA",
       "occurrences": 3,
       "examples": [
@@ -1642,6 +1717,23 @@
           "context": "Why JetBrains is betting on a future beyond the IDE",
           "title": "Why JetBrains is betting on a future beyond the IDE",
           "url": "https://thenewstack.io/jetbrains-ai-technical-debt/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "JOSE",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "g the status of tokens secured by JSON Object Signing and Encryption (JOSE) or CBOR Object Signing and Encryption (COSE), such as JSON Web…",
+          "title": "RFC 10100: Token Status List (TSL)",
+          "url": "https://www.rfc-editor.org/info/rfc10100/"
+        },
+        {
+          "context": "antum (PQ) migration in 2026, following the publication of ML-DSA for JOSE (RFC 9964) and hybrid ML-KEM key agreement for TLS 1.3 (RFC 10024).",
+          "title": "Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows",
+          "url": "https://arxiv.org/abs/2612.40065"
         }
       ],
       "status": "needs human verification"
@@ -1781,6 +1873,23 @@
       "status": "needs human verification"
     },
     {
+      "term": "PDF",
+      "occurrences": 3,
+      "examples": [
+        {
+          "context": "ins a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an",
+          "title": "Actively exploited: CVE-2026-13403, Trellix HX Console Server-Side Request Forgery Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403"
+        },
+        {
+          "context": "code execution by tricking a user into importing or opening a crafted PDF file.",
+          "title": "Siemens COMOS",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-07"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "RCS",
       "occurrences": 3,
       "examples": [
@@ -1913,28 +2022,6 @@
       "status": "needs human verification"
     },
     {
-      "term": "TARS",
-      "occurrences": 3,
-      "examples": [
-        {
-          "context": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in atta",
-          "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
-        },
-        {
-          "context": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
-          "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
-          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
-        },
-        {
-          "context": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under ac",
-          "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
-          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
       "term": "TOC",
       "occurrences": 3,
       "examples": [
@@ -2035,116 +2122,6 @@
           "context": "The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion",
           "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
           "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "WHM",
-      "occurrences": 3,
-      "examples": [
-        {
-          "context": "rs have used two more flaws in the Acronis Backup plugin for cPanel & WHM in \"limited, targeted attacks,\" Acronis, the backup and data protecti",
-          "title": "Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks",
-          "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html"
-        },
-        {
-          "context": "Acronis Backup plugin for cPanel & WHM contains an improper authorization vulnerability in the system log co",
-          "title": "Actively exploited: CVE-2026-152070, Acronis Backup Improper Authorization Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070"
-        },
-        {
-          "context": "Acronis Backup plugin for cPanel & WHM contains an OS command injection vulnerability that allows for local",
-          "title": "Actively exploited: CVE-2026-152079, Acronis Backup OS Command Injection Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "WIBU",
-      "occurrences": 3,
-      "examples": [
-        {
-          "context": "Siemens WIBU CodeMeter Runtime",
-          "title": "Siemens WIBU CodeMeter Runtime",
-          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17"
-        },
-        {
-          "context": "View CSAF Summary WIBU Systems published information about multiple vulnerabilities and asso",
-          "title": "Siemens WIBU CodeMeter Runtime",
-          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17"
-        },
-        {
-          "context": "d associated fix releases of CodeMeter Runtime, a product provided by WIBU Systems and used in several Siemens industrial products.",
-          "title": "Siemens WIBU CodeMeter Runtime",
-          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "XOR",
-      "occurrences": 3,
-      "examples": [
-        {
-          "context": "Into the Graph-Verse: 2n/3-Bit Preimage Resistance of the XOR Combiner of HAIFA-Like Hash Functions",
-          "title": "Into the Graph-Verse: 2n/3-Bit Preimage Resistance of the XOR Combiner of HAIFA-Like Hash Functions",
-          "url": "https://arxiv.org/abs/2612.38046"
-        },
-        {
-          "context": "Into the Graph-Verse: 2n/3-Bit Preimage Resistance of the XOR Combiner of HAIFA-Like Hash Functions",
-          "title": "Into the Graph-Verse: 2n/3-Bit Preimage Resistance of the XOR Combiner of HAIFA-Like Hash Functions",
-          "url": "https://eprint.iacr.org/2026/3553"
-        },
-        {
-          "context": "ombines differential and linear techniques, on ARX (Addition-Rotation-XOR) primitives is difficult because carry propagation through modular ad",
-          "title": "Improved Differential-Linear Cryptanalysis for ARX Ciphers using a Probabilistic Truncated Approach",
-          "url": "https://eprint.iacr.org/2026/3319"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "XYO",
-      "occurrences": 3,
-      "examples": [
-        {
-          "context": "Blockchain company XYO unveils Chronicle black box for robots and AI agents",
-          "title": "Blockchain company XYO unveils Chronicle black box for robots and AI agents",
-          "url": "https://siliconangle.com/2026/12/17/blockchain-company-xyo-unveils-chronicle-black-box-for-robots-and-ai-agents/"
-        },
-        {
-          "context": "Blockchain infrastructure company XYO today unveiled XYO Chronicle, a software development kit designed to",
-          "title": "Blockchain company XYO unveils Chronicle black box for robots and AI agents",
-          "url": "https://siliconangle.com/2026/12/17/blockchain-company-xyo-unveils-chronicle-black-box-for-robots-and-ai-agents/"
-        },
-        {
-          "context": "Blockchain infrastructure company XYO today unveiled XYO Chronicle, a software development kit designed to act as a black box",
-          "title": "Blockchain company XYO unveils Chronicle black box for robots and AI agents",
-          "url": "https://siliconangle.com/2026/12/17/blockchain-company-xyo-unveils-chronicle-black-box-for-robots-and-ai-agents/"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "Y2K",
-      "occurrences": 3,
-      "examples": [
-        {
-          "context": "Y2K’s real lesson was not that nothing failed, but that early action kept",
-          "title": "Panic, Prepare & Nothing Happens: The Paradox of Crisis Prevention",
-          "url": "https://www.darkreading.com/cyber-risk/panic-prepare-nothing-paradox-crisis-prevention"
-        },
-        {
-          "context": "AI hits the government buzzsaw, encryption hits its Y2K moment and AI gets physical",
-          "title": "AI hits the government buzzsaw, encryption hits its Y2K moment and AI gets physical",
-          "url": "https://siliconangle.com/2026/12/18/ai-hits-the-government-buzzsaw-encryption-hits-its-y2k-moment-and-ai-gets-physical/"
-        },
-        {
-          "context": "People are freaking out over encryption. Is this Y2K all over again – or worse?",
-          "title": "People are freaking out over encryption. Is this Y2K all over again – or worse?",
-          "url": "https://siliconangle.com/2026/12/16/people-are-freaking-out-over-encryption-is-this-y2k-all-over-again-or-worse/"
         }
       ],
       "status": "needs human verification"

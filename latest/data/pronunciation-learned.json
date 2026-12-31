@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "terms": {
     "AMT": {
       "status": "evidence-linked initialism",
@@ -138,8 +138,22 @@
           "phrase": "Product Security Working Group"
         }
       ]
+    },
+    "TSL": {
+      "status": "evidence-linked initialism",
+      "first_seen": "2026-12-31",
+      "examples": [
+        {
+          "url": "https://www.rfc-editor.org/info/rfc10100/",
+          "date": "2026-12-30",
+          "title": "RFC 10100: Token Status List (TSL)",
+          "phrase": "Token Status List"
+        }
+      ]
     }
   },
-  "new": [],
+  "new": [
+    "TSL"
+  ],
   "note": "Automatically learned letter readings only. Source expansions are evidence, not validated definitions or phonetic training."
 }

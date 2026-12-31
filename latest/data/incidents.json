@@ -1,15 +1,19 @@
 {
-  "date": "2026-12-30",
-  "updated": "2026-12-30T08:04+00:00",
+  "date": "2026-12-31",
+  "updated": "2026-12-31T08:05+00:00",
   "editorial_reviewed": "2026-12-27",
   "daily_ids": [
     "candidate-683e5e6737e6",
-    "candidate-2d65621e8c18",
-    "candidate-becd3d51b51d"
+    "candidate-3846cf1698e9",
+    "candidate-2d65621e8c18"
   ],
   "followup_ids": [
     "nexi-2026-12",
-    "orlando-health-2026-12"
+    "orlando-health-2026-12",
+    "supre-2026-12",
+    "candidate-2b6c1a7465f4",
+    "candidate-6512516857a0",
+    "candidate-c2639870da3f"
   ],
   "records": [
     {
@@ -149,8 +153,15 @@
         }
       ],
       "related_reports": [],
-      "reviews": [],
-      "next_check": "2026-12-31",
+      "reviews": [
+        {
+          "day": 7,
+          "checked": "2026-12-31",
+          "status": "Awaiting source verification",
+          "note": "Matching reports are leads, not confirmed updates. No new matched source does not establish that no new evidence exists."
+        }
+      ],
+      "next_check": "2027-01-07",
       "defense": {
         "name": "Web checkout / third-party risk",
         "boundary": "Browser checkout, approved scripts and external service dependencies",
@@ -223,8 +234,15 @@
         }
       ],
       "related_reports": [],
-      "reviews": [],
-      "next_check": "2026-12-31",
+      "reviews": [
+        {
+          "day": 7,
+          "checked": "2026-12-31",
+          "status": "Awaiting source verification",
+          "note": "Matching reports are leads, not confirmed updates. No new matched source does not establish that no new evidence exists."
+        }
+      ],
+      "next_check": "2027-01-07",
       "defense": {
         "name": "Reported cybersecurity incident",
         "boundary": "Affected service and data access; exact security boundary unknown",
@@ -261,8 +279,15 @@
         }
       ],
       "related_reports": [],
-      "reviews": [],
-      "next_check": "2026-12-31",
+      "reviews": [
+        {
+          "day": 7,
+          "checked": "2026-12-31",
+          "status": "Awaiting source verification",
+          "note": "Matching reports are leads, not confirmed updates. No new matched source does not establish that no new evidence exists."
+        }
+      ],
+      "next_check": "2027-01-07",
       "defense": {
         "name": "Reported cybersecurity incident",
         "boundary": "Affected service and data access; exact security boundary unknown",
@@ -299,8 +324,15 @@
         }
       ],
       "related_reports": [],
-      "reviews": [],
-      "next_check": "2026-12-31",
+      "reviews": [
+        {
+          "day": 7,
+          "checked": "2026-12-31",
+          "status": "Awaiting source verification",
+          "note": "Matching reports are leads, not confirmed updates. No new matched source does not establish that no new evidence exists."
+        }
+      ],
+      "next_check": "2027-01-07",
       "defense": {
         "name": "Reported cybersecurity incident",
         "boundary": "Affected service and data access; exact security boundary unknown",
@@ -850,6 +882,44 @@
         "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
       },
       "latest_report": "2026-12-29"
+    },
+    {
+      "id": "candidate-3846cf1698e9",
+      "organization": "Apache Software Foundation discloses",
+      "aliases": [
+        "Apache Software Foundation discloses"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-30",
+      "last_reviewed": null,
+      "profile": "identity",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal systems and backups in an early December incident. [...]",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-30",
+          "publisher": "BleepingComputer",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
+          "finding": "The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal systems and backups in an early December incident. [...]",
+          "title": "Apache Software Foundation discloses breach, resets credentials"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-06",
+      "defense": {
+        "name": "Identity / unauthorized access",
+        "boundary": "Authentication, privileged access and cloud or application permissions",
+        "prevent": "Enforce phishing-resistant authentication where appropriate, least privilege, conditional access, access reviews, secrets management and tested account recovery.",
+        "signals": "Unexpected account or privilege changes, unusual authentication patterns, service accounts behaving outside their expected role or loss of log visibility.",
+        "telemetry": "Identity provider, privileged access management and cloud audit logs, endpoint and application audit records.",
+        "response": "Preserve identity evidence, revoke or restrict suspect access under policy, validate account ownership, review affected permissions and confirm recovery with service owners.",
+        "question": "Can the security team trace an administrative action to an accountable identity and promptly revoke inappropriate access?",
+        "kpi": "Privileged account monitoring coverage, alert triage time, time to revoke access, access review completion."
+      },
+      "latest_report": "2026-12-30"
     }
   ],
   "guidance": [

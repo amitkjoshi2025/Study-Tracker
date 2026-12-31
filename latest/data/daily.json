@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-30T08:04+00:00",
-  "date": "2026-12-30",
+  "updated": "2026-12-31T08:05+00:00",
+  "date": "2026-12-31",
   "market": [
     {
-      "id": "na75c8874588b",
-      "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/",
-      "title": "Meta’s AI chief Alexandr Wang said humans are ‘retards’ and predicted they’ll soon become ‘obsolete’",
-      "source": "SiliconANGLE",
+      "id": "ne6a25d224b96",
+      "url": "https://thenewstack.io/github-stars-ai-agents/",
+      "title": "244,000 stars, just 28 commits: GitHub’s 10 hottest projects of 2026 are all about AI agents",
+      "source": "The New Stack",
       "kind": "market",
       "domain": "ent",
-      "date": "2026-12-30",
-      "excerpt": "Meta Platforms Inc. Chief AI Officer Alexandr Wang has found himself in hot water after being recorded privately telling a meeting of startup founders that humans are “retards” next to artificial intelligence technology.",
+      "date": "2026-12-31",
+      "excerpt": "2026 was a momentous year for open source software, with the rise of AI agents fundamentally changing how software is",
       "topics": [
         "AI & Emerging Tech"
       ],
@@ -18,60 +18,58 @@
         "sec",
         "cld"
       ],
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     {
-      "id": "nf09e21f58cf9",
-      "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/",
-      "title": "Congress calls on top tech CEOs to testify on AI regulation",
+      "id": "n9857f012a9cb",
+      "url": "https://siliconangle.com/2026/12/30/sk-hynix-to-procure-almost-7b-worth-of-advanced-chipmaking-equipment-from-asml/",
+      "title": "SK hynix to procure almost $7B worth of advanced chipmaking equipment from ASML",
       "source": "SiliconANGLE",
       "kind": "market",
       "domain": "sec",
-      "date": "2026-12-30",
-      "excerpt": "Dario Amodei, Sam Altman and Elon Musk are among a number of chief executives of top American artificial intelligence companies who have been called to testify before Congress on Feb. 9, as Democratic lawmakers push for increased regulation of the industry.",
+      "date": "2026-12-31",
+      "excerpt": "South Korean chip giant SK hynix Inc. said today it intends to splurge around $6.954 billion on new chipmaking equipment from Netherlands-based ASML Holding N.V. over the next two years.",
       "topics": [
-        "GRC & Compliance",
         "AI Security"
+      ],
+      "related_domains": [],
+      "seen": "2026-12-31"
+    },
+    {
+      "id": "nf11df36b52b4",
+      "url": "https://www.infoq.com/news/2026/12/mooncrack-credential-stealing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "title": "Symantec Uncovers Mooncrack, a Credential-Stealing Campaign Against LiteLLM Gateways and MCP Servers",
+      "source": "InfoQ",
+      "kind": "market",
+      "domain": "sec",
+      "date": "2026-12-31",
+      "excerpt": "Symantec reported \"Mooncrack,\" a campaign against LiteLLM proxies and MCP tool interfaces, observed on one honeypot from a single IP. The actor attempted credential spraying, SSRF to AWS metadata, and SQL injection. No payloads executed or credentials left.",
+      "topics": [
+        "Threat Intelligence"
+      ],
+      "related_domains": [
+        "cld"
+      ],
+      "seen": "2026-12-31"
+    },
+    {
+      "id": "n5d59c2557756",
+      "url": "https://www.infoq.com/news/2026/12/nuxt-4-7-mcp/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "title": "Nuxt 4.7 Ships with Experimental Nitro v3 Support, WebMCP for AI Agents, and Major Performance Gains",
+      "source": "InfoQ",
+      "kind": "market",
+      "domain": "cld",
+      "date": "2026-12-31",
+      "excerpt": "Nuxt 4.7 adds experimental Nitro v3 support, enabled by installing the nitro package, along with experimental WebMCP tools for in-browser AI agents and Standard Schema validation for runtime config.",
+      "topics": [
+        "Cloud Security",
+        "AI & Emerging Tech"
       ],
       "related_domains": [
         "ent",
-        "cld"
+        "sec"
       ],
-      "seen": "2026-12-30"
-    },
-    {
-      "id": "na1ef2229990f",
-      "url": "https://thenewstack.io/vercel-sdk-event-loop/",
-      "title": "A single chat request stalled a Node.js health check for 8 seconds — before the AI model was even called",
-      "source": "The New Stack",
-      "kind": "market",
-      "domain": "ent",
-      "date": "2026-12-29",
-      "excerpt": "Vercel has patched a bug in its open source AI SDK that, under certain conditions, permitted a single chat request",
-      "topics": [
-        "AI & Emerging Tech"
-      ],
-      "related_domains": [
-        "cld"
-      ],
-      "seen": "2026-12-30"
-    },
-    {
-      "id": "n8cf716d00a51",
-      "url": "https://thenewstack.io/diy-ai-sre-limits/",
-      "title": "Should you still roll your own AI SRE?",
-      "source": "The New Stack",
-      "kind": "market",
-      "domain": "ent",
-      "date": "2026-12-29",
-      "excerpt": "Over the summer, Palo Alto Networks’ Cortex XCOR joined The New Stack podcast to argue that companies should try building",
-      "topics": [
-        "AI & Emerging Tech"
-      ],
-      "related_domains": [
-        "cld"
-      ],
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     {
       "date": "2026-12-22",
@@ -94,14 +92,14 @@
       "kind": "market"
     },
     {
-      "date": "2026-12-18",
-      "type": "market",
-      "domain": "sec",
-      "title": "AI systems security forecast to pass $1B in 2027",
-      "note": "Dell'Oro's Mauricio Sanchez forecasts revenue above $1B in 2027 from about $19M in 2024, with Q3 2026 alone beating 2024 and 2025 combined. Of 50 vendors tracked, only 20 cover the full build-to-runtime lifecycle, and specialists lost share despite tripling revenue.",
-      "url": "https://www.delloro.com/newsroom/ai-systems-security-market-growth/",
-      "source": "www.delloro.com",
-      "kind": "market"
+      "date": "2026-12-21",
+      "type": "trend",
+      "domain": "ent",
+      "title": "Converge and Nokia open quantum-safe links to Philippine enterprises",
+      "note": "The Philippine provider is letting banks, telcos and government clients pilot live quantum-safe optical and IP links, using key distribution hardware and post-quantum algorithms, plus a cryptographic inventory review. Nokia argues 'harvest now, decrypt later' is reason to start now.",
+      "url": "https://developingtelecoms.com/telecom-technology/cybersecurity/21312-converge-and-nokia-trial-quantum-safe-network-tech-for-enterprises.html.md",
+      "source": "developingtelecoms.com",
+      "kind": "trend"
     }
   ],
   "cases": [
@@ -150,18 +148,6 @@
       "evidence": "Candidate • title/excerpt match, not a verified customer case"
     },
     {
-      "title": "PropertyGuru",
-      "url": "https://www.cloudflare.com/en-in/case-studies/propertyguru/",
-      "source": "Cloudflare",
-      "excerpt": "Malicious bots, listing scraping and attacks on online property services. Vendor reports about 23 million threats blocked monthly at the Singapore site; vendor-defined count.",
-      "evidence": "Reviewed library • not new today",
-      "case_id": "propertyguru",
-      "vertical": "Real Estate",
-      "size": "Unknown",
-      "scope": "Regional",
-      "date": null
-    },
-    {
       "title": "Carrier Global",
       "url": "https://aws.amazon.com/solutions/case-studies/carrier-global-case-study/",
       "source": "AWS",
@@ -196,58 +182,83 @@
       "size": "Unknown",
       "scope": "Unknown",
       "date": null
+    },
+    {
+      "title": "Luana Savings Bank",
+      "url": "https://www.cloudflare.com/case-studies/luana-savings-bank/",
+      "source": "Cloudflare",
+      "excerpt": "Recurring malware and a two-person IT team. Vendor reports $23,000 annual computer-repair savings.",
+      "evidence": "Reviewed library • not new today",
+      "case_id": "luana",
+      "vertical": "BFSI",
+      "size": "Small",
+      "scope": "Regional",
+      "date": null
     }
   ],
   "technology": [
     {
-      "id": "nd3481230685d",
-      "url": "https://arxiv.org/abs/2612.45566",
-      "title": "Priority-Aware Cooperative Semantic Communication for Resource-Constrained Edge Networks",
+      "id": "nfdceca86b076",
+      "url": "https://arxiv.org/abs/2612.48025",
+      "title": "Toward Efficient LLM Agents for Emulator-Based Network Experiment Automation",
       "source": "arXiv Networking",
       "kind": "research",
       "domain": "ent",
-      "date": "2026-12-30",
-      "excerpt": "Sending raw, high-resolution camera images over low-power wireless networks is difficult due to limited bandwidth, duty-cycle restrictions, and packet loss.",
+      "date": "2026-12-31",
+      "excerpt": "Agent-driven scientific experimentation is emerging across domains such as chemistry, biology, and materials, yet each tool class imposes its own execution discipline.",
       "topics": [
-        "Wireless & 5G"
+        "Automation"
       ],
       "related_domains": [
         "sec"
       ],
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     },
     {
-      "id": "nbbca3260e9f1",
-      "url": "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/",
-      "title": "Running shared MCP memory for coding agents on Kubernetes: Stateless replicas, lease coordination, and guardrails",
-      "source": "CNCF Blog",
-      "kind": "blog",
-      "domain": "cld",
-      "date": "2026-12-29",
-      "excerpt": "Most teams start with AI coding agents the same way: a local markdown file in the repo, or a single-container Model Context Protocol (MCP) server on a laptop. For one engineer on one repo, that’s fine....",
+      "id": "n25b42644fa97",
+      "url": "https://www.rfc-editor.org/info/rfc10100/",
+      "title": "RFC 10100: Token Status List (TSL)",
+      "source": "RFC Editor",
+      "kind": "rfc",
+      "domain": "sec",
+      "date": "2026-12-30",
+      "excerpt": "This specification defines a status mechanism called Token Status List (TSL), along with data structures and processing rules for representing the status of tokens secured by JSON Object Signing and Encryption (JOSE) or CBOR Object Signing and Encryption (COSE), such as JSON Web…",
       "topics": [
-        "Kubernetes & Containers",
-        "AI & Emerging Tech"
-      ],
-      "related_domains": [
-        "ent"
-      ],
-      "seen": "2026-12-30"
-    },
-    {
-      "id": "ndcafcb9d6138",
-      "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
-      "title": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations",
-      "source": "Kubernetes Blog",
-      "kind": "blog",
-      "domain": "cld",
-      "date": "2026-12-29",
-      "excerpt": "Whenever a large Kubernetes cluster slows down, etcd usually takes the blame. This however has not been the case for many years as Kubernetes stopped requesting multi-gigabyte unpaginated reads from etcd . Closing this gap exposed a very different bottleneck.",
-      "topics": [
-        "Kubernetes & Containers"
+        "Cryptography"
       ],
       "related_domains": [],
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
+    },
+    {
+      "id": "n2936f48f56f6",
+      "url": "https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-3/",
+      "title": "Best practices for Well-Architected optimization with AWS Ops Agent – Part 3",
+      "source": "AWS Architecture Blog",
+      "kind": "blog",
+      "domain": "cld",
+      "date": "2026-12-30",
+      "excerpt": "In the final post of the series, put your Well-Architected optimization recommendations to work with AWS Ops Agent: ask the agent about them, apply fixes through change control, share optimization profiles with workload teams, report across your organization, and shift left by…",
+      "topics": [
+        "AWS",
+        "Serverless & IaC"
+      ],
+      "related_domains": [],
+      "seen": "2026-12-31"
+    },
+    {
+      "id": "n4024d5db0c5b",
+      "url": "https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-2/",
+      "title": "Best practices for Well-Architected optimization with AWS Ops Agent – Part 2",
+      "source": "AWS Architecture Blog",
+      "kind": "blog",
+      "domain": "cld",
+      "date": "2026-12-30",
+      "excerpt": "Part 2 of the series goes deeper into tuning Well-Architected optimization in AWS Ops Agent: define application context and boundaries, choose Well-Architected pillars, write goals it can rank against, and turn on the data sources that sharpen recommendations for your own…",
+      "topics": [
+        "AWS"
+      ],
+      "related_domains": [],
+      "seen": "2026-12-31"
     },
     {
       "id": "n82425b1883fd",
@@ -293,25 +304,233 @@
       ],
       "related_domains": [],
       "seen": "2026-12-24"
-    },
-    {
-      "id": "n2f18cb91dbf4",
-      "url": "https://blog.cloudflare.com/tepd-disaggregation/",
-      "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
-      "source": "Cloudflare Blog",
-      "kind": "blog",
-      "domain": "sec",
-      "date": "2026-12-23",
-      "excerpt": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here’s how we disaggregated the tokenizer and vision encoder to enable more efficient routing and greater throughput.",
-      "topics": [
-        "AI Security"
-      ],
-      "related_domains": [],
-      "seen": "2026-12-24"
     }
   ],
   "cyber": {
     "vulnerabilities": [
+      {
+        "id": "n3fa24f10dc88",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105",
+        "title": "Actively exploited: CVE-2026-107105, Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-30",
+        "excerpt": "Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability.",
+        "topics": [
+          "Vulnerabilities",
+          "Identity"
+        ],
+        "related_domains": [
+          "cld"
+        ],
+        "vendor": "Trellix",
+        "product": "Trellix HX Console",
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-02",
+        "ransomware": "Unknown",
+        "seen": "2026-12-31",
+        "cve": "CVE-2026-107105",
+        "class": "Identity / authorization",
+        "mechanism": "Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes. Consequences depend on the affected product and account scope.",
+        "defence": "Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least privilege and isolate administration.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "n8d9ce7abdb64",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566",
+        "title": "Actively exploited: CVE-2026-149566, Broadcom VMware vCenter OS Command Injection Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-30",
+        "excerpt": "Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [],
+        "vendor": "Broadcom",
+        "product": "VMware vCenter",
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-02",
+        "ransomware": "Unknown",
+        "seen": "2026-12-31",
+        "cve": "CVE-2026-149566",
+        "class": "Execution / memory safety",
+        "mechanism": "Untrusted data can reach a component that fails to enforce safe execution or memory boundaries. If affected and exposed, unwanted code execution or service disruption may result.",
+        "defence": "Review vendor-fixed versions; restrict exposed services and monitor endpoint and service telemetry for unexpected execution or restarts.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "nfd6f3d5d7a4b",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403",
+        "title": "Actively exploited: CVE-2026-13403, Trellix HX Console Server-Side Request Forgery Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-30",
+        "excerpt": "Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [],
+        "vendor": "Trellix",
+        "product": "Trellix HX Console",
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-02",
+        "ransomware": "Unknown",
+        "seen": "2026-12-31",
+        "cve": "CVE-2026-13403",
+        "class": "Other / verify advisory",
+        "mechanism": "The published vulnerability indicates a security control failure; the precise mechanism and impact require checking the official advisory.",
+        "defence": "Verify affected versions, exposure and vendor mitigation. Preserve relevant logs and confirm remediation with the asset owner.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "n24467697970e",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101",
+        "title": "Actively exploited: CVE-2026-107101, Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-30",
+        "excerpt": "Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information.",
+        "topics": [
+          "Vulnerabilities",
+          "Identity"
+        ],
+        "related_domains": [],
+        "vendor": "Trellix",
+        "product": "Trellix HX Console",
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-02",
+        "ransomware": "Unknown",
+        "seen": "2026-12-31",
+        "cve": "CVE-2026-107101",
+        "class": "Identity / authorization",
+        "mechanism": "Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes. Consequences depend on the affected product and account scope.",
+        "defence": "Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least privilege and isolate administration.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "n6718629d9a0c",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
+        "title": "Actively exploited: CVE-2026-94182, PaperCut NG/MF Weak Authentication Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-30",
+        "excerpt": "PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality.",
+        "topics": [
+          "Vulnerabilities",
+          "Identity"
+        ],
+        "related_domains": [],
+        "vendor": "PaperCut",
+        "product": "PaperCut NG/MF",
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-02",
+        "ransomware": "Unknown",
+        "seen": "2026-12-31",
+        "cve": "CVE-2026-94182",
+        "class": "Identity / authorization",
+        "mechanism": "Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes. Consequences depend on the affected product and account scope.",
+        "defence": "Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least privilege and isolate administration.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "n53e4e63e91f6",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616",
+        "title": "Actively exploited: CVE-2026-160616, PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-30",
+        "excerpt": "PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [
+          "cld"
+        ],
+        "vendor": "PaperCut",
+        "product": "PaperCut NG/MF",
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-13",
+        "ransomware": "Unknown",
+        "seen": "2026-12-31",
+        "cve": "CVE-2026-160616",
+        "class": "Identity / authorization",
+        "mechanism": "Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes. Consequences depend on the affected product and account scope.",
+        "defence": "Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least privilege and isolate administration.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "n94cb0aa7d759",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160618",
+        "title": "Actively exploited: CVE-2026-160618, PaperCut MF External Control of File Name or Path Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-30",
+        "excerpt": "PaperCut MF contains an external control of file name or path vulnerability that can allow a privileged attacker to write attacker-controlled content to locations writable by the Application Server account.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [],
+        "vendor": "PaperCut",
+        "product": "NG/MF",
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-13",
+        "ransomware": "Unknown",
+        "seen": "2026-12-31",
+        "cve": "CVE-2026-160618",
+        "class": "Other / verify advisory",
+        "mechanism": "The published vulnerability indicates a security control failure; the precise mechanism and impact require checking the official advisory.",
+        "defence": "Verify affected versions, exposure and vendor mitigation. Preserve relevant logs and confirm remediation with the asset owner.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
+      {
+        "id": "n24b75653f9c3",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619",
+        "title": "Actively exploited: CVE-2026-160619, PaperCut MF Deserialization of Untrusted Data Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-30",
+        "excerpt": "PaperCut MF contains a deserialization of untrusted data vulnerability that can allow an attacker able to place a crafted file in a sensitive location to execute arbitrary code with Application Server privileges.",
+        "topics": [
+          "Vulnerabilities"
+        ],
+        "related_domains": [],
+        "vendor": "PaperCut",
+        "product": "MF",
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-02",
+        "ransomware": "Unknown",
+        "seen": "2026-12-31",
+        "cve": "CVE-2026-160619",
+        "class": "Execution / memory safety",
+        "mechanism": "Untrusted data can reach a component that fails to enforce safe execution or memory boundaries. If affected and exposed, unwanted code execution or service disruption may result.",
+        "defence": "Review vendor-fixed versions; restrict exposed services and monitor endpoint and service telemetry for unexpected execution or restarts.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
       {
         "id": "n143d119f8339",
         "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
@@ -365,354 +584,121 @@
         "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
         "priority": "Known exploited • verify customer exposure",
         "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
-      },
-      {
-        "id": "n958ed86e7908",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
-        "title": "Actively exploited: CVE-2020-15175, Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
-        "source": "CISA Exploited Vulnerabilities",
-        "kind": "advisory",
-        "domain": "sec",
-        "date": "2026-12-29",
-        "excerpt": "Teclib GLPI contains a files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint.",
-        "topics": [
-          "Vulnerabilities"
-        ],
-        "related_domains": [],
-        "vendor": "GLPI Project / Teclib",
-        "product": "GLPI",
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2027-01-01",
-        "ransomware": "Unknown",
-        "seen": "2026-12-30",
-        "cve": "CVE-2020-15175",
-        "class": "Other / verify advisory",
-        "mechanism": "The published vulnerability indicates a security control failure; the precise mechanism and impact require checking the official advisory.",
-        "defence": "Verify affected versions, exposure and vendor mitigation. Preserve relevant logs and confirm remediation with the asset owner.",
-        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "priority": "Known exploited • verify customer exposure",
-        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
-      },
-      {
-        "id": "n0b1415a13111",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
-        "title": "Actively exploited: CVE-2026-149358, CAREL boss Supervisors Use of Weak Credentials Vulnerability",
-        "source": "CISA Exploited Vulnerabilities",
-        "kind": "advisory",
-        "domain": "sec",
-        "date": "2026-12-29",
-        "excerpt": "CAREL boss supervisors contain a use of weak credentials vulnerability that allows a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account.",
-        "topics": [
-          "Vulnerabilities"
-        ],
-        "related_domains": [],
-        "vendor": "CAREL",
-        "product": "boss Supervisors",
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2027-01-01",
-        "ransomware": "Unknown",
-        "seen": "2026-12-30",
-        "cve": "CVE-2026-149358",
-        "class": "Identity / authorization",
-        "mechanism": "Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes. Consequences depend on the affected product and account scope.",
-        "defence": "Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least privilege and isolate administration.",
-        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "priority": "Known exploited • verify customer exposure",
-        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
-      },
-      {
-        "id": "nfe58b6acde62",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
-        "title": "Actively exploited: CVE-2026-152654, SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-        "source": "CISA Exploited Vulnerabilities",
-        "kind": "advisory",
-        "domain": "sec",
-        "date": "2026-12-28",
-        "excerpt": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability.",
-        "topics": [
-          "Vulnerabilities",
-          "Identity"
-        ],
-        "related_domains": [
-          "cld"
-        ],
-        "vendor": "SonicWall",
-        "product": "SMA1000 Appliances",
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-12-31",
-        "ransomware": "Unknown",
-        "seen": "2026-12-29",
-        "cve": "CVE-2026-152654",
-        "class": "Identity / authorization",
-        "mechanism": "Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes. Consequences depend on the affected product and account scope.",
-        "defence": "Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least privilege and isolate administration.",
-        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "priority": "Known exploited • verify customer exposure",
-        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
-      },
-      {
-        "id": "n51a3dc889938",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
-        "title": "Actively exploited: CVE-2026-139968, Six Apart Movable Type Code Injection Vulnerability",
-        "source": "CISA Exploited Vulnerabilities",
-        "kind": "advisory",
-        "domain": "sec",
-        "date": "2026-12-28",
-        "excerpt": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
-        "topics": [
-          "Vulnerabilities"
-        ],
-        "related_domains": [],
-        "vendor": "Six Apart",
-        "product": "Movable Type",
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-12-31",
-        "ransomware": "Unknown",
-        "seen": "2026-12-29",
-        "cve": "CVE-2026-139968",
-        "class": "Other / verify advisory",
-        "mechanism": "The published vulnerability indicates a security control failure; the precise mechanism and impact require checking the official advisory.",
-        "defence": "Verify affected versions, exposure and vendor mitigation. Preserve relevant logs and confirm remediation with the asset owner.",
-        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "priority": "Known exploited • verify customer exposure",
-        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
-      },
-      {
-        "id": "nb00665d20cca",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
-        "title": "Actively exploited: CVE-2026-155261, Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
-        "source": "CISA Exploited Vulnerabilities",
-        "kind": "advisory",
-        "domain": "sec",
-        "date": "2026-12-28",
-        "excerpt": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any…",
-        "topics": [
-          "Vulnerabilities",
-          "Identity"
-        ],
-        "related_domains": [
-          "ent"
-        ],
-        "vendor": "Rocket Software",
-        "product": "Rocket Terminal Emulator",
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-12-31",
-        "ransomware": "Unknown",
-        "seen": "2026-12-29",
-        "cve": "CVE-2026-155261",
-        "class": "Identity / authorization",
-        "mechanism": "Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes. Consequences depend on the affected product and account scope.",
-        "defence": "Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least privilege and isolate administration.",
-        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "priority": "Known exploited • verify customer exposure",
-        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
-      },
-      {
-        "id": "n4cb3b36621e7",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
-        "title": "Actively exploited: CVE-2026-156442, Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
-        "source": "CISA Exploited Vulnerabilities",
-        "kind": "advisory",
-        "domain": "sec",
-        "date": "2026-12-23",
-        "excerpt": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
-        "topics": [
-          "Vulnerabilities"
-        ],
-        "related_domains": [
-          "ent",
-          "cld"
-        ],
-        "vendor": "Quantum",
-        "product": "CatDV",
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-12-26",
-        "ransomware": "Unknown",
-        "seen": "2026-12-24",
-        "cve": "CVE-2026-156442",
-        "class": "Database injection",
-        "mechanism": "Application data is not adequately separated from database commands; confidentiality or integrity can be affected within the application account’s permissions.",
-        "defence": "Apply vendor updates, enforce least-privilege database access and review unusual database activity and application errors.",
-        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "priority": "Known exploited • verify customer exposure",
-        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
-      },
-      {
-        "id": "n5cbba082294e",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441",
-        "title": "Actively exploited: CVE-2026-156441, Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
-        "source": "CISA Exploited Vulnerabilities",
-        "kind": "advisory",
-        "domain": "sec",
-        "date": "2026-12-23",
-        "excerpt": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.",
-        "topics": [
-          "Vulnerabilities",
-          "Identity"
-        ],
-        "related_domains": [
-          "ent",
-          "cld"
-        ],
-        "vendor": "Quantum",
-        "product": "CatDV",
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-12-26",
-        "ransomware": "Unknown",
-        "seen": "2026-12-24",
-        "cve": "CVE-2026-156441",
-        "class": "Identity / authorization",
-        "mechanism": "Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes. Consequences depend on the affected product and account scope.",
-        "defence": "Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least privilege and isolate administration.",
-        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "priority": "Known exploited • verify customer exposure",
-        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
-      },
-      {
-        "id": "n2a20004da432",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
-        "title": "Actively exploited: CVE-2026-125615, Six Apart Movable Type OS Command Injection Vulnerability",
-        "source": "CISA Exploited Vulnerabilities",
-        "kind": "advisory",
-        "domain": "sec",
-        "date": "2026-12-23",
-        "excerpt": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.",
-        "topics": [
-          "Vulnerabilities"
-        ],
-        "related_domains": [],
-        "vendor": "Six Apart",
-        "product": "Movable Type",
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2026-12-26",
-        "ransomware": "Unknown",
-        "seen": "2026-12-24",
-        "cve": "CVE-2026-125615",
-        "class": "Execution / memory safety",
-        "mechanism": "Untrusted data can reach a component that fails to enforce safe execution or memory boundaries. If affected and exposed, unwanted code execution or service disruption may result.",
-        "defence": "Review vendor-fixed versions; restrict exposed services and monitor endpoint and service telemetry for unexpected execution or restarts.",
-        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "priority": "Known exploited • verify customer exposure",
-        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
       }
     ],
     "news": [
       {
-        "id": "n0def7276f830",
-        "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
-        "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+        "id": "nd5dcffe004b1",
+        "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+        "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
         "source": "The Hacker News",
         "kind": "news",
         "domain": "sec",
-        "date": "2026-12-30",
-        "excerpt": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.",
+        "date": "2026-12-31",
+        "excerpt": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027.",
         "topics": [
-          "Vulnerabilities"
+          "Cryptography"
         ],
         "related_domains": [
+          "ent",
           "cld"
         ],
-        "seen": "2026-12-30"
+        "seen": "2026-12-31"
       },
       {
-        "id": "n00f96adf4335",
-        "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
-        "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
+        "id": "nf4e48ab6d466",
+        "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+        "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
         "source": "The Hacker News",
         "kind": "news",
         "domain": "sec",
-        "date": "2026-12-30",
-        "excerpt": "An intruder gained access to some of the Apache Software Foundation's internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week.",
-        "topics": [
-          "Firewall & Network Security",
-          "Identity"
-        ],
-        "related_domains": [
-          "cld"
-        ],
-        "seen": "2026-12-30"
-      },
-      {
-        "id": "n984e0f749f6f",
-        "url": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/",
-        "title": "ezTaxReturn Data Breach Impacts 2.6 Million People",
-        "source": "SecurityWeek",
-        "kind": "news",
-        "domain": "sec",
-        "date": "2026-12-30",
-        "excerpt": "ezTaxReturn provides online services for preparing and filing federal and state tax returns.",
+        "date": "2026-12-31",
+        "excerpt": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said this week.",
         "topics": [],
         "related_domains": [],
-        "seen": "2026-12-30"
+        "seen": "2026-12-31"
       },
       {
-        "id": "nf09e21f58cf9",
-        "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/",
-        "title": "Congress calls on top tech CEOs to testify on AI regulation",
+        "id": "n9857f012a9cb",
+        "url": "https://siliconangle.com/2026/12/30/sk-hynix-to-procure-almost-7b-worth-of-advanced-chipmaking-equipment-from-asml/",
+        "title": "SK hynix to procure almost $7B worth of advanced chipmaking equipment from ASML",
         "source": "SiliconANGLE",
         "kind": "market",
         "domain": "sec",
-        "date": "2026-12-30",
-        "excerpt": "Dario Amodei, Sam Altman and Elon Musk are among a number of chief executives of top American artificial intelligence companies who have been called to testify before Congress on Feb. 9, as Democratic lawmakers push for increased regulation of the industry.",
+        "date": "2026-12-31",
+        "excerpt": "South Korean chip giant SK hynix Inc. said today it intends to splurge around $6.954 billion on new chipmaking equipment from Netherlands-based ASML Holding N.V. over the next two years.",
         "topics": [
-          "GRC & Compliance",
           "AI Security"
         ],
-        "related_domains": [
-          "ent",
-          "cld"
-        ],
-        "seen": "2026-12-30"
+        "related_domains": [],
+        "seen": "2026-12-31"
       },
       {
-        "id": "n878a53f7d9e3",
-        "url": "https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac",
-        "title": "Why One-Size-Fits-All AI Governance Fails in APAC",
-        "source": "Dark Reading",
-        "kind": "news",
+        "id": "nf11df36b52b4",
+        "url": "https://www.infoq.com/news/2026/12/mooncrack-credential-stealing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+        "title": "Symantec Uncovers Mooncrack, a Credential-Stealing Campaign Against LiteLLM Gateways and MCP Servers",
+        "source": "InfoQ",
+        "kind": "market",
         "domain": "sec",
-        "date": "2026-12-30",
-        "excerpt": "Global AI strategies often fall short in the Asia-Pacific region. In this video Q&A, IQSIGHT's Sudhir Tiku explains why localized governance, edge AI, and data sovereignty matter, and how to find a better approach.",
+        "date": "2026-12-31",
+        "excerpt": "Symantec reported \"Mooncrack,\" a campaign against LiteLLM proxies and MCP tool interfaces, observed on one honeypot from a single IP. The actor attempted credential spraying, SSRF to AWS metadata, and SQL injection. No payloads executed or credentials left.",
         "topics": [
-          "GRC & Compliance"
+          "Threat Intelligence"
         ],
         "related_domains": [
-          "ent",
           "cld"
         ],
-        "seen": "2026-12-30"
+        "seen": "2026-12-31"
       },
       {
-        "id": "nd93225689c76",
-        "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-        "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+        "id": "nbb6d18169a65",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+        "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
         "source": "CISA Advisories",
         "kind": "advisory",
         "domain": "sec",
-        "date": "2026-12-29",
-        "excerpt": "CISA has added four new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation.",
+        "date": "2026-12-30",
+        "excerpt": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation.",
         "topics": [
-          "Vulnerabilities"
+          "Vulnerabilities",
+          "Identity"
         ],
         "related_domains": [],
-        "seen": "2026-12-30"
+        "seen": "2026-12-31"
       },
       {
-        "id": "nd93ab8ba10c8",
-        "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-        "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+        "id": "n22494c23da08",
+        "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+        "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
         "source": "BleepingComputer",
         "kind": "news",
         "domain": "sec",
-        "date": "2026-12-29",
-        "excerpt": "PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers. [...]",
+        "date": "2026-12-30",
+        "excerpt": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins. [...]",
         "topics": [
-          "Vulnerabilities"
+          "GRC & Compliance",
+          "Cryptography"
         ],
         "related_domains": [
+          "ent",
           "cld"
         ],
-        "seen": "2026-12-30"
+        "seen": "2026-12-31"
+      },
+      {
+        "id": "n78977cfc8bbd",
+        "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+        "title": "Princess Cruises phishing emails use real customer booking data",
+        "source": "BleepingComputer",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2026-12-30",
+        "excerpt": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information. [...]",
+        "topics": [
+          "Threat Intelligence"
+        ],
+        "related_domains": [],
+        "seen": "2026-12-31"
       }
     ],
     "videos": [
@@ -739,13 +725,13 @@
       "source": "CISA Exploited Vulnerabilities",
       "ok": true,
       "count": 15,
-      "new_count": 4,
+      "new_count": 8,
       "error": null,
       "method": "Primary CISA catalog",
-      "checked": "2026-12-30T08:04+00:00",
-      "last_success": "2026-12-30T08:04+00:00",
-      "cached_count": 58,
-      "latest_cached": "2026-12-29",
+      "checked": "2026-12-31T08:05+00:00",
+      "last_success": "2026-12-31T08:05+00:00",
+      "cached_count": 66,
+      "latest_cached": "2026-12-30",
       "state": "fresh",
       "backup_sources": []
     }
