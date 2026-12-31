@@ -1,6 +1,38 @@
 {
   "radar": [
     {
+      "date": "2026-12-28",
+      "type": "market",
+      "domain": "sec",
+      "title": "Gartner sees security spending rising to $276B in 2027, led by cloud posture tools",
+      "note": "Gartner's 3Q26 forecast, as summarised by Software Strategies Blog, has worldwide security spending at $247.5B in 2026 and $276.1B in 2027. Cloud security posture management is the fastest-growing category at 29.1%, while intrusion prevention and network access control shrink.",
+      "url": "https://softwarestrategiesblog.com/2026/12/28/security-spending-2027-categories-gartner-forecast/"
+    },
+    {
+      "date": "2026-08-26",
+      "type": "market",
+      "domain": "sec",
+      "title": "Gartner: spending on securing AI to reach about $4.8B in 2027",
+      "note": "Gartner forecasts the market for securing AI at $2.8B in 2026 and $4.8B in 2027, up 68.7%, and almost $7.7B by 2028. AI usage control is the fastest-growing segment at 73%, ahead of AI application security and gateways.",
+      "url": "https://www.gartner.com/en/newsroom/press-releases/2026-08-26-gartner-forecasts-the-market-for-securing-ai-will-reach-almost-5-billion-in-2027"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "trend",
+      "domain": "sec",
+      "title": "NIST says a tighter post-quantum timeline is coming; today's dates still stand",
+      "note": "Security Boulevard reports that NIST kept faith in its standards and promised a more aggressive retirement schedule without a date. Until then NIST IR 8547 deprecates RSA, elliptic curve and Diffie-Hellman after 2030 and disallows them after 2035, and US federal high-value systems face end-2030 and end-2031 adoption dates.",
+      "url": "https://securityboulevard.com/2026/12/nist-says-a-faster-post-quantum-timeline-is-coming-what-changed-in-december-2026/"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "trend",
+      "domain": "cld",
+      "title": "Nscale pauses its Anthropic-linked AI campus while it seeks financing",
+      "note": "Nscale is winding down construction at its West Virginia Monarch campus, where about a third of the initial 1.38 GW was meant for Anthropic, and hopes to close financing in Q1 2027. TechCrunch ties the delay to Nvidia rethinking its backstopping of data center deals, a reminder that AI capacity plans depend on funding as much as on chips.",
+      "url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/"
+    },
+    {
       "date": "2026-12-08",
       "type": "market",
       "domain": "sec",
@@ -401,22 +433,6 @@
       "url": "https://siliconangle.com/2026/12/04/aws-re-invent-takeaways-provable-security-could-unlock-agents-awsreinvent/"
     },
     {
-      "date": "2026-12-18",
-      "type": "market",
-      "domain": "sec",
-      "title": "AI systems security forecast to pass $1B in 2027",
-      "note": "Dell'Oro's Mauricio Sanchez forecasts revenue above $1B in 2027 from about $19M in 2024, with Q3 2026 alone beating 2024 and 2025 combined. Of 50 vendors tracked, only 20 cover the full build-to-runtime lifecycle, and specialists lost share despite tripling revenue.",
-      "url": "https://www.delloro.com/newsroom/ai-systems-security-market-growth/"
-    },
-    {
-      "date": "2026-12-21",
-      "type": "market",
-      "domain": "sec",
-      "title": "Arctic Wolf to buy RAD Security for AI agent control",
-      "note": "Arctic Wolf signed a deal, price undisclosed and not yet closed, to acquire RAD Security, which tracks which AI tools and agents staff use and what they do. It will become the fourth product family on Arctic Wolf's Aurora platform.",
-      "url": "https://dealroom.co/news/183832-arctic-wolf-to-buy-rad-security-to-lock-down-enterprise-ai-agents/"
-    },
-    {
       "date": "2026-12-22",
       "type": "market",
       "domain": "ent",
@@ -463,22 +479,6 @@
       "title": "AWS says attacks on AI software flaws grew about ninefold in 2026",
       "note": "AWS honeypot data, as reported by iTWire, shows exploit attempts against known AI software vulnerabilities rising from roughly 680,000 in Q1 to 6.2 million in Q3. These are AWS's own figures.",
       "url": "https://itwire.com/business-it-news/data/aws-re-invent-2026-wrap-ai-agents-get-a-home-a-budget-a-rulebook-and-a-security-guard.html"
-    },
-    {
-      "date": "2026-12-04",
-      "type": "product",
-      "domain": "cld",
-      "title": "AWS takes Claude and a zero-operator-access Nitro into customer data centres",
-      "note": "At re:Invent AWS said Claude inference can stay on-premises through AI Factories, and Nitro v7 adds Zero Operator Access so AWS staff cannot reach customer data. Both speak to sovereignty questions in presales.",
-      "url": "https://itwire.com/business-it-news/data/aws-re-invent-2026-wrap-ai-agents-get-a-home-a-budget-a-rulebook-and-a-security-guard.html"
-    },
-    {
-      "date": "2026-12-21",
-      "type": "trend",
-      "domain": "ent",
-      "title": "Converge and Nokia open quantum-safe links to Philippine enterprises",
-      "note": "The Philippine provider is letting banks, telcos and government clients pilot live quantum-safe optical and IP links, using key distribution hardware and post-quantum algorithms, plus a cryptographic inventory review. Nokia argues 'harvest now, decrypt later' is reason to start now.",
-      "url": "https://developingtelecoms.com/telecom-technology/cybersecurity/21312-converge-and-nokia-trial-quantum-safe-network-tech-for-enterprises.html.md"
     }
   ],
   "reports": [
