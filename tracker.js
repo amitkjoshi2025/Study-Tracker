@@ -178,7 +178,6 @@ function card(i,at){
  <div class="top">${at?`<div class="ord"><button data-move="-1" aria-label="Move up" title="Move up" ${at.n===1?'disabled':''}>▲</button><input type="number" inputmode="numeric" data-pos min="1" max="${at.of}" value="${at.n}" aria-label="Position in list"><button data-move="1" aria-label="Move down" title="Move down" ${at.n===at.of?'disabled':''}>▼</button></div>`:''}<div class="what"><div class="title">${esc(i.title)}</div>
   <div class="tags"><b>${T.name}</b>, ${esc(i.source)}${i.group?', '+esc(i.group):''}${i.priority?', '+i.priority+(i.type==='watching'?' watch':' read'):''}${view==='overview'?', '+esc(tabName[i.tab]):''}${i.hasNotes?', you have notes':''}${/^https?:\/\//i.test(i.url||'')?` <a href="${esc(i.url)}" target="_blank" rel="noopener">Open</a>`:''}</div></div>
   <select class="status ${status(i)}" data-f="status" aria-label="Status">${Object.entries(STATUS).map(([k,n])=>`<option value="${k}" ${status(i)===k?'selected':''}>${n}</option>`).join('')}</select></div>
- <div class="ajm-item-action"><button type="button" class="ajm-resource" data-ajm-resource="tracker">Ask mentor</button></div>
  ${APP.slug==='study'&&typeof catTrackerMeta==='function'?catTrackerMeta(i):''}
  ${APP.slug==='study'&&typeof focusTrackerLink==='function'?focusTrackerLink(i):''}
  ${i.planWeek&&APP.slug==='study'&&typeof renderArchitectPlan==='function'?`<p class="tags">Architect roadmap • Week ${Number(i.planWeek)||0} · <a href="#architect" data-go="architect" data-arch-return="${Number(i.planWeek)||0}">View plan and evidence criteria</a></p>`:''}
@@ -286,14 +285,6 @@ function itemForm(item,tab){
 }
 
 /* ---------- notes & files ---------- */
-window.AJStudySaveMentorNote=function(n){
- if(!n||typeof n.text!=='string'||typeof n.question!=='string')throw Error('Invalid note');
- const title=('Mentor · '+n.question).slice(0,180),body=[n.kind,n.mode,n.context?.title,n.context?.url,n.text].filter(Boolean).join('\n\n').slice(0,22000);
- const key='note_mentor_'+(/^[\w-]{1,100}$/.test(n.id||'')?n.id:(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)));
- if(docs[key]&&!docs[key].deleted)return false;
- put(key,{title,body,link:'',created:Date.now()});if(view==='notes')renderNotes();return true;
-};
-
 let pendingLink='';
 const allNotes=()=>Object.entries(docs).filter(([k,d])=>k.startsWith('note_')&&!d.deleted).map(([k,d])=>({key:k,...d})).sort((a,b)=>b.created-a.created);
 function renderNotes(){

@@ -7,4 +7,4 @@
 @media(max-width:900px){.daily-grid{grid-template-columns:1fr}.daily-head h2{font-size:19px}.daily-item{grid-template-columns:30px 1fr}} 
 
 /* Resource actions belong beside source/bookmark controls, never in rank gutter. */
-.daily-item>div:nth-child(2){min-width:0}.daily-item>.ajm-resource-action{grid-column:2;justify-self:start}.daily-item .actions{align-items:center;min-width:0}.ajm-resource-action{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;word-break:normal;overflow-wrap:normal;flex:0 0 auto;width:auto;max-width:100%;min-width:max-content}.daily-item .actions .ajm-resource-action{font-size:13px;padding:8px 12px}
+.daily-item>div:nth-child(2){min-width:0}.daily-item>.daily-item .actions{align-items:center;min-width:0}

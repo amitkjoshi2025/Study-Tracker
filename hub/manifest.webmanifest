@@ -2,7 +2,7 @@
   "id": "/Study-Tracker/hub/",
   "name": "AJ Study Hub",
   "short_name": "AJ Study",
-  "description": "Technical study, intelligence and personal AI mentoring",
+  "description": "Technical study and intelligence",
   "start_url": "/Study-Tracker/hub/",
   "scope": "/Study-Tracker/",
   "display": "standalone",
