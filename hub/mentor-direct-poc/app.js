@@ -29,3 +29,45 @@ $('plus').onclick=()=>{$('menu').hidden=!$('menu').hidden;$('plus').setAttribute
 const audio=$('audio');$('pickAudio').onclick=()=>$('audioFile').click();$('audioFile').onchange=e=>{let f=e.target.files[0];if(!f)return;audio.pause();if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(f);audio.src=audioUrl;audio.playbackRate=Number($('speed').value);$('track').textContent=f.name+' · imported recording';hiddenStart=null;if('mediaSession'in navigator&&'MediaMetadata'in window){navigator.mediaSession.metadata=new MediaMetadata({title:f.name,artist:'AJ Mentor'});try{navigator.mediaSession.setActionHandler('play',()=>audio.play());navigator.mediaSession.setActionHandler('pause',()=>audio.pause());navigator.mediaSession.setActionHandler('stop',()=>{audio.pause();audio.currentTime=0})}catch{}}audio.play().catch(()=>say('Audio loaded. Press play to begin.'));e.target.value=''};$('speed').onchange=()=>audio.playbackRate=Number($('speed').value);$('stop').onclick=()=>{audio.pause();if(audio.readyState)audio.currentTime=0};audio.onerror=()=>say('Recording cannot be played on this device. Try a supported MP3 or WAV.');document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenStart=!audio.paused&&!audio.ended?{t:audio.currentTime,at:Date.now()}:null}else if(hiddenStart){let delta=audio.currentTime-hiddenStart.t;$('background').textContent=delta>.3?'Background playback observed: '+delta.toFixed(1)+' seconds.':'No playback progress observed. Browser or OS may restrict playback.';hiddenStart=null}});
 fetch('../../latest/data/daily.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{snapshot=Object.values(d).filter(Array.isArray).flat().filter(x=>x?.url);}).catch(()=>{});
 load();drawHistory();
+
+/* Local-only speech input. Never silently fall back to a remote recognizer. */
+(()=>{
+ const mic=el('button','🎙 Dictate');mic.id='dictate';mic.type='button';mic.setAttribute('aria-label','Dictate a question using on-device speech recognition');mic.setAttribute('aria-pressed','false');$('ask').before(mic);
+ const question=$('question'), hint=el('span','');hint.id='dictationStatus';hint.setAttribute('role','status');hint.className='status';$('status').before(hint);hint.hidden=true;
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ let recognition=null,checking=false,ending=false,packPending=false,original='',failed=false;
+ const show=t=>{hint.hidden=false;hint.textContent=t};
+ const fallback='On-device speech recognition is unavailable here. Focus the question box and use your device’s built-in keyboard dictation (Windows: Win + H, if permitted), or type. No audio is sent by Mentor.';
+ const opts={langs:['en-US'],processLocally:true};
+ function resetMic(){recognition=null;checking=false;ending=false;mic.disabled=false;mic.textContent='🎙 Dictate';mic.setAttribute('aria-pressed','false');if(!busy){$('ask').disabled=false;$('new').disabled=false}}
+ function start(){
+  let r;try{r=new Recognition();if(!('processLocally' in r))throw Error();r.processLocally=true;r.lang='en-US';r.continuous=true;r.interimResults=true}catch{resetMic();show(fallback);return}
+  recognition=r;failed=false;original=question.value;mic.textContent='■ Stop dictation';mic.setAttribute('aria-pressed','true');mic.disabled=false;$('ask').disabled=true;$('new').disabled=true;show('Starting private microphone…');
+  try{if('phrases' in r&&typeof window.SpeechRecognitionPhrase==='function')r.phrases=['OSPF','BGP','SD-WAN','SASE','SIEM','MPLS','VRF','RFC','RFP','RFI','RFQ','Kubernetes','Zero Trust'].map(t=>new SpeechRecognitionPhrase(t,2))}catch{}
+  r.onstart=()=>show('Listening locally. Speak your question, then stop and review.');
+  r.onresult=e=>{if(recognition!==r)return;let final='',interim='';for(let i=0;i<e.results.length;i++){const t=e.results[i][0]?.transcript||'';if(e.results[i].isFinal)final+=t+' ';else interim+=t+' '}question.value=[original.trimEnd(),(final+interim).trim()].filter(Boolean).join(' ').slice(0,3000);show(interim?'Listening locally: '+interim:'Listening locally. Review the question when finished.')};
+  r.onerror=e=>{if(recognition!==r)return;failed=true;show(e.error==='not-allowed'||e.error==='service-not-allowed'?'Microphone permission denied or blocked. Allow microphone for this site if your organisation permits it.':('Local dictation stopped: '+e.error+'. '+fallback));resetMic()};
+  r.onend=()=>{if(recognition!==r)return;resetMic();if(!failed)show('Dictation finished. Review the question, then click Ask Mentor.');};
+  try{r.start()}catch{resetMic();show(fallback)}
+ }
+ mic.onclick=async()=>{
+  if(busy||checking||ending)return;
+  if(recognition){ending=true;mic.disabled=true;try{recognition.stop()}catch{resetMic()}return}
+  if(!Recognition||typeof Recognition.available!=='function'||!('processLocally' in Recognition.prototype)){show(fallback);question.focus();return}
+  checking=true;mic.disabled=true;
+  try{
+   let state=await Recognition.available(opts);
+   if(state==='available'){packPending=false;start();return}
+   if(state==='downloadable'&&typeof Recognition.install==='function'){
+    if(!packPending){packPending=true;show('Local English speech pack not installed. Click Dictate again only if browser language-pack downloads are allowed on this device. Otherwise use keyboard dictation or type.');return}
+    show('Requesting browser’s local English speech pack…');packPending=false;
+    const ok=await Recognition.install(opts);if(ok){show('Local speech pack ready. Click Dictate again to start.');return}
+    show(fallback);return
+   }
+   show(state==='downloading'?'Local speech pack is still downloading. Try again when ready.':fallback);
+  }catch{show(fallback)}finally{checking=false;if(!recognition)mic.disabled=false}
+ };
+ // Enter must not submit while dictation is active; the user reviews text first.
+ question.addEventListener('keydown',e=>{if(recognition&&e.key==='Enter'){e.stopImmediatePropagation();e.preventDefault()}},true);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&recognition){try{recognition.stop()}catch{resetMic()}}});
+})();
