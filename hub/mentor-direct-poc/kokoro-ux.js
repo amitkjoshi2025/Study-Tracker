@@ -11,16 +11,16 @@
  const sample=el('button','Test voice'), cancelBtn=el('button','Cancel'), downloadBtn=el('a','Download WAV');downloadBtn.hidden=true;cancelBtn.disabled=true;downloadBtn.download='AJ-Mentor-Kokoro.wav';
  const notice=el('small','First use downloads the model and runtime (90 MB or more). Use only on a device/network where permitted. Generation may take time. Audio is generated locally; assets come from jsDelivr and Hugging Face.');
  const status=el('p','Choose a voice, then click Test voice or Listen with Kokoro.','status');status.setAttribute('role','status');
- row.append(voice,sample,cancelBtn,downloadBtn);panel.append(header,row,notice,status);playerSection.prepend(panel);
+ row.append(voice,sample,cancelBtn,downloadBtn);panel.append(header,row,notice,status);$('drop').after(panel);
  let worker=null,id=0,busy=false;
- const sampleText='Imagine your customer operates two data centres. When the primary circuit fails, BGP must converge predictably. Start with the business requirement, then validate routing policy, resilience, and the recovery time objective. Finally, define a proof of concept with measurable acceptance criteria.';
+ const sampleText='When a WAN link fails, BGP helps restore predictable enterprise connectivity.';
  const sayLocal=t=>status.textContent=t;
  function setBusy(v){busy=v;voice.disabled=v;sample.disabled=v;cancelBtn.disabled=!v;for(const b of document.querySelectorAll('[data-kokoro-listen]'))b.disabled=v}
  function cancel(){id++;worker?.terminate();worker=null;setBusy(false);sayLocal('Cancelled. The previous audio, if any, remains available.')}
  function generate(q,a){
   if(busy)return;if(!a?.trim())return sayLocal('No answer to narrate.');
   if(a.length>24000)return sayLocal('Answer exceeds 24,000 characters. Request a shorter section; no text was silently truncated.');
-  const run=++id;setBusy(true);sayLocal('Starting browser narration…');
+  const run=++id;setBusy(true);sayLocal('Starting browser narration…');panel.scrollIntoView({block:'nearest',behavior:'smooth'});
   try{
    if(!worker)worker=new Worker('./kokoro-worker.mjs?v=5.3',{type:'module'});
    worker.onmessage=({data:m})=>{if(m.id!==run||run!==id)return;if(m.status){sayLocal(m.status);return}setBusy(false);
