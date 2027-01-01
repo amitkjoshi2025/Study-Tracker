@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-31",
-  "updated": "2026-12-31T08:05+00:00",
+  "date": "2027-01-01",
+  "updated": "2027-01-01T08:35+00:00",
   "editorial_reviewed": "2026-12-27",
   "daily_ids": [
-    "candidate-683e5e6737e6",
-    "candidate-3846cf1698e9",
-    "candidate-2d65621e8c18"
+    "candidate-7a2e01f4601e",
+    "candidate-c19a1d26e0dd",
+    "candidate-482b4fa9fe5a"
   ],
   "followup_ids": [
     "nexi-2026-12",
@@ -861,6 +861,22 @@
       ],
       "related_reports": [
         {
+          "date": "2026-12-31",
+          "publisher": "The Hacker News",
+          "type": "Feed report; not independently verified",
+          "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+          "finding": "Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week.",
+          "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft"
+        },
+        {
+          "date": "2026-12-31",
+          "publisher": "BleepingComputer",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+          "finding": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
+          "title": "Anthropic confirms failed cyberattacks amid Google AI breach"
+        },
+        {
           "date": "2026-12-29",
           "publisher": "BleepingComputer",
           "type": "Feed report; not independently verified",
@@ -881,7 +897,7 @@
         "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
         "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
       },
-      "latest_report": "2026-12-29"
+      "latest_report": "2026-12-31"
     },
     {
       "id": "candidate-3846cf1698e9",
@@ -920,6 +936,196 @@
         "kpi": "Privileged account monitoring coverage, alert triage time, time to revoke access, access review completion."
       },
       "latest_report": "2026-12-30"
+    },
+    {
+      "id": "candidate-7a2e01f4601e",
+      "organization": "Foxit Confirms Admin Console",
+      "aliases": [
+        "Foxit Confirms Admin Console"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2027-01-01",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications.",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2027-01-01",
+          "publisher": "The Hacker News",
+          "type": "Feed report; not independently verified",
+          "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+          "finding": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications.",
+          "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-08",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2027-01-01"
+    },
+    {
+      "id": "candidate-c19a1d26e0dd",
+      "organization": "Zapier",
+      "aliases": [
+        "Zapier"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2027-01-01",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data.",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2027-01-01",
+          "publisher": "The Hacker News",
+          "type": "Feed report; not independently verified",
+          "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+          "finding": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data.",
+          "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-08",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2027-01-01"
+    },
+    {
+      "id": "candidate-482b4fa9fe5a",
+      "organization": "ZeroTier Discloses",
+      "aliases": [
+        "ZeroTier Discloses"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-31",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform.",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-31",
+          "publisher": "The Hacker News",
+          "type": "Feed report; not independently verified",
+          "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+          "finding": "ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform.",
+          "title": "ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-07",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-31"
+    },
+    {
+      "id": "candidate-c1d77f13f140",
+      "organization": "Vail Resorts data",
+      "aliases": [
+        "Vail Resorts data"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-31",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-31",
+          "publisher": "BleepingComputer",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+          "finding": "Nearly 9 million email addresses from Vail Resorts' systems have been leaked after the Inception extortion gang published stolen data. [...]",
+          "title": "Vail Resorts data breach exposed personal info of 8.9 million guests"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-07",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-31"
+    },
+    {
+      "id": "candidate-f025d4077878",
+      "organization": "Zoho confirms data",
+      "aliases": [
+        "Zoho confirms data"
+      ],
+      "vertical": "Unverified",
+      "first_report": "2026-12-31",
+      "last_reviewed": null,
+      "profile": "general",
+      "evidence_level": "Unreviewed media candidate",
+      "facts": "A collected report describes an incident; independent validation is pending. Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack. [...]",
+      "unknowns": "Incident identity, affected systems, entry method, impact and other technical claims require independent verification.",
+      "sources": [
+        {
+          "date": "2026-12-31",
+          "publisher": "BleepingComputer",
+          "type": "Feed report; not independently verified",
+          "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+          "finding": "Zoho has disclosed a data breach after hackers compromised the work accounts of two employees through a social engineering attack. [...]",
+          "title": "Zoho confirms data breach after hackers compromise employee accounts"
+        }
+      ],
+      "related_reports": [],
+      "reviews": [],
+      "next_check": "2027-01-07",
+      "defense": {
+        "name": "Reported cybersecurity incident",
+        "boundary": "Affected service and data access; exact security boundary unknown",
+        "prevent": "Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.",
+        "signals": "Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.",
+        "telemetry": "Identity, endpoint, network, application and cloud audit logs, availability and backup health.",
+        "response": "Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.",
+        "question": "Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?",
+        "kpi": "Asset and logging coverage, time to triage, time to contain and verified recovery completion."
+      },
+      "latest_report": "2026-12-31"
     }
   ],
   "guidance": [

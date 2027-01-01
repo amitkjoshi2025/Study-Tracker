@@ -1,11 +1,9 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "speech_forms": 1342,
   "target": 1000,
   "learned_initialisms": 9,
-  "new_initialisms": [
-    "TSL"
-  ],
+  "new_initialisms": [],
   "note": "Curated speech forms plus safe automatic letter readings. Word-like pronunciation and uncertain terms require human verification.",
   "verification_starting_points": {
     "networking": "https://www.rfc-editor.org/",
@@ -18,52 +16,57 @@
   "candidates": [
     {
       "term": "BOD",
-      "occurrences": 120,
+      "occurrences": 123,
       "examples": [
         {
           "context": "accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes)",
-          "title": "Actively exploited: CVE-2026-107105, Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105"
+          "title": "Actively exploited: CVE-2026-160777, Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777"
         },
         {
           "context": "“Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product i",
-          "title": "Actively exploited: CVE-2026-107105, Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105"
+          "title": "Actively exploited: CVE-2026-160777, Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777"
         },
         {
           "context": "r evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-          "title": "Actively exploited: CVE-2026-107105, Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105"
+          "title": "Actively exploited: CVE-2026-160777, Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777"
         }
       ],
       "status": "needs human verification"
     },
     {
       "term": "SANS",
-      "occurrences": 82,
+      "occurrences": 87,
       "examples": [
         {
-          "context": "SANS Internet Storm Center",
-          "title": "Wireshark 5.0.1 Released, (Sun, Dec 27th)",
-          "url": "https://isc.sans.edu/diary/rss/33656"
+          "context": "SANS Wouldn't Fire Me, So I Fired Myself, (Thu, Dec 31st)",
+          "title": "SANS Wouldn't Fire Me, So I Fired Myself, (Thu, Dec 31st)",
+          "url": "https://isc.sans.edu/diary/rss/33664"
         },
         {
           "context": "SANS Internet Storm Center",
-          "title": "People Remember how you Make them Feel, (Wed, Dec 30th)",
-          "url": "https://isc.sans.edu/diary/rss/33662"
+          "title": "SANS Wouldn't Fire Me, So I Fired Myself, (Thu, Dec 31st)",
+          "url": "https://isc.sans.edu/diary/rss/33664"
         },
         {
-          "context": "SANS Internet Storm Center",
-          "title": "ISC Stormcast For Tuesday, December 29th, 2026 https://isc.sans.edu/podcastdetail/10232, (Tue, Dec 29th)",
-          "url": "https://isc.sans.edu/diary/rss/33660"
+          "context": "as Director of the Internet Storm Center and Dean of Research for the SANS.edu college will end at the end of the year. I would like to take a m",
+          "title": "SANS Wouldn't Fire Me, So I Fired Myself, (Thu, Dec 31st)",
+          "url": "https://isc.sans.edu/diary/rss/33664"
         }
       ],
       "status": "needs human verification"
     },
     {
       "term": "CRN",
-      "occurrences": 67,
+      "occurrences": 68,
       "examples": [
+        {
+          "context": "CRN",
+          "title": "The 10 Biggest Dell Technologies News Stories Of 2026: How AI, Infrastructure, And Channel Moves Reshaped Dell's Partner Strategy",
+          "url": "https://www.crn.com/news/ai/2026/the-10-biggest-dell-technologies-news-stories-of-2026-how-ai-infrastructure-and-channel-moves-reshaped-dell-s-partner-strategy"
+        },
         {
           "context": "CRN",
           "title": "The 10 Hottest AI Startup Companies Of 2026",
@@ -73,55 +76,50 @@
           "context": "Anthropic, Mistral AI and Fireworks AI rank among CRN’s list of the 10 hottest AI startups of 2026.",
           "title": "The 10 Hottest AI Startup Companies Of 2026",
           "url": "https://www.crn.com/news/ai/2026/the-10-hottest-ai-startup-companies-of-2026"
-        },
-        {
-          "context": "CRN",
-          "title": "The 10 Biggest Intel News Stories Of 2026",
-          "url": "https://www.crn.com/news/components-peripherals/2026/the-10-biggest-intel-news-stories-of-2026"
         }
       ],
       "status": "needs human verification"
     },
     {
       "term": "IACR",
-      "occurrences": 63,
+      "occurrences": 68,
       "examples": [
         {
           "context": "IACR ePrint",
-          "title": "Rewind and Replay: Updatable and Time-Travel PIR from a Stale Hint",
-          "url": "https://eprint.iacr.org/2026/3717"
+          "title": "Discrete-Gaussian Leftover Hash Lemma and its Applications, Revisited",
+          "url": "https://eprint.iacr.org/2026/3722"
         },
         {
           "context": "IACR ePrint",
-          "title": "LanePIR: Keyword PIR at the Cost of One Index PIR Query",
-          "url": "https://eprint.iacr.org/2026/3716"
+          "title": "Qlahoti: Faster Ideal-to-Isogeny Translation via Hurwitz GCDs",
+          "url": "https://eprint.iacr.org/2026/3721"
         },
         {
           "context": "IACR ePrint",
-          "title": "Near-Optimal One-Way Functions, Direct Product Hardness and Hash Functions from iO and NP versus coNP",
-          "url": "https://eprint.iacr.org/2026/3715"
+          "title": "Unifying and Improving Round-Based Geometric Differential-Linear Cryptanalysis",
+          "url": "https://eprint.iacr.org/2026/3720"
         }
       ],
       "status": "needs human verification"
     },
     {
       "term": "GRC",
-      "occurrences": 61,
+      "occurrences": 67,
       "examples": [
         {
           "context": "GRC & Compliance",
-          "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
-          "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/"
+          "title": "ChatGPT Desktop bug sent users’ code to OpenAI servers",
+          "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/"
         },
         {
           "context": "GRC & Compliance",
-          "title": "Human-in-the-Loop, Telemetry-Assisted Risk Assessment for Cyber and AI Risks",
-          "url": "https://arxiv.org/abs/2612.47437"
+          "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog"
         },
         {
           "context": "GRC & Compliance",
-          "title": "US agencies name the cryptographic algorithms most at risk from AI lab discoveries",
-          "url": "https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/"
+          "title": "The Delegation Dilemma: AI Control Across Intelligence Gaps",
+          "url": "https://arxiv.org/abs/2612.49595"
         }
       ],
       "status": "needs human verification"
@@ -193,6 +191,28 @@
       "status": "needs human verification"
     },
     {
+      "term": "PBC",
+      "occurrences": 19,
+      "examples": [
+        {
+          "context": "sktop caused the application to send some users’ data to OpenAI Group PBC without their permission. Mooth Inc., a startup with an artificial in",
+          "title": "ChatGPT Desktop bug sent users’ code to OpenAI servers",
+          "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/"
+        },
+        {
+          "context": "Anthropic PBC will step up its cybersecurity efforts next year to fend off attempts",
+          "title": "Anthropic pledges to make cybersecurity ‘top priority’ in 2027 following AI lab breaches",
+          "url": "https://siliconangle.com/2026/12/31/anthropic-pledges-to-make-cybersecurity-top-priority-in-2027-following-ai-lab-breaches/"
+        },
+        {
+          "context": "Anthropic PBC reportedly detected and blocked attempts to break into its systems th",
+          "title": "Anthropic reportedly fends off intrusion attempts after Google model theft",
+          "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "SAP",
       "occurrences": 19,
       "examples": [
@@ -237,23 +257,23 @@
       "status": "needs human verification"
     },
     {
-      "term": "PBC",
-      "occurrences": 16,
+      "term": "FCC",
+      "occurrences": 15,
       "examples": [
         {
-          "context": "Anthropic PBC reportedly detected and blocked attempts to break into its systems th",
-          "title": "Anthropic reportedly fends off intrusion attempts after Google model theft",
-          "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/"
+          "context": "FCC approves Starcloud’s plan to put 88,000 AI data center satellites int",
+          "title": "FCC approves Starcloud’s plan to put 88,000 AI data center satellites into orbit",
+          "url": "https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/"
         },
         {
-          "context": "Prospective investors in OpenAI Group PBC’s initial public offering are reportedly having second thoughts about",
-          "title": "Stalled growth and soaring costs reportedly threaten OpenAI’s $1T IPO plan",
-          "url": "https://siliconangle.com/2026/12/28/stalled-growth-and-soaring-costs-reportedly-threaten-openais-1t-ipo-plan/"
+          "context": "FCC opens early payout path for $835M in Dish Wireless settlements",
+          "title": "FCC opens early payout path for $835M in Dish Wireless settlements",
+          "url": "https://www.lightreading.com/regulatory-politics/fcc-opens-early-payout-path-for-835m-in-dish-wireless-settlements"
         },
         {
-          "context": "OpenAI Group PBC recently made artificial intelligence news not with a new model but b",
-          "title": "Understanding OpenAI’s Skydive: It’s a copilot seat, not an autopilot",
-          "url": "https://siliconangle.com/2026/12/28/understanding-openais-skydive-its-a-co-pilot-seat-not-an-autopilot/"
+          "context": "The FCC cleared a faster payout path for more than 900 Dish Wireless claimant",
+          "title": "FCC opens early payout path for $835M in Dish Wireless settlements",
+          "url": "https://www.lightreading.com/regulatory-politics/fcc-opens-early-payout-path-for-835m-in-dish-wireless-settlements"
         }
       ],
       "status": "needs human verification"
@@ -325,28 +345,6 @@
       "status": "needs human verification"
     },
     {
-      "term": "FCC",
-      "occurrences": 13,
-      "examples": [
-        {
-          "context": "FCC opens early payout path for $835M in Dish Wireless settlements",
-          "title": "FCC opens early payout path for $835M in Dish Wireless settlements",
-          "url": "https://www.lightreading.com/regulatory-politics/fcc-opens-early-payout-path-for-835m-in-dish-wireless-settlements"
-        },
-        {
-          "context": "The FCC cleared a faster payout path for more than 900 Dish Wireless claimant",
-          "title": "FCC opens early payout path for $835M in Dish Wireless settlements",
-          "url": "https://www.lightreading.com/regulatory-politics/fcc-opens-early-payout-path-for-835m-in-dish-wireless-settlements"
-        },
-        {
-          "context": "sh Wireless claimants. Payouts will dip into a $2.4 billion trust the FCC set up as a condition of EchoStar's spectrum sales to AT&T and SpaceX",
-          "title": "FCC opens early payout path for $835M in Dish Wireless settlements",
-          "url": "https://www.lightreading.com/regulatory-politics/fcc-opens-early-payout-path-for-835m-in-dish-wireless-settlements"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
       "term": "NVIDIA",
       "occurrences": 13,
       "examples": [
@@ -413,6 +411,28 @@
       "status": "needs human verification"
     },
     {
+      "term": "FBI",
+      "occurrences": 10,
+      "examples": [
+        {
+          "context": "FBI",
+          "title": "",
+          "url": "https://www.fbi.gov/news/press-releases/update-on-sony-investigation"
+        },
+        {
+          "context": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stor",
+          "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+          "url": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html"
+        },
+        {
+          "context": "The FBI is reportedly on the case",
+          "title": "Google cries thief as attacker steals code from two AI models",
+          "url": "https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "KFC",
       "occurrences": 10,
       "examples": [
@@ -452,28 +472,6 @@
           "context": "Amazon Aurora DSQL now supports PostgreSQL triggers",
           "title": "Amazon Aurora DSQL now supports PostgreSQL triggers",
           "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-triggers/"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "FBI",
-      "occurrences": 9,
-      "examples": [
-        {
-          "context": "FBI",
-          "title": "",
-          "url": "https://www.fbi.gov/news/press-releases/update-on-sony-investigation"
-        },
-        {
-          "context": "The FBI is reportedly on the case",
-          "title": "Google cries thief as attacker steals code from two AI models",
-          "url": "https://www.theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581"
-        },
-        {
-          "context": "'Patching becomes an overnight emergency,' former FBI cyber official tells El Reg",
-          "title": "Hollywood-style cyberattacks became a reality in 2026, thanks to AI",
-          "url": "https://www.theregister.com/security/2026/12/28/hollywood-style-cyberattacks-became-a-reality-in-2026-thanks-to-ai/5318335"
         }
       ],
       "status": "needs human verification"
@@ -611,6 +609,28 @@
       "status": "needs human verification"
     },
     {
+      "term": "PDF",
+      "occurrences": 7,
+      "examples": [
+        {
+          "context": "ins a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an",
+          "title": "Actively exploited: CVE-2026-13403, Trellix HX Console Server-Side Request Forgery Vulnerability",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403"
+        },
+        {
+          "context": "Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications.",
+          "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+          "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html"
+        },
+        {
+          "context": "code execution by tricking a user into importing or opening a crafted PDF file.",
+          "title": "Siemens COMOS",
+          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-07"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "PING",
       "occurrences": 7,
       "examples": [
@@ -677,23 +697,6 @@
       "status": "needs human verification"
     },
     {
-      "term": "ASML",
-      "occurrences": 6,
-      "examples": [
-        {
-          "context": "nix to procure almost $7B worth of advanced chipmaking equipment from ASML",
-          "title": "SK hynix to procure almost $7B worth of advanced chipmaking equipment from ASML",
-          "url": "https://siliconangle.com/2026/12/30/sk-hynix-to-procure-almost-7b-worth-of-advanced-chipmaking-equipment-from-asml/"
-        },
-        {
-          "context": "und $6.954 billion on new chipmaking equipment from Netherlands-based ASML Holding N.V. over the next two years.",
-          "title": "SK hynix to procure almost $7B worth of advanced chipmaking equipment from ASML",
-          "url": "https://siliconangle.com/2026/12/30/sk-hynix-to-procure-almost-7b-worth-of-advanced-chipmaking-equipment-from-asml/"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
       "term": "DBIR",
       "occurrences": 6,
       "examples": [
@@ -720,6 +723,11 @@
       "occurrences": 6,
       "examples": [
         {
+          "context": "Agencies say DSA, old Diffie-Hellman groups and pairing-based cryptography need immedi",
+          "title": "US Government Names Crypto Algorithms at Risk From AI Discoveries",
+          "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/"
+        },
+        {
           "context": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
           "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
           "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/"
@@ -728,11 +736,6 @@
           "context": "arameter selection of lattice-based Fiat–Shamir signatures—such as ML-DSA (Dilithium), HAETAE, Gärtner's schemes, and Shuttle—security analyses",
           "title": "A Linear-Loss Reduction from Self-Target Problems to MLWE and better parameter condition",
           "url": "https://eprint.iacr.org/2026/3637"
-        },
-        {
-          "context": "Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows",
-          "title": "Post-Quantum OpenID Connect: Measuring the Performance Overhead of ML-DSA Token Signatures and Hybrid TLS in Authorization Code Flows",
-          "url": "https://arxiv.org/abs/2612.40065"
         }
       ],
       "status": "needs human verification"
@@ -1224,6 +1227,28 @@
       "status": "needs human verification"
     },
     {
+      "term": "ISAC",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "Beyond Transmission Latency: Toward Low-Latency AI-Native ISAC with Efficient Inference",
+          "title": "Beyond Transmission Latency: Toward Low-Latency AI-Native ISAC with Efficient Inference",
+          "url": "https://arxiv.org/abs/2612.50757"
+        },
+        {
+          "context": "e an important enabler for the integrated sensing and communications (ISAC) system, the application of AI-enabled signal processing and decision",
+          "title": "Beyond Transmission Latency: Toward Low-Latency AI-Native ISAC with Efficient Inference",
+          "url": "https://arxiv.org/abs/2612.50757"
+        },
+        {
+          "context": "Multimodal Agentic AI for Unified Attack Identification in ISAC Systems",
+          "title": "Multimodal Agentic AI for Unified Attack Identification in ISAC Systems",
+          "url": "https://arxiv.org/abs/2612.39982"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "LCMI",
       "occurrences": 4,
       "examples": [
@@ -1246,6 +1271,45 @@
       "status": "needs human verification"
     },
     {
+      "term": "MAI",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
+          "title": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/"
+        },
+        {
+          "context": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expa",
+          "title": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
+      "term": "MDASH",
+      "occurrences": 4,
+      "examples": [
+        {
+          "context": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and opt",
+          "title": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/"
+        },
+        {
+          "context": "MDASH helps teams strengthen cryptography in source code",
+          "title": "MDASH helps teams strengthen cryptography in source code",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/"
+        },
+        {
+          "context": "New cryptographic detection in MDASH helps teams strengthen cryptography in source code, understand the se",
+          "title": "MDASH helps teams strengthen cryptography in source code",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/"
+        }
+      ],
+      "status": "needs human verification"
+    },
+    {
       "term": "MOQ",
       "occurrences": 4,
       "examples": [
@@ -1263,23 +1327,6 @@
           "context": "IETF interim: Media Over QUIC (MOQ) 2026-11-30 17:30",
           "title": "IETF interim: Media Over QUIC (MOQ) 2026-11-30 17:30",
           "url": "https://www.youtube.com/watch?v=aYLY6oachD4"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "RAD",
-      "occurrences": 4,
-      "examples": [
-        {
-          "context": "Arctic Wolf to buy RAD Security for AI agent control",
-          "title": "Arctic Wolf to buy RAD Security for AI agent control",
-          "url": "https://dealroom.co/news/183832-arctic-wolf-to-buy-rad-security-to-lock-down-enterprise-ai-agents/"
-        },
-        {
-          "context": "Wolf signed a deal, price undisclosed and not yet closed, to acquire RAD Security, which tracks which AI tools and agents staff use and what t",
-          "title": "Arctic Wolf to buy RAD Security for AI agent control",
-          "url": "https://dealroom.co/news/183832-arctic-wolf-to-buy-rad-security-to-lock-down-enterprise-ai-agents/"
         }
       ],
       "status": "needs human verification"
@@ -1873,23 +1920,6 @@
       "status": "needs human verification"
     },
     {
-      "term": "PDF",
-      "occurrences": 3,
-      "examples": [
-        {
-          "context": "ins a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an",
-          "title": "Actively exploited: CVE-2026-13403, Trellix HX Console Server-Side Request Forgery Vulnerability",
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403"
-        },
-        {
-          "context": "code execution by tricking a user into importing or opening a crafted PDF file.",
-          "title": "Siemens COMOS",
-          "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-07"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
       "term": "RCS",
       "occurrences": 3,
       "examples": [
@@ -2100,28 +2130,6 @@
           "context": "He Invented the USB Rubber Ducky to Fix Printers!",
           "title": "He Invented the USB Rubber Ducky to Fix Printers!",
           "url": "https://www.youtube.com/watch?v=o_19eye8L9o"
-        }
-      ],
-      "status": "needs human verification"
-    },
-    {
-      "term": "USPS",
-      "occurrences": 3,
-      "examples": [
-        {
-          "context": "Other noteworthy stories that might have slipped under the radar: USPS cyber incident, Chinese espionage targets The Intercept, MOTT.ADB bot",
-          "title": "In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw",
-          "url": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/"
-        },
-        {
-          "context": "USPS confirms cyberattack after 'The Cabal' claims data theft",
-          "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
-          "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/"
-        },
-        {
-          "context": "The United States Postal Service (USPS) has confirmed a cybersecurity incident after a data theft extortion",
-          "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
-          "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/"
         }
       ],
       "status": "needs human verification"

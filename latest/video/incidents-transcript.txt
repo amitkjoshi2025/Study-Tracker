@@ -1,4 +1,4 @@
-Incident investigation | 2026-12-31
+Incident investigation | 2027-01-01
 Host: Welcome to our incident investigation. How will we distinguish confirmed facts from open questions?
 Expert: Welcome to your extended incident investigation. This is an analyst-led study session, not an operational threat feed. We have 3 current incident selections from public reports. We will walk through each slowly enough to understand business impact, controls and monitoring.
 Expert: Publication dates do not tell us exactly when an intrusion began. When an organization announces a breach, the first statement is often intentionally narrow because investigators are still validating evidence.
@@ -6,32 +6,32 @@ Expert: A good architect distinguishes three things: confirmed impact, an unknow
 Expert: You need to know which services are valuable, which control boundaries are important, which telemetry exists and how teams will respond. We will also discuss what to collect in a follow-up a week later. Keep a notebook open and record questions for a customer discovery meeting.
 Expert: The specific signals in this briefing are examples to validate, not confirmed indicators from the reported incidents.
 
-ezTaxReturn Data | What is known
+Foxit Confirms Admin Console | What is known
 Host: What is confirmed in this case, and what is still unknown?
-Expert: Let's turn to ezTaxReturn Data. The classification for this case is Unreviewed media candidate. The sector is Unverified. Here is the information documented in the register.
-Expert: A collected report describes an incident; independent validation is pending. ezTaxReturn provides online services for preparing and filing federal and state tax returns. Now listen carefully to the distinction between a report and a technical finding.
+Expert: Let's turn to Foxit Confirms Admin Console. The classification for this case is Unreviewed media candidate. The sector is Unverified. Here is the information documented in the register. A collected report describes an incident; independent validation is pending.
+Expert: Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. Now listen carefully to the distinction between a report and a technical finding.
 Expert: Incident identity, affected systems, entry method, impact and other technical claims require independent verification. We should not fill gaps with common attack stories just because they sound plausible.
 Expert: In a presales discussion, frame the impact around who depends on the affected service, whether information was exposed, how business continuity was maintained and how recovery will be validated. A follow-up should look for an updated organization statement, government advisory or a credible forensic report.
 Expert: Record the source date and confidence, and retain earlier information so that a later correction is visible.
 
-ezTaxReturn Data | Security boundary
+Foxit Confirms Admin Console | Security boundary
 Host: What defensive boundary would you examine without assuming the actual cause?
-Expert: Now let's discuss the architectural lesson for ezTaxReturn Data. The defensive boundary to examine is Affected service and data access; exact security boundary unknown. This is a study hypothesis, not an assertion that the victim lacked these safeguards.
+Expert: Now let's discuss the architectural lesson for Foxit Confirms Admin Console. The defensive boundary to examine is Affected service and data access; exact security boundary unknown. This is a study hypothesis, not an assertion that the victim lacked these safeguards.
 Expert: Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.
 Expert: Where an outside service is involved, the relationship should have a named business owner, an inventory entry, a change approval process, and a way to remove access safely if required.
 Expert: The architecture diagram should identify the customer-facing service, identity provider, application dependencies, security control boundaries and recovery resources.
 Expert: In a proposal, include an acceptance criterion: demonstrate that normal authorized workflows continue to operate while unauthorized access is rejected and relevant events are visible. Avoid claiming that one preventive control could have guaranteed a different outcome in this case.
 
-ezTaxReturn Data | Earlier warning
+Foxit Confirms Admin Console | Earlier warning
 Host: What early-warning signals could defenders validate in their own environment?
 Expert: Let's shift from prevention to detection. For this incident category, we would investigate the following defensive warning signals. Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.
-Expert: The telemetry we would ask the customer to collect includes Identity, endpoint, network, application and cloud audit logs, availability and backup health. These are example signals, not confirmed indicators from ezTaxReturn Data.
+Expert: The telemetry we would ask the customer to collect includes Identity, endpoint, network, application and cloud audit logs, availability and backup health. These are example signals, not confirmed indicators from Foxit Confirms Admin Console.
 Expert: Alerting works only when the relevant data arrives in time, has an accountable owner and is interpreted in its business context.
 Expert: A planned system change, a scheduled data export or an authorized recovery exercise may create unusual-looking events, so a single anomaly should not automatically be labelled malicious.
 Expert: Instead, correlate independent evidence, such as an identity event and an unexpected application operation, and have an analyst check approved change records and asset criticality.
 Expert: For a presales proof of concept, use approved synthetic or recorded benign test events to demonstrate that a detection reaches the correct responder. This is early detection, not a guarantee that tomorrow's attack can be predicted.
 
-ezTaxReturn Data | Response and value
+Foxit Confirms Admin Console | Response and value
 Host: If a similar concern arises, how would the responsible team respond and measure the outcome?
 Expert: The next question is what the customer can do when an incident is suspected. Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.
 Expert: Containment should not be automatic if it could cause unanticipated disruption to a critical workflow; the responsible team should follow its approved procedure.
@@ -40,66 +40,66 @@ Expert: Here is the customer discovery question I want you to practice: Which cr
 Expert: Use measurable outcomes such as Asset and logging coverage, time to triage, time to contain and verified recovery completion. For a small organization, a managed service may be a practical way to obtain monitoring and response coverage.
 Expert: A regional organization might need a consistent policy across locations, and a global enterprise may require common governance with regional response ownership.
 
-Apache Software Foundation discloses | What is known
+Zapier | What is known
 Host: What is confirmed in this case, and what is still unknown?
-Expert: Let's turn to Apache Software Foundation discloses. The classification for this case is Unreviewed media candidate. The sector is Unverified. Here is the information documented in the register. A collected report describes an incident; independent validation is pending.
-Expert: The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal systems and backups in an early December incident. [...] Now listen carefully to the distinction between a report and a technical finding.
+Expert: Let's turn to Zapier. The classification for this case is Unreviewed media candidate. The sector is Unverified. Here is the information documented in the register. A collected report describes an incident; independent validation is pending.
+Expert: Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. Now listen carefully to the distinction between a report and a technical finding.
 Expert: Incident identity, affected systems, entry method, impact and other technical claims require independent verification. We should not fill gaps with common attack stories just because they sound plausible.
 Expert: In a presales discussion, frame the impact around who depends on the affected service, whether information was exposed, how business continuity was maintained and how recovery will be validated. A follow-up should look for an updated organization statement, government advisory or a credible forensic report.
 Expert: Record the source date and confidence, and retain earlier information so that a later correction is visible.
 
-Apache Software Foundation discloses | Security boundary
+Zapier | Security boundary
 Host: What defensive boundary would you examine without assuming the actual cause?
-Expert: Now let's discuss the architectural lesson for Apache Software Foundation discloses. The defensive boundary to examine is Authentication, privileged access and cloud or application permissions. This is a study hypothesis, not an assertion that the victim lacked these safeguards.
-Expert: Enforce phishing-resistant authentication where appropriate, least privilege, conditional access, access reviews, secrets management and tested account recovery.
-Expert: Where an outside service is involved, the relationship should have a named business owner, an inventory entry, a change approval process, and a way to remove access safely if required.
-Expert: The architecture diagram should identify the customer-facing service, identity provider, application dependencies, security control boundaries and recovery resources.
-Expert: In a proposal, include an acceptance criterion: demonstrate that normal authorized workflows continue to operate while unauthorized access is rejected and relevant events are visible. Avoid claiming that one preventive control could have guaranteed a different outcome in this case.
-
-Apache Software Foundation discloses | Earlier warning
-Host: What early-warning signals could defenders validate in their own environment?
-Expert: Let's shift from prevention to detection. For this incident category, we would investigate the following defensive warning signals. Unexpected account or privilege changes, unusual authentication patterns, service accounts behaving outside their expected role or loss of log visibility.
-Expert: The telemetry we would ask the customer to collect includes Identity provider, privileged access management and cloud audit logs, endpoint and application audit records. These are example signals, not confirmed indicators from Apache Software Foundation discloses.
-Expert: Alerting works only when the relevant data arrives in time, has an accountable owner and is interpreted in its business context.
-Expert: A planned system change, a scheduled data export or an authorized recovery exercise may create unusual-looking events, so a single anomaly should not automatically be labelled malicious.
-Expert: Instead, correlate independent evidence, such as an identity event and an unexpected application operation, and have an analyst check approved change records and asset criticality.
-Expert: For a presales proof of concept, use approved synthetic or recorded benign test events to demonstrate that a detection reaches the correct responder. This is early detection, not a guarantee that tomorrow's attack can be predicted.
-
-Apache Software Foundation discloses | Response and value
-Host: If a similar concern arises, how would the responsible team respond and measure the outcome?
-Expert: The next question is what the customer can do when an incident is suspected. Preserve identity evidence, revoke or restrict suspect access under policy, validate account ownership, review affected permissions and confirm recovery with service owners.
-Expert: Containment should not be automatic if it could cause unanticipated disruption to a critical workflow; the responsible team should follow its approved procedure.
-Expert: Preserve records for the investigation, establish a communications channel that is not dependent on the affected systems, and verify the integrity of restored services rather than relying on the fact that a system simply restarted.
-Expert: Here is the customer discovery question I want you to practice: Can the security team trace an administrative action to an accountable identity and promptly revoke inappropriate access?
-Expert: Use measurable outcomes such as Privileged account monitoring coverage, alert triage time, time to revoke access, access review completion. For a small organization, a managed service may be a practical way to obtain monitoring and response coverage.
-Expert: A regional organization might need a consistent policy across locations, and a global enterprise may require common governance with regional response ownership.
-
-Lantern VPN | What is known
-Host: What is confirmed in this case, and what is still unknown?
-Expert: Let's turn to Lantern VPN. The classification for this case is Unreviewed media candidate. The sector is Unverified. Here is the information documented in the register. A collected report describes an incident; independent validation is pending.
-Expert: Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own download channel with a key exposed in its December breach. A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today.
-Expert: Now listen carefully to the distinction between a report and a technical finding. Incident identity, affected systems, entry method, impact and other technical claims require independent verification. We should not fill gaps with common attack stories just because they sound plausible.
-Expert: In a presales discussion, frame the impact around who depends on the affected service, whether information was exposed, how business continuity was maintained and how recovery will be validated. A follow-up should look for an updated organization statement, government advisory or a credible forensic report.
-Expert: Record the source date and confidence, and retain earlier information so that a later correction is visible.
-
-Lantern VPN | Security boundary
-Host: What defensive boundary would you examine without assuming the actual cause?
-Expert: Now let's discuss the architectural lesson for Lantern VPN. The defensive boundary to examine is Affected service and data access; exact security boundary unknown. This is a study hypothesis, not an assertion that the victim lacked these safeguards.
+Expert: Now let's discuss the architectural lesson for Zapier. The defensive boundary to examine is Affected service and data access; exact security boundary unknown. This is a study hypothesis, not an assertion that the victim lacked these safeguards.
 Expert: Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.
 Expert: Where an outside service is involved, the relationship should have a named business owner, an inventory entry, a change approval process, and a way to remove access safely if required.
 Expert: The architecture diagram should identify the customer-facing service, identity provider, application dependencies, security control boundaries and recovery resources.
 Expert: In a proposal, include an acceptance criterion: demonstrate that normal authorized workflows continue to operate while unauthorized access is rejected and relevant events are visible. Avoid claiming that one preventive control could have guaranteed a different outcome in this case.
 
-Lantern VPN | Earlier warning
+Zapier | Earlier warning
 Host: What early-warning signals could defenders validate in their own environment?
 Expert: Let's shift from prevention to detection. For this incident category, we would investigate the following defensive warning signals. Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.
-Expert: The telemetry we would ask the customer to collect includes Identity, endpoint, network, application and cloud audit logs, availability and backup health. These are example signals, not confirmed indicators from Lantern VPN.
+Expert: The telemetry we would ask the customer to collect includes Identity, endpoint, network, application and cloud audit logs, availability and backup health. These are example signals, not confirmed indicators from Zapier.
 Expert: Alerting works only when the relevant data arrives in time, has an accountable owner and is interpreted in its business context.
 Expert: A planned system change, a scheduled data export or an authorized recovery exercise may create unusual-looking events, so a single anomaly should not automatically be labelled malicious.
 Expert: Instead, correlate independent evidence, such as an identity event and an unexpected application operation, and have an analyst check approved change records and asset criticality.
 Expert: For a presales proof of concept, use approved synthetic or recorded benign test events to demonstrate that a detection reaches the correct responder. This is early detection, not a guarantee that tomorrow's attack can be predicted.
 
-Lantern VPN | Response and value
+Zapier | Response and value
+Host: If a similar concern arises, how would the responsible team respond and measure the outcome?
+Expert: The next question is what the customer can do when an incident is suspected. Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.
+Expert: Containment should not be automatic if it could cause unanticipated disruption to a critical workflow; the responsible team should follow its approved procedure.
+Expert: Preserve records for the investigation, establish a communications channel that is not dependent on the affected systems, and verify the integrity of restored services rather than relying on the fact that a system simply restarted.
+Expert: Here is the customer discovery question I want you to practice: Which critical assets, accounts, services and third parties are in scope, and where is reliable security telemetry available?
+Expert: Use measurable outcomes such as Asset and logging coverage, time to triage, time to contain and verified recovery completion. For a small organization, a managed service may be a practical way to obtain monitoring and response coverage.
+Expert: A regional organization might need a consistent policy across locations, and a global enterprise may require common governance with regional response ownership.
+
+ZeroTier Discloses | What is known
+Host: What is confirmed in this case, and what is still unknown?
+Expert: Let's turn to ZeroTier Discloses. The classification for this case is Unreviewed media candidate. The sector is Unverified. Here is the information documented in the register. A collected report describes an incident; independent validation is pending.
+Expert: ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a suspected zero-day vulnerability in its Legacy Central platform. Now listen carefully to the distinction between a report and a technical finding.
+Expert: Incident identity, affected systems, entry method, impact and other technical claims require independent verification. We should not fill gaps with common attack stories just because they sound plausible.
+Expert: In a presales discussion, frame the impact around who depends on the affected service, whether information was exposed, how business continuity was maintained and how recovery will be validated. A follow-up should look for an updated organization statement, government advisory or a credible forensic report.
+Expert: Record the source date and confidence, and retain earlier information so that a later correction is visible.
+
+ZeroTier Discloses | Security boundary
+Host: What defensive boundary would you examine without assuming the actual cause?
+Expert: Now let's discuss the architectural lesson for ZeroTier Discloses. The defensive boundary to examine is Affected service and data access; exact security boundary unknown. This is a study hypothesis, not an assertion that the victim lacked these safeguards.
+Expert: Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems, collect audit telemetry and exercise recovery.
+Expert: Where an outside service is involved, the relationship should have a named business owner, an inventory entry, a change approval process, and a way to remove access safely if required.
+Expert: The architecture diagram should identify the customer-facing service, identity provider, application dependencies, security control boundaries and recovery resources.
+Expert: In a proposal, include an acceptance criterion: demonstrate that normal authorized workflows continue to operate while unauthorized access is rejected and relevant events are visible. Avoid claiming that one preventive control could have guaranteed a different outcome in this case.
+
+ZeroTier Discloses | Earlier warning
+Host: What early-warning signals could defenders validate in their own environment?
+Expert: Let's shift from prevention to detection. For this incident category, we would investigate the following defensive warning signals. Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service disruption; validate against normal activity.
+Expert: The telemetry we would ask the customer to collect includes Identity, endpoint, network, application and cloud audit logs, availability and backup health. These are example signals, not confirmed indicators from ZeroTier Discloses.
+Expert: Alerting works only when the relevant data arrives in time, has an accountable owner and is interpreted in its business context.
+Expert: A planned system change, a scheduled data export or an authorized recovery exercise may create unusual-looking events, so a single anomaly should not automatically be labelled malicious.
+Expert: Instead, correlate independent evidence, such as an identity event and an unexpected application operation, and have an analyst check approved change records and asset criticality.
+Expert: For a presales proof of concept, use approved synthetic or recorded benign test events to demonstrate that a detection reaches the correct responder. This is early detection, not a guarantee that tomorrow's attack can be predicted.
+
+ZeroTier Discloses | Response and value
 Host: If a similar concern arises, how would the responsible team respond and measure the outcome?
 Expert: The next question is what the customer can do when an incident is suspected. Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and independently validate recovery.
 Expert: Containment should not be automatic if it could cause unanticipated disruption to a critical workflow; the responsible team should follow its approved procedure.

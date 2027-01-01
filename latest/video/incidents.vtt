@@ -1,921 +1,909 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:06.443
+00:00:00.000 --> 00:00:06.478
 Host: Welcome to our incident investigation. How will we distinguish confirmed facts from open questions?
 
 2
-00:00:06.443 --> 00:00:09.453
+00:00:06.478 --> 00:00:09.503
 Expert: Welcome to your extended incident investigation.
 
 3
-00:00:09.453 --> 00:00:13.779
+00:00:09.503 --> 00:00:13.852
 Expert: This is an analyst-led study session, not an operational threat feed.
 
 4
-00:00:13.779 --> 00:00:17.415
+00:00:13.852 --> 00:00:17.508
 Expert: We have 3 current incident selections from public reports.
 
 5
-00:00:17.415 --> 00:00:23.371
+00:00:17.508 --> 00:00:23.495
 Expert: We will walk through each slowly enough to understand business impact, controls and monitoring.
 
 6
-00:00:23.371 --> 00:00:27.445
+00:00:23.495 --> 00:00:27.591
 Expert: Publication dates do not tell us exactly when an intrusion began.
 
 7
-00:00:27.445 --> 00:00:33.589
+00:00:27.591 --> 00:00:33.767
 Expert: When an organization announces a breach, the first statement is often intentionally narrow because
 
 8
-00:00:33.589 --> 00:00:36.347
+00:00:33.767 --> 00:00:36.540
 Expert: investigators are still validating evidence.
 
 9
-00:00:36.347 --> 00:00:42.762
+00:00:36.540 --> 00:00:42.986
 Expert: A good architect distinguishes three things: confirmed impact, an unknown technical cause, and a defensive
 
 10
-00:00:42.762 --> 00:00:47.906
+00:00:42.986 --> 00:00:48.154
 Expert: hypothesis to test in the customer's environment. We will use that format throughout.
 
 11
-00:00:47.906 --> 00:00:53.232
+00:00:48.154 --> 00:00:53.505
 Expert: You do not need to know the attacker's exact procedure to build a useful defensive plan.
 
 12
-00:00:53.232 --> 00:00:59.545
+00:00:53.505 --> 00:00:59.848
 Expert: You need to know which services are valuable, which control boundaries are important, which telemetry exists
 
 13
-00:00:59.545 --> 00:01:04.981
+00:00:59.848 --> 00:01:05.310
 Expert: and how teams will respond. We will also discuss what to collect in a follow-up a week later.
 
 14
-00:01:04.981 --> 00:01:09.366
+00:01:05.310 --> 00:01:09.715
 Expert: Keep a notebook open and record questions for a customer discovery meeting.
 
 15
-00:01:09.366 --> 00:01:15.938
+00:01:09.715 --> 00:01:16.322
 Expert: The specific signals in this briefing are examples to validate, not confirmed indicators from the reported
 
 16
-00:01:15.938 --> 00:01:16.558
+00:01:16.322 --> 00:01:16.946
 Expert: incidents.
 
 17
-00:01:16.558 --> 00:01:19.790
+00:01:16.946 --> 00:01:20.196
 Host: What is confirmed in this case, and what is still unknown?
 
 18
-00:01:19.790 --> 00:01:26.476
-Expert: Let's turn to ezTaxReturn Data. The classification for this case is Unreviewed media candidate.
+00:01:20.196 --> 00:01:27.305
+Expert: Let's turn to Foxit Confirms Admin Console. The classification for this case is Unreviewed media candidate.
 
 19
-00:01:26.476 --> 00:01:31.895
+00:01:27.305 --> 00:01:32.421
 Expert: The sector is Unverified. Here is the information documented in the register.
 
 20
-00:01:31.895 --> 00:01:38.785
-Expert: A collected report describes an incident; independent validation is pending. ezTaxReturn provides online
+00:01:32.421 --> 00:01:37.471
+Expert: A collected report describes an incident; independent validation is pending.
 
 21
-00:01:38.785 --> 00:01:43.025
-Expert: services for preparing and filing federal and state tax returns.
+00:01:37.471 --> 00:01:44.779
+Expert: Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including
 
 22
-00:01:43.025 --> 00:01:48.391
-Expert: Now listen carefully to the distinction between a report and a technical finding.
+00:01:44.779 --> 00:01:51.156
+Expert: Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications.
 
 23
-00:01:48.391 --> 00:01:55.180
-Expert: Incident identity, affected systems, entry method, impact and other technical claims require independent
+00:01:51.156 --> 00:01:56.537
+Expert: Now listen carefully to the distinction between a report and a technical finding.
 
 24
-00:01:55.180 --> 00:02:01.642
-Expert: verification. We should not fill gaps with common attack stories just because they sound plausible.
+00:01:56.537 --> 00:02:03.373
+Expert: Incident identity, affected systems, entry method, impact and other technical claims require independent
 
 25
-00:02:01.642 --> 00:02:08.155
-Expert: In a presales discussion, frame the impact around who depends on the affected service, whether information was
+00:02:03.373 --> 00:02:09.880
+Expert: verification. We should not fill gaps with common attack stories just because they sound plausible.
 
 26
-00:02:08.155 --> 00:02:13.070
-Expert: exposed, how business continuity was maintained and how recovery will be validated.
+00:02:09.880 --> 00:02:16.428
+Expert: In a presales discussion, frame the impact around who depends on the affected service, whether information was
 
 27
-00:02:13.070 --> 00:02:19.287
-Expert: A follow-up should look for an updated organization statement, government advisory or a credible forensic
+00:02:16.428 --> 00:02:21.369
+Expert: exposed, how business continuity was maintained and how recovery will be validated.
 
 28
-00:02:19.287 --> 00:02:19.702
-Expert: report.
+00:02:21.369 --> 00:02:27.619
+Expert: A follow-up should look for an updated organization statement, government advisory or a credible forensic
 
 29
-00:02:19.702 --> 00:02:26.089
-Expert: Record the source date and confidence, and retain earlier information so that a later correction is visible.
+00:02:27.619 --> 00:02:28.036
+Expert: report.
 
 30
-00:02:26.089 --> 00:02:30.659
-Host: What defensive boundary would you examine without assuming the actual cause?
+00:02:28.036 --> 00:02:34.457
+Expert: Record the source date and confidence, and retain earlier information so that a later correction is visible.
 
 31
-00:02:30.659 --> 00:02:34.867
-Expert: Now let's discuss the architectural lesson for ezTaxReturn Data.
+00:02:34.457 --> 00:02:39.051
+Host: What defensive boundary would you examine without assuming the actual cause?
 
 32
-00:02:34.867 --> 00:02:41.639
-Expert: The defensive boundary to examine is Affected service and data access; exact security boundary unknown.
+00:02:39.051 --> 00:02:44.053
+Expert: Now let's discuss the architectural lesson for Foxit Confirms Admin Console.
 
 33
-00:02:41.639 --> 00:02:47.228
-Expert: This is a study hypothesis, not an assertion that the victim lacked these safeguards.
+00:02:44.053 --> 00:02:50.832
+Expert: The defensive boundary to examine is Affected service and data access; exact security boundary unknown.
 
 34
-00:02:47.228 --> 00:02:54.200
-Expert: Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems,
+00:02:50.832 --> 00:02:56.425
+Expert: This is a study hypothesis, not an assertion that the victim lacked these safeguards.
 
 35
-00:02:54.200 --> 00:02:57.314
-Expert: collect audit telemetry and exercise recovery.
+00:02:56.425 --> 00:03:03.435
+Expert: Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems,
 
 36
-00:02:57.314 --> 00:03:04.336
-Expert: Where an outside service is involved, the relationship should have a named business owner, an inventory entry,
+00:03:03.435 --> 00:03:06.566
+Expert: collect audit telemetry and exercise recovery.
 
 37
-00:03:04.336 --> 00:03:08.997
-Expert: a change approval process, and a way to remove access safely if required.
+00:03:06.566 --> 00:03:13.625
+Expert: Where an outside service is involved, the relationship should have a named business owner, an inventory entry,
 
 38
-00:03:08.997 --> 00:03:15.339
-Expert: The architecture diagram should identify the customer-facing service, identity provider, application
+00:03:13.625 --> 00:03:18.310
+Expert: a change approval process, and a way to remove access safely if required.
 
 39
-00:03:15.339 --> 00:03:19.461
-Expert: dependencies, security control boundaries and recovery resources.
+00:03:18.310 --> 00:03:24.686
+Expert: The architecture diagram should identify the customer-facing service, identity provider, application
 
 40
-00:03:19.461 --> 00:03:25.955
-Expert: In a proposal, include an acceptance criterion: demonstrate that normal authorized workflows continue to
+00:03:24.686 --> 00:03:28.830
+Expert: dependencies, security control boundaries and recovery resources.
 
 41
-00:03:25.955 --> 00:03:30.825
-Expert: operate while unauthorized access is rejected and relevant events are visible.
+00:03:28.830 --> 00:03:35.359
+Expert: In a proposal, include an acceptance criterion: demonstrate that normal authorized workflows continue to
 
 42
-00:03:30.825 --> 00:03:36.945
-Expert: Avoid claiming that one preventive control could have guaranteed a different outcome in this case.
+00:03:35.359 --> 00:03:40.255
+Expert: operate while unauthorized access is rejected and relevant events are visible.
 
 43
-00:03:36.945 --> 00:03:41.680
-Host: What early-warning signals could defenders validate in their own environment?
+00:03:40.255 --> 00:03:46.407
+Expert: Avoid claiming that one preventive control could have guaranteed a different outcome in this case.
 
 44
-00:03:41.680 --> 00:03:44.329
-Expert: Let's shift from prevention to detection.
+00:03:46.407 --> 00:03:51.167
+Host: What early-warning signals could defenders validate in their own environment?
 
 45
-00:03:44.329 --> 00:03:50.081
-Expert: For this incident category, we would investigate the following defensive warning signals.
+00:03:51.167 --> 00:03:53.831
+Expert: Let's shift from prevention to detection.
 
 46
-00:03:50.081 --> 00:03:56.996
-Expert: Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service
+00:03:53.831 --> 00:03:59.613
+Expert: For this incident category, we would investigate the following defensive warning signals.
 
 47
-00:03:56.996 --> 00:03:59.904
-Expert: disruption; validate against normal activity.
+00:03:59.613 --> 00:04:06.565
+Expert: Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service
 
 48
-00:03:59.904 --> 00:04:07.209
-Expert: The telemetry we would ask the customer to collect includes Identity, endpoint, network, application and cloud
+00:04:06.565 --> 00:04:09.488
+Expert: disruption; validate against normal activity.
 
 49
-00:04:07.209 --> 00:04:10.065
-Expert: audit logs, availability and backup health.
+00:04:09.488 --> 00:04:16.722
+Expert: The telemetry we would ask the customer to collect includes Identity, endpoint, network, application and cloud
 
 50
-00:04:10.065 --> 00:04:14.980
-Expert: These are example signals, not confirmed indicators from ezTaxReturn Data.
+00:04:16.722 --> 00:04:19.549
+Expert: audit logs, availability and backup health.
 
 51
-00:04:14.980 --> 00:04:21.815
-Expert: Alerting works only when the relevant data arrives in time, has an accountable owner and is interpreted in its
+00:04:19.549 --> 00:04:25.204
+Expert: These are example signals, not confirmed indicators from Foxit Confirms Admin Console.
 
 52
-00:04:21.815 --> 00:04:22.872
-Expert: business context.
+00:04:25.204 --> 00:04:32.076
+Expert: Alerting works only when the relevant data arrives in time, has an accountable owner and is interpreted in its
 
 53
-00:04:22.872 --> 00:04:30.232
-Expert: A planned system change, a scheduled data export or an authorized recovery exercise may create unusual-looking
+00:04:32.076 --> 00:04:33.138
+Expert: business context.
 
 54
-00:04:30.232 --> 00:04:35.251
-Expert: events, so a single anomaly should not automatically be labelled malicious.
+00:04:33.138 --> 00:04:40.538
+Expert: A planned system change, a scheduled data export or an authorized recovery exercise may create unusual-looking
 
 55
-00:04:35.251 --> 00:04:41.855
-Expert: Instead, correlate independent evidence, such as an identity event and an unexpected application operation,
+00:04:40.538 --> 00:04:45.583
+Expert: events, so a single anomaly should not automatically be labelled malicious.
 
 56
-00:04:41.855 --> 00:04:46.299
-Expert: and have an analyst check approved change records and asset criticality.
+00:04:45.583 --> 00:04:52.222
+Expert: Instead, correlate independent evidence, such as an identity event and an unexpected application operation,
 
 57
-00:04:46.299 --> 00:04:53.127
-Expert: For a presales proof of concept, use approved synthetic or recorded benign test events to demonstrate that a
+00:04:52.222 --> 00:04:56.690
+Expert: and have an analyst check approved change records and asset criticality.
 
 58
-00:04:53.127 --> 00:04:55.656
-Expert: detection reaches the correct responder.
+00:04:56.690 --> 00:05:03.554
+Expert: For a presales proof of concept, use approved synthetic or recorded benign test events to demonstrate that a
 
 59
-00:04:55.656 --> 00:05:00.777
-Expert: This is early detection, not a guarantee that tomorrow's attack can be predicted.
+00:05:03.554 --> 00:05:06.097
+Expert: detection reaches the correct responder.
 
 60
-00:05:00.777 --> 00:05:06.541
-Host: If a similar concern arises, how would the responsible team respond and measure the outcome?
+00:05:06.097 --> 00:05:11.245
+Expert: This is early detection, not a guarantee that tomorrow's attack can be predicted.
 
 61
-00:05:06.541 --> 00:05:11.441
-Expert: The next question is what the customer can do when an incident is suspected.
+00:05:11.245 --> 00:05:17.040
+Host: If a similar concern arises, how would the responsible team respond and measure the outcome?
 
 62
-00:05:11.441 --> 00:05:18.017
-Expert: Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and
+00:05:17.040 --> 00:05:21.966
+Expert: The next question is what the customer can do when an incident is suspected.
 
 63
-00:05:18.017 --> 00:05:20.080
-Expert: independently validate recovery.
+00:05:21.966 --> 00:05:28.577
+Expert: Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and
 
 64
-00:05:20.080 --> 00:05:26.808
-Expert: Containment should not be automatic if it could cause unanticipated disruption to a critical workflow; the
+00:05:28.577 --> 00:05:30.651
+Expert: independently validate recovery.
 
 65
-00:05:26.808 --> 00:05:30.236
-Expert: responsible team should follow its approved procedure.
+00:05:30.651 --> 00:05:37.415
+Expert: Containment should not be automatic if it could cause unanticipated disruption to a critical workflow; the
 
 66
-00:05:30.236 --> 00:05:36.646
-Expert: Preserve records for the investigation, establish a communications channel that is not dependent on the
+00:05:37.415 --> 00:05:40.861
+Expert: responsible team should follow its approved procedure.
 
 67
-00:05:36.646 --> 00:05:43.429
-Expert: affected systems, and verify the integrity of restored services rather than relying on the fact that a system
+00:05:40.861 --> 00:05:47.305
+Expert: Preserve records for the investigation, establish a communications channel that is not dependent on the
 
 68
-00:05:43.429 --> 00:05:44.487
-Expert: simply restarted.
+00:05:47.305 --> 00:05:54.125
+Expert: affected systems, and verify the integrity of restored services rather than relying on the fact that a system
 
 69
-00:05:44.487 --> 00:05:51.471
-Expert: Here is the customer discovery question I want you to practice: Which critical assets, accounts, services and
+00:05:54.125 --> 00:05:55.188
+Expert: simply restarted.
 
 70
-00:05:51.471 --> 00:05:56.532
-Expert: third parties are in scope, and where is reliable security telemetry available?
+00:05:55.188 --> 00:06:02.209
+Expert: Here is the customer discovery question I want you to practice: Which critical assets, accounts, services and
 
 71
-00:05:56.532 --> 00:06:03.401
-Expert: Use measurable outcomes such as Asset and logging coverage, time to triage, time to contain and verified
+00:06:02.209 --> 00:06:07.297
+Expert: third parties are in scope, and where is reliable security telemetry available?
 
 72
-00:06:03.401 --> 00:06:04.722
-Expert: recovery completion.
+00:06:07.297 --> 00:06:14.202
+Expert: Use measurable outcomes such as Asset and logging coverage, time to triage, time to contain and verified
 
 73
-00:06:04.722 --> 00:06:11.986
-Expert: For a small organization, a managed service may be a practical way to obtain monitoring and response coverage.
+00:06:14.202 --> 00:06:15.530
+Expert: recovery completion.
 
 74
-00:06:11.986 --> 00:06:19.025
-Expert: A regional organization might need a consistent policy across locations, and a global enterprise may require
+00:06:15.530 --> 00:06:22.834
+Expert: For a small organization, a managed service may be a practical way to obtain monitoring and response coverage.
 
 75
-00:06:19.025 --> 00:06:22.348
-Expert: common governance with regional response ownership.
+00:06:22.834 --> 00:06:29.909
+Expert: A regional organization might need a consistent policy across locations, and a global enterprise may require
 
 76
-00:06:22.348 --> 00:06:25.581
-Host: What is confirmed in this case, and what is still unknown?
+00:06:29.909 --> 00:06:33.251
+Expert: common governance with regional response ownership.
 
 77
-00:06:25.581 --> 00:06:28.955
-Expert: Let's turn to Apache Software Foundation discloses.
+00:06:33.251 --> 00:06:36.500
+Host: What is confirmed in this case, and what is still unknown?
 
 78
-00:06:28.955 --> 00:06:34.842
-Expert: The classification for this case is Unreviewed media candidate. The sector is Unverified.
+00:06:36.500 --> 00:06:42.121
+Expert: Let's turn to Zapier. The classification for this case is Unreviewed media candidate.
 
 79
-00:06:34.842 --> 00:06:38.216
-Expert: Here is the information documented in the register.
+00:06:42.121 --> 00:06:47.212
+Expert: The sector is Unverified. Here is the information documented in the register.
 
 80
-00:06:38.216 --> 00:06:43.243
+00:06:47.212 --> 00:06:52.237
 Expert: A collected report describes an incident; independent validation is pending.
 
 81
-00:06:43.243 --> 00:06:49.774
-Expert: The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal
+00:06:52.237 --> 00:06:59.235
+Expert: Business process automation platform Zapier has disclosed a security incident involving customer records and
 
 82
-00:06:49.774 --> 00:06:56.305
-Expert: systems and backups in an early December incident. [...] Now listen carefully to the distinction between a
+00:06:59.235 --> 00:07:05.778
+Expert: configuration data. Now listen carefully to the distinction between a report and a technical finding.
 
 83
-00:06:56.305 --> 00:06:58.215
-Expert: report and a technical finding.
+00:07:05.778 --> 00:07:12.614
+Expert: Incident identity, affected systems, entry method, impact and other technical claims require independent
 
 84
-00:06:58.215 --> 00:07:05.015
-Expert: Incident identity, affected systems, entry method, impact and other technical claims require independent
+00:07:12.614 --> 00:07:19.121
+Expert: verification. We should not fill gaps with common attack stories just because they sound plausible.
 
 85
-00:07:05.015 --> 00:07:11.487
-Expert: verification. We should not fill gaps with common attack stories just because they sound plausible.
+00:07:19.121 --> 00:07:25.669
+Expert: In a presales discussion, frame the impact around who depends on the affected service, whether information was
 
 86
-00:07:11.487 --> 00:07:18.001
-Expert: In a presales discussion, frame the impact around who depends on the affected service, whether information was
+00:07:25.669 --> 00:07:30.610
+Expert: exposed, how business continuity was maintained and how recovery will be validated.
 
 87
-00:07:18.001 --> 00:07:22.915
-Expert: exposed, how business continuity was maintained and how recovery will be validated.
+00:07:30.610 --> 00:07:36.860
+Expert: A follow-up should look for an updated organization statement, government advisory or a credible forensic
 
 88
-00:07:22.915 --> 00:07:29.132
-Expert: A follow-up should look for an updated organization statement, government advisory or a credible forensic
+00:07:36.860 --> 00:07:37.277
+Expert: report.
 
 89
-00:07:29.132 --> 00:07:29.547
-Expert: report.
+00:07:37.277 --> 00:07:43.698
+Expert: Record the source date and confidence, and retain earlier information so that a later correction is visible.
 
 90
-00:07:29.547 --> 00:07:35.924
-Expert: Record the source date and confidence, and retain earlier information so that a later correction is visible.
+00:07:43.698 --> 00:07:48.293
+Host: What defensive boundary would you examine without assuming the actual cause?
 
 91
-00:07:35.924 --> 00:07:40.495
-Host: What defensive boundary would you examine without assuming the actual cause?
+00:07:48.293 --> 00:07:51.792
+Expert: Now let's discuss the architectural lesson for Zapier.
 
 92
-00:07:40.495 --> 00:07:45.821
-Expert: Now let's discuss the architectural lesson for Apache Software Foundation discloses.
-
-93
-00:07:45.821 --> 00:07:52.668
-Expert: The defensive boundary to examine is Authentication, privileged access and cloud or application permissions.
-
-94
-00:07:52.668 --> 00:07:58.058
-Expert: This is a study hypothesis, not an assertion that the victim lacked these safeguards.
-
-95
-00:07:58.058 --> 00:08:04.798
-Expert: Enforce phishing-resistant authentication where appropriate, least privilege, conditional access, access
-
-96
-00:08:04.798 --> 00:08:08.428
-Expert: reviews, secrets management and tested account recovery.
-
-97
-00:08:08.428 --> 00:08:15.450
-Expert: Where an outside service is involved, the relationship should have a named business owner, an inventory entry,
-
-98
-00:08:15.450 --> 00:08:20.110
-Expert: a change approval process, and a way to remove access safely if required.
-
-99
-00:08:20.110 --> 00:08:26.452
-Expert: The architecture diagram should identify the customer-facing service, identity provider, application
-
-100
-00:08:26.452 --> 00:08:30.575
-Expert: dependencies, security control boundaries and recovery resources.
-
-101
-00:08:30.575 --> 00:08:37.069
-Expert: In a proposal, include an acceptance criterion: demonstrate that normal authorized workflows continue to
-
-102
-00:08:37.069 --> 00:08:41.939
-Expert: operate while unauthorized access is rejected and relevant events are visible.
-
-103
-00:08:41.939 --> 00:08:48.058
-Expert: Avoid claiming that one preventive control could have guaranteed a different outcome in this case.
-
-104
-00:08:48.058 --> 00:08:52.793
-Host: What early-warning signals could defenders validate in their own environment?
-
-105
-00:08:52.793 --> 00:08:55.404
-Expert: Let's shift from prevention to detection.
-
-106
-00:08:55.404 --> 00:09:01.070
-Expert: For this incident category, we would investigate the following defensive warning signals.
-
-107
-00:09:01.070 --> 00:09:07.883
-Expert: Unexpected account or privilege changes, unusual authentication patterns, service accounts behaving outside
-
-108
-00:09:07.883 --> 00:09:10.812
-Expert: their expected role or loss of log visibility.
-
-109
-00:09:10.812 --> 00:09:17.580
-Expert: The telemetry we would ask the customer to collect includes Identity provider, privileged access management
-
-110
-00:09:17.580 --> 00:09:21.439
-Expert: and cloud audit logs, endpoint and application audit records.
-
-111
-00:09:21.439 --> 00:09:27.385
-Expert: These are example signals, not confirmed indicators from Apache Software Foundation discloses.
-
-112
-00:09:27.385 --> 00:09:34.221
-Expert: Alerting works only when the relevant data arrives in time, has an accountable owner and is interpreted in its
-
-113
-00:09:34.221 --> 00:09:35.277
-Expert: business context.
-
-114
-00:09:35.277 --> 00:09:42.638
-Expert: A planned system change, a scheduled data export or an authorized recovery exercise may create unusual-looking
-
-115
-00:09:42.638 --> 00:09:47.656
-Expert: events, so a single anomaly should not automatically be labelled malicious.
-
-116
-00:09:47.656 --> 00:09:54.260
-Expert: Instead, correlate independent evidence, such as an identity event and an unexpected application operation,
-
-117
-00:09:54.260 --> 00:09:58.704
-Expert: and have an analyst check approved change records and asset criticality.
-
-118
-00:09:58.704 --> 00:10:05.532
-Expert: For a presales proof of concept, use approved synthetic or recorded benign test events to demonstrate that a
-
-119
-00:10:05.532 --> 00:10:08.061
-Expert: detection reaches the correct responder.
-
-120
-00:10:08.061 --> 00:10:13.183
-Expert: This is early detection, not a guarantee that tomorrow's attack can be predicted.
-
-121
-00:10:13.183 --> 00:10:18.947
-Host: If a similar concern arises, how would the responsible team respond and measure the outcome?
-
-122
-00:10:18.947 --> 00:10:23.660
-Expert: The next question is what the customer can do when an incident is suspected.
-
-123
-00:10:23.660 --> 00:10:30.481
-Expert: Preserve identity evidence, revoke or restrict suspect access under policy, validate account ownership, review
-
-124
-00:10:30.481 --> 00:10:34.326
-Expert: affected permissions and confirm recovery with service owners.
-
-125
-00:10:34.326 --> 00:10:41.054
-Expert: Containment should not be automatic if it could cause unanticipated disruption to a critical workflow; the
-
-126
-00:10:41.054 --> 00:10:44.482
-Expert: responsible team should follow its approved procedure.
-
-127
-00:10:44.482 --> 00:10:50.892
-Expert: Preserve records for the investigation, establish a communications channel that is not dependent on the
-
-128
-00:10:50.892 --> 00:10:57.675
-Expert: affected systems, and verify the integrity of restored services rather than relying on the fact that a system
-
-129
-00:10:57.675 --> 00:10:58.733
-Expert: simply restarted.
-
-130
-00:10:58.733 --> 00:11:05.806
-Expert: Here is the customer discovery question I want you to practice: Can the security team trace an administrative
-
-131
-00:11:05.806 --> 00:11:10.672
-Expert: action to an accountable identity and promptly revoke inappropriate access?
-
-132
-00:11:10.672 --> 00:11:17.510
-Expert: Use measurable outcomes such as Privileged account monitoring coverage, alert triage time, time to revoke
-
-133
-00:11:17.510 --> 00:11:19.659
-Expert: access, access review completion.
-
-134
-00:11:19.659 --> 00:11:26.822
-Expert: For a small organization, a managed service may be a practical way to obtain monitoring and response coverage.
-
-135
-00:11:26.822 --> 00:11:33.860
-Expert: A regional organization might need a consistent policy across locations, and a global enterprise may require
-
-136
-00:11:33.860 --> 00:11:37.184
-Expert: common governance with regional response ownership.
-
-137
-00:11:37.184 --> 00:11:40.417
-Host: What is confirmed in this case, and what is still unknown?
-
-138
-00:11:40.417 --> 00:11:46.511
-Expert: Let's turn to Lantern VPN. The classification for this case is Unreviewed media candidate.
-
-139
-00:11:46.511 --> 00:11:51.725
-Expert: The sector is Unverified. Here is the information documented in the register.
-
-140
-00:11:51.725 --> 00:11:56.871
-Expert: A collected report describes an incident; independent validation is pending.
-
-141
-00:11:56.871 --> 00:12:03.663
-Expert: Lantern, a nonprofit VPN built to get around internet censorship, kept signing the Android app on its own
-
-142
-00:12:03.663 --> 00:12:07.480
-Expert: download channel with a key exposed in its December breach.
-
-143
-00:12:07.480 --> 00:12:14.272
-Expert: A test build released on Sunday still carries that signature, a check by The Hacker News confirmed today.
-
-144
-00:12:14.272 --> 00:12:19.323
-Expert: Now listen carefully to the distinction between a report and a technical finding.
-
-145
-00:12:19.323 --> 00:12:25.808
-Expert: Incident identity, affected systems, entry method, impact and other technical claims require independent
-
-146
-00:12:25.808 --> 00:12:31.981
-Expert: verification. We should not fill gaps with common attack stories just because they sound plausible.
-
-147
-00:12:31.981 --> 00:12:38.495
-Expert: In a presales discussion, frame the impact around who depends on the affected service, whether information was
-
-148
-00:12:38.495 --> 00:12:43.409
-Expert: exposed, how business continuity was maintained and how recovery will be validated.
-
-149
-00:12:43.409 --> 00:12:49.626
-Expert: A follow-up should look for an updated organization statement, government advisory or a credible forensic
-
-150
-00:12:49.626 --> 00:12:50.041
-Expert: report.
-
-151
-00:12:50.041 --> 00:12:56.428
-Expert: Record the source date and confidence, and retain earlier information so that a later correction is visible.
-
-152
-00:12:56.428 --> 00:13:00.998
-Host: What defensive boundary would you examine without assuming the actual cause?
-
-153
-00:13:00.998 --> 00:13:04.924
-Expert: Now let's discuss the architectural lesson for Lantern VPN.
-
-154
-00:13:04.924 --> 00:13:11.778
+00:07:51.792 --> 00:07:58.468
 Expert: The defensive boundary to examine is Affected service and data access; exact security boundary unknown.
 
-155
-00:13:11.778 --> 00:13:17.434
+93
+00:07:58.468 --> 00:08:03.977
 Expert: This is a study hypothesis, not an assertion that the victim lacked these safeguards.
 
-156
-00:13:17.434 --> 00:13:24.406
+94
+00:08:03.977 --> 00:08:10.987
 Expert: Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems,
 
-157
-00:13:24.406 --> 00:13:27.520
+95
+00:08:10.987 --> 00:08:14.117
 Expert: collect audit telemetry and exercise recovery.
 
-158
-00:13:27.520 --> 00:13:34.542
+96
+00:08:14.117 --> 00:08:21.177
 Expert: Where an outside service is involved, the relationship should have a named business owner, an inventory entry,
 
-159
-00:13:34.542 --> 00:13:39.203
+97
+00:08:21.177 --> 00:08:25.862
 Expert: a change approval process, and a way to remove access safely if required.
 
-160
-00:13:39.203 --> 00:13:45.545
+98
+00:08:25.862 --> 00:08:32.238
 Expert: The architecture diagram should identify the customer-facing service, identity provider, application
 
-161
-00:13:45.545 --> 00:13:49.667
+99
+00:08:32.238 --> 00:08:36.382
 Expert: dependencies, security control boundaries and recovery resources.
 
-162
-00:13:49.667 --> 00:13:56.161
+100
+00:08:36.382 --> 00:08:42.910
 Expert: In a proposal, include an acceptance criterion: demonstrate that normal authorized workflows continue to
 
-163
-00:13:56.161 --> 00:14:01.031
+101
+00:08:42.910 --> 00:08:47.807
 Expert: operate while unauthorized access is rejected and relevant events are visible.
 
-164
-00:14:01.031 --> 00:14:07.150
+102
+00:08:47.807 --> 00:08:53.958
 Expert: Avoid claiming that one preventive control could have guaranteed a different outcome in this case.
 
-165
-00:14:07.150 --> 00:14:11.886
+103
+00:08:53.958 --> 00:08:58.719
 Host: What early-warning signals could defenders validate in their own environment?
 
-166
-00:14:11.886 --> 00:14:14.535
+104
+00:08:58.719 --> 00:09:01.382
 Expert: Let's shift from prevention to detection.
 
-167
-00:14:14.535 --> 00:14:20.287
+105
+00:09:01.382 --> 00:09:07.165
 Expert: For this incident category, we would investigate the following defensive warning signals.
 
-168
-00:14:20.287 --> 00:14:27.202
+106
+00:09:07.165 --> 00:09:14.116
 Expert: Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service
 
-169
-00:14:27.202 --> 00:14:30.110
+107
+00:09:14.116 --> 00:09:17.040
 Expert: disruption; validate against normal activity.
 
-170
-00:14:30.110 --> 00:14:37.524
+108
+00:09:17.040 --> 00:09:24.267
 Expert: The telemetry we would ask the customer to collect includes Identity, endpoint, network, application and cloud
 
-171
-00:14:37.524 --> 00:14:40.422
-Expert: audit logs, availability and backup health.
+109
+00:09:24.267 --> 00:09:31.362
+Expert: audit logs, availability and backup health. These are example signals, not confirmed indicators from Zapier.
 
-172
-00:14:40.422 --> 00:14:45.073
-Expert: These are example signals, not confirmed indicators from Lantern VPN.
-
-173
-00:14:45.073 --> 00:14:51.909
+110
+00:09:31.362 --> 00:09:38.234
 Expert: Alerting works only when the relevant data arrives in time, has an accountable owner and is interpreted in its
 
-174
-00:14:51.909 --> 00:14:52.965
+111
+00:09:38.234 --> 00:09:39.296
 Expert: business context.
 
-175
-00:14:52.965 --> 00:15:00.325
+112
+00:09:39.296 --> 00:09:46.696
 Expert: A planned system change, a scheduled data export or an authorized recovery exercise may create unusual-looking
 
-176
-00:15:00.325 --> 00:15:05.344
+113
+00:09:46.696 --> 00:09:51.741
 Expert: events, so a single anomaly should not automatically be labelled malicious.
 
-177
-00:15:05.344 --> 00:15:11.948
+114
+00:09:51.741 --> 00:09:58.380
 Expert: Instead, correlate independent evidence, such as an identity event and an unexpected application operation,
 
-178
-00:15:11.948 --> 00:15:16.392
+115
+00:09:58.380 --> 00:10:02.848
 Expert: and have an analyst check approved change records and asset criticality.
 
-179
-00:15:16.392 --> 00:15:23.220
+116
+00:10:02.848 --> 00:10:09.712
 Expert: For a presales proof of concept, use approved synthetic or recorded benign test events to demonstrate that a
 
-180
-00:15:23.220 --> 00:15:25.749
+117
+00:10:09.712 --> 00:10:12.255
 Expert: detection reaches the correct responder.
 
-181
-00:15:25.749 --> 00:15:30.870
+118
+00:10:12.255 --> 00:10:17.403
 Expert: This is early detection, not a guarantee that tomorrow's attack can be predicted.
 
-182
-00:15:30.870 --> 00:15:36.614
+119
+00:10:17.403 --> 00:10:23.177
 Host: If a similar concern arises, how would the responsible team respond and measure the outcome?
 
-183
-00:15:36.614 --> 00:15:41.514
+120
+00:10:23.177 --> 00:10:28.103
 Expert: The next question is what the customer can do when an incident is suspected.
 
-184
-00:15:41.514 --> 00:15:48.089
+121
+00:10:28.103 --> 00:10:34.714
 Expert: Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and
 
-185
-00:15:48.089 --> 00:15:50.152
+122
+00:10:34.714 --> 00:10:36.788
 Expert: independently validate recovery.
 
-186
-00:15:50.152 --> 00:15:56.881
+123
+00:10:36.788 --> 00:10:43.552
 Expert: Containment should not be automatic if it could cause unanticipated disruption to a critical workflow; the
 
-187
-00:15:56.881 --> 00:16:00.308
+124
+00:10:43.552 --> 00:10:46.998
 Expert: responsible team should follow its approved procedure.
 
-188
-00:16:00.308 --> 00:16:06.719
+125
+00:10:46.998 --> 00:10:53.442
 Expert: Preserve records for the investigation, establish a communications channel that is not dependent on the
 
-189
-00:16:06.719 --> 00:16:13.502
+126
+00:10:53.442 --> 00:11:00.262
 Expert: affected systems, and verify the integrity of restored services rather than relying on the fact that a system
 
-190
-00:16:13.502 --> 00:16:14.560
+127
+00:11:00.262 --> 00:11:01.326
 Expert: simply restarted.
 
-191
-00:16:14.560 --> 00:16:21.549
+128
+00:11:01.326 --> 00:11:08.397
 Expert: Here is the customer discovery question I want you to practice: Which critical assets, accounts, services and
 
-192
-00:16:21.549 --> 00:16:26.615
+129
+00:11:08.397 --> 00:11:13.522
 Expert: third parties are in scope, and where is reliable security telemetry available?
 
-193
-00:16:26.615 --> 00:16:33.483
+130
+00:11:13.522 --> 00:11:20.427
 Expert: Use measurable outcomes such as Asset and logging coverage, time to triage, time to contain and verified
 
-194
-00:16:33.483 --> 00:16:34.804
+131
+00:11:20.427 --> 00:11:21.755
 Expert: recovery completion.
 
-195
-00:16:34.804 --> 00:16:42.069
+132
+00:11:21.755 --> 00:11:29.058
 Expert: For a small organization, a managed service may be a practical way to obtain monitoring and response coverage.
 
-196
-00:16:42.069 --> 00:16:49.107
+133
+00:11:29.058 --> 00:11:36.134
 Expert: A regional organization might need a consistent policy across locations, and a global enterprise may require
 
-197
-00:16:49.107 --> 00:16:52.431
+134
+00:11:36.134 --> 00:11:39.475
 Expert: common governance with regional response ownership.
 
-198
-00:16:52.431 --> 00:16:57.084
+135
+00:11:39.475 --> 00:11:42.725
+Host: What is confirmed in this case, and what is still unknown?
+
+136
+00:11:42.725 --> 00:11:49.193
+Expert: Let's turn to ZeroTier Discloses. The classification for this case is Unreviewed media candidate.
+
+137
+00:11:49.193 --> 00:11:54.327
+Expert: The sector is Unverified. Here is the information documented in the register.
+
+138
+00:11:54.327 --> 00:11:59.394
+Expert: A collected report describes an incident; independent validation is pending.
+
+139
+00:11:59.394 --> 00:12:06.532
+Expert: ZeroTier has disclosed details of a breach that involved unauthorized access to its systems by leveraging a
+
+140
+00:12:06.532 --> 00:12:10.801
+Expert: suspected zero-day vulnerability in its Legacy Central platform.
+
+141
+00:12:10.801 --> 00:12:16.205
+Expert: Now listen carefully to the distinction between a report and a technical finding.
+
+142
+00:12:16.205 --> 00:12:23.030
+Expert: Incident identity, affected systems, entry method, impact and other technical claims require independent
+
+143
+00:12:23.030 --> 00:12:29.527
+Expert: verification. We should not fill gaps with common attack stories just because they sound plausible.
+
+144
+00:12:29.527 --> 00:12:36.075
+Expert: In a presales discussion, frame the impact around who depends on the affected service, whether information was
+
+145
+00:12:36.075 --> 00:12:41.016
+Expert: exposed, how business continuity was maintained and how recovery will be validated.
+
+146
+00:12:41.016 --> 00:12:47.266
+Expert: A follow-up should look for an updated organization statement, government advisory or a credible forensic
+
+147
+00:12:47.266 --> 00:12:47.683
+Expert: report.
+
+148
+00:12:47.683 --> 00:12:54.104
+Expert: Record the source date and confidence, and retain earlier information so that a later correction is visible.
+
+149
+00:12:54.104 --> 00:12:58.698
+Host: What defensive boundary would you examine without assuming the actual cause?
+
+150
+00:12:58.698 --> 00:13:02.984
+Expert: Now let's discuss the architectural lesson for ZeroTier Discloses.
+
+151
+00:13:02.984 --> 00:13:09.671
+Expert: The defensive boundary to examine is Affected service and data access; exact security boundary unknown.
+
+152
+00:13:09.671 --> 00:13:15.190
+Expert: This is a study hypothesis, not an assertion that the victim lacked these safeguards.
+
+153
+00:13:15.190 --> 00:13:22.199
+Expert: Inventory exposed services, maintain risk-based updates, use least privilege, segment critical systems,
+
+154
+00:13:22.199 --> 00:13:25.330
+Expert: collect audit telemetry and exercise recovery.
+
+155
+00:13:25.330 --> 00:13:32.389
+Expert: Where an outside service is involved, the relationship should have a named business owner, an inventory entry,
+
+156
+00:13:32.389 --> 00:13:37.074
+Expert: a change approval process, and a way to remove access safely if required.
+
+157
+00:13:37.074 --> 00:13:43.450
+Expert: The architecture diagram should identify the customer-facing service, identity provider, application
+
+158
+00:13:43.450 --> 00:13:47.595
+Expert: dependencies, security control boundaries and recovery resources.
+
+159
+00:13:47.595 --> 00:13:54.123
+Expert: In a proposal, include an acceptance criterion: demonstrate that normal authorized workflows continue to
+
+160
+00:13:54.123 --> 00:13:59.019
+Expert: operate while unauthorized access is rejected and relevant events are visible.
+
+161
+00:13:59.019 --> 00:14:05.171
+Expert: Avoid claiming that one preventive control could have guaranteed a different outcome in this case.
+
+162
+00:14:05.171 --> 00:14:09.931
+Host: What early-warning signals could defenders validate in their own environment?
+
+163
+00:14:09.931 --> 00:14:12.595
+Expert: Let's shift from prevention to detection.
+
+164
+00:14:12.595 --> 00:14:18.377
+Expert: For this incident category, we would investigate the following defensive warning signals.
+
+165
+00:14:18.377 --> 00:14:25.329
+Expert: Unexpected authentication, unusual service or data access, loss of logging visibility or unexpected service
+
+166
+00:14:25.329 --> 00:14:28.253
+Expert: disruption; validate against normal activity.
+
+167
+00:14:28.253 --> 00:14:35.578
+Expert: The telemetry we would ask the customer to collect includes Identity, endpoint, network, application and cloud
+
+168
+00:14:35.578 --> 00:14:38.441
+Expert: audit logs, availability and backup health.
+
+169
+00:14:38.441 --> 00:14:43.502
+Expert: These are example signals, not confirmed indicators from ZeroTier Discloses.
+
+170
+00:14:43.502 --> 00:14:50.374
+Expert: Alerting works only when the relevant data arrives in time, has an accountable owner and is interpreted in its
+
+171
+00:14:50.374 --> 00:14:51.436
+Expert: business context.
+
+172
+00:14:51.436 --> 00:14:58.836
+Expert: A planned system change, a scheduled data export or an authorized recovery exercise may create unusual-looking
+
+173
+00:14:58.836 --> 00:15:03.881
+Expert: events, so a single anomaly should not automatically be labelled malicious.
+
+174
+00:15:03.881 --> 00:15:10.520
+Expert: Instead, correlate independent evidence, such as an identity event and an unexpected application operation,
+
+175
+00:15:10.520 --> 00:15:14.988
+Expert: and have an analyst check approved change records and asset criticality.
+
+176
+00:15:14.988 --> 00:15:21.852
+Expert: For a presales proof of concept, use approved synthetic or recorded benign test events to demonstrate that a
+
+177
+00:15:21.852 --> 00:15:24.395
+Expert: detection reaches the correct responder.
+
+178
+00:15:24.395 --> 00:15:29.543
+Expert: This is early detection, not a guarantee that tomorrow's attack can be predicted.
+
+179
+00:15:29.543 --> 00:15:35.338
+Host: If a similar concern arises, how would the responsible team respond and measure the outcome?
+
+180
+00:15:35.338 --> 00:15:40.264
+Expert: The next question is what the customer can do when an incident is suspected.
+
+181
+00:15:40.264 --> 00:15:46.875
+Expert: Confirm affected assets, preserve evidence, coordinate safe containment, establish business impact and
+
+182
+00:15:46.875 --> 00:15:48.949
+Expert: independently validate recovery.
+
+183
+00:15:48.949 --> 00:15:55.713
+Expert: Containment should not be automatic if it could cause unanticipated disruption to a critical workflow; the
+
+184
+00:15:55.713 --> 00:15:59.159
+Expert: responsible team should follow its approved procedure.
+
+185
+00:15:59.159 --> 00:16:05.603
+Expert: Preserve records for the investigation, establish a communications channel that is not dependent on the
+
+186
+00:16:05.603 --> 00:16:12.423
+Expert: affected systems, and verify the integrity of restored services rather than relying on the fact that a system
+
+187
+00:16:12.423 --> 00:16:13.486
+Expert: simply restarted.
+
+188
+00:16:13.486 --> 00:16:20.501
+Expert: Here is the customer discovery question I want you to practice: Which critical assets, accounts, services and
+
+189
+00:16:20.501 --> 00:16:25.586
+Expert: third parties are in scope, and where is reliable security telemetry available?
+
+190
+00:16:25.586 --> 00:16:32.491
+Expert: Use measurable outcomes such as Asset and logging coverage, time to triage, time to contain and verified
+
+191
+00:16:32.491 --> 00:16:33.819
+Expert: recovery completion.
+
+192
+00:16:33.819 --> 00:16:41.122
+Expert: For a small organization, a managed service may be a practical way to obtain monitoring and response coverage.
+
+193
+00:16:41.122 --> 00:16:48.198
+Expert: A regional organization might need a consistent policy across locations, and a global enterprise may require
+
+194
+00:16:48.198 --> 00:16:51.539
+Expert: common governance with regional response ownership.
+
+195
+00:16:51.539 --> 00:16:56.217
 Host: Could you walk me through a practical exercise for designing a useful alert?
 
-199
-00:16:57.084 --> 00:17:02.167
+196
+00:16:56.217 --> 00:17:01.327
 Expert: Let's finish with a practical design exercise that you can reuse for every customer.
 
-200
-00:17:02.167 --> 00:17:08.703
+197
+00:17:01.327 --> 00:17:07.898
 Expert: Draw the customer's critical services and list which identity, endpoint, network, application and cloud logs
 
-201
-00:17:08.703 --> 00:17:15.058
+198
+00:17:07.898 --> 00:17:14.287
 Expert: are available. Also include backup health and recovery administration because continuity depends on them.
 
-202
-00:17:15.058 --> 00:17:17.952
+199
+00:17:14.287 --> 00:17:17.196
 Expert: Now choose one high-priority business service.
 
-203
-00:17:17.952 --> 00:17:22.733
+200
+00:17:17.196 --> 00:17:22.002
 Expert: Describe an authorized event and a suspicious deviation in conceptual terms.
 
-204
-00:17:22.733 --> 00:17:29.401
+201
+00:17:22.002 --> 00:17:28.706
 Expert: Determine which approved data sources would show the deviation and what independent evidence would help an
 
-205
-00:17:29.401 --> 00:17:32.294
+202
+00:17:28.706 --> 00:17:31.615
 Expert: analyst distinguish it from normal operations.
 
-206
-00:17:32.294 --> 00:17:38.323
+203
+00:17:31.615 --> 00:17:37.675
 Expert: Record the alert's purpose, expected context, accountable responder and escalation policy.
 
-207
-00:17:38.323 --> 00:17:45.021
+204
+00:17:37.675 --> 00:17:44.409
 Expert: Agree on how to test the proposed detection using synthetic events in a controlled test environment.
 
-208
-00:17:45.021 --> 00:17:51.213
+205
+00:17:44.409 --> 00:17:50.634
 Expert: Measure whether the signal arrived, whether a responder acknowledged it and whether the responder could
 
-209
-00:17:51.213 --> 00:17:57.345
+206
+00:17:50.634 --> 00:17:56.798
 Expert: identify the affected asset. Ask whether alert noise can be reduced without losing important coverage.
 
-210
-00:17:57.345 --> 00:18:03.588
+207
+00:17:56.798 --> 00:18:03.075
 Expert: Establish retention and privacy requirements with customer stakeholders rather than collecting everything
 
-211
-00:18:03.588 --> 00:18:05.134
+208
+00:18:03.075 --> 00:18:04.629
 Expert: without a defined purpose.
 
-212
-00:18:05.134 --> 00:18:11.258
+209
+00:18:04.629 --> 00:18:10.786
 Expert: The strongest presales deliverable is an evidence-linked design that connects the proposed control to a
 
-213
-00:18:11.258 --> 00:18:14.766
+210
+00:18:10.786 --> 00:18:14.313
 Expert: documented business risk and a measurable proof of concept.
 
-214
-00:18:14.766 --> 00:18:19.049
+211
+00:18:14.313 --> 00:18:18.618
 Host: Before we finish, what should I take into my next customer conversation?
 
-215
-00:18:19.049 --> 00:18:25.081
+212
+00:18:18.618 --> 00:18:24.682
 Expert: Before you close today's briefing, choose one of the incidents and write a short investigation record.
 
-216
-00:18:25.081 --> 00:18:31.468
+213
+00:18:24.682 --> 00:18:31.104
 Expert: Include the organization, sector, first public report date, the most recent source, what is documented, what
 
-217
-00:18:31.468 --> 00:18:36.673
+214
+00:18:31.104 --> 00:18:36.336
 Expert: is still unknown and the consequences for business continuity or information protection.
 
-218
-00:18:36.673 --> 00:18:43.447
+215
+00:18:36.336 --> 00:18:43.146
 Expert: Then list preventive hypotheses and early-warning opportunities separately from verified incident indicators.
 
-219
-00:18:43.447 --> 00:18:49.725
+216
+00:18:43.146 --> 00:18:49.457
 Expert: A week later, look for the organization's latest statement or a relevant public investigative report.
 
-220
-00:18:49.725 --> 00:18:53.827
+217
+00:18:49.457 --> 00:18:53.581
 Expert: Follow again at fourteen, thirty and sixty days where appropriate.
 
-221
-00:18:53.827 --> 00:19:00.516
+218
+00:18:53.581 --> 00:19:00.305
 Expert: A related headline about the same organization is a lead; it might concern another matter, so verify linkage
 
-222
-00:19:00.516 --> 00:19:02.931
+219
+00:19:00.305 --> 00:19:02.734
 Expert: before adding it as a confirmed update.
 
-223
-00:19:02.931 --> 00:19:07.390
+220
+00:19:02.734 --> 00:19:07.217
 Expert: Your record should preserve the date of review and original source link.
 
-224
-00:19:07.390 --> 00:19:10.301
+221
+00:19:07.217 --> 00:19:10.143
 Expert: If no further information is available, say so.
 
-225
-00:19:10.301 --> 00:19:16.454
+222
+00:19:10.143 --> 00:19:16.329
 Expert: For your own skill development, use a separate historical investigation such as Sony Pictures to study
 
-226
-00:19:16.454 --> 00:19:20.375
+223
+00:19:16.329 --> 00:19:20.271
 Expert: resilience and data protection without treating it as fresh news.
 
-227
-00:19:20.375 --> 00:19:26.791
+224
+00:19:20.271 --> 00:19:26.721
 Expert: Finally, prepare a two-minute customer-facing explanation: what happened at a high level, why the business
 
-228
-00:19:26.791 --> 00:19:31.392
+225
+00:19:26.721 --> 00:19:31.346
 Expert: should care, which controls are worth evaluating and how to measure success.
 
-229
-00:19:31.392 --> 00:19:36.718
+226
+00:19:31.346 --> 00:19:36.701
 Expert: That is how an architect translates threat intelligence into responsible customer value.
 
-230
-00:19:36.718 --> 00:19:40.000
+227
+00:19:36.701 --> 00:19:40.000
 Expert: Thank you for joining today's incident investigation.

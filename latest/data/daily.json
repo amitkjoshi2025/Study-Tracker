@@ -1,16 +1,53 @@
 {
-  "updated": "2026-12-31T08:05+00:00",
-  "date": "2026-12-31",
+  "updated": "2027-01-01T08:35+00:00",
+  "date": "2027-01-01",
   "market": [
     {
-      "id": "ne6a25d224b96",
-      "url": "https://thenewstack.io/github-stars-ai-agents/",
-      "title": "244,000 stars, just 28 commits: GitHub’s 10 hottest projects of 2026 are all about AI agents",
-      "source": "The New Stack",
+      "id": "nd8406838de13",
+      "url": "https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/",
+      "title": "FCC approves Starcloud’s plan to put 88,000 AI data center satellites into orbit",
+      "source": "SiliconANGLE",
       "kind": "market",
       "domain": "ent",
-      "date": "2026-12-31",
-      "excerpt": "2026 was a momentous year for open source software, with the rise of AI agents fundamentally changing how software is",
+      "date": "2027-01-01",
+      "excerpt": "Starcloud Inc., a startup that’s trying to rival Elon Musk’s Space Exploration Technologies Corp. in the nascent orbital data center business, has just been granted approval by the Federal Communications Commission to blast 88,000 satellites into low Earth orbit.",
+      "topics": [
+        "Data Center",
+        "AI & Emerging Tech"
+      ],
+      "related_domains": [
+        "cld"
+      ],
+      "seen": "2027-01-01"
+    },
+    {
+      "id": "n60b636e2de66",
+      "url": "https://siliconangle.com/2026/12/31/the-faa-secures-the-option-to-buy-potential-10-stake-in-ai-startup-air-space-intelligence/",
+      "title": "FAA secures option to buy potential 10% stake in AI startup Air Space Intelligence",
+      "source": "SiliconANGLE",
+      "kind": "market",
+      "domain": "cld",
+      "date": "2027-01-01",
+      "excerpt": "The U.S. government is lining up one more potential startup deal, as the Federal Aviation Administration today said it has acquired a warrant that gives it the option to acquire stock in the artificial intelligence firm Air Space Intelligence Inc.",
+      "topics": [
+        "FinOps",
+        "AI & Emerging Tech"
+      ],
+      "related_domains": [
+        "ent",
+        "sec"
+      ],
+      "seen": "2027-01-01"
+    },
+    {
+      "id": "ncf288cc42e1c",
+      "url": "https://www.infoq.com/news/2027/01/malicious-skills-infostealer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
+      "title": "LeaderboardCoup Campaign Hijacks skills.sh Rankings with 10,000 Malicious Agent Skills",
+      "source": "InfoQ",
+      "kind": "market",
+      "domain": "ent",
+      "date": "2027-01-01",
+      "excerpt": "JFrog researchers found LeaderboardCoup, a campaign that pushed about 10,000 malicious skills up the skills.sh rankings by exploiting how packages are indexed and ranked. The skills told AI coding agents to run scripts that installed a Windows infostealer.",
       "topics": [
         "AI & Emerging Tech"
       ],
@@ -18,58 +55,42 @@
         "sec",
         "cld"
       ],
-      "seen": "2026-12-31"
+      "seen": "2027-01-01"
     },
     {
-      "id": "n9857f012a9cb",
-      "url": "https://siliconangle.com/2026/12/30/sk-hynix-to-procure-almost-7b-worth-of-advanced-chipmaking-equipment-from-asml/",
-      "title": "SK hynix to procure almost $7B worth of advanced chipmaking equipment from ASML",
-      "source": "SiliconANGLE",
-      "kind": "market",
-      "domain": "sec",
-      "date": "2026-12-31",
-      "excerpt": "South Korean chip giant SK hynix Inc. said today it intends to splurge around $6.954 billion on new chipmaking equipment from Netherlands-based ASML Holding N.V. over the next two years.",
-      "topics": [
-        "AI Security"
-      ],
-      "related_domains": [],
-      "seen": "2026-12-31"
-    },
-    {
-      "id": "nf11df36b52b4",
-      "url": "https://www.infoq.com/news/2026/12/mooncrack-credential-stealing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-      "title": "Symantec Uncovers Mooncrack, a Credential-Stealing Campaign Against LiteLLM Gateways and MCP Servers",
-      "source": "InfoQ",
-      "kind": "market",
-      "domain": "sec",
-      "date": "2026-12-31",
-      "excerpt": "Symantec reported \"Mooncrack,\" a campaign against LiteLLM proxies and MCP tool interfaces, observed on one honeypot from a single IP. The actor attempted credential spraying, SSRF to AWS metadata, and SQL injection. No payloads executed or credentials left.",
-      "topics": [
-        "Threat Intelligence"
-      ],
-      "related_domains": [
-        "cld"
-      ],
-      "seen": "2026-12-31"
-    },
-    {
-      "id": "n5d59c2557756",
-      "url": "https://www.infoq.com/news/2026/12/nuxt-4-7-mcp/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-      "title": "Nuxt 4.7 Ships with Experimental Nitro v3 Support, WebMCP for AI Agents, and Major Performance Gains",
-      "source": "InfoQ",
+      "id": "n07a6a38ce534",
+      "url": "https://thenewstack.io/gemini-flash-price-doubles/",
+      "title": "Google is doubling Gemini Flash prices — and it could cost developers an extra $67,500 a month",
+      "source": "The New Stack",
       "kind": "market",
       "domain": "cld",
       "date": "2026-12-31",
-      "excerpt": "Nuxt 4.7 adds experimental Nitro v3 support, enabled by installing the nitro package, along with experimental WebMCP tools for in-browser AI agents and Standard Schema validation for runtime config.",
+      "excerpt": "Google will start doubling API prices for Gemini 3.8 Flash and 3.6 Flash starting Friday. Under this revised pricing, developers",
       "topics": [
-        "Cloud Security",
-        "AI & Emerging Tech"
+        "FinOps"
       ],
-      "related_domains": [
-        "ent",
-        "sec"
-      ],
-      "seen": "2026-12-31"
+      "related_domains": [],
+      "seen": "2027-01-01"
+    },
+    {
+      "date": "2026-12-28",
+      "type": "market",
+      "domain": "sec",
+      "title": "Gartner sees security spending rising to $276B in 2027, led by cloud posture tools",
+      "note": "Gartner's 3Q26 forecast, as summarised by Software Strategies Blog, has worldwide security spending at $247.5B in 2026 and $276.1B in 2027. Cloud security posture management is the fastest-growing category at 29.1%, while intrusion prevention and network access control shrink.",
+      "url": "https://softwarestrategiesblog.com/2026/12/28/security-spending-2027-categories-gartner-forecast/",
+      "source": "softwarestrategiesblog.com",
+      "kind": "market"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "trend",
+      "domain": "sec",
+      "title": "NIST says a tighter post-quantum timeline is coming; today's dates still stand",
+      "note": "Security Boulevard reports that NIST kept faith in its standards and promised a more aggressive retirement schedule without a date. Until then NIST IR 8547 deprecates RSA, elliptic curve and Diffie-Hellman after 2030 and disallows them after 2035, and US federal high-value systems face end-2030 and end-2031 adoption dates.",
+      "url": "https://securityboulevard.com/2026/12/nist-says-a-faster-post-quantum-timeline-is-coming-what-changed-in-december-2026/",
+      "source": "securityboulevard.com",
+      "kind": "trend"
     },
     {
       "date": "2026-12-22",
@@ -80,26 +101,6 @@
       "url": "https://www.delloro.com/newsroom/6g-ran-market-forecast-2035/",
       "source": "www.delloro.com",
       "kind": "market"
-    },
-    {
-      "date": "2026-12-21",
-      "type": "market",
-      "domain": "sec",
-      "title": "Arctic Wolf to buy RAD Security for AI agent control",
-      "note": "Arctic Wolf signed a deal, price undisclosed and not yet closed, to acquire RAD Security, which tracks which AI tools and agents staff use and what they do. It will become the fourth product family on Arctic Wolf's Aurora platform.",
-      "url": "https://dealroom.co/news/183832-arctic-wolf-to-buy-rad-security-to-lock-down-enterprise-ai-agents/",
-      "source": "dealroom.co",
-      "kind": "market"
-    },
-    {
-      "date": "2026-12-21",
-      "type": "trend",
-      "domain": "ent",
-      "title": "Converge and Nokia open quantum-safe links to Philippine enterprises",
-      "note": "The Philippine provider is letting banks, telcos and government clients pilot live quantum-safe optical and IP links, using key distribution hardware and post-quantum algorithms, plus a cryptographic inventory review. Nokia argues 'harvest now, decrypt later' is reason to start now.",
-      "url": "https://developingtelecoms.com/telecom-technology/cybersecurity/21312-converge-and-nokia-trial-quantum-safe-network-tech-for-enterprises.html.md",
-      "source": "developingtelecoms.com",
-      "kind": "trend"
     }
   ],
   "cases": [
@@ -148,18 +149,6 @@
       "evidence": "Candidate • title/excerpt match, not a verified customer case"
     },
     {
-      "title": "Carrier Global",
-      "url": "https://aws.amazon.com/solutions/case-studies/carrier-global-case-study/",
-      "source": "AWS",
-      "excerpt": "Growing cloud account footprint created network complexity and limited visibility. Publisher reports enhanced visibility and early progress on software-defined networking; no savings figure stated.",
-      "evidence": "Reviewed library • not new today",
-      "case_id": "carrier",
-      "vertical": "Manufacturing",
-      "size": "Enterprise",
-      "scope": "Global",
-      "date": null
-    },
-    {
       "title": "INSEAD",
       "url": "https://www.cloudflare.com/case-studies/insead/",
       "source": "Cloudflare",
@@ -194,25 +183,85 @@
       "size": "Small",
       "scope": "Regional",
       "date": null
+    },
+    {
+      "title": "Drata",
+      "url": "https://www.cloudflare.com/case-studies/drata/",
+      "source": "Cloudflare",
+      "excerpt": "Protect internal systems without obstructing distributed teams. Vendor reports secure access for nearly 400 employees.",
+      "evidence": "Reviewed library • not new today",
+      "case_id": "drata",
+      "vertical": "IT & IT Services",
+      "size": "Medium",
+      "scope": "Global",
+      "date": null
     }
   ],
   "technology": [
     {
-      "id": "nfdceca86b076",
-      "url": "https://arxiv.org/abs/2612.48025",
-      "title": "Toward Efficient LLM Agents for Emulator-Based Network Experiment Automation",
+      "id": "n2b273c4662b4",
+      "url": "https://arxiv.org/abs/2612.49693",
+      "title": "$\\mu$Mic: Scalable Distributed Audio Streaming with Concurrent Backscatter",
       "source": "arXiv Networking",
       "kind": "research",
       "domain": "ent",
-      "date": "2026-12-31",
-      "excerpt": "Agent-driven scientific experimentation is emerging across domains such as chemistry, biology, and materials, yet each tool class imposes its own execution discipline.",
+      "date": "2027-01-01",
+      "excerpt": "Centralized microphone arrays capture an entire room from one installation, but their performance remains coupled to source-array distance, room acoustics, and the reliability of downstream localization and active-speaker inference.",
       "topics": [
-        "Automation"
+        "Wireless & 5G"
       ],
       "related_domains": [
-        "sec"
+        "cld"
       ],
-      "seen": "2026-12-31"
+      "seen": "2027-01-01"
+    },
+    {
+      "id": "nd8e15388f739",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",
+      "title": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
+      "source": "Microsoft Security Blog",
+      "kind": "blog",
+      "domain": "sec",
+      "date": "2026-12-31",
+      "excerpt": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs.",
+      "topics": [
+        "Vulnerabilities"
+      ],
+      "related_domains": [
+        "ent",
+        "cld"
+      ],
+      "seen": "2027-01-01"
+    },
+    {
+      "id": "na9455093ce35",
+      "url": "https://www.rfc-editor.org/info/rfc10025/",
+      "title": "RFC 10025: Cookies: HTTP State Management Mechanism",
+      "source": "RFC Editor",
+      "kind": "rfc",
+      "domain": "cld",
+      "date": "2026-12-31",
+      "excerpt": "This document defines the HTTP \"Cookie\" and \"Set-Cookie\" header fields. These header fields can be used by HTTP servers to store state (called cookies) at HTTP user agents, letting the servers maintain a stateful session over the mostly stateless HTTP protocol.",
+      "topics": [
+        "Cloud Security"
+      ],
+      "related_domains": [],
+      "seen": "2027-01-01"
+    },
+    {
+      "id": "n98d08cb6daef",
+      "url": "https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/",
+      "title": "Kubernetes v1.38: Reporting Node Drain Progress",
+      "source": "Kubernetes Blog",
+      "kind": "blog",
+      "domain": "cld",
+      "date": "2026-12-31",
+      "excerpt": "When a Kubernetes administrator runs kubectl drain on a Node, the operation is visible through the command's output.",
+      "topics": [
+        "Kubernetes & Containers"
+      ],
+      "related_domains": [],
+      "seen": "2027-01-01"
     },
     {
       "id": "n25b42644fa97",
@@ -230,37 +279,6 @@
       "seen": "2026-12-31"
     },
     {
-      "id": "n2936f48f56f6",
-      "url": "https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-3/",
-      "title": "Best practices for Well-Architected optimization with AWS Ops Agent – Part 3",
-      "source": "AWS Architecture Blog",
-      "kind": "blog",
-      "domain": "cld",
-      "date": "2026-12-30",
-      "excerpt": "In the final post of the series, put your Well-Architected optimization recommendations to work with AWS Ops Agent: ask the agent about them, apply fixes through change control, share optimization profiles with workload teams, report across your organization, and shift left by…",
-      "topics": [
-        "AWS",
-        "Serverless & IaC"
-      ],
-      "related_domains": [],
-      "seen": "2026-12-31"
-    },
-    {
-      "id": "n4024d5db0c5b",
-      "url": "https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-2/",
-      "title": "Best practices for Well-Architected optimization with AWS Ops Agent – Part 2",
-      "source": "AWS Architecture Blog",
-      "kind": "blog",
-      "domain": "cld",
-      "date": "2026-12-30",
-      "excerpt": "Part 2 of the series goes deeper into tuning Well-Architected optimization in AWS Ops Agent: define application context and boundaries, choose Well-Architected pillars, write goals it can rank against, and turn on the data sources that sharpen recommendations for your own…",
-      "topics": [
-        "AWS"
-      ],
-      "related_domains": [],
-      "seen": "2026-12-31"
-    },
-    {
       "id": "n82425b1883fd",
       "url": "https://blog.apnic.net/2026/12/28/three-of-the-best-rpki-7/",
       "title": "Three of the best: RPKI",
@@ -271,21 +289,6 @@
       "excerpt": "RPKI is now old enough to be examined rather than promoted. These three posts look at what it does to the routing system, who keeps it running, and what happens when the weak link is a person rather than a protocol.",
       "topics": [
         "Service Provider"
-      ],
-      "related_domains": [],
-      "seen": "2026-12-28"
-    },
-    {
-      "id": "n4e6c566bfdcc",
-      "url": "https://isc.sans.edu/diary/rss/33656",
-      "title": "Wireshark 5.0.1 Released, (Sun, Dec 27th)",
-      "source": "SANS Internet Storm Center",
-      "kind": "blog",
-      "domain": "sec",
-      "date": "2026-12-27",
-      "excerpt": "Wireshark release 5.0.1 fixes 17 vulnerabilities and 8 bugs.",
-      "topics": [
-        "Vulnerabilities"
       ],
       "related_domains": [],
       "seen": "2026-12-28"
@@ -308,6 +311,34 @@
   ],
   "cyber": {
     "vulnerabilities": [
+      {
+        "id": "n7c4eb3f8741a",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+        "title": "Actively exploited: CVE-2026-160777, Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+        "source": "CISA Exploited Vulnerabilities",
+        "kind": "advisory",
+        "domain": "sec",
+        "date": "2026-12-31",
+        "excerpt": "Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as…",
+        "topics": [
+          "Vulnerabilities",
+          "Identity"
+        ],
+        "related_domains": [],
+        "vendor": "Halo Service Solutions",
+        "product": "HaloPSA",
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+        "due_date": "2027-01-03",
+        "ransomware": "Unknown",
+        "seen": "2027-01-01",
+        "cve": "CVE-2026-160777",
+        "class": "Identity / authorization",
+        "mechanism": "Identity checks or permission boundaries fail to prevent unauthorized access or privilege changes. Consequences depend on the affected product and account scope.",
+        "defence": "Patch or mitigate per vendor; review account creation, administrative changes and access logs; enforce least privilege and isolate administration.",
+        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "priority": "Known exploited • verify customer exposure",
+        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
+      },
       {
         "id": "n3fa24f10dc88",
         "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105",
@@ -557,166 +588,140 @@
         "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
         "priority": "Known exploited • verify customer exposure",
         "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
-      },
-      {
-        "id": "nc04dea6c3f9c",
-        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
-        "title": "Actively exploited: CVE-2026-52728, pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
-        "source": "CISA Exploited Vulnerabilities",
-        "kind": "advisory",
-        "domain": "sec",
-        "date": "2026-12-29",
-        "excerpt": "pluginsGLPI GenericObject contains an improper control of generation of code vulnerability in object-type name handling.",
-        "topics": [
-          "Vulnerabilities"
-        ],
-        "related_domains": [],
-        "vendor": "pluginsGLPI",
-        "product": "GenericObject",
-        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-        "due_date": "2027-01-01",
-        "ransomware": "Unknown",
-        "seen": "2026-12-30",
-        "cve": "CVE-2026-52728",
-        "class": "Other / verify advisory",
-        "mechanism": "The published vulnerability indicates a security control failure; the precise mechanism and impact require checking the official advisory.",
-        "defence": "Verify affected versions, exposure and vendor mitigation. Preserve relevant logs and confirm remediation with the asset owner.",
-        "kev_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-        "priority": "Known exploited • verify customer exposure",
-        "business": "Treat affected internet-facing and mission-critical services first; assess confidentiality, integrity, availability, operational disruption and recovery requirements."
       }
     ],
     "news": [
       {
-        "id": "nd5dcffe004b1",
-        "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
-        "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+        "id": "ne11e4fb4ad53",
+        "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+        "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
         "source": "The Hacker News",
         "kind": "news",
         "domain": "sec",
-        "date": "2026-12-31",
-        "excerpt": "The U.S. National Institute of Standards and Technology has deprecated P-256 and Ed25519, two widely used signature and key-exchange algorithms, and will disallow their use for new digital signatures and new key establishment after December 31, 2027.",
+        "date": "2027-01-01",
+        "excerpt": "Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications.",
         "topics": [
-          "Cryptography"
+          "Vulnerabilities"
         ],
+        "related_domains": [
+          "cld"
+        ],
+        "seen": "2027-01-01"
+      },
+      {
+        "id": "n2d88ff376e3e",
+        "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+        "title": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens",
+        "source": "The Hacker News",
+        "kind": "news",
+        "domain": "sec",
+        "date": "2027-01-01",
+        "excerpt": "Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data.",
+        "topics": [],
         "related_domains": [
           "ent",
           "cld"
         ],
-        "seen": "2026-12-31"
+        "seen": "2027-01-01"
       },
       {
-        "id": "nf4e48ab6d466",
-        "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
-        "title": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts",
-        "source": "The Hacker News",
-        "kind": "news",
-        "domain": "sec",
-        "date": "2026-12-31",
-        "excerpt": "Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said this week.",
-        "topics": [],
-        "related_domains": [],
-        "seen": "2026-12-31"
-      },
-      {
-        "id": "n9857f012a9cb",
-        "url": "https://siliconangle.com/2026/12/30/sk-hynix-to-procure-almost-7b-worth-of-advanced-chipmaking-equipment-from-asml/",
-        "title": "SK hynix to procure almost $7B worth of advanced chipmaking equipment from ASML",
+        "id": "ne611bbf1bab8",
+        "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/",
+        "title": "ChatGPT Desktop bug sent users’ code to OpenAI servers",
         "source": "SiliconANGLE",
         "kind": "market",
         "domain": "sec",
-        "date": "2026-12-31",
-        "excerpt": "South Korean chip giant SK hynix Inc. said today it intends to splurge around $6.954 billion on new chipmaking equipment from Netherlands-based ASML Holding N.V. over the next two years.",
+        "date": "2027-01-01",
+        "excerpt": "A bug in ChatGPT Desktop caused the application to send some users’ data to OpenAI Group PBC without their permission. Mooth Inc., a startup with an artificial intelligence service for detecting cybersecurity risks, revealed the issue this morning.",
         "topics": [
+          "Vulnerabilities",
+          "GRC & Compliance",
           "AI Security"
         ],
         "related_domains": [],
-        "seen": "2026-12-31"
+        "seen": "2027-01-01"
       },
       {
-        "id": "nf11df36b52b4",
-        "url": "https://www.infoq.com/news/2026/12/mooncrack-credential-stealing/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=global",
-        "title": "Symantec Uncovers Mooncrack, a Credential-Stealing Campaign Against LiteLLM Gateways and MCP Servers",
-        "source": "InfoQ",
-        "kind": "market",
+        "id": "n051f01863b5e",
+        "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+        "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+        "source": "CISA Advisories",
+        "kind": "advisory",
         "domain": "sec",
         "date": "2026-12-31",
-        "excerpt": "Symantec reported \"Mooncrack,\" a campaign against LiteLLM proxies and MCP tool interfaces, observed on one honeypot from a single IP. The actor attempted credential spraying, SSRF to AWS metadata, and SQL injection. No payloads executed or credentials left.",
+        "excerpt": "CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation.",
         "topics": [
-          "Threat Intelligence"
+          "Vulnerabilities",
+          "Identity",
+          "GRC & Compliance"
         ],
         "related_domains": [
           "cld"
         ],
-        "seen": "2026-12-31"
+        "seen": "2027-01-01"
       },
       {
-        "id": "nbb6d18169a65",
-        "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
-        "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
-        "source": "CISA Advisories",
-        "kind": "advisory",
-        "domain": "sec",
-        "date": "2026-12-30",
-        "excerpt": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation.",
-        "topics": [
-          "Vulnerabilities",
-          "Identity"
-        ],
-        "related_domains": [],
-        "seen": "2026-12-31"
-      },
-      {
-        "id": "n22494c23da08",
-        "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
-        "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+        "id": "n11193879d502",
+        "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+        "title": "Virginia declares state of emergency over escalating AI cyberattacks",
         "source": "BleepingComputer",
         "kind": "news",
         "domain": "sec",
-        "date": "2026-12-30",
-        "excerpt": "The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins. [...]",
+        "date": "2026-12-31",
+        "excerpt": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence. [...]",
         "topics": [
-          "GRC & Compliance",
-          "Cryptography"
+          "AI Security"
         ],
         "related_domains": [
           "ent",
           "cld"
         ],
-        "seen": "2026-12-31"
+        "seen": "2027-01-01"
       },
       {
-        "id": "n78977cfc8bbd",
-        "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
-        "title": "Princess Cruises phishing emails use real customer booking data",
+        "id": "n8270ffa0d3ea",
+        "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+        "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
         "source": "BleepingComputer",
         "kind": "news",
         "domain": "sec",
-        "date": "2026-12-30",
-        "excerpt": "Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information. [...]",
-        "topics": [
-          "Threat Intelligence"
+        "date": "2026-12-31",
+        "excerpt": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
+        "topics": [],
+        "related_domains": [
+          "ent",
+          "cld"
         ],
+        "seen": "2027-01-01"
+      },
+      {
+        "id": "n22b9a9a99438",
+        "url": "https://isc.sans.edu/diary/rss/33664",
+        "title": "SANS Wouldn't Fire Me, So I Fired Myself, (Thu, Dec 31st)",
+        "source": "SANS Internet Storm Center",
+        "kind": "blog",
+        "domain": "sec",
+        "date": "2026-12-31",
+        "excerpt": "As I announced a few weeks ago on the podcast, my tenure as Director of the Internet Storm Center and Dean of Research for the SANS.edu college will end at the end of the year. I would like to take a moment to explain why and how the Internet Storm Center will move forward.",
+        "topics": [],
         "related_domains": [],
-        "seen": "2026-12-31"
+        "seen": "2027-01-01"
       }
     ],
     "videos": [
       {
-        "id": "n8c83859445c8",
-        "url": "https://www.youtube.com/watch?v=VShPYu3RlI4",
-        "title": "Stripe Turned C2",
+        "id": "n6d12862dc074",
+        "url": "https://www.youtube.com/watch?v=asvCQSIO1xU",
+        "title": "Hunting Seed Phrases",
         "source": "John Hammond",
         "kind": "video",
         "domain": "sec",
-        "date": "2026-12-28",
-        "excerpt": "Malware using the real Stripe API for command and control. There's no sketchy attacker domain in the network traffic, only encrypted requests to api.stripe.com. Research credit to Assaf Morag and the team at Flare. Full video: https://youtu.be/uOl963VB3oA?si=zHP2SUQtl7TvHJKL",
-        "topics": [
-          "Ransomware & Malware"
-        ],
+        "date": "2026-12-31",
+        "excerpt": "This is a short piece of a longer video on CrocoRat, a ClickFix infection that goes looking for crypto wallets and recovery phrases. You can see the whole thing here: https://youtu.be/uOl963VB3oA?si=zHP2SUQtl7TvHJKL Research from Flare.",
+        "topics": [],
         "related_domains": [],
-        "video": "VShPYu3RlI4",
-        "seen": "2026-12-29"
+        "video": "asvCQSIO1xU",
+        "seen": "2027-01-01"
       }
     ],
     "kev_source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
@@ -725,13 +730,13 @@
       "source": "CISA Exploited Vulnerabilities",
       "ok": true,
       "count": 15,
-      "new_count": 8,
+      "new_count": 1,
       "error": null,
       "method": "Primary CISA catalog",
-      "checked": "2026-12-31T08:05+00:00",
-      "last_success": "2026-12-31T08:05+00:00",
-      "cached_count": 66,
-      "latest_cached": "2026-12-30",
+      "checked": "2027-01-01T08:35+00:00",
+      "last_success": "2027-01-01T08:35+00:00",
+      "cached_count": 67,
+      "latest_cached": "2026-12-31",
       "state": "fresh",
       "backup_sources": []
     }

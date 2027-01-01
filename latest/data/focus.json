@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T08:05+00:00",
+  "updated": "2027-01-01T08:35+00:00",
   "focus": [
     {
       "title": "Infrastructure architecture: Three of the best: RPKI",
@@ -11,22 +11,22 @@
       "item_id": "n82425b1883fd"
     },
     {
-      "title": "Security and resilience: CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+      "title": "Security and resilience: CISA Adds One Known Exploited Vulnerability to Catalog",
       "focus": "Prioritize attack-surface reduction, evidence, recovery and operational staffing.",
       "exercise": "Draft a customer risk assessment, control matrix and PoC acceptance criteria.",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
       "source": "CISA Advisories",
-      "date": "2026-12-30",
-      "item_id": "nbb6d18169a65"
+      "date": "2026-12-31",
+      "item_id": "n051f01863b5e"
     },
     {
-      "title": "Cloud and cloud security: RFC 10103: Supply Chain Integrity, Transparency, and Trust (SCITT) Reference APIs",
+      "title": "Cloud and cloud security: RFC 10025: Cookies: HTTP State Management Mechanism",
       "focus": "Assess workload dependencies, landing-zone controls, recovery, data location and TCO.",
       "exercise": "Sketch a landing zone and compare migration patterns, cost drivers and security controls.",
-      "url": "https://www.rfc-editor.org/info/rfc10103/",
+      "url": "https://www.rfc-editor.org/info/rfc10025/",
       "source": "RFC Editor",
-      "date": "2026-12-23",
-      "item_id": "n2eadd52acd10"
+      "date": "2026-12-31",
+      "item_id": "na9455093ce35"
     }
   ],
   "market_signals": [
@@ -40,43 +40,42 @@
       "focus": "Map the impact to availability, scale, operations and a measurable service KPI."
     },
     {
-      "date": "2026-12-21",
+      "date": "2026-12-28",
       "type": "market",
       "domain": "sec",
-      "title": "Arctic Wolf to buy RAD Security for AI agent control",
-      "note": "Arctic Wolf signed a deal, price undisclosed and not yet closed, to acquire RAD Security, which tracks which AI tools and agents staff use and what they do. It will become the fourth product family on Arctic Wolf's Aurora platform.",
-      "url": "https://dealroom.co/news/183832-arctic-wolf-to-buy-rad-security-to-lock-down-enterprise-ai-agents/",
+      "title": "Gartner sees security spending rising to $276B in 2027, led by cloud posture tools",
+      "note": "Gartner's 3Q26 forecast, as summarised by Software Strategies Blog, has worldwide security spending at $247.5B in 2026 and $276.1B in 2027. Cloud security posture management is the fastest-growing category at 29.1%, while intrusion prevention and network access control shrink.",
+      "url": "https://softwarestrategiesblog.com/2026/12/28/security-spending-2027-categories-gartner-forecast/",
       "focus": "Prioritize attack-surface reduction, evidence, recovery and operational staffing."
     }
   ],
   "topic_counts": {
-    "Automation": 10,
-    "Vulnerabilities": 108,
-    "AI Security": 71,
-    "SIEM, XDR & Hunting": 11,
-    "Market & Presales": 22,
-    "GRC & Compliance": 31,
-    "Identity": 35,
-    "Cryptography": 36,
-    "Ransomware & Malware": 24,
-    "AI & Emerging Tech": 181,
-    "Architecture & Migration": 17,
-    "Threat Intelligence": 44,
-    "Cloud Security": 36,
-    "Firewall & Network Security": 19,
-    "AWS": 57,
-    "Azure": 23,
-    "Google Cloud": 10,
-    "Serverless & IaC": 10,
-    "FinOps": 30,
+    "Wireless & 5G": 18,
+    "AI & Emerging Tech": 169,
+    "TCP/IP & DNS": 3,
+    "Ransomware & Malware": 22,
+    "Firewall & Network Security": 18,
+    "SIEM, XDR & Hunting": 10,
+    "Threat Intelligence": 40,
+    "Vulnerabilities": 113,
+    "GRC & Compliance": 29,
+    "AI Security": 72,
+    "Cryptography": 38,
+    "FinOps": 29,
     "Data Center": 13,
-    "Wireless & 5G": 17,
+    "Cloud Security": 29,
+    "Identity": 32,
+    "AWS": 40,
+    "Google Cloud": 10,
+    "Kubernetes & Containers": 15,
+    "Architecture & Migration": 17,
+    "Azure": 16,
+    "Automation": 10,
+    "Market & Presales": 15,
+    "Serverless & IaC": 8,
     "SD-WAN & SASE": 1,
-    "Kubernetes & Containers": 16,
     "Service Provider": 3,
-    "MPLS / Segment Routing": 1,
-    "TCP/IP & DNS": 4,
-    "OSPF / IS-IS": 1
+    "MPLS / Segment Routing": 1
   },
   "cases": 16,
   "statistics": 4

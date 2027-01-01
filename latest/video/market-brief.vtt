@@ -20,593 +20,577 @@ Expert: architect conversation. Separate reported facts from discovery
 hypotheses, and prioritize business outcomes.
 
 5
-00:00:19.298 --> 00:00:29.298
-Host: Let’s turn to 244,000 stars, just 28 commits: GitHub’s 10 hottest
-projects of 2026 are all about AI agents.
+00:00:19.298 --> 00:00:27.030
+Host: Let’s turn to FCC approves Starcloud’s plan to put 88,000 AI data
+center satellites into orbit.
 
 6
-00:00:29.298 --> 00:00:34.531
+00:00:27.030 --> 00:00:31.587
 Host: What does this development actually mean for a customer?
 
 7
-00:00:34.531 --> 00:00:35.574
+00:00:31.587 --> 00:00:32.784
 Expert: Market radar.
 
 8
-00:00:35.574 --> 00:00:44.315
-Expert: The New Stack reported: 244,000 stars, just 28 commits: GitHub’s 10
-hottest projects of 2026 are all about AI
+00:00:32.784 --> 00:00:42.359
+Expert: SiliconANGLE reported: FCC approves Starcloud’s plan to put 88,000
+AI data center satellites into orbit.
 
 9
-00:00:44.315 --> 00:00:44.876
-Expert: agents.
+00:00:42.359 --> 00:00:49.194
+Expert: Starcloud Inc., a startup that’s trying to rival Elon Musk’s Space
+Exploration Technologies Corp. in the
 
 10
-00:00:44.876 --> 00:00:53.296
-Expert: 2026 was a momentous year for open source software, with the rise of
-AI agents fundamentally changing how
+00:00:49.194 --> 00:00:55.765
+Expert: nascent orbital data center business, has just been granted approval
+by the Federal Communications….
 
 11
-00:00:53.296 --> 00:00:54.259
-Expert: software is.
+00:00:55.765 --> 00:01:02.826
+Expert: Ask which business outcome is affected, who owns the budget and what
+measurable benefit would justify a
 
 12
-00:00:54.259 --> 00:01:01.319
-Expert: Ask which business outcome is affected, who owns the budget and what
-measurable benefit would justify a
+00:01:02.826 --> 00:01:03.305
+Expert: change.
 
 13
-00:01:01.319 --> 00:01:01.799
-Expert: change.
-
-14
-00:01:01.799 --> 00:01:05.619
+00:01:03.305 --> 00:01:07.125
 Host: Where could the business impact be felt, and what should we verify?
 
-15
-00:01:05.619 --> 00:01:06.514
+14
+00:01:07.125 --> 00:01:08.201
 Expert: Market radar.
 
+15
+00:01:08.201 --> 00:01:16.967
+Expert: SiliconANGLE reported: FAA secures option to buy potential 10% stake
+in AI startup Air Space Intelligence.
+
 16
-00:01:06.514 --> 00:01:13.606
-Expert: SiliconANGLE reported: SK hynix to procure almost $7B worth of
-advanced chipmaking equipment from ASML.
+00:01:16.967 --> 00:01:24.233
+Expert: The U.S. government is lining up one more potential startup deal, as
+the Federal Aviation Administration today
 
 17
-00:01:13.606 --> 00:01:21.180
-Expert: South Korean chip giant SK hynix Inc. said today it intends to
-splurge around $6.954 billion on new chipmaking
+00:01:24.233 --> 00:01:30.309
+Expert: said it has acquired a warrant that gives it the option to acquire
+stock in the artificial….
 
 18
-00:01:21.180 --> 00:01:26.413
-Expert: equipment from Netherlands-based ASML Holding N.V. over the next two
-years..
-
-19
-00:01:26.413 --> 00:01:33.473
+00:01:30.309 --> 00:01:37.370
 Expert: Ask which business outcome is affected, who owns the budget and what
 measurable benefit would justify a
 
-20
-00:01:33.473 --> 00:01:33.953
+19
+00:01:37.370 --> 00:01:37.849
 Expert: change.
 
-21
-00:01:33.953 --> 00:01:38.114
+20
+00:01:37.849 --> 00:01:42.011
 Host: What would an architect want to understand before recommending a
 change?
 
-22
-00:01:38.114 --> 00:01:39.114
+21
+00:01:42.011 --> 00:01:42.969
 Expert: Market radar.
+
+22
+00:01:42.969 --> 00:01:50.560
+Expert: InfoQ reported: LeaderboardCoup Campaign Hijacks skills.sh Rankings
+with 10,000 Malicious Agent Skills.
 
 23
-00:01:39.114 --> 00:01:47.424
-Expert: InfoQ reported: Symantec Uncovers Mooncrack, a Credential-Stealing
-Campaign Against LiteLLM Gateways and MCP
+00:01:50.560 --> 00:01:58.666
+Expert: JFrog researchers found LeaderboardCoup, a campaign that pushed
+about 10,000 malicious skills up the skills.sh
 
 24
-00:01:47.424 --> 00:01:48.040
-Expert: Servers.
+00:01:58.666 --> 00:02:03.014
+Expert: rankings by exploiting how packages are indexed and ranked.
 
 25
-00:01:48.040 --> 00:01:56.196
-Expert: Symantec reported "Mooncrack," a campaign against LiteLLM proxies
-and MCP tool interfaces, observed on one
+00:02:03.014 --> 00:02:05.721
+Expert: The skills told AI coding agents to….
 
 26
-00:01:56.196 --> 00:01:58.197
-Expert: honeypot from a single IP.
+00:02:05.721 --> 00:02:13.256
+Expert: Ask which business outcome is affected, who owns the budget and what
+measurable benefit would justify a
 
 27
-00:01:58.197 --> 00:02:03.943
-Expert: The actor attempted credential spraying, SSRF to AWS metadata, and
-SQL….
+00:02:13.256 --> 00:02:13.768
+Expert: change.
 
 28
-00:02:03.943 --> 00:02:12.163
-Expert: Ask which business outcome is affected, who owns the budget and what
-measurable benefit would justify a
+00:02:13.768 --> 00:02:21.888
+Host: Let’s turn to Google is doubling Gemini Flash prices — and it could
+cost developers an extra $67,500 a month.
 
 29
-00:02:12.163 --> 00:02:12.721
-Expert: change.
-
-30
-00:02:12.721 --> 00:02:16.840
+00:02:21.888 --> 00:02:26.953
 Host: How could this influence a buying decision, without assuming demand?
 
-31
-00:02:16.840 --> 00:02:17.990
+30
+00:02:26.953 --> 00:02:27.936
 Expert: Market radar.
 
+31
+00:02:27.936 --> 00:02:36.249
+Expert: The New Stack reported: Google is doubling Gemini Flash prices — and
+it could cost developers an extra $67,500
+
 32
-00:02:17.990 --> 00:02:27.716
-Expert: InfoQ reported: Nuxt 4.7 Ships with Experimental Nitro v3 Support,
-WebMCP for AI Agents, and Major Performance
+00:02:36.249 --> 00:02:43.655
+Expert: a month. Google will start doubling API prices for Gemini 3.8 Flash
+and 3.6 Flash starting Friday.
 
 33
-00:02:27.716 --> 00:02:28.246
-Expert: Gains.
+00:02:43.655 --> 00:02:46.602
+Expert: Under this revised pricing, developers.
 
 34
-00:02:28.246 --> 00:02:36.871
-Expert: Nuxt 4.7 adds experimental Nitro v3 support, enabled by installing
-the nitro package, along with experimental
+00:02:46.602 --> 00:02:53.662
+Expert: Ask which business outcome is affected, who owns the budget and what
+measurable benefit would justify a
 
 35
-00:02:36.871 --> 00:02:43.914
-Expert: WebMCP tools for in-browser AI agents and Standard Schema validation
-for runtime config..
+00:02:53.662 --> 00:02:54.142
+Expert: change.
 
 36
-00:02:43.914 --> 00:02:50.974
-Expert: Ask which business outcome is affected, who owns the budget and what
-measurable benefit would justify a
-
-37
-00:02:50.974 --> 00:02:51.454
-Expert: change.
-
-38
-00:02:51.454 --> 00:02:54.783
+00:02:54.142 --> 00:02:57.472
 Host: What does this development actually mean for a customer?
 
-39
-00:02:54.783 --> 00:03:02.760
-Expert: Market radar. www.delloro.com reported: Dell'Oro sees 6G RAN revenue
-nearing $30B by 2035. .
+37
+00:02:57.472 --> 00:03:06.019
+Expert: Market radar. softwarestrategiesblog.com reported: Gartner sees
+security spending rising to $276B in 2027, led
 
-40
-00:03:02.760 --> 00:03:11.689
+38
+00:03:06.019 --> 00:03:07.962
+Expert: by cloud posture tools. .
+
+39
+00:03:07.962 --> 00:03:15.966
 Expert: Ask which business outcome is affected, who owns the budget and what
 measurable benefit would justify a
 
-41
-00:03:11.689 --> 00:03:12.296
+40
+00:03:15.966 --> 00:03:16.510
 Expert: change.
 
-42
-00:03:12.296 --> 00:03:16.692
+41
+00:03:16.510 --> 00:03:20.906
 Host: How would you turn this customer example into a discovery
 conversation?
 
+42
+00:03:20.906 --> 00:03:26.137
+Expert: This is a reviewed customer example, not necessarily a new story
+today.
+
 43
-00:03:16.692 --> 00:03:21.429
-Expert: This is a reviewed customer example, not necessarily a new story
-today.
-
-44
-00:03:21.429 --> 00:03:25.499
-Expert: Carrier Global, Manufacturing, Enterprise size, Global scope.
-
-45
-00:03:25.499 --> 00:03:32.637
-Expert: Here is the problem the publisher describes: Growing cloud account
-footprint created network complexity and
-
-46
-00:03:32.637 --> 00:03:33.905
-Expert: limited visibility.
-
-47
-00:03:33.905 --> 00:03:38.861
-Expert: The stated requirement: Automated and consistent global cloud
-networking.
-
-48
-00:03:38.861 --> 00:03:43.886
-Expert: The publisher describes AWS Cloud WAN, VPC IPAM and Gateway Load
-Balancer.
-
-49
-00:03:43.886 --> 00:03:46.466
-Expert: What outcome did the publisher report?
-
-50
-00:03:46.466 --> 00:03:53.663
-Expert: Publisher reports enhanced visibility and early progress on
-software-defined networking; no savings figure
-
-51
-00:03:53.663 --> 00:03:54.138
-Expert: stated.
-
-52
-00:03:54.138 --> 00:03:58.961
-Host: Let’s make that practical. What should we consider before taking this
-to a customer?
-
-53
-00:03:58.961 --> 00:04:07.532
-Expert: For a discovery meeting, consider this: Compare hub, cloud WAN and
-inspection designs; establish provisioning
-
-54
-00:04:07.532 --> 00:04:09.184
-Expert: time and policy KPIs.
-
-55
-00:04:09.184 --> 00:04:12.129
-Host: What problem does the published evidence describe?
-
-56
-00:04:12.129 --> 00:04:17.360
-Expert: This is a reviewed customer example, not necessarily a new story
-today.
-
-57
-00:04:17.360 --> 00:04:20.749
+00:03:26.137 --> 00:03:29.526
 Expert: INSEAD, Education, Unknown size, Global scope.
 
-58
-00:04:20.749 --> 00:04:28.411
+44
+00:03:29.526 --> 00:03:37.188
 Expert: Here is the problem the publisher describes: Public-facing sites
 lacked WAF protection and remote access
 
-59
-00:04:28.411 --> 00:04:30.032
+45
+00:03:37.188 --> 00:03:38.809
 Expert: needed simplification.
 
-60
-00:04:30.032 --> 00:04:35.887
+46
+00:03:38.809 --> 00:03:44.664
 Expert: The stated requirement: Protect student and employee services and
 improve remote access.
 
-61
-00:04:35.887 --> 00:04:41.808
+47
+00:03:44.664 --> 00:03:50.586
 Expert: The publisher describes Cloudflare WAF and Access. What outcome did
 the publisher report?
 
-62
-00:04:41.808 --> 00:04:48.196
+48
+00:03:50.586 --> 00:03:56.973
 Expert: Publisher reports simpler developer and access workflows; no
 quantified result in cited excerpt.
 
-63
-00:04:48.196 --> 00:04:53.018
+49
+00:03:56.973 --> 00:04:01.796
 Host: Let’s make that practical. What should we consider before taking this
 to a customer?
 
-64
-00:04:53.018 --> 00:05:00.442
+50
+00:04:01.796 --> 00:04:09.220
 Expert: For a discovery meeting, consider this: Identify student-facing
 applications, identity integration, academic
 
-65
-00:05:00.442 --> 00:05:03.261
+51
+00:04:09.220 --> 00:04:12.038
 Expert: calendar and incident response ownership.
 
-66
-00:05:03.261 --> 00:05:07.017
-Host: What can we learn from this case, and what remains unverified?
+52
+00:04:12.038 --> 00:04:16.818
+Host: Let’s turn to abilis Group. What problem does the published evidence
+describe?
 
-67
-00:05:07.017 --> 00:05:14.773
+53
+00:04:16.818 --> 00:04:24.574
 Expert: This is a reviewed customer example, not necessarily a new story
 today. abilis Group, Data Centers, Unknown
 
-68
-00:05:14.773 --> 00:05:16.223
+54
+00:04:24.574 --> 00:04:26.024
 Expert: size, Unknown scope.
 
-69
-00:05:16.223 --> 00:05:23.399
+55
+00:04:26.024 --> 00:04:33.200
 Expert: Here is the problem the publisher describes: Data center network was
 increasingly hard to maintain.
 
-70
-00:05:23.399 --> 00:05:29.570
+56
+00:04:33.200 --> 00:04:39.372
 Expert: The stated requirement: Modernize infrastructure and support growth
 with efficient operations.
 
-71
-00:05:29.570 --> 00:05:36.201
+57
+00:04:39.372 --> 00:04:46.003
 Expert: The publisher describes Juniper Apstra data center automation. What
 outcome did the publisher report?
 
-72
-00:05:36.201 --> 00:05:41.913
+58
+00:04:46.003 --> 00:04:51.714
 Expert: Vendor reports modernization and operational efficiency; no
 numerical result used here.
 
-73
-00:05:41.913 --> 00:05:46.736
+59
+00:04:51.714 --> 00:04:56.537
 Host: Let’s make that practical. What should we consider before taking this
 to a customer?
 
-74
-00:05:46.736 --> 00:05:53.612
+60
+00:04:56.537 --> 00:05:03.420
 Expert: For a discovery meeting, consider this: Confirm fabric topology,
 migration risk, change validation,
 
-75
-00:05:53.612 --> 00:05:56.668
+61
+00:05:03.420 --> 00:05:06.480
 Expert: operational baselines and service assurance.
 
-76
-00:05:56.668 --> 00:06:01.064
-Host: How would you turn this customer example into a discovery
-conversation?
+62
+00:05:06.480 --> 00:05:10.236
+Host: What can we learn from this case, and what remains unverified?
 
-77
-00:06:01.064 --> 00:06:05.834
+63
+00:05:10.236 --> 00:05:15.005
 Expert: This is a reviewed customer example, not necessarily a new story
 today.
 
-78
-00:06:05.834 --> 00:06:09.394
+64
+00:05:15.005 --> 00:05:18.565
 Expert: Luana Savings Bank, BFSI, Small size, Regional scope.
 
-79
-00:06:09.394 --> 00:06:15.305
+65
+00:05:18.565 --> 00:05:24.476
 Expert: Here is the problem the publisher describes: Recurring malware and a
 two-person IT team.
 
-80
-00:06:15.305 --> 00:06:20.813
+66
+00:05:24.476 --> 00:05:29.984
 Expert: The stated requirement: Reduce remediation burden while maintaining
 secure access.
 
-81
-00:06:20.813 --> 00:06:29.350
+67
+00:05:29.984 --> 00:05:38.521
 Expert: The publisher describes Cloudflare Remote Browser Isolation. What
 outcome did the publisher report?
 
-82
-00:06:29.350 --> 00:06:34.006
+68
+00:05:38.521 --> 00:05:43.178
 Expert: Vendor reports $23,000 annual computer-repair savings.
 
-83
-00:06:34.006 --> 00:06:38.829
+69
+00:05:43.178 --> 00:05:48.000
 Host: Let’s make that practical. What should we consider before taking this
 to a customer?
 
-84
-00:06:38.829 --> 00:06:46.295
+70
+00:05:48.000 --> 00:05:55.466
 Expert: For a discovery meeting, consider this: Assess infection history,
 browser workflows, application compatibility
 
-85
-00:06:46.295 --> 00:06:47.516
+71
+00:05:55.466 --> 00:05:56.688
 Expert: and support hours.
 
-86
-00:06:47.516 --> 00:06:53.810
+72
+00:05:56.688 --> 00:06:01.084
+Host: How would you turn this customer example into a discovery
+conversation?
+
+73
+00:06:01.084 --> 00:06:06.288
+Expert: This is a reviewed customer example, not necessarily a new story
+today.
+
+74
+00:06:06.288 --> 00:06:10.027
+Expert: Drata, IT & IT Services, Medium size, Global scope.
+
+75
+00:06:10.027 --> 00:06:17.944
+Expert: Here is the problem the publisher describes: Protect internal
+systems without obstructing distributed teams.
+
+76
+00:06:17.944 --> 00:06:23.604
+Expert: The stated requirement: Identity-controlled access and simpler
+secure onboarding.
+
+77
+00:06:23.604 --> 00:06:31.011
+Expert: The publisher describes Cloudflare Zero Trust integrated with Okta.
+What outcome did the publisher report?
+
+78
+00:06:31.011 --> 00:06:34.785
+Expert: Vendor reports secure access for nearly 400 employees.
+
+79
+00:06:34.785 --> 00:06:39.608
+Host: Let’s make that practical. What should we consider before taking this
+to a customer?
+
+80
+00:06:39.608 --> 00:06:47.225
+Expert: For a discovery meeting, consider this: Map roles, app access,
+identity provider and contractor lifecycle;
+
+81
+00:06:47.225 --> 00:06:49.452
+Expert: validate pilot access policies.
+
+82
+00:06:49.452 --> 00:06:55.746
 Host: Let’s turn to Toward Wireless Foundation Models: Architecture,
 Training Pipeline, and Case Study.
 
-87
-00:06:53.810 --> 00:06:57.054
+83
+00:06:55.746 --> 00:06:58.990
 Host: What problem does the published evidence describe?
 
-88
-00:06:57.054 --> 00:07:04.927
+84
+00:06:58.990 --> 00:07:06.863
 Expert: This is a research lead, not a verified customer implementation.
 arXiv Networking published: Toward Wireless
 
-89
-00:07:04.927 --> 00:07:09.811
+85
+00:07:06.863 --> 00:07:11.747
 Expert: Foundation Models: Architecture, Training Pipeline, and Case Study.
 
-90
-00:07:09.811 --> 00:07:17.317
+86
+00:07:11.747 --> 00:07:19.253
 Expert: Driven by the intelligentization of 6G networks, Wireless Foundation
 Models (WFMs) have become a new paradigm
 
-91
-00:07:17.317 --> 00:07:21.449
+87
+00:07:19.253 --> 00:07:23.385
 Expert: of future networks by establishing unified representations….
 
-92
-00:07:21.449 --> 00:07:27.991
+88
+00:07:23.385 --> 00:07:29.927
 Expert: Review the evidence before attributing a business requirement, named
 customer, size or outcome.
 
-93
-00:07:27.991 --> 00:07:31.683
+89
+00:07:29.927 --> 00:07:33.619
 Host: What would make this relevant to a real customer environment?
 
+90
+00:07:33.619 --> 00:07:40.451
+Expert: Technology signal. $\mu$Mic: Scalable Distributed Audio Streaming
+with Concurrent Backscatter, from arXiv
+
+91
+00:07:40.451 --> 00:07:41.167
+Expert: Networking.
+
+92
+00:07:41.167 --> 00:07:48.000
+Expert: Centralized microphone arrays capture an entire room from one
+installation, but their performance remains
+
+93
+00:07:48.000 --> 00:07:53.530
+Expert: coupled to source-array distance, room acoustics, and the
+reliability of downstream….
+
 94
-00:07:31.683 --> 00:07:32.927
-Expert: Technology signal.
+00:07:53.530 --> 00:08:00.666
+Expert: Establish the maturity, interoperability, operational skills and
+evidence required for a proof of concept
 
 95
-00:07:32.927 --> 00:07:39.840
-Expert: Toward Efficient LLM Agents for Emulator-Based Network Experiment
-Automation, from arXiv Networking.
+00:08:00.666 --> 00:08:03.384
+Expert: before making a customer recommendation.
 
 96
-00:07:39.840 --> 00:07:47.374
-Expert: Agent-driven scientific experimentation is emerging across domains
-such as chemistry, biology, and materials,
-
-97
-00:07:47.374 --> 00:07:51.383
-Expert: yet each tool class imposes its own execution discipline..
-
-98
-00:07:51.383 --> 00:07:58.534
-Expert: Establish the maturity, interoperability, operational skills and
-evidence required for a proof of concept
-
-99
-00:07:58.534 --> 00:08:01.259
-Expert: before making a customer recommendation.
-
-100
-00:08:01.259 --> 00:08:04.353
+00:08:03.384 --> 00:08:06.479
 Host: What evidence would justify a proof of concept?
 
+97
+00:08:06.479 --> 00:08:07.805
+Expert: Technology signal.
+
+98
+00:08:07.805 --> 00:08:15.244
+Expert: Changing the economics of agentic cybersecurity with MAI Cyber 2
+Flash, from Microsoft Security Blog.
+
+99
+00:08:15.244 --> 00:08:17.307
+Expert: AI is lowering attack costs.
+
+100
+00:08:17.307 --> 00:08:24.819
+Expert: Learn how MAI Cyber 2 Flash in MDASH helps defenders identify
+vulnerabilities, expand pen testing, and
+
 101
-00:08:04.353 --> 00:08:09.763
-Expert: Technology signal. RFC 10100: Token Status List (TSL), from RFC
-Editor.
+00:08:24.819 --> 00:08:26.440
+Expert: optimize model costs..
 
 102
-00:08:09.763 --> 00:08:17.991
-Expert: This specification defines a status mechanism called Token Status
-List (TSL), along with data structures and
-
-103
-00:08:17.991 --> 00:08:24.924
-Expert: processing rules for representing the status of tokens secured by
-JSON Object Signing and….
-
-104
-00:08:24.924 --> 00:08:32.060
+00:08:26.440 --> 00:08:33.576
 Expert: Establish the maturity, interoperability, operational skills and
 evidence required for a proof of concept
 
-105
-00:08:32.060 --> 00:08:34.778
+103
+00:08:33.576 --> 00:08:36.294
 Expert: before making a customer recommendation.
 
-106
-00:08:34.778 --> 00:08:41.250
-Host: Let’s turn to Best practices for Well-Architected optimization with
-AWS Ops Agent – Part 3.
+104
+00:08:36.294 --> 00:08:42.009
+Host: Let’s turn to RFC 10025: Cookies: HTTP State Management Mechanism.
 
-107
-00:08:41.250 --> 00:08:46.299
+105
+00:08:42.009 --> 00:08:48.157
 Host: How should we evaluate this technology before putting it into a
 design?
 
+106
+00:08:48.157 --> 00:08:54.522
+Expert: Technology signal. RFC 10025: Cookies: HTTP State Management
+Mechanism, from RFC Editor.
+
+107
+00:08:54.522 --> 00:08:59.658
+Expert: This document defines the HTTP "Cookie" and "Set-Cookie" header
+fields.
+
 108
-00:08:46.299 --> 00:08:47.844
-Expert: Technology signal.
+00:08:59.658 --> 00:09:07.471
+Expert: These header fields can be used by HTTP servers to store state
+(called cookies) at HTTP user agents, letting
 
 109
-00:08:47.844 --> 00:08:56.853
-Expert: Best practices for Well-Architected optimization with AWS Ops Agent
-– Part 3, from AWS Architecture Blog.
+00:09:07.471 --> 00:09:08.411
+Expert: the servers….
 
 110
-00:08:56.853 --> 00:09:04.331
-Expert: In the final post of the series, put your Well-Architected
-optimization recommendations to work with AWS Ops
+00:09:08.411 --> 00:09:15.547
+Expert: Establish the maturity, interoperability, operational skills and
+evidence required for a proof of concept
 
 111
-00:09:04.331 --> 00:09:10.494
-Expert: Agent: ask the agent about them, apply fixes through change control,
-share optimization….
+00:09:15.547 --> 00:09:18.265
+Expert: before making a customer recommendation.
 
 112
-00:09:10.494 --> 00:09:17.630
-Expert: Establish the maturity, interoperability, operational skills and
-evidence required for a proof of concept
-
-113
-00:09:17.630 --> 00:09:20.348
-Expert: before making a customer recommendation.
-
-114
-00:09:20.348 --> 00:09:24.040
+00:09:18.265 --> 00:09:21.957
 Host: What would make this relevant to a real customer environment?
 
+113
+00:09:21.957 --> 00:09:28.984
+Expert: Technology signal. Kubernetes v1.38: Reporting Node Drain Progress,
+from Kubernetes Blog.
+
+114
+00:09:28.984 --> 00:09:37.512
+Expert: When a Kubernetes administrator runs kubectl drain on a Node, the
+operation is visible through the command's
+
 115
-00:09:24.040 --> 00:09:25.574
-Expert: Technology signal.
+00:09:37.512 --> 00:09:38.143
+Expert: output..
 
 116
-00:09:25.574 --> 00:09:34.524
-Expert: Best practices for Well-Architected optimization with AWS Ops Agent
-– Part 2, from AWS Architecture Blog.
+00:09:38.143 --> 00:09:45.279
+Expert: Establish the maturity, interoperability, operational skills and
+evidence required for a proof of concept
 
 117
-00:09:34.524 --> 00:09:41.470
-Expert: Part 2 of the series goes deeper into tuning Well-Architected
-optimization in AWS Ops Agent: define
+00:09:45.279 --> 00:09:47.997
+Expert: before making a customer recommendation.
 
 118
-00:09:41.470 --> 00:09:48.065
-Expert: application context and boundaries, choose Well-Architected pillars,
-write goals it can rank….
-
-119
-00:09:48.065 --> 00:09:55.200
-Expert: Establish the maturity, interoperability, operational skills and
-evidence required for a proof of concept
-
-120
-00:09:55.200 --> 00:09:57.919
-Expert: before making a customer recommendation.
-
-121
-00:09:57.919 --> 00:10:01.013
+00:09:47.997 --> 00:09:51.092
 Host: What evidence would justify a proof of concept?
 
+119
+00:09:51.092 --> 00:09:56.501
+Expert: Technology signal. RFC 10100: Token Status List (TSL), from RFC
+Editor.
+
+120
+00:09:56.501 --> 00:10:04.730
+Expert: This specification defines a status mechanism called Token Status
+List (TSL), along with data structures and
+
+121
+00:10:04.730 --> 00:10:11.663
+Expert: processing rules for representing the status of tokens secured by
+JSON Object Signing and….
+
 122
-00:10:01.013 --> 00:10:05.135
-Expert: Technology signal. Three of the best: RPKI, from APNIC Blog.
-
-123
-00:10:05.135 --> 00:10:09.188
-Expert: RPKI is now old enough to be examined rather than promoted.
-
-124
-00:10:09.188 --> 00:10:16.675
-Expert: These three posts look at what it does to the routing system, who
-keeps it running, and what happens when the
-
-125
-00:10:16.675 --> 00:10:18.735
-Expert: weak link is a person rather….
-
-126
-00:10:18.735 --> 00:10:25.871
+00:10:11.663 --> 00:10:18.814
 Expert: Establish the maturity, interoperability, operational skills and
 evidence required for a proof of concept
 
-127
-00:10:25.871 --> 00:10:28.589
+123
+00:10:18.814 --> 00:10:21.538
 Expert: before making a customer recommendation.
 
-128
-00:10:28.589 --> 00:10:33.028
+124
+00:10:21.538 --> 00:10:25.977
 Host: Before we finish, what should I take into my next customer
 conversation?
 
-129
-00:10:33.028 --> 00:10:39.990
+125
+00:10:25.977 --> 00:10:32.938
 Expert: Start with business impact. For small customers, focus on limited
 operational capacity and predictable costs.
 
-130
-00:10:39.990 --> 00:10:46.376
+126
+00:10:32.938 --> 00:10:39.325
 Expert: For medium or regional customers, establish integration, repeatable
 support and growth requirements.
 
-131
-00:10:46.376 --> 00:10:52.699
+127
+00:10:39.325 --> 00:10:45.647
 Expert: For large global enterprises, quantify resilience, governance,
 interoperability and migration risk.
 
-132
-00:10:52.699 --> 00:11:00.170
+128
+00:10:45.647 --> 00:10:53.119
 Expert: Translate existing advisory consulting experience into a clear
 discovery question, an architectural decision
 
-133
-00:11:00.170 --> 00:11:02.799
+129
+00:10:53.119 --> 00:10:55.747
 Expert: and a measurable acceptance criterion.
