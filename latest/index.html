@@ -127,7 +127,7 @@ function results(){
  if(st.view==='summary')return summary(when);
  if(st.view==='market')return market(when);
  const all=list(),a=all.slice(0,st.n);
- out.innerHTML=when+(a.length?(st.view==='watch'?`<div class="grid">${a.map(vcard).join('')}</div>`:a.map(card).join('')):`<p>No ${st.view==='watch'?'videos':'articles'} match. Choose “All topics” or clear the search.</p>`)+
+ out.innerHTML=when+(a.length?(st.view==='watch'?`<div class="grid">${a.map(vcard).join('')}</div>`:a.map(card).join('')):`<p>No ${st.view==='watch'?'videos':'articles'} match. Choose "All topics" or clear the search.</p>`)+
   (all.length>a.length?`<button id="more">Show more (${all.length-a.length} left)</button>`:'');
 }
 function renderResearch(){
@@ -212,7 +212,6 @@ chrome();
 fetch('intelligence/research-resources.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{research=d;if(st.view==='research')render()}).catch(()=>{researchError=true;if(st.view==='research')renderResearch()});
 fetch('data/news.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{data=d;render()}).catch(()=>{if(st.view!=='research')results()});
 </script>
-<script src="../register-sw.js" defer></script></body>
+<script src="../register-sw.js" defer></script><script src="../hub/ai-mentor/mentor-widget.js" data-backend="https://study-tracker-production-e02dace0.up.railway.app"></script>
+</body>
 </html>
-
-
