@@ -17,7 +17,7 @@ const FormData = require('form-data');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// ─── CORS: allow your GitHub Pages origin ───────────────────────────────────
+// ─── CORS: allow your GitHub Pages origin ─────────────────────────────────────
 const ALLOWED_ORIGINS = [
   'https://amitkjoshi2025.github.io',
   'http://localhost',
@@ -33,23 +33,24 @@ app.use(cors({
 }));
 app.use(express.json({ limit: '50mb' }));
 
-// ─── File upload (audio/video/image) ────────────────────────────────────────
+// ─── File upload (audio/video/image) ──────────────────────────────────────────
 const upload = multer({
   dest: '/tmp/uploads/',
   limits: { fileSize: 100 * 1024 * 1024 } // 100MB max
 });
 
-// ─── Gemini AI client ────────────────────────────────────────────────────────
+// ─── Gemini AI client ─────────────────────────────────────────────────────────
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
-// ─── Model fallback (gemini-3.8-flash → 2.5-flash → 1.5-flash) ──────────────
-const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-1.5-flash'];
+// ─── Model fallback (gemini-3.8-flash → 3.5-flash-lite → 1.5-flash) ──────────
+const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-1.5-flash'];
 
 // True for capacity/availability errors where trying another model makes sense
 function isCapacityError(e) {
   const msg = ((e && e.message) || '').toLowerCase();
   return msg.includes('503') || msg.includes('high demand') || msg.includes('unavailable')
-      || msg.includes('quota') || msg.includes('429') || msg.includes('overloaded');
+      || msg.includes('quota') || msg.includes('429') || msg.includes('overloaded')
+      || msg.includes('404') || msg.includes('no longer available') || msg.includes('not available');
 }
 
 // Returns a chat session on the first model that can be created, starting at startIndex.
@@ -77,7 +78,7 @@ async function geminiChat(history, systemPrompt, startIndex = 0) {
   throw lastErr || new Error('All Gemini models are unavailable');
 }
 
-// ─── System prompt for AI Mentor ────────────────────────────────────────────
+// ─── System prompt for AI Mentor ──────────────────────────────────────────────
 const MENTOR_SYSTEM_PROMPT = `You are AJ, an expert AI Mentor embedded in the AJ Study Hub — an enterprise infrastructure and architecture study platform. 
 
 Your role is to help with:
@@ -99,7 +100,7 @@ Your style:
 
 Keep responses clear and study-focused.`;
 
-// ─── ROUTES ─────────────────────────────────────────────────────────────────
+// ─── ROUTES ───────────────────────────────────────────────────────────────────
 
 // Health check
 app.get('/', (req, res) => {
@@ -119,7 +120,7 @@ app.get('/api/status', (req, res) => {
   });
 });
 
-// ─── 1. CHAT (Streaming via SSE) ────────────────────────────────────────────
+// ─── 1. CHAT (Streaming via SSE) ──────────────────────────────────────────────
 app.post('/api/chat', async (req, res) => {
   try {
     const { message, history = [] } = req.body;
@@ -236,7 +237,7 @@ app.post('/api/transcribe', upload.single('file'), async (req, res) => {
       try {
         const audioData = fs.readFileSync(renamedPath);
         const base64Audio = audioData.toString('base64');
-        const model = genAI.getGenerativeModel({ model: 'gemini-3.8-flash' });
+        const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite' });
         const result = await model.generateContent([
           { text: 'Transcribe this audio completely and accurately. Include all technical terms, abbreviations, and acronyms exactly as spoken:' },
           { inlineData: { mimeType: mimeType || 'audio/mp3', data: base64Audio } }
@@ -256,7 +257,7 @@ app.post('/api/transcribe', upload.single('file'), async (req, res) => {
     }
 
     // Now summarize the transcript with Gemini
-    const model = genAI.getGenerativeModel({ model: 'gemini-3.8-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite' });
     const summaryPrompt = `You are AJ, an expert AI Mentor for enterprise architecture study.
 
 Analyze this transcript and provide a structured study summary:
@@ -296,7 +297,7 @@ Please provide:
   }
 });
 
-// ─── 3. DESCRIBE IMAGE (Gemini Vision - free unlimited) ─────────────────────
+// ─── 3. DESCRIBE IMAGE (Gemini Vision - free unlimited) ───────────────────────
 app.post('/api/describe-image', upload.single('image'), async (req, res) => {
   try {
     if (!req.file) return res.status(400).json({ error: 'No image uploaded' });
@@ -308,7 +309,7 @@ app.post('/api/describe-image', upload.single('image'), async (req, res) => {
     // Cleanup
     try { fs.unlinkSync(req.file.path); } catch (_) {}
 
-    const model = genAI.getGenerativeModel({ model: 'gemini-3.8-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite' });
     const result = await model.generateContent([
       { 
         text: `You are AJ, an AI Mentor for enterprise architecture study. Analyze this image and provide:
@@ -336,7 +337,7 @@ Be thorough but concise. Focus on technical accuracy for enterprise architecture
   }
 });
 
-// ─── 4. SUMMARIZE URL (Jina Reader - completely free) ───────────────────────
+// ─── 4. SUMMARIZE URL (Jina Reader - completely free) ─────────────────────────
 app.post('/api/summarize-url', async (req, res) => {
   try {
     const { url } = req.body;
@@ -371,7 +372,7 @@ app.post('/api/summarize-url', async (req, res) => {
     }
 
     // Summarize with Gemini
-    const model = genAI.getGenerativeModel({ model: 'gemini-3.8-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite' });
     const summaryResult = await model.generateContent(`You are AJ, an AI Mentor for enterprise architecture and technology study.
 
 Analyze this web page content and provide a study-focused summary:
@@ -407,13 +408,13 @@ Provide:
   }
 });
 
-// ─── 5. QUICK EXPLAIN (for study terms) ─────────────────────────────────────
+// ─── 5. QUICK EXPLAIN (for study terms) ──────────────────────────────────────
 app.post('/api/explain', async (req, res) => {
   try {
     const { term, context } = req.body;
     if (!term) return res.status(400).json({ error: 'Term required' });
 
-    const model = genAI.getGenerativeModel({ model: 'gemini-3.8-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite' });
     const result = await model.generateContent(
       `${MENTOR_SYSTEM_PROMPT}\n\nExplain "${term}" ${context ? `in the context of ${context}` : ''} for an enterprise architect studying for professional certification. Be concise, technical, and include a real-world example. Format with clear sections.`
     );
@@ -424,7 +425,7 @@ app.post('/api/explain', async (req, res) => {
   }
 });
 
-// ─── Error handler ───────────────────────────────────────────────────────────
+// ─── Error handler ────────────────────────────────────────────────────────────
 app.use((err, req, res, next) => {
   console.error('Unhandled error:', err.message);
   res.status(500).json({ error: 'Internal server error' });
