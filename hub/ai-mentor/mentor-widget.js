@@ -224,6 +224,15 @@
 }
 .aj-mw-send:hover { background:#3a7ef5; transform:scale(1.06); }
 .aj-mw-send:disabled { background:#2e3248; cursor:not-allowed; transform:none; }
+.aj-mw-handoff {
+  display:flex; align-items:center; gap:6px; padding:0 12px 6px;
+  background:#141720; font-size:11px; color:#64748b; flex-shrink:0;
+}
+.aj-mw-handoff button {
+  background:#22263a; border:1px solid #2e3248; color:#cbd5e1;
+  border-radius:12px; padding:3px 10px; font-size:11px; cursor:pointer;
+}
+.aj-mw-handoff button:hover { border-color:#4f8ef7; color:#fff; }
 .aj-mw-hint {
   text-align:center; font-size:10px; color:#334155;
   padding:3px 12px 7px; background:#141720; flex-shrink:0;
@@ -301,7 +310,12 @@
         </svg>
       </button>
     </div>
-    <div class="aj-mw-hint">Gemini AI · Groq Whisper · Jina Reader · Free</div>
+    <div class="aj-mw-handoff">
+      <span>Ask in your plan:</span>
+      <button id="aj-ask-gpt" title="Open this question in ChatGPT (new tab)">ChatGPT ↗</button>
+      <button id="aj-ask-claude" title="Open this question in Claude (new tab)">Claude ↗</button>
+    </div>
+    <div class="aj-mw-hint">Gemini AI · Jina Reader · Free</div>
   `;
   document.body.appendChild(panel);
 
@@ -443,9 +457,36 @@
     } catch (e) {
       removeLoading();
       bub && bub.classList.remove('aj-typing');
-      addMsg('ai', `❌ <strong>Error:</strong> ${e.message}. Check Render.com backend is running.`);
+      addMsg('ai', `❌ <strong>Error:</strong> ${esc(e.message)}. The AI Mentor backend couldn't answer. ` +
+        `Use <strong>ChatGPT ↗</strong> or <strong>Claude ↗</strong> below to ask this question with your own plan.`);
     }
     streaming = false; sendB.disabled = false;
+  }
+
+  /* ── HAND-OFF TO CHATGPT / CLAUDE ─────────────────────────────── */
+  // Opens the question in the user's own ChatGPT or Claude account (new tab).
+  // No API keys involved: it uses whatever plan the user is signed in to.
+  const HANDOFF_URLS = {
+    chatgpt: q => `https://chatgpt.com/?q=${encodeURIComponent(q)}`,
+    claude:  q => `https://claude.ai/new?q=${encodeURIComponent(q)}`
+  };
+  function lastUserQuestion() {
+    for (let i = history.length - 1; i >= 0; i--) {
+      const h = history[i];
+      if (h.role === 'user' && !h.content.startsWith('[Uploaded:')) return h.content;
+    }
+    return '';
+  }
+  function askExternal(service) {
+    const q = field.value.trim() || lastUserQuestion();
+    if (!q) {
+      addMsg('ai', 'Type a question first, then click ChatGPT ↗ or Claude ↗.');
+      field.focus();
+      return;
+    }
+    const prompt = 'I am studying enterprise architecture (cloud, security, networking, AI/ML). ' +
+      'Explain clearly with a real-world example:\n\n' + q;
+    window.open(HANDOFF_URLS[service](prompt.slice(0, 4000)), '_blank', 'noopener');
   }
 
   /* ── MEDIA UPLOAD ─────────────────────────────────────────────── */
@@ -515,6 +556,8 @@
   });
 
   sendB.addEventListener('click', () => sendMessage(field.value));
+  panel.querySelector('#aj-ask-gpt').addEventListener('click', () => askExternal('chatgpt'));
+  panel.querySelector('#aj-ask-claude').addEventListener('click', () => askExternal('claude'));
   field.addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(field.value); }
   });
