@@ -42,6 +42,41 @@ const upload = multer({
 // ─── Gemini AI client ────────────────────────────────────────────────────────
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
+// ─── Model fallback (gemini-3.8-flash → 2.5-flash → 1.5-flash) ──────────────
+const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-1.5-flash'];
+
+// True for capacity/availability errors where trying another model makes sense
+function isCapacityError(e) {
+  const msg = ((e && e.message) || '').toLowerCase();
+  return msg.includes('503') || msg.includes('high demand') || msg.includes('unavailable')
+      || msg.includes('quota') || msg.includes('429') || msg.includes('overloaded');
+}
+
+// Returns a chat session on the first model that can be created, starting at startIndex.
+async function geminiChat(history, systemPrompt, startIndex = 0) {
+  let lastErr;
+  for (let i = startIndex; i < GEMINI_MODELS.length; i++) {
+    const modelName = GEMINI_MODELS[i];
+    try {
+      const model = genAI.getGenerativeModel({
+        model: modelName,
+        systemInstruction: systemPrompt,
+      });
+      const chat = model.startChat({ history });
+      chat.modelName = modelName;
+      chat.modelIndex = i;
+      return chat;   // success — return the chat session
+    } catch (e) {
+      if (isCapacityError(e)) {
+        lastErr = e;
+        continue;
+      }
+      throw e;  // not a capacity error — don't retry
+    }
+  }
+  throw lastErr || new Error('All Gemini models are unavailable');
+}
+
 // ─── System prompt for AI Mentor ────────────────────────────────────────────
 const MENTOR_SYSTEM_PROMPT = `You are AJ, an expert AI Mentor embedded in the AJ Study Hub — an enterprise infrastructure and architecture study platform. 
 
@@ -96,24 +131,41 @@ app.post('/api/chat', async (req, res) => {
     res.setHeader('Connection', 'keep-alive');
     res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*');
 
-    const model = genAI.getGenerativeModel({ 
-      model: 'gemini-3.8-flash',
-      systemInstruction: MENTOR_SYSTEM_PROMPT
-    });
-
     // Build chat history for context
-    const chatHistory = history.slice(-10).map(msg => ({
+    const formattedHistory = history.slice(-10).map(msg => ({
       role: msg.role === 'assistant' ? 'model' : 'user',
       parts: [{ text: msg.content }]
     }));
 
-    const chat = model.startChat({ history: chatHistory });
-    const stream = await chat.sendMessageStream(message);
+    // The Gemini SDK only contacts the API when the message is sent, so a 503
+    // shows up at sendMessageStream() or while streaming. Retry on the next
+    // model as long as nothing has been streamed to the client yet.
+    let nextIndex = 0;
+    let sentAnyText = false;
+    while (true) {
+      const chat = await geminiChat(formattedHistory, MENTOR_SYSTEM_PROMPT, nextIndex);
+      try {
+        const result = await chat.sendMessageStream(message);
+        const stream = result.stream || result;
 
-    for await (const chunk of stream) {
-      const text = chunk.text();
-      if (text) {
-        res.write(`data: ${JSON.stringify({ text })}\n\n`);
+        for await (const chunk of stream) {
+          const text = chunk.text();
+          if (text) {
+            sentAnyText = true;
+            res.write(`data: ${JSON.stringify({ text })}\n\n`);
+          }
+        }
+        break;  // streamed successfully
+      } catch (e) {
+        const canRetry = isCapacityError(e) && !sentAnyText && chat.modelIndex + 1 < GEMINI_MODELS.length;
+        if (!canRetry) {
+          if (isCapacityError(e)) {
+            e.friendly = 'The AI Mentor is very busy right now (all Gemini models are at capacity). Please try again in a minute.';
+          }
+          throw e;
+        }
+        console.warn(`Chat: ${chat.modelName} unavailable (${e.message}) — trying ${GEMINI_MODELS[chat.modelIndex + 1]}`);
+        nextIndex = chat.modelIndex + 1;
       }
     }
     res.write('data: [DONE]\n\n');
@@ -124,7 +176,7 @@ app.post('/api/chat', async (req, res) => {
     if (!res.headersSent) {
       res.status(500).json({ error: 'Chat failed', detail: err.message });
     } else {
-      res.write(`data: ${JSON.stringify({ error: err.message })}\n\n`);
+      res.write(`data: ${JSON.stringify({ error: err.friendly || err.message })}\n\n`);
       res.end();
     }
   }
