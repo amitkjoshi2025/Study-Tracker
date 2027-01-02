@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<link rel="icon" href="../icon-192.png">
+<title>AI Mentor · AJ Study Hub</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #101827;
+    --surface:  #1a2535;
+    --surface2: #1e2d42;
+    --border:   #2a3d56;
+    --accent:   #4f8ef7;
+    --accent-d: #3a72d8;
+    --text:     #e2e8f0;
+    --muted:    #94a3b8;
+    --ai-bg:    #1e2d42;
+    --user-bg:  #1a3558;
+    --radius:   12px;
+    --header-h: 56px;
+  }
+
+  html, body { height: 100%; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+  /* ── Header ─────────────────────────────────────────────── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; height: var(--header-h);
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; padding: 0 16px; gap: 12px;
+    z-index: 100;
+  }
+  header a.back {
+    color: var(--muted); text-decoration: none; font-size: .85rem;
+    display: flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border-radius: 8px;
+    transition: background .15s, color .15s;
+  }
+  header a.back:hover { background: var(--surface2); color: var(--text); }
+  header .brand { display: flex; align-items: center; gap: 8px; flex: 1; }
+  header .brand span { font-weight: 600; font-size: 1rem; }
+  header .brand small { color: var(--muted); font-size: .75rem; font-weight: 400;
+    display: block; line-height: 1; }
+  .badge {
+    font-size: .65rem; font-weight: 700; text-transform: uppercase;
+    background: var(--accent); color: #fff;
+    padding: 2px 7px; border-radius: 20px; letter-spacing: .04em;
+  }
+
+  /* ── Layout ─────────────────────────────────────────────── */
+  .layout {
+    display: flex; flex-direction: column;
+    height: 100vh;
+    padding-top: var(--header-h);
+  }
+
+  /* ── Messages ───────────────────────────────────────────── */
+  .messages {
+    flex: 1; overflow-y: auto; padding: 24px 16px 8px;
+    display: flex; flex-direction: column; gap: 12px;
+    max-width: 760px; width: 100%; margin: 0 auto;
+  }
+  .msg {
+    display: flex; gap: 10px; align-items: flex-start;
+    animation: fadeUp .2s ease;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; } }
+  .msg.user { flex-direction: row-reverse; }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; background: var(--surface2); border: 1px solid var(--border);
+  }
+  .msg.user .avatar { background: var(--accent-d); }
+  .bubble {
+    max-width: min(75%, 560px); padding: 10px 14px; border-radius: var(--radius);
+    font-size: .9rem; line-height: 1.6; background: var(--ai-bg);
+    border: 1px solid var(--border);
+  }
+  .msg.user .bubble { background: var(--user-bg); border-color: #2a4a6e;
+    border-radius: var(--radius) var(--radius) 4px var(--radius); }
+  .msg.ai .bubble  { border-radius: var(--radius) var(--radius) var(--radius) 4px; }
+  .bubble a { color: var(--accent); }
+  .bubble code {
+    background: #0d1929; border: 1px solid var(--border); border-radius: 4px;
+    padding: 1px 5px; font-size: .83em; font-family: ui-monospace, monospace;
+  }
+  .bubble pre { background: #0d1929; border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; overflow-x: auto; margin: 8px 0; }
+  .bubble pre code { background: none; border: none; padding: 0; }
+
+  .typing span {
+    display: inline-block; width: 6px; height: 6px; background: var(--muted);
+    border-radius: 50%; margin: 0 2px; animation: bounce .9s infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: .15s; }
+  .typing span:nth-child(3) { animation-delay: .3s; }
+  @keyframes bounce { 0%,80%,100%{ transform:translateY(0); } 40%{ transform:translateY(-5px); } }
+
+  /* ── Suggestions ────────────────────────────────────────── */
+  .suggestions {
+    max-width: 760px; width: 100%; margin: 0 auto;
+    padding: 4px 16px;
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .suggestions button {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--muted); border-radius: 20px; padding: 5px 12px;
+    font-size: .78rem; cursor: pointer; transition: background .15s, color .15s;
+  }
+  .suggestions button:hover { background: var(--surface2); color: var(--text); }
+
+  /* ── Input area ─────────────────────────────────────────── */
+  .input-area {
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+  .input-inner {
+    max-width: 760px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .input-row {
+    display: flex; gap: 8px; align-items: flex-end;
+  }
+  textarea {
+    flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 10px 12px; font-size: .9rem; font-family: inherit;
+    resize: none; min-height: 44px; max-height: 140px; line-height: 1.5;
+    transition: border-color .15s;
+  }
+  textarea:focus { outline: none; border-color: var(--accent); }
+  textarea::placeholder { color: var(--muted); }
+
+  button.send {
+    background: var(--accent); border: none; color: #fff;
+    width: 44px; height: 44px; border-radius: 10px; cursor: pointer;
+    font-size: 1.1rem; transition: background .15s; flex-shrink: 0;
+  }
+  button.send:hover { background: var(--accent-d); }
+  button.send:disabled { background: var(--surface2); color: var(--muted); cursor: not-allowed; }
+
+  .handoff {
+    display: flex; gap: 8px; align-items: center;
+  }
+  .handoff span { font-size: .74rem; color: var(--muted); white-space: nowrap; }
+  .handoff button {
+    background: transparent; border: 1px solid var(--border); color: var(--muted);
+    border-radius: 20px; padding: 4px 12px; font-size: .78rem; cursor: pointer;
+    transition: border-color .15s, color .15s;
+  }
+  .handoff button:hover { border-color: var(--accent); color: var(--text); }
+
+  .footer-note { font-size: .7rem; color: #4a5a6e; text-align: center; padding-top: 4px; }
+
+  /* ── Welcome screen ─────────────────────────────────────── */
+  .welcome {
+    text-align: center; padding: 48px 16px 32px;
+    max-width: 480px; margin: 0 auto;
+  }
+  .welcome .icon { font-size: 3rem; margin-bottom: 16px; }
+  .welcome h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
+  .welcome p  { color: var(--muted); font-size: .9rem; line-height: 1.6; }
+
+  @media (max-width: 520px) {
+    .handoff span { display: none; }
+    .bubble { max-width: 90%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="back" href="../">← Hub</a>
+  <div class="brand">
+    <span>AI Mentor <small>Powered by Gemini · free tier</small></span>
+  </div>
+  <span class="badge">Beta</span>
+</header>
+
+<div class="layout">
+  <div class="messages" id="messages">
+    <div class="welcome" id="welcome">
+      <div class="icon">🤖</div>
+      <h1>AI Study Mentor</h1>
+      <p>Ask anything about cloud, security, architecture, AI/ML or any topic in your study plan. Responses stream live.</p>
+    </div>
+  </div>
+
+  <div class="suggestions" id="suggestions">
+    <button>What is a VPC?</button>
+    <button>Explain Zero Trust</button>
+    <button>How does BGP work?</button>
+    <button>What is RAG in AI?</button>
+    <button>Explain ZTNA vs VPN</button>
+    <button>What is a service mesh?</button>
+  </div>
+
+  <div class="input-area">
+    <div class="input-inner">
+      <div class="input-row">
+        <textarea id="inp" placeholder="Ask a study question…" rows="1"></textarea>
+        <button class="send" id="send" title="Send">↑</button>
+      </div>
+      <div class="handoff">
+        <span>Prefer a longer answer?</span>
+        <button id="ask-gpt">ChatGPT ↗</button>
+        <button id="ask-claude">Claude ↗</button>
+      </div>
+      <div class="footer-note">AI can make mistakes · $0/month · Gemini free tier</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const BACKEND = (function () {
+    const s = document.querySelector('script[data-backend]');
+    return (s && s.dataset.backend) || 'https://study-tracker-production-e02dace0.up.railway.app';
+  })();
+
+  const messagesEl = document.getElementById('messages');
+  const welcomeEl  = document.getElementById('welcome');
+  const suggestEl  = document.getElementById('suggestions');
+  const inpEl      = document.getElementById('inp');
+  const sendBtn    = document.getElementById('send');
+
+  /* ── Helpers ─────────────────────────────────────────────── */
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function renderMd(s) {
+    return escHtml(s)
+      .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g,'<em>$1</em>')
+      .replace(/`([^`]+)`/g,'<code>$1</code>')
+      .replace(/\[(.+?)\]\((https?:\/\/[^\)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/\n/g,'<br>');
+  }
+
+  function addMsg(role, html) {
+    if (welcomeEl && welcomeEl.parentNode) welcomeEl.remove();
+    suggestEl.style.display = 'none';
+
+    const wrap = document.createElement('div');
+    wrap.className = `msg ${role}`;
+    wrap.innerHTML = `<div class="avatar">${role === 'user' ? '👤' : '🤖'}</div>
+      <div class="bubble">${html}</div>`;
+    messagesEl.appendChild(wrap);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return wrap.querySelector('.bubble');
+  }
+
+  function typingBubble() {
+    const wrap = document.createElement('div');
+    wrap.className = 'msg ai';
+    wrap.id = 'typing';
+    wrap.innerHTML = `<div class="avatar">🤖</div>
+      <div class="bubble"><div class="typing"><span></span><span></span><span></span></div></div>`;
+    messagesEl.appendChild(wrap);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return wrap;
+  }
+
+  /* ── Send ────────────────────────────────────────────────── */
+  async function send(text) {
+    text = text.trim();
+    if (!text) return;
+
+    addMsg('user', renderMd(text));
+    inpEl.value = '';
+    inpEl.style.height = '';
+    sendBtn.disabled = true;
+
+    const typWrap = typingBubble();
+
+    try {
+      const res = await fetch(`${BACKEND}/api/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
+      });
+
+      typWrap.remove();
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      const bubble  = addMsg('ai', '');
+      const reader  = res.body.getReader();
+      const decoder = new TextDecoder();
+      let   raw     = '';
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        const chunk = decoder.decode(value, { stream: true });
+        for (const line of chunk.split('\n')) {
+          if (!line.startsWith('data: ')) continue;
+          const d = line.slice(6).trim();
+          if (d === '[DONE]') break;
+          try { raw += JSON.parse(d).text || ''; } catch {}
+        }
+        bubble.innerHTML = renderMd(raw);
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+      }
+
+    } catch (err) {
+      typWrap.remove();
+      addMsg('ai',
+        `<span style="color:#f87171">Sorry, I couldn't reach the AI backend. ` +
+        `Try <strong>ChatGPT ↗</strong> or <strong>Claude ↗</strong> instead.</span>`);
+    }
+
+    sendBtn.disabled = false;
+    inpEl.focus();
+  }
+
+  /* ── Events ──────────────────────────────────────────────── */
+  sendBtn.addEventListener('click', () => send(inpEl.value));
+  inpEl.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(inpEl.value); }
+  });
+  inpEl.addEventListener('input', () => {
+    inpEl.style.height = '';
+    inpEl.style.height = Math.min(inpEl.scrollHeight, 140) + 'px';
+  });
+
+  /* Suggestion chips */
+  suggestEl.querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => send(b.textContent));
+  });
+
+  /* Hand-off */
+  function handoff(service) {
+    const q = inpEl.value.trim() ||
+      [...messagesEl.querySelectorAll('.msg.user .bubble')].pop()?.innerText || '';
+    if (!q) { inpEl.focus(); inpEl.placeholder = 'Type a question first…'; return; }
+    const urls = {
+      chatgpt: `https://chatgpt.com/?q=${encodeURIComponent(q.slice(0,4000))}`,
+      claude:  `https://claude.ai/new?q=${encodeURIComponent(q.slice(0,4000))}`
+    };
+    window.open(urls[service], '_blank', 'noopener');
+  }
+  document.getElementById('ask-gpt').addEventListener('click', () => handoff('chatgpt'));
+  document.getElementById('ask-claude').addEventListener('click', () => handoff('claude'));
+
+  inpEl.focus();
+})();
+</script>
+</body>
+</html>
