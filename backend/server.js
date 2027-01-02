@@ -97,7 +97,7 @@ app.post('/api/chat', async (req, res) => {
     res.setHeader('Access-Control-Allow-Origin', req.headers.origin || '*');
 
     const model = genAI.getGenerativeModel({ 
-      model: 'gemini-2.0-flash',
+      model: 'gemini-3.8-flash',
       systemInstruction: MENTOR_SYSTEM_PROMPT
     });
 
@@ -184,7 +184,7 @@ app.post('/api/transcribe', upload.single('file'), async (req, res) => {
       try {
         const audioData = fs.readFileSync(renamedPath);
         const base64Audio = audioData.toString('base64');
-        const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+        const model = genAI.getGenerativeModel({ model: 'gemini-3.8-flash' });
         const result = await model.generateContent([
           { text: 'Transcribe this audio completely and accurately. Include all technical terms, abbreviations, and acronyms exactly as spoken:' },
           { inlineData: { mimeType: mimeType || 'audio/mp3', data: base64Audio } }
@@ -204,7 +204,7 @@ app.post('/api/transcribe', upload.single('file'), async (req, res) => {
     }
 
     // Now summarize the transcript with Gemini
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-3.8-flash' });
     const summaryPrompt = `You are AJ, an expert AI Mentor for enterprise architecture study.
 
 Analyze this transcript and provide a structured study summary:
@@ -256,7 +256,7 @@ app.post('/api/describe-image', upload.single('image'), async (req, res) => {
     // Cleanup
     try { fs.unlinkSync(req.file.path); } catch (_) {}
 
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-3.8-flash' });
     const result = await model.generateContent([
       { 
         text: `You are AJ, an AI Mentor for enterprise architecture study. Analyze this image and provide:
@@ -319,7 +319,7 @@ app.post('/api/summarize-url', async (req, res) => {
     }
 
     // Summarize with Gemini
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-3.8-flash' });
     const summaryResult = await model.generateContent(`You are AJ, an AI Mentor for enterprise architecture and technology study.
 
 Analyze this web page content and provide a study-focused summary:
@@ -361,7 +361,7 @@ app.post('/api/explain', async (req, res) => {
     const { term, context } = req.body;
     if (!term) return res.status(400).json({ error: 'Term required' });
 
-    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+    const model = genAI.getGenerativeModel({ model: 'gemini-3.8-flash' });
     const result = await model.generateContent(
       `${MENTOR_SYSTEM_PROMPT}\n\nExplain "${term}" ${context ? `in the context of ${context}` : ''} for an enterprise architect studying for professional certification. Be concise, technical, and include a real-world example. Format with clear sections.`
     );
